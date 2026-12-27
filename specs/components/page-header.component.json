@@ -1,0 +1,23 @@
+{
+  "name": "PageHeader",
+  "description": "Page header: an uppercase eyebrow, a large title and an optional one-paragraph lead.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "with-lead"
+  ],
+  "tokens": [
+    "color.white",
+    "color.body",
+    "typography.display",
+    "typography.body",
+    "space.3",
+    "space.4"
+  ],
+  "states": [
+    "default"
+  ]
+}

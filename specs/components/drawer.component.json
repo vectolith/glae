@@ -1,0 +1,26 @@
+{
+  "name": "Drawer",
+  "description": "Side drawer over a scrim: glass panel sliding in from the leading edge with a title and a close control.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "left",
+    "right"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.shadow",
+    "color.white",
+    "opacity.scrim",
+    "radius.card",
+    "z.sheet",
+    "z.sheetScrim"
+  ],
+  "states": [
+    "closed",
+    "open"
+  ]
+}

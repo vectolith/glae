@@ -1,0 +1,26 @@
+{
+  "name": "StepList",
+  "description": "Numbered steps: a circled index beside a title and a short body, one per row.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "numbered",
+    "plain"
+  ],
+  "tokens": [
+    "color.white",
+    "color.body",
+    "color.line",
+    "color.surface2",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "space.3"
+  ],
+  "states": [
+    "default",
+    "active"
+  ]
+}

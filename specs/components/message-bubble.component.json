@@ -1,0 +1,26 @@
+{
+  "name": "MessageBubble",
+  "description": "Chat bubble: a glass pill on the leading side for received messages, filled white on the trailing side for sent ones.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "received",
+    "sent"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "color.white",
+    "color.black",
+    "radius.card",
+    "typography.body",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "pending",
+    "failed"
+  ]
+}

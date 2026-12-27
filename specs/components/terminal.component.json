@@ -1,0 +1,28 @@
+{
+  "name": "Terminal",
+  "description": "Terminal panel: monospaced log lines on the dark surface inside a hairline rounded box.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "collapsed",
+    "expanded"
+  ],
+  "tokens": [
+    "color.black",
+    "color.white",
+    "color.mute",
+    "color.line",
+    "color.surface",
+    "radius.card",
+    "typography.caption",
+    "stroke.hairline"
+  ],
+  "states": [
+    "idle",
+    "running",
+    "done",
+    "error"
+  ]
+}

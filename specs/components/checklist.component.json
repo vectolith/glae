@@ -1,0 +1,25 @@
+{
+  "name": "Checklist",
+  "description": "Tick list: a check circle beside each item, filled white when done and a hairline ring when not.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "color.white",
+    "color.black",
+    "color.line",
+    "color.body",
+    "radius.pill",
+    "typography.body",
+    "icon.medium"
+  ],
+  "states": [
+    "done",
+    "todo"
+  ]
+}

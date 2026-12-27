@@ -1,0 +1,21 @@
+{
+  "name": "Wordmark",
+  "description": "Product wordmark: an optional glyph beside the name in the heading face.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "with-glyph",
+    "text-only"
+  ],
+  "tokens": [
+    "color.white",
+    "typography.title",
+    "space.2",
+    "icon.medium"
+  ],
+  "states": [
+    "default"
+  ]
+}

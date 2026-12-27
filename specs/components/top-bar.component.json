@@ -1,0 +1,24 @@
+{
+  "name": "TopBar",
+  "description": "Glass top bar: wordmark on the left, actions on the right, one hairline under it.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "color.line",
+    "space.4",
+    "stroke.hairline",
+    "z.header"
+  ],
+  "states": [
+    "default",
+    "scrolled"
+  ]
+}

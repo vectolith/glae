@@ -25,6 +25,23 @@
     "Chip": "Sources/VectolithUIUX/VLChip.swift",
     "CopyField": "Sources/VectolithUIUX/VLCopyField.swift",
     "QRPanel": "Sources/VectolithUIUX/VLQRPanel.swift",
-    "Chart": "Sources/VectolithUIUX/VLChart.swift"
+    "Chart": "Sources/VectolithUIUX/VLChart.swift",
+    "TopBar": "Sources/VectolithUIUX/VLTopBar.swift",
+    "Footer": "Sources/VectolithUIUX/VLFooter.swift",
+    "Wordmark": "Sources/VectolithUIUX/VLWordmark.swift",
+    "PageHeader": "Sources/VectolithUIUX/VLPageHeader.swift",
+    "Drawer": "Sources/VectolithUIUX/VLDrawer.swift",
+    "Marquee": "Sources/VectolithUIUX/VLMarquee.swift",
+    "StatTile": "Sources/VectolithUIUX/VLStatTile.swift",
+    "TokenIcon": "Sources/VectolithUIUX/VLTokenIcon.swift",
+    "AccountChip": "Sources/VectolithUIUX/VLAccountChip.swift",
+    "FileDrop": "Sources/VectolithUIUX/VLFileDrop.swift",
+    "StepList": "Sources/VectolithUIUX/VLStepList.swift",
+    "Checklist": "Sources/VectolithUIUX/VLChecklist.swift",
+    "Composer": "Sources/VectolithUIUX/VLComposer.swift",
+    "MessageBubble": "Sources/VectolithUIUX/VLMessageBubble.swift",
+    "TypingDots": "Sources/VectolithUIUX/VLTypingDots.swift",
+    "Mascot": "Sources/VectolithUIUX/VLMascot.swift",
+    "Terminal": "Sources/VectolithUIUX/VLTerminal.swift"
   }
 }

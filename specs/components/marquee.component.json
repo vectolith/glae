@@ -1,0 +1,22 @@
+{
+  "name": "Marquee",
+  "description": "Infinite ticker strip: the content is duplicated and scrolls horizontally on a continuous loop, paused when reduced motion is on.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "slow"
+  ],
+  "tokens": [
+    "color.mute",
+    "motion.loop",
+    "motion.easing",
+    "space.6"
+  ],
+  "states": [
+    "running",
+    "paused"
+  ]
+}

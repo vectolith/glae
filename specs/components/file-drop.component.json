@@ -1,0 +1,29 @@
+{
+  "name": "FileDrop",
+  "description": "Upload target: dashed rounded area with an upload glyph, a title and a muted hint.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "empty",
+    "filled",
+    "dragging"
+  ],
+  "tokens": [
+    "color.line",
+    "color.white",
+    "color.mute",
+    "color.surface",
+    "radius.card",
+    "typography.body",
+    "typography.caption",
+    "icon.large"
+  ],
+  "states": [
+    "idle",
+    "dragging",
+    "uploading",
+    "error"
+  ]
+}

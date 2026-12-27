@@ -1,0 +1,27 @@
+{
+  "name": "Mascot",
+  "description": "Assistant identity: round avatar with an idle float, the name and a short status line.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "inline",
+    "header"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.surface2",
+    "color.line",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "motion.loop"
+  ],
+  "states": [
+    "idle",
+    "thinking",
+    "speaking"
+  ]
+}

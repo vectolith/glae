@@ -38,6 +38,7 @@ object VLMotion {
     const val fast = 120
     const val normal = 180
     val easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+    const val loop = 18000
 }
 
 object VLTypography {

@@ -1,0 +1,23 @@
+{
+  "name": "Footer",
+  "description": "Footer line centred under the content: a muted legal line and an optional note, with a hairline on top.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "color.mute",
+    "color.faint",
+    "color.line",
+    "typography.caption",
+    "space.4",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default"
+  ]
+}

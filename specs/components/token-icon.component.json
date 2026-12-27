@@ -1,0 +1,23 @@
+{
+  "name": "TokenIcon",
+  "description": "Round token icon with the ticker initial and an optional chain badge at the bottom corner.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "with-badge",
+    "plain"
+  ],
+  "tokens": [
+    "color.white",
+    "color.surface2",
+    "color.line",
+    "radius.pill",
+    "typography.caption",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default"
+  ]
+}

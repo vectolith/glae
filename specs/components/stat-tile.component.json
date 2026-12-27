@@ -1,0 +1,25 @@
+{
+  "name": "StatTile",
+  "description": "Stat tile: a small label over a tabular value on the glass surface.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "accent"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "color.mute",
+    "color.white",
+    "radius.large",
+    "typography.caption",
+    "typography.title",
+    "space.3"
+  ],
+  "states": [
+    "default"
+  ]
+}

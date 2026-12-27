@@ -1,0 +1,29 @@
+{
+  "name": "Composer",
+  "description": "Chat composer: glass pill input with a placeholder on the left and a round send button on the right.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "idle",
+    "typing",
+    "sending"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "radius.pill",
+    "color.white",
+    "color.mute",
+    "color.black",
+    "typography.body",
+    "icon.medium"
+  ],
+  "states": [
+    "empty",
+    "filled",
+    "sending",
+    "disabled"
+  ]
+}

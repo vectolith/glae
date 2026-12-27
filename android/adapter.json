@@ -25,6 +25,23 @@
     "Chip": "src/main/kotlin/com/vectolith/uiux/Components5.kt",
     "CopyField": "src/main/kotlin/com/vectolith/uiux/Components6.kt",
     "QRPanel": "src/main/kotlin/com/vectolith/uiux/Components6.kt",
-    "Chart": "src/main/kotlin/com/vectolith/uiux/Components7.kt"
+    "Chart": "src/main/kotlin/com/vectolith/uiux/Components7.kt",
+    "TopBar": "src/main/kotlin/com/vectolith/uiux/Chrome.kt",
+    "Footer": "src/main/kotlin/com/vectolith/uiux/Chrome.kt",
+    "Wordmark": "src/main/kotlin/com/vectolith/uiux/Chrome.kt",
+    "PageHeader": "src/main/kotlin/com/vectolith/uiux/Chrome.kt",
+    "Drawer": "src/main/kotlin/com/vectolith/uiux/Chrome.kt",
+    "Marquee": "src/main/kotlin/com/vectolith/uiux/Content.kt",
+    "StatTile": "src/main/kotlin/com/vectolith/uiux/Content.kt",
+    "TokenIcon": "src/main/kotlin/com/vectolith/uiux/Content.kt",
+    "AccountChip": "src/main/kotlin/com/vectolith/uiux/Content.kt",
+    "FileDrop": "src/main/kotlin/com/vectolith/uiux/Content.kt",
+    "StepList": "src/main/kotlin/com/vectolith/uiux/Content.kt",
+    "Checklist": "src/main/kotlin/com/vectolith/uiux/Content.kt",
+    "Composer": "src/main/kotlin/com/vectolith/uiux/Chat.kt",
+    "MessageBubble": "src/main/kotlin/com/vectolith/uiux/Chat.kt",
+    "TypingDots": "src/main/kotlin/com/vectolith/uiux/Chat.kt",
+    "Mascot": "src/main/kotlin/com/vectolith/uiux/Chat.kt",
+    "Terminal": "src/main/kotlin/com/vectolith/uiux/Chat.kt"
   }
 }

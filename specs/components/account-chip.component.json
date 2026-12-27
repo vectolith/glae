@@ -1,0 +1,26 @@
+{
+  "name": "AccountChip",
+  "description": "Account chip: glass capsule with the wallet avatar, a short address and a chevron.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "connected",
+    "disconnected"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "radius.pill",
+    "color.white",
+    "color.mute",
+    "typography.caption",
+    "icon.small"
+  ],
+  "states": [
+    "default",
+    "open",
+    "pressed"
+  ]
+}
