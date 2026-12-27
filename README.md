@@ -2,12 +2,12 @@
 
 Apple-style components for Vectolith apps: Liquid Glass surfaces, black and white palette, one contract shared by the Apple and Android implementations.
 
-23 components: GlassSurface, Button, Card, TextField, Toggle, SegmentedTabs, BottomNav, Avatar, Badge, VerifiedMark, LineLoader, ProgressLine, LineScroller, ListRow, ImageTile, Sheet, Toast, EmptyState, Skeleton, Chip, CopyField, QRPanel, Chart.
+40 components: GlassSurface, Button, Card, TextField, Toggle, SegmentedTabs, BottomNav, Avatar, Badge, VerifiedMark, LineLoader, ProgressLine, LineScroller, ListRow, ImageTile, Sheet, Toast, EmptyState, Skeleton, Chip, CopyField, QRPanel, Chart, TopBar, Footer, Wordmark, PageHeader, Drawer, Marquee, StatTile, TokenIcon, AccountChip, FileDrop, StepList, Checklist, Composer, MessageBubble, TypingDots, Mascot, Terminal.
 
 ## Layout
 
 - `specs/tokens/core.tokens.json`: the design tokens (colour, radius, motion, glass).
-- `specs/components/*.json`: the component contract.
+- `specs/components/*.json`: the component contract. Web, React and React Native renderings live in the consuming apps (pluco and blud); the spec is the shared contract.
 - `specs/schemas/`: JSON schemas the specs validate against.
 - `apple/`: SwiftUI implementation.
 - `android/`: Jetpack Compose implementation.
