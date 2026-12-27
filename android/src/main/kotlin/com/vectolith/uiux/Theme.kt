@@ -1,5 +1,6 @@
 package com.vectolith.uiux
 
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.ui.graphics.Color
 
 /** Black and white palette shared with the Apple implementation. */
@@ -36,6 +37,7 @@ object VLSpace {
 object VLMotion {
     const val fast = 120
     const val normal = 180
+    val easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 }
 
 object VLTypography {

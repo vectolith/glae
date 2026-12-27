@@ -18,6 +18,13 @@
     "LineScroller": "src/main/kotlin/com/vectolith/uiux/LineScroller.kt",
     "ListRow": "src/main/kotlin/com/vectolith/uiux/Components4.kt",
     "ImageTile": "src/main/kotlin/com/vectolith/uiux/Components4.kt",
-    "Sheet": "src/main/kotlin/com/vectolith/uiux/Components4.kt"
+    "Sheet": "src/main/kotlin/com/vectolith/uiux/Components4.kt",
+    "Toast": "src/main/kotlin/com/vectolith/uiux/Components5.kt",
+    "EmptyState": "src/main/kotlin/com/vectolith/uiux/Components5.kt",
+    "Skeleton": "src/main/kotlin/com/vectolith/uiux/Components5.kt",
+    "Chip": "src/main/kotlin/com/vectolith/uiux/Components5.kt",
+    "CopyField": "src/main/kotlin/com/vectolith/uiux/Components6.kt",
+    "QRPanel": "src/main/kotlin/com/vectolith/uiux/Components6.kt",
+    "Chart": "src/main/kotlin/com/vectolith/uiux/Components7.kt"
   }
 }

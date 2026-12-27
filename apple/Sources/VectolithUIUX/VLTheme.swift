@@ -34,6 +34,7 @@ public enum VLSpace {
 public enum VLMotion {
     public static let fast: Double = 0.12
     public static let normal: Double = 0.18
+    public static let easing = Animation.timingCurve(0.2, 0, 0, 1)
 }
 
 public enum VLTypography {

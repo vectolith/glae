@@ -18,6 +18,13 @@
     "LineScroller": "Sources/VectolithUIUX/VLScroller.swift",
     "ListRow": "Sources/VectolithUIUX/VLListRow.swift",
     "ImageTile": "Sources/VectolithUIUX/VLImageTile.swift",
-    "Sheet": "Sources/VectolithUIUX/VLSheet.swift"
+    "Sheet": "Sources/VectolithUIUX/VLSheet.swift",
+    "Toast": "Sources/VectolithUIUX/VLToast.swift",
+    "EmptyState": "Sources/VectolithUIUX/VLEmptyState.swift",
+    "Skeleton": "Sources/VectolithUIUX/VLSkeleton.swift",
+    "Chip": "Sources/VectolithUIUX/VLChip.swift",
+    "CopyField": "Sources/VectolithUIUX/VLCopyField.swift",
+    "QRPanel": "Sources/VectolithUIUX/VLQRPanel.swift",
+    "Chart": "Sources/VectolithUIUX/VLChart.swift"
   }
 }
