@@ -18,7 +18,7 @@ python3 tools/validate_specs.py
 python3 tools/check_platform_parity.py
 python3 tools/check_token_drift.py
 node --test tools/showcase.test.mjs
-swift test --package-path apple
+swift test --package-path apple   # manual workflow: .github/workflows/apple.yml
 ```
 
 The three Python scripts need only the standard library. The Node test needs Node 20 or newer. The Swift tests need Xcode 15+ on macOS.

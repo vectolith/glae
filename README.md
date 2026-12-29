@@ -85,10 +85,10 @@ struct WelcomeView: View {
                 VLTextField("Write a message", text: $message, onSend: { send(message) })
                 VLButton("Continue", variant: .primary, loading: false) { send(message) }
             }
-            .padding.padding(VLSpace.s4)
+            .padding(VLSpace.s4)
         }
         .padding()
-        .background(VLColor.black.ignoresafearea())
+        .background(VLColor.black.ignoresSafeArea())
     }
 
     private func send(_ text: String) {
@@ -154,20 +154,20 @@ Each platform mirrors the tokens as constants with the same names:
 | radius | `VLRadius.card` (16), `VLRadius.pill` (999), ... | `VLRadius.card`, `VLRadius.pill`, ... |
 | space | `VLSpace.s1` ... `VLSpace.s8` | `VLSpace.s1` ... `VLSpace.s8` |
 | motion | `VLMotion.fast` (0.12s), `VLMotion.normal`, `VLMotion.easing` | `VLMotion.fast` (120ms), `VLMotion.normal`, `VLMotion.easing` |
-| typography, icon, opacity, stroke, elevation, focus, z | `VLTypography`, `VLIcon`, `VLopacity`, `VLStroke`, `VLElevation`, `VLFocus`, `VZZ | same objects |
+| typography, icon, opacity, stroke, elevation, focus, z | `VLTypography`, `VLIcon`, `VLOpacity`, `VLStroke`, `VLElevation`, `VLFocus`, `VLZ` | same objects |
 
 For web builds, `assets/tokens.css` mirrors the colour, glass, radius and motion tokens as CSS custom properties (`--vl-color-*`, `--vl-glass-*`, `--vl-radius-*`, `--vl-motion-*`).
 
 ## Checks
 
-The Python checks (3.12, standard library only), a Node test for the showcase data, and the Swift package tests all run in GitHub Actions (`.github/workflows/ci.yml`).
+The Python checks (3.12, standard library only) and a Node test for the showcase data run in GitHub Actions (`.github/workflows/ci.yml`). The Swift package tests live in a separate manual workflow (`.github/workflows/apple.yml`) because macOS runners are not available on this account.
 
 ```
 python3 tools/validate_specs.py
 python3 tools/check_platform_parity.py
 python3 tools/check_token_drift.py
 node --test tools/showcase.test.mjs
-swift test --package-path apple
+swift test --package-path apple   # manual: .github/workflows/apple.yml
 ```
 
 | Script | What it checks |

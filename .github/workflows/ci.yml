@@ -26,9 +26,3 @@ jobs:
         with:
           node-version: "22"
       - run: node --test tools/showcase.test.mjs
-
-  apple:
-    runs-on: macos-14
-    steps:
-      - uses: actions/checkout@v7
-      - run: swift test --package-path apple

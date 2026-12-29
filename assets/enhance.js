@@ -183,100 +183,97 @@
     index.appendChild(link);
   });
   var header = document.querySelector(".sitehead");
-  if (header && header.parentNode)ÛÚXY\‹œ\™[›ÙKš[œÙ\™Y›Ü™J[™^XY\‹›™^ÚX›[™ÊNßBˆ[ÙHXZ[‹œ\™[›ÙKš[œÙ\™Y›Ü™J[™^XZ[ŠNÂ‚ˆ˜\ˆÛÝ[[H[
-™]ˆ‹™ÛÛÝ[ŠNÂˆÛÝ[[šYH™ÛÛÝ[ŽÂˆÛÝ[[œÙ]]šX]Jœ›ÛH‹œÝ]\ÈŠNÂˆÛÝ[[œÙ]]šX]J˜\šXK[]™H‹œÛ]HŠNÂˆYˆ
-[™^œ\™[›ÙJH[™^œ\™[›ÙKš[œÙ\™Y›Ü™JÛÝ[[[™^›™^ÚX›[™ÊNÂ‚ˆ[˜Ý[Ûˆš\ÚX›PÛÝ[
+  if (header && header.parentNode)header.parentNode.insertBefore(index, header.nextSibling);
+  else main.parentNode.insertBefore(index, main);
 
-HÂˆ™]\›ˆØ\™Ë™š[\Š[˜Ý[Ûˆ
-ÊHÈ™]\›ˆXË˜Û\ÜÓ\Ý˜ÛÛZ[œÊšYHŠNÈJK›[™ÝÂˆBˆ[˜Ý[Ûˆ\]PÛÝ[
+  var countEl = el("div", "glcount");
+  countEl.id = "glcount";
+  countEl.setAttribute("role", "status");
+  countEl.setAttribute("aria-live", "polite");
+  if (index.parentNode) index.parentNode.insertBefore(countEl, index.nextSibling);
 
-HÂˆ˜\ˆÝ[HØ\™Ë›[™ÝÚÝÛˆHš\ÚX›PÛÝ[
+  function visibleCount() {
+    return cards.filter(function (c) { return !c.classList.contains("hide"); }).length;
+  }
+  function updateCount() {
+    var total = cards.length, shown = visibleCount();
+    countEl.textContent = shown === total ? total + " components" : shon + " of " + total + " components";
+  }
+  updateCount();
 
-NÂˆÛÝ[[^ÛÛ[HÚÝÛˆOOHÝ[ÈÝ[
-ÈˆÛÛ\Û™[ÈˆˆÚÝÛˆ
-ÈˆÙˆˆ
-ÈÝ[
-ÈˆÛÛ\Û™[ÈŽÂˆBˆ\]PÛÝ[
+  // Search: keyboard shortcut, clear on Escape, live count
+  var finder = document.getElementById("finder");
+  function applyFilter() {
+    var term = finder ? finder.value.trim().toLowerCase() : "";
+    groups.forEach(function (g) {
+      var shon = 0;
+      g.querySelectorAll("article.comp").forEach(function (card) {
+        var hay = (card.dataset.search || "") + " " + (card.dataset.desc || "");
+        var ok = !term || hay.indexOf(term) !== -1;
+        card.classList.toggle("hide", !ok);
+        if (ok) shon += 1;
+      });
+      g.classList.toggle("hide", shon === 0);
+      var link = index.querySelector(('a[data-target="' + g.id + '"]'));
+      if (link) link.classList.toggle("hide", shon === 0);
+    });
+  }
+  if (finder) {
+    finder.addEventListener("input", applyFilter);
+    finder.setAttribute("aria-controls", "main");
+  }
+  document.addEventListener("keydown", function (ev) {
+    var tag = (ev.target && ev.target.tagName) || "";
+    var typing = tag === "INPUT" || tag === "TEXTAREA" || (ev.target && ev.target.isContentEditable);
+    if (ev.key === "/" && !typing && finder) {
+      ev.preventDefault(); finder.focus(); finder.select();
+    } else if (ev.key === "Escape" && document.activeElement === finder) {
+      finder.value = ""; applyFilter(); finder.blur();
+    }
+  });
 
-NÂ‚ˆËÈÙX\˜ÚˆÙ^X›Ø\™ÚÜÝ]ÛX\ˆÛˆ\ØØ\K]™HÛÝ[ˆ˜\ˆš[™\ˆHØÝ[Y[™Ù][[Y[žRY
-™š[™\ˆŠNÂˆ[˜Ý[Ûˆ\Qš[\Š
-HÂˆ˜\ˆ\›HHš[™\ˆÈš[™\‹˜[YKš[J
-KÓÝÙ\Ø\ÙJ
-HˆˆŽÂˆÜ›Ý\Ë™›Ü‘XXÚ
-[˜Ý[Ûˆ
-ÊHÂˆ˜\ˆÚÝÛˆHÂˆËœ]Y\žTÙ[XÝÜ[
-˜\XÛK˜ÛÛ\ŠK™›Ü‘XXÚ
-[˜Ý[Ûˆ
-Ø\™
-HÂˆ˜\ˆ^HH
-Ø\™™]\Ù]œÙX\˜ÚˆŠH
-Èˆˆ
-È
-Ø\™™]\Ù]™\ØÈˆŠNÂˆ˜\ˆÚÈH]\›H^Kš[™^ÙŠ\›JHOOHLNÂˆØ\™˜Û\ÜÓ\ÝÙÙÛJšYH‹[ÚÊNÂˆYˆ
-ÚÊHÚÛˆ
-ÏHNÂˆJNÂˆË˜Û\ÜÓ\ÝÙÙÛJšYH‹ÚÛˆOOH
-NÂˆ˜\ˆ[šÈH[™^œ]Y\žTÙ[XÝÜŠ
-	ØVÙ]K]\™Ù]H‰È
-ÈËšY
-È	È—IÊJNÂˆYˆ
-[šÊH[šË˜Û\ÜÓ\ÝÙÙÛJšYH‹ÚÛˆOOH
-NÂˆJNÂˆBˆYˆ
-š[™\ŠHÂˆš[™\‹˜Y]™[\Ý[™\Šš[œ]‹\Qš[\ŠNÂˆš[™\‹œÙ]]šX]J˜\šXKXÛÛ›ÛÈ‹›XZ[ˆŠNÂˆBˆØÝ[Y[˜Y]™[\Ý[™\ŠšÙ^YÝÛˆ‹[˜Ý[Ûˆ
-]ŠHÂˆ˜\ˆYÈH
-]‹\™Ù]	‰ˆ]‹\™Ù]YÓ˜[YJHˆŽÂˆ˜\ˆ\[™ÈHYÈOOH’S”UˆYÈOOH•VT‘PHˆ
-]‹\™Ù]	‰ˆ]‹\™Ù]š\ÐÛÛ[Y]X›JNÂˆYˆ
-]‹šÙ^HOOH‹Èˆ	‰ˆ]\[™È	‰ˆš[™\ŠHÂˆ]‹œ™]™[Y˜][
+  // Active group highlight in the index
+  if ("IntersectionObserver" in window) {
+    var links = Array.prototype.slice.call(index.querySelectorAll("a"));
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle("on", l.dataset.target === en.target.id); });
+      });
+    }, { rootMargin: "-80px 0px -70% 0px", threshold: 0 });
+    groups.forEach(function (g) { io.observe(g); });
+  }
 
-NÈš[™\‹™›ØÝ\Ê
-NÈš[™\‹œÙ[XÝ
+  // Deep links
+  function openHash() {
+    var raw = location.hash ? location.hash.slice(1) : "";
+    if (!raw) return;
+    var id;
+    try { id = decodeURIComponent(raw); } catch (e) { id = ra{; }
+    var target = document.getElementById(id) || document.getElementById(slug(id));
+    if (!target) return;
+    var card = target.closest ? target.closest("article.comp") : null;
+    if (card) {
+      var details = card.querySelector("details.usage");
+      if (details) details.open = true;
+      card.classList.add("flash");
+      setTimeout(function () { card.classList.remove("flash"); }, 1800);
+    }
+    if (target.scrollIntoView) target.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", openHash);
+  openHash();
 
-NÂˆH[ÙHYˆ
-]‹šÙ^HOOH‘\ØØ\Hˆ	‰ˆØÝ[Y[˜XÝ]™Q[[Y[OOHš[™\ŠHÂˆš[™\‹˜[YHHˆŽÈ\Qš[\Š
-NÈš[™\‹˜›\Š
-NÂˆBˆJNÂ‚ˆËÈXÝ]™HÜ›Ý\YÚYÚ[ˆH[™^ˆYˆ
-’[\œÙXÝ[Û“ØœÙ\™\ˆˆ[ˆÚ[™ÝÊHÂˆ˜\ˆ[šÜÈH\œ˜^Kœ›ÝÝ\KœÛXÙK˜Ø[
-[™^œ]Y\žTÙ[XÝÜ[
-˜HŠJNÂˆ˜\ˆ[ÈH™]È[\œÙXÝ[Û“ØœÙ\™\Š[˜Ý[Ûˆ
-[šY\ÊHÂˆ[šY\Ë™›Ü‘XXÚ
-[˜Ý[Ûˆ
-[ŠHÂˆYˆ
-Y[‹š\Ò[\œÙXÝ[™ÊH™]\›ŽÂˆ[šÜË™›Ü‘XXÚ
-[˜Ý[Ûˆ
-
-HÈ˜Û\ÜÓ\ÝÙÙÛJ›Ûˆ‹™]\Ù]\™Ù]OOH[‹\™Ù]šY
-NÈJNÂˆJNÂˆKÈ›ÛÝX\™Ú[Žˆ‹NMÌ	H‹™\ÚÛˆJNÂˆÜ›Ý\Ë™›Ü‘XXÚ
-[˜Ý[Ûˆ
-ÊHÈ[Ë›ØœÙ\™JÊNÈJNÂˆB‚ˆËÈY\[šÜÂˆ[˜Ý[ÛˆÜ[’\Ú
-
-HÂˆ˜\ˆ˜]ÈHØØ][Û‹š\ÚÈØØ][Û‹š\ÚœÛXÙJJHˆˆŽÂˆYˆ
-\˜]ÊH™]\›ŽÂˆ˜\ˆYÂˆžHÈYHXÛÙUT’PÛÛ\Û™[
-˜]ÊNÈHØ]Ú
-JHÈYH˜^ÎÈBˆ˜\ˆ\™Ù]HØÝ[Y[™Ù][[Y[žRY
-Y
-HØÝ[Y[™Ù][[Y[žRY
-ÛYÊY
-JNÂˆYˆ
-]\™Ù]
-H™]\›ŽÂˆ˜\ˆØ\™H\™Ù]˜ÛÜÙ\ÝÈ\™Ù]˜ÛÜÙ\Ý
-˜\XÛK˜ÛÛ\ŠHˆ[ÂˆYˆ
-Ø\™
-HÂˆ˜\ˆ]Z[ÈHØ\™œ]Y\žTÙ[XÝÜŠ™]Z[Ë\ØYÙHŠNÂˆYˆ
-]Z[ÊH]Z[Ë›Ü[ˆHYNÂˆØ\™˜Û\ÜÓ\Ý˜Y
-™›\ÚŠNÂˆÙ][Y[Ý]
-[˜Ý[Ûˆ
-
-HÈØ\™˜Û\ÜÓ\Ýœ™[[Ý™J™›\ÚŠNÈKN
-NÂˆBˆYˆ
-\™Ù]œØÜ›Û[ÕšY]ÊH\™Ù]œØÜ›Û[ÕšY]ÊÈ›ØÚÎˆœÝ\ˆJNÂˆBˆÚ[™ÝË˜Y]™[\Ý[™\Šš\ÚÚ[™ÙH‹Ü[’\Ú
-NÂˆÜ[’\Ú
-
-NÂ‚ˆËÈ˜XÚÈÈÜˆ˜\ˆÝÜH[
-˜H‹ÝÜ‹¸¡¤HŠNÂˆÝÜš™YˆHˆÝÜŽÂˆÝÜœÙ]]šX]J˜\šXK[X™[‹˜XÚÈÈÜŠNÂˆÝÜ]HH˜XÚÈÈÜŽÂˆØÝ[Y[˜›ÙK˜\[™Ú[
-ÝÜ
-NÂˆ[˜Ý[ÛˆÛ”ØÜ›Û
-
-HÂˆ˜\ˆHHÚ[™ÝËœYÙVSÙ™œÙ]ØÝ[Y[™ØÝ[Y[[[Y[œØÜ›ÛÜÂˆÝÜ˜Û\ÜÓ\ÝÙÙÛJœÚÝÈ‹HˆŒ
-NÂˆBˆÚ[™ÝË˜Y]™[\Ý[™\ŠœØÜ›Û‹Û”ØÜ›ÛÈ\ÜÚ]™NˆYHJNÂˆÛ”ØÜ›Û
-
-NÂŸJJ
-NÂ
+  // Back to top
+  var totop = el("a", "totop", "â†‘");
+  totop.href = "#top";
+  totop.setAttribute("aria-label", "Back to top");
+  totop.title = "Back to top";
+  document.body.appendChild(totop);
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    totop.classList.toggle("show", y > 600);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();

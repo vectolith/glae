@@ -1,0 +1,14 @@
+name: apple
+
+# Kept out of the required ci workflow: macOS runners are unavailable on this
+# account while Actions billing is blocked, so this runs only on manual dispatch
+# (or once a macOS runner is available again).
+on:
+  workflow_dispatch:
+
+jobs:
+  apple:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --package-path apple

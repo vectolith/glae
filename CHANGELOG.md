@@ -15,7 +15,7 @@ First tagged release: 101 components shared by one JSON contract, a SwiftUI pack
 - Swift contract tests covering every `VL<Name>` type, the design tokens and a construction smoke test.
 - `tools/check_platform_parity.py` now checks that each adapter file declares `VL<Name>` on both platforms, that the Apple tests cover every type and that the Android module exists.
 - Documentation: `CONTRIBUTING.md`, `SECURITY.md`, `.gitignore`, `.gitattributes` and this changelog.
-- CI: Python checks, Node showcase tests and a macOS Swift build/test job.
+- CI: Python checks and Node showcase tests run on every push; the macOS Swift build/test job lives in a separate manual workflow so blocked macOS runners never fail `main`.
 
 ### Changed
 
