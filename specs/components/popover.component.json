@@ -1,1 +1,40 @@
-{ "name": "Popover", "description": "Small Liquid Glass bubble with an arrow, one line of text and an optional action.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["glass.fill", "glass.edge", "glass.sheen", "glass.shadow", "glass.blur", "color.white", "color.mute", "color.line", "radius.card"], "states": ["closed", "open"] }
+{
+  "name": "Popover",
+  "description": "Small Liquid Glass bubble with an arrow, one line of text and an optional 44pt action; opens and closes with the shared motion tokens.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.line",
+    "radius.card",
+    "radius.pill",
+    "typography.caption",
+    "typography.body",
+    "space.2",
+    "space.3",
+    "motion.fast",
+    "motion.normal",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "icon.small"
+  ],
+  "states": [
+    "closed",
+    "open",
+    "pressed",
+    "focused"
+  ]
+}

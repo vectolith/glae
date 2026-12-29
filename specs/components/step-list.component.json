@@ -1,6 +1,6 @@
 {
   "name": "StepList",
-  "description": "Numbered steps: a circled index beside a title and a short body, one per row.",
+  "description": "Numbered steps: a circled index beside a title and a short body, one per row, with active, done and disabled states and 44pt rows.",
   "platforms": [
     "apple",
     "android"
@@ -11,16 +11,30 @@
   ],
   "tokens": [
     "color.white",
+    "color.black",
     "color.body",
+    "color.mute",
     "color.line",
     "color.surface2",
     "radius.pill",
     "typography.body",
     "typography.caption",
-    "space.3"
+    "typography.numeric",
+    "space.2",
+    "space.3",
+    "motion.fast",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "stroke.hairline",
+    "icon.small"
   ],
   "states": [
     "default",
-    "active"
+    "active",
+    "done",
+    "pressed",
+    "focused",
+    "disabled"
   ]
 }

@@ -1,1 +1,46 @@
-{ "name": "Banner", "description": "Inline glass notice across the width: leading icon, title, one line of body text, an optional action and dismiss.", "platforms": ["apple", "android"], "variants": ["info", "warning"], "tokens": ["glass.fill", "glass.edge", "glass.sheen", "color.white", "color.mute", "color.danger", "color.line", "radius.card", "typography.body", "typography.caption"], "states": ["default", "dismissed"] }
+{
+  "name": "Banner",
+  "description": "Inline glass notice across the width: leading icon, title, one line of body text, an optional action with loading state and a 44pt dismiss control.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "info",
+    "warning",
+    "success"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.danger",
+    "color.line",
+    "radius.card",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "icon.medium",
+    "icon.small",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled",
+    "dismissed"
+  ]
+}

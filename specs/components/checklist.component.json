@@ -1,6 +1,6 @@
 {
   "name": "Checklist",
-  "description": "Tick list: a check circle beside each item, filled white when done and a hairline ring when not.",
+  "description": "Tick list: a check circle beside each item, filled white when done and a hairline ring when not; each row is a 44pt toggle with pressed, focused and disabled states and an empty state.",
   "platforms": [
     "apple",
     "android"
@@ -14,12 +14,25 @@
     "color.black",
     "color.line",
     "color.body",
+    "color.mute",
     "radius.pill",
     "typography.body",
-    "icon.medium"
+    "typography.caption",
+    "icon.medium",
+    "icon.small",
+    "space.2",
+    "space.3",
+    "motion.fast",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled"
   ],
   "states": [
     "done",
-    "todo"
+    "todo",
+    "pressed",
+    "focused",
+    "disabled",
+    "empty"
   ]
 }

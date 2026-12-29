@@ -1,6 +1,6 @@
 {
   "name": "Footer",
-  "description": "Footer line centred under the content: a muted legal line and an optional note, with a hairline on top.",
+  "description": "Footer line centred under the content: a muted legal line, an optional note and an optional link action with a 44pt target, above a hairline.",
   "platforms": [
     "apple",
     "android"
@@ -12,12 +12,23 @@
   "tokens": [
     "color.mute",
     "color.faint",
+    "color.white",
     "color.line",
     "typography.caption",
+    "typography.body",
+    "space.1",
+    "space.3",
     "space.4",
-    "stroke.hairline"
+    "stroke.hairline",
+    "motion.fast",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled"
   ],
   "states": [
-    "default"
+    "default",
+    "pressed",
+    "focused",
+    "disabled"
   ]
 }

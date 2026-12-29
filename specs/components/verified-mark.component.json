@@ -1,1 +1,29 @@
-{ "name": "VerifiedMark", "description": "Seal with a check marking a verified account or asset.", "platforms": ["apple", "android"], "variants": ["solid", "outline"], "tokens": ["color.white", "color.black", "color.mute"], "states": ["default", "muted"] }
+{
+  "name": "VerifiedMark",
+  "description": "Seal with a check marking a verified account or asset, in solid and outline variants with muted, pressed and disabled states.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "solid",
+    "outline"
+  ],
+  "tokens": [
+    "color.white",
+    "color.black",
+    "color.mute",
+    "icon.small",
+    "icon.medium",
+    "icon.large",
+    "icon.xlarge",
+    "motion.fast",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "muted",
+    "pressed",
+    "disabled"
+  ]
+}

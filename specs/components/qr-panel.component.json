@@ -1,1 +1,45 @@
-{"name":"QRPanel","description":"Receive panel: a QR block in a rounded light square, the short address in monospace below, and two glass buttons with share and copy icons.","platforms":["apple","android"],"variants":["default"],"tokens":["glass.fill","glass.edge","radius.card","radius.pill","color.white","color.mute"],"states":["default"]}
+{
+  "name": "QRPanel",
+  "description": "Receive panel: a QR block in a rounded light square, the short address in monospace below and two 44pt glass buttons with share and copy icons; copy confirms in place and a missing address shows an error state.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.black",
+    "color.mute",
+    "color.danger",
+    "color.line",
+    "radius.card",
+    "radius.pill",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "stroke.hairline",
+    "icon.small",
+    "icon.medium"
+  ],
+  "states": [
+    "default",
+    "pressed",
+    "focused",
+    "copied",
+    "loading",
+    "error"
+  ]
+}

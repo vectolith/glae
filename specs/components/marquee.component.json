@@ -1,6 +1,6 @@
 {
   "name": "Marquee",
-  "description": "Infinite scrolling strip: the content is duplicated and scrolls horizontally on a continuous loop, paused when reduced motion is on.",
+  "description": "Infinite scrolling strip: the content is duplicated and scrolls horizontally on a continuous loop, paused by a 44pt tap or when reduced motion is on.",
   "platforms": [
     "apple",
     "android"
@@ -11,12 +11,20 @@
   ],
   "tokens": [
     "color.mute",
+    "color.white",
     "motion.loop",
+    "motion.fast",
     "motion.easing",
-    "space.6"
+    "space.6",
+    "typography.caption",
+    "typography.body",
+    "focus.width",
+    "focus.offset"
   ],
   "states": [
     "running",
-    "paused"
+    "paused",
+    "pressed",
+    "focused"
   ]
 }

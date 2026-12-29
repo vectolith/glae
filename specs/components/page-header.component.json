@@ -1,6 +1,6 @@
 {
   "name": "PageHeader",
-  "description": "Page header: an uppercase eyebrow, a large title and an optional one-paragraph lead.",
+  "description": "Page header: an uppercase eyebrow, a large title, an optional one-paragraph lead and optional back and trailing actions with 44pt targets, plus a loading placeholder.",
   "platforms": [
     "apple",
     "android"
@@ -12,12 +12,28 @@
   "tokens": [
     "color.white",
     "color.body",
+    "color.mute",
+    "color.line",
     "typography.display",
+    "typography.title",
     "typography.body",
+    "typography.caption",
+    "space.1",
+    "space.2",
     "space.3",
-    "space.4"
+    "space.4",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "icon.medium"
   ],
   "states": [
-    "default"
+    "default",
+    "pressed",
+    "focused",
+    "disabled",
+    "loading"
   ]
 }

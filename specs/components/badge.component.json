@@ -1,1 +1,32 @@
-{ "name": "Badge", "description": "Small count or status pill over a dark edge.", "platforms": ["apple", "android"], "variants": ["count", "status", "dot"], "tokens": ["color.surface2", "color.white", "color.danger", "radius.pill"], "states": ["default"] }
+{
+  "name": "Badge",
+  "description": "Small count or status pill over a dark edge in count, status and dot variants, with danger and muted tones and truncation past 99.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "count",
+    "status",
+    "dot"
+  ],
+  "tokens": [
+    "color.surface2",
+    "color.white",
+    "color.danger",
+    "color.mute",
+    "color.black",
+    "color.line",
+    "radius.pill",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "danger",
+    "muted",
+    "disabled"
+  ]
+}

@@ -1,1 +1,26 @@
-{ "name": "LineLoader", "description": "Immersive lined loading: a row of vertical lines breathing in sequence.", "platforms": ["apple", "android"], "variants": ["inline", "full"], "tokens": ["color.white", "color.mute", "motion.fast", "motion.normal"], "states": ["loading", "paused"] }
+{
+  "name": "LineLoader",
+  "description": "Immersive lined loading: a row of vertical lines breathing in sequence, paused statically under reduced motion, with a loading label and a done state.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "inline",
+    "full"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "motion.fast",
+    "motion.normal",
+    "motion.easing",
+    "space.1",
+    "opacity.disabled"
+  ],
+  "states": [
+    "loading",
+    "paused",
+    "done"
+  ]
+}

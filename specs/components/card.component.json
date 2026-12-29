@@ -1,1 +1,39 @@
-{ "name": "Card", "description": "Content card on the black canvas with the hairline border.", "platforms": ["apple", "android"], "variants": ["default", "glass"], "tokens": ["color.surface", "color.line", "radius.card", "glass.fill", "glass.blur"], "states": ["default", "pressed"] }
+{
+  "name": "Card",
+  "description": "Content card on the black canvas with a hairline border or the Liquid Glass surface; interactive cards show pressed, focused, selected, disabled and loading states.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "glass"
+  ],
+  "tokens": [
+    "color.surface",
+    "color.line",
+    "color.lineStrong",
+    "color.white",
+    "color.surface2",
+    "radius.card",
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.blur",
+    "space.4",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "elevation.1"
+  ],
+  "states": [
+    "default",
+    "pressed",
+    "focused",
+    "selected",
+    "disabled",
+    "loading"
+  ]
+}

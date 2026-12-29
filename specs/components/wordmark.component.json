@@ -1,6 +1,6 @@
 {
   "name": "Wordmark",
-  "description": "Product wordmark: an optional glyph beside the name in the heading face.",
+  "description": "Product wordmark: an optional glyph beside the name in the heading face, with compact sizing and interactive pressed, focused and disabled states.",
   "platforms": [
     "apple",
     "android"
@@ -11,11 +11,22 @@
   ],
   "tokens": [
     "color.white",
+    "color.mute",
     "typography.title",
+    "typography.display",
+    "space.1",
     "space.2",
-    "icon.medium"
+    "icon.medium",
+    "icon.large",
+    "motion.fast",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled"
   ],
   "states": [
-    "default"
+    "default",
+    "pressed",
+    "focused",
+    "disabled"
   ]
 }

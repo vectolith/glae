@@ -1,1 +1,24 @@
-{"name":"ScrollShade","description":"Soft black gradient fade on the top and/or bottom edge of a scroll area to signal more content.","platforms":["apple","android"],"variants":["top","bottom","both"],"tokens":["color.black","opacity.scrim"],"states":["default"]}
+{
+  "name": "ScrollShade",
+  "description": "Soft black gradient fade on the top and/or bottom edge of a scroll area to signal more content; hidden when there is nothing to scroll.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "top",
+    "bottom",
+    "both"
+  ],
+  "tokens": [
+    "color.black",
+    "opacity.scrim",
+    "space.4",
+    "motion.normal",
+    "motion.easing"
+  ],
+  "states": [
+    "default",
+    "hidden"
+  ]
+}

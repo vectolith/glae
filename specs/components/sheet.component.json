@@ -1,1 +1,43 @@
-{ "name": "Sheet", "description": "Liquid Glass bottom sheet over a scrim, with a grabber and a title row.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["glass.fill", "glass.edge", "glass.sheen", "glass.shadow", "glass.blur", "opacity.scrim", "radius.card", "z.sheet", "z.sheetScrim"], "states": ["closed", "open"] }
+{
+  "name": "Sheet",
+  "description": "Liquid Glass bottom sheet over a scrim, with a grabber, a title row, a 44pt close control and modal accessibility.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.line",
+    "opacity.scrim",
+    "radius.card",
+    "radius.pill",
+    "z.sheet",
+    "z.sheetScrim",
+    "motion.normal",
+    "motion.easing",
+    "typography.title",
+    "typography.body",
+    "space.2",
+    "space.3",
+    "space.4",
+    "icon.medium",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline"
+  ],
+  "states": [
+    "closed",
+    "open",
+    "pressed",
+    "focused"
+  ]
+}

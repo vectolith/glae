@@ -1,1 +1,39 @@
-{ "name": "AvatarStack", "description": "Overlapping circular avatars with a count badge for the people beyond the first three.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["color.surface2", "color.line", "color.white", "radius.pill", "typography.caption"], "states": ["default"] }
+{
+  "name": "AvatarStack",
+  "description": "Overlapping circular avatars with a count badge for the people beyond the visible limit; supports compact sizing, pressed, focused, disabled and empty states.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "color.surface2",
+    "color.line",
+    "color.white",
+    "color.mute",
+    "radius.pill",
+    "typography.caption",
+    "typography.numeric",
+    "icon.small",
+    "space.1",
+    "space.2",
+    "space.3",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "pressed",
+    "focused",
+    "disabled",
+    "empty",
+    "overflow"
+  ]
+}

@@ -1,1 +1,43 @@
-{"name":"Toast","description":"Small floating glass capsule confirming an action, a leading icon plus one short line: check-in-circle for copied, x-in-circle for failure, arrow-up for sent.","platforms":["apple","android"],"variants":["success","error","sent"],"tokens":["glass.fill","glass.edge","radius.pill","color.white","motion.normal"],"states":["hidden","visible"]}
+{
+  "name": "Toast",
+  "description": "Small floating glass capsule confirming an action, a leading icon plus one short line: check-in-circle for copied, x-in-circle for failure, arrow-up for sent; optional 44pt action and dismiss controls.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "success",
+    "error",
+    "sent"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "radius.pill",
+    "color.white",
+    "color.danger",
+    "color.black",
+    "color.mute",
+    "typography.caption",
+    "typography.body",
+    "space.2",
+    "space.3",
+    "motion.normal",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "icon.medium",
+    "icon.small",
+    "stroke.hairline"
+  ],
+  "states": [
+    "hidden",
+    "visible",
+    "pressed",
+    "focused"
+  ]
+}

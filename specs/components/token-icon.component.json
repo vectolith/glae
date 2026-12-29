@@ -1,6 +1,6 @@
 {
   "name": "TokenIcon",
-  "description": "Round icon with an initial and an optional badge at the bottom corner.",
+  "description": "Round icon with an initial and an optional badge at the bottom corner; supports compact and large sizes with pressed, focused, selected and disabled states.",
   "platforms": [
     "apple",
     "android"
@@ -11,13 +11,27 @@
   ],
   "tokens": [
     "color.white",
+    "color.black",
     "color.surface2",
     "color.line",
+    "color.mute",
     "radius.pill",
     "typography.caption",
+    "typography.body",
+    "typography.title",
+    "space.1",
+    "motion.fast",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "icon.small",
     "stroke.hairline"
   ],
   "states": [
-    "default"
+    "default",
+    "pressed",
+    "focused",
+    "selected",
+    "disabled"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "TypingDots",
-  "description": "Three dots that fade in sequence while the assistant is replying; static under reduced motion.",
+  "description": "Three dots that fade in sequence while the assistant is replying, static under reduced motion and announced as typing.",
   "platforms": [
     "apple",
     "android"
@@ -13,7 +13,9 @@
     "color.white",
     "space.1",
     "motion.fast",
-    "motion.easing"
+    "motion.normal",
+    "motion.easing",
+    "opacity.disabled"
   ],
   "states": [
     "animating",

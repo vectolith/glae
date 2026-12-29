@@ -1,6 +1,6 @@
 {
   "name": "Drawer",
-  "description": "Side drawer over a scrim: glass panel sliding in from the leading edge with a title and a close control.",
+  "description": "Side drawer over a scrim: glass panel sliding in from the leading or trailing edge with a title, a 44pt close control and modal accessibility.",
   "platforms": [
     "apple",
     "android"
@@ -13,14 +13,31 @@
     "glass.fill",
     "glass.edge",
     "glass.shadow",
+    "glass.blur",
+    "glass.sheen",
     "color.white",
+    "color.mute",
+    "color.line",
     "opacity.scrim",
     "radius.card",
     "z.sheet",
-    "z.sheetScrim"
+    "z.sheetScrim",
+    "motion.normal",
+    "motion.easing",
+    "typography.title",
+    "typography.body",
+    "icon.medium",
+    "icon.large",
+    "space.3",
+    "space.4",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline"
   ],
   "states": [
     "closed",
-    "open"
+    "open",
+    "pressed",
+    "focused"
   ]
 }

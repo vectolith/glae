@@ -1,6 +1,6 @@
 {
   "name": "StatTile",
-  "description": "Stat tile: a small label over a tabular value on the glass surface.",
+  "description": "Stat tile: a small label over a tabular value on the glass surface, with an optional trend line, loading placeholder and interactive pressed, focused and disabled states.",
   "platforms": [
     "apple",
     "android"
@@ -12,14 +12,31 @@
   "tokens": [
     "glass.fill",
     "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
     "color.mute",
     "color.white",
+    "color.body",
+    "color.danger",
     "radius.large",
     "typography.caption",
     "typography.title",
-    "space.3"
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "space.3",
+    "motion.fast",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled",
+    "stroke.hairline",
+    "icon.small"
   ],
   "states": [
-    "default"
+    "default",
+    "pressed",
+    "focused",
+    "disabled",
+    "loading"
   ]
 }
