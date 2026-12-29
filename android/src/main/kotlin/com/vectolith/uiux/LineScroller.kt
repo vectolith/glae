@@ -27,7 +27,7 @@ import kotlin.math.abs
  * along them as the content scrolls, then fades out after scrolling stops.
  */
 @Composable
-fun LineScroller(
+fun VLLineScroller(
     state: ScrollState,
     viewportHeight: Int,
     modifier: Modifier = Modifier,

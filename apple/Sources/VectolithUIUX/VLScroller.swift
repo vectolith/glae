@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Line scroller: a strip of vertical tick lines with one bright capsule that moves
 /// along them as the content scrolls.
-public struct VLScroller<Content: View>: View {
+public struct VLLineScroller<Content: View>: View {
     private let content: Content
     @State private var progress: CGFloat = 0
     @State private var visible = false

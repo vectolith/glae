@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import VectolithUIUX
 
@@ -8,5 +9,54 @@ final class VLContractTests: XCTestCase {
 
     func testRadiiMatchSpec() {
         XCTAssertEqual(VLRadius.card, 16)
+        XCTAssertEqual(VLRadius.pill, 999)
+        XCTAssertEqual(VLRadius.small, 4)
+    }
+
+    func testDesignTokensMatchSpec() {
+        XCTAssertEqual(VLSpace.s1, 4)
+        XCTAssertEqual(VLSpace.s8, 32)
+        XCTAssertEqual(VLMotion.fast, 0.12, accuracy: 0.0001)
+        XCTAssertEqual(VLTypography.title, 20)
+        XCTAssertEqual(VLFocus.width, 2)
+    }
+
+    /// Compile-level contract: every component spec is backed by a public `VL<Name>` view.
+    func testEveryComponentTypeExists() {
+        let types: [Any.Type] = [
+        VLAccountChip.self, VLActionSheet.self, VLAlert.self, VLAudioRecorder.self, VLAvatarStack.self, VLAvatar.self,
+        VLBadge.self, VLBanner.self, VLBottomNav.self, VLBreadcrumb.self, VLButton.self, VLCalendar.self,
+        VLCard.self, VLChart.self, VLCheckbox.self, VLChecklist.self, VLChip.self, VLCoachMark.self,
+        VLCodeBlock.self, VLComposer.self, VLConfirmDialog.self, VLContextMenu.self, VLCopyField.self, VLDataGrid.self,
+        VLDatePicker.self, VLDrawer.self, VLDropdownMenu.self, VLEmptyState.self, VLFileDrop.self, VLFloatingActionButton.self,
+        VLFocusRing.self, VLFooter.self, VLGlassSurface.self, VLImageTile.self, VLKbd.self, VLKeyValueList.self,
+        VLLineLoader.self, VLLineScroller.self, VLListRow.self, VLMapPinCard.self, VLMarkdownView.self, VLMarquee.self,
+        VLMascot.self, VLMediaGallery.self, VLMessageBubble.self, VLNotificationItem.self, VLNumberField.self, VLOfflineBanner.self,
+        VLOTPField.self, VLPageDots.self, VLPageHeader.self, VLPagination.self, VLPinPad.self, VLPopover.self,
+        VLProfileHeader.self, VLProgressLine.self, VLProgressRing.self, VLPullToRefresh.self, VLQRPanel.self, VLRadio.self,
+        VLRating.self, VLResizablePanel.self, VLSafeAreaInset.self, VLScrollShade.self, VLScrollableTabs.self, VLSearchBar.self,
+        VLSectionHeader.self, VLSegmentedControl.self, VLSegmentedTabs.self, VLSegmentedToggle.self, VLSelect.self, VLSheet.self,
+        VLSidebar.self, VLSkeleton.self, VLSlider.self, VLSnackbar.self, VLSplitView.self, VLStatTile.self,
+        VLStatusPill.self, VLStepList.self, VLStepper.self, VLSwipeAction.self, VLSyncIndicator.self, VLTable.self,
+        VLTagsInput.self, VLTerminal.self, VLTextArea.self, VLTextField.self, VLTimePicker.self, VLTimeline.self,
+        VLToast.self, VLToggle.self, VLTokenIcon.self, VLTooltip.self, VLTopBar.self, VLTreeView.self,
+        VLTypingDots.self, VLVerifiedMark.self, VLVideoPlayer.self, VLWebViewFrame.self, VLWordmark.self
+        ]
+        XCTAssertEqual(types.count, 101)
+    }
+
+    /// Smoke test: the shared building blocks construct without a host app.
+    func testRepresentativeViewsConstruct() {
+        _ = VLGlassSurface(.surface) { Color.clear }
+        _ = VLButton("Continue") {}
+        _ = VLBadge("12")
+        _ = VLTextField("Write a message", text: .constant(""))
+        _ = VLToggle("Live updates", isOn: .constant(true))
+        _ = VLSlider(value: .constant(0.5))
+        _ = VLProgressLine(value: 0.6)
+        _ = VLKbd("⌘", "K")
+        _ = VLStatusPill("Live", status: .live)
+        _ = VLChart(points: [24, 31, 28])
+        _ = VLEmptyState(reason: .noResults, message: "No results")
     }
 }
