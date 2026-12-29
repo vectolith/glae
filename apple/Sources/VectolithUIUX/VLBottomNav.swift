@@ -1,112 +1,135 @@
 import SwiftUI
 
-/// Floating Liquid Glass tab bar for any app: 2 to 5 destinations plus an overflow menu, each with an
-/// icon and an optional label, count badge or notification dot, and one active item.
+/// Floating Liquid Glass navigation pill for any app: a row of 2 or more destinations, each with an
+/// icon and optional label, optional count badge or notification dot, one selected item and
+/// disabled items. Scales from 2 to 7 items, icon-only or labelled, on 44pt targets.
 public struct VLBottomNav: View {
     public struct Item: Identifiable {
         public let id: String
         public let title: String
-        public let symbol: String
-        public let badge: String?
-        public let dot: Bool
+        public let systemImage: String
+        public var badge: String?
+        public var showsDot: Bool
+        public var isEnabled: Bool
 
-        public init(_ title: String, symbol: String, id: String? = nil, badge: String? = nil, dot: Bool = false) {
-            self.title = title
-            self.symbol = symbol
+        public init(
+            id: String? = nil,
+            title: String,
+            systemImage: String,
+            badge: String? = nil,
+            showsDot: Bool = false,
+            isEnabled: Bool = true
+        ) {
             self.id = id ?? title
+            self.title = title
+            self.systemImage = systemImage
             self.badge = badge
-            self.dot = dot
+            self.showsDot = showsDot
+            self.isEnabled = isEnabled
         }
     }
 
+    public enum Style { case automatic, iconOnly, labeled }
+
     private let items: [Item]
     @Binding private var selection: Int
-    private let showsLabels: Bool
-    private let maxTabs: Int
+    private let style: Style
+    @Namespace private var pill
     @Environment(\.isEnabled) private var isEnabled
 
-    public init(items: [Item], selection: Binding<Int>, showsLabels: Bool = true, maxTabs: Int = 5) {
+    public init(items: [Item], selection: Binding<Int>, style: Style = .automatic) {
         self.items = items
         self._selection = selection
-        self.showsLabels = showsLabels
-        self.maxTabs = max(2, maxTabs)
+        self.style = style
     }
 
-    private var visible: [Int] {
-        items.count <= maxTabs ? Array(items.indices) : Array(0..<(maxTabs - 1))
-    }
-
-    private var overflow: [Int] {
-        items.count <= maxTabs ? [] : Array((maxTabs - 1)..<items.count)
+    private var showsLabels: Bool {
+        switch style {
+        case .labeled: return true
+        case .iconOnly: return false
+        case .automatic: return items.count <= 5
+        }
     }
 
     public var body: some View {
         VLGlassSurface(.pill) {
-            HStack(spacing: 4) {
-                ForEach(visible, id: \.self) { index in tab(index) }
-                if !overflow.isEmpty {
-                    Menu {
-                        ForEach(overflow, id: \.self) { index in
-                            Button {
-                                selection = index
-                            } label: {
-                                Label(items[index].title, systemImage: items[index].symbol)
-                            }
-                        }
+            HStack(spacing: VLSpace.s1) {
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    let selected = selection == index
+                    Button {
+                        withAnimation(.easeOut(duration: VLMotion.fast)) { selection = index }
                     } label: {
-                        Image(systemName: "ellipsis")
-                            .font(.system(size: VLIcon.medium, weight: .semibold))
-                            .foregroundStyle(overflow.contains(selection) ? VLColor.white : VLColor.mute)
-                            .frame(minWidth: 44, minHeight: 44)
-                            .contentShape(Rectangle())
+                        itemLabel(item, selected: selected)
                     }
-                    .accessibilityLabel("More tabs")
+                    .buttonStyle(VLBottomNavPressStyle())
+                    .disabled(!item.isEnabled || !isEnabled)
+                    .opacity(item.isEnabled && isEnabled ? 1 : VLOpacity.disabled)
+                    .accessibilityLabel(item.title)
+                    .accessibilityValue(accessibilityValue(for: item))
+                    .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 }
             }
             .padding(6)
         }
-        .opacity(isEnabled ? 1 : VLOpacity.disabled)
-        .disabled(!isEnabled)
-        .accessibilityElement(children: .contain)
     }
 
-    private func tab(_ index: Int) -> some View {
-        let item = items[index]
-        let on = selection == index
-        return Button {
-            selection = index
-        } label: {
-            VStack(spacing: 2) {
-                Image(systemName: item.symbol)
-                    .font(.system(size: VLIcon.medium, weight: .semibold))
-                    .overlay(alignment: .topTrailing) {
-                        if let badge = item.badge {
-                            Text(badge)
-                                .font(.system(size: 9, weight: .bold))
-                                .monospacedDigit()
-                                .foregroundStyle(VLColor.black)
-                                .padding(.horizontal, 4)
-                                .frame(minWidth: 16, minHeight: 16)
-                                .background(VLColor.white, in: Capsule())
-                                .offset(x: 10, y: -6)
-                        } else if item.dot {
-                            Circle().fill(VLColor.white).frame(width: 7, height: 7).offset(x: 4, y: -2)
-                        }
-                    }
-                if showsLabels {
-                    Text(item.title)
-                        .font(.system(size: VLTypography.caption, weight: on ? .semibold : .regular))
-                        .lineLimit(1)
+    @ViewBuilder
+    private func itemLabel(_ item: Item, selected: Bool) -> some View {
+        VStack(spacing: 2) {
+            ZStack(alignment: .topTrailing) {
+                Image(systemName: item.systemImage)
+                    .font(.system(size: VLIcon.medium, weight: selected ? .semibold : .regular))
+                    .frame(width: 24, height: 24)
+                if item.showsDot, (item.badge ?? "").isEmpty {
+                    Circle()
+                        .fill(VLColor.white)
+                        .frame(width: 6, height: 6)
+                        .overlay { Circle().strokeBorder(VLColor.black, lineWidth: VLStroke.hairline) }
+                        .offset(x: 2, y: -1)
+                }
+                if let badge = item.badge, !badge.isEmpty {
+                    Text(badge)
+                        .font(.system(size: 9, weight: .semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(VLColor.white)
+                        .padding(.horizontal, 4)
+                        .frame(minWidth: 15, minHeight: 15)
+                        .background(VLColor.surface2, in: Capsule())
+                        .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: VLStroke.hairline) }
+                        .offset(x: 8, y: -5)
                 }
             }
-            .foregroundStyle(on ? VLColor.white : VLColor.mute)
-            .padding(.horizontal, showsLabels ? 8 : 0)
-            .frame(minWidth: 44, minHeight: 44)
-            .background(on ? Color.white.opacity(0.10) : Color.clear, in: Capsule())
-            .contentShape(Rectangle())
+            if showsLabels {
+                Text(item.title)
+                    .font(.system(size: VLTypography.caption - 2, weight: selected ? .semibold : .regular))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(item.title + (item.badge.map { ", \($0) new" } ?? "") + (item.dot ? ", unread" : ""))
-        .accessibilityAddTraits(on ? [.isButton, .isSelected] : [.isButton])
+        .foregroundStyle(selected ? VLColor.white : VLColor.mute)
+        .padding(.horizontal, showsLabels ? VLSpace.s3 : VLSpace.s2)
+        .frame(minWidth: 44, minHeight: 44)
+        .background {
+            if selected {
+                Capsule()
+                    .fill(Color.white.opacity(0.12))
+                    .matchedGeometryEffect(id: "nav-pill", in: pill)
+            }
+        }
+        .contentShape(Capsule())
+    }
+
+    private func accessibilityValue(for item: Item) -> String {
+        if !item.isEnabled { return "Unavailable" }
+        if let badge = item.badge, !badge.isEmpty { return "\(badge) new" }
+        return item.showsDot ? "New" : ""
+    }
+}
+
+private struct VLBottomNavPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.94 : 1)
+            .animation(.easeOut(duration: VLMotion.fast), value: configuration.isPressed)
     }
 }

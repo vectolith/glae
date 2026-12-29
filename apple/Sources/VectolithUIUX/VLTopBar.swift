@@ -1,13 +1,22 @@
 import SwiftUI
 
-/// Glass top bar: wordmark on the left, actions on the right, one hairline under it.
+/// Glass top bar for any app: leading content on the left, actions on the right, one hairline under it.
 public struct VLTopBar<Leading: View, Trailing: View>: View {
     private let leading: Leading
     private let trailing: Trailing
+    private let compact: Bool
+    private let scrolled: Bool
 
-    public init(@ViewBuilder leading: () -> Leading, @ViewBuilder trailing: () -> Trailing) {
+    public init(
+        compact: Bool = false,
+        scrolled: Bool = false,
+        @ViewBuilder leading: () -> Leading,
+        @ViewBuilder trailing: () -> Trailing
+    ) {
         self.leading = leading()
         self.trailing = trailing()
+        self.compact = compact
+        self.scrolled = scrolled
     }
 
     public var body: some View {
@@ -17,8 +26,22 @@ public struct VLTopBar<Leading: View, Trailing: View>: View {
             trailing
         }
         .padding(.horizontal, VLSpace.s4)
-        .frame(minHeight: 52)
-        .background(.thinMaterial)
-        .overlay(alignment: .bottom) { Color.white.opacity(0.08).frame(height: 1) }
+        .frame(minHeight: compact ? 44 : 52)
+        .background {
+            ZStack {
+                Rectangle().fill(.ultraThinMaterial)
+                LinearGradient(
+                    colors: [
+                        Color.white.opacity(scrolled ? 0.09 : 0.05),
+                        Color.white.opacity(0.02)
+                    ],
+                    startPoint: .top, endPoint: .bottom
+                )
+            }
+        }
+        .overlay(alignment: .top) { Color.white.opacity(0.12).frame(height: VLStroke.hairline) }
+        .overlay(alignment: .bottom) { VLColor.line.frame(height: VLStroke.hairline) }
+        .zIndex(Double(VLZ.header))
+        .animation(.easeOut(duration: VLMotion.fast), value: scrolled)
     }
 }

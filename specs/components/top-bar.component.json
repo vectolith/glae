@@ -1,24 +1,8 @@
 {
   "name": "TopBar",
-  "description": "Glass top bar: wordmark on the left, actions on the right, one hairline under it.",
-  "platforms": [
-    "apple",
-    "android"
-  ],
-  "variants": [
-    "default",
-    "compact"
-  ],
-  "tokens": [
-    "glass.fill",
-    "glass.edge",
-    "color.line",
-    "space.4",
-    "stroke.hairline",
-    "z.header"
-  ],
-  "states": [
-    "default",
-    "scrolled"
-  ]
+  "description": "Glass top bar for any app: leading content on the left, actions on the right, one hairline under it, compact or scrolled.",
+  "platforms": ["apple", "android"],
+  "variants": ["default", "compact"],
+  "tokens": ["glass.fill", "glass.edge", "glass.sheen", "color.line", "color.white", "space.3", "space.4", "stroke.hairline", "z.header", "motion.fast"],
+  "states": ["default", "scrolled", "compact"]
 }

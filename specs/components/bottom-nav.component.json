@@ -1,1 +1,8 @@
-{"name": "BottomNav", "description": "Floating Liquid Glass tab bar for any app: 2 to 5 destinations plus an overflow menu, each with an icon and an optional label, count badge or notification dot, and one active item.", "platforms": ["apple", "android"], "variants": ["labels", "icon-only", "overflow"], "tokens": ["glass.fill", "glass.edge", "glass.sheen", "glass.shadow", "glass.blur", "color.white", "color.black", "color.mute", "color.line", "radius.pill", "motion.fast", "typography.caption", "icon.medium", "opacity.disabled"], "states": ["default", "selected", "badged", "disabled"]}
+{
+  "name": "BottomNav",
+  "description": "Floating Liquid Glass navigation pill for any app: 2 or more destinations with icons, optional labels, count badges or dots, one active item, disabled items and press feedback.",
+  "platforms": ["apple", "android"],
+  "variants": ["icon-only", "labeled"],
+  "tokens": ["glass.fill", "glass.edge", "glass.sheen", "glass.shadow", "glass.blur", "color.white", "color.black", "color.mute", "color.surface2", "color.line", "radius.pill", "motion.fast", "space.1", "space.2", "space.3", "typography.caption", "icon.medium", "opacity.disabled"],
+  "states": ["default", "selected", "pressed", "disabled", "with-badge", "with-dot"]
+}
