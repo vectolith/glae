@@ -1,40 +1,120 @@
 import SwiftUI
 
-/// Glass capsule holding a monospaced value with a circular copy button.
+/// Glass capsule holding a monospaced value with a 44pt copy control; copying flips the icon to a
+/// check and announces "Copied", with focused, disabled and error states.
 public struct VLCopyField: View {
     private let value: String
+    private let label: String?
+    private let inline: Bool
+    private let enabled: Bool
+    private let error: Bool
     private let onCopy: ((String) -> Void)?
 
-    public init(_ value: String, onCopy: ((String) -> Void)? = nil) {
+    @State private var copied = false
+    @State private var copyTask: Task<Void, Never>?
+    @FocusState private var focused: Bool
+    @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
+
+    public init(
+        _ value: String,
+        label: String? = nil,
+        inline: Bool = false,
+        enabled: Bool = true,
+        error: Bool = false,
+        onCopy: ((String) -> Void)? = nil
+    ) {
         self.value = value
+        self.label = label
+        self.inline = inline
+        self.enabled = enabled
+        self.error = error
         self.onCopy = onCopy
     }
 
+    private var spoken: String {
+        if error { return "Error" }
+        if copied { return "Copied" }
+        return value
+    }
+
     public var body: some View {
-        HStack(spacing: 10) {
-            Text(value)
-                .font(.system(size: 12, design: .monospaced))
-                .foregroundStyle(VLColor.white)
-                .lineLimit(1)
-                .truncationMode(.middle)
-            Spacer(minLength: 0)
-            Button {
-                UIPasteboard.general.string = value
-                onCopy?(value)
-            } label: {
-                Image(systemName: "doc.on.doc")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(VLColor.black)
-                    .frame(width: 28, height: 28)
-                    .background(VLColor.white, in: Circle())
+        Group {
+            if inline {
+                HStack(spacing: VLSpace.s2) {
+                    Text(value)
+                        .font(.system(size: captionSize, design: .monospaced))
+                        .foregroundStyle(error ? VLColor.danger : VLColor.white)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .textSelection(.enabled)
+                    copyButton
+                }
+            } else {
+                HStack(spacing: 10) {
+                    if let label {
+                        Text(label)
+                            .font(.system(size: captionSize))
+                            .foregroundStyle(VLColor.mute)
+                            .lineLimit(1)
+                    }
+                    Text(value)
+                        .font(.system(size: captionSize, design: .monospaced))
+                        .foregroundStyle(error ? VLColor.danger : VLColor.white)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .textSelection(.enabled)
+                    Spacer(minLength: 0)
+                    copyButton
+                }
+                .padding(.leading, VLSpace.s4)
+                .padding(.trailing, 2)
+                .padding(.vertical, 2)
+                .background(.thinMaterial, in: Capsule())
+                .overlay {
+                    Capsule().strokeBorder(
+                        focused ? VLColor.white : (error ? VLColor.danger : VLColor.line),
+                        lineWidth: focused ? VLFocus.width : VLStroke.hairline
+                    )
+                }
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Copy")
         }
-        .padding(.leading, 16)
-        .padding(.trailing, 5)
-        .padding(.vertical, 5)
-        .background(.thinMaterial, in: Capsule())
-        .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: 1) }
+        .opacity(enabled ? 1 : VLOpacity.disabled)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label ?? "Value")
+        .accessibilityValue(spoken)
+        .onDisappear { copyTask?.cancel() }
+    }
+
+    private var copyButton: some View {
+        Button(role: .none) {
+            guard enabled, !error else { return }
+            UIPasteboard.general.string = value
+            onCopy?(value)
+            copied = true
+            copyTask?.cancel()
+            copyTask = Task {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                if !Task.isCancelled { copied = false }
+            }
+        } label: {
+            Image(systemName: error ? "exclamationmark" : (copied ? "checkmark" : "doc.on.doc"))
+                .font(.system(size: VLIcon.medium, weight: .semibold))
+                .foregroundStyle(error ? VLColor.danger : VLColor.black)
+                .frame(width: 44, height: 44)
+                .background((error ? VLColor.danger : VLColor.white), in: Circle())
+                .overlay {
+                    if focused {
+                        Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(2)
+                    }
+                }
+                .scaleEffect(copied ? 0.94 : 1)
+        }
+        .buttonStyle(.plain)
+        .focused($focused)
+        .disabled(!enabled || error)
+        .animation(.easeOut(duration: VLMotion.fast), value: copied)
+        .accessibilityLabel("Copy")
+        .accessibilityValue(copied ? "Copied" : "")
+        .accessibilityHint("Copies \(value)")
     }
 }

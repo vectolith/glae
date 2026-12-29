@@ -1,20 +1,38 @@
 import SwiftUI
 
-/// Empty list state: a reason icon, one muted line and one glass button that carries its own icon.
+/// Empty list state: a reason icon, one muted line and one 44pt glass button that carries its own
+/// icon, with pressed, focused, loading and disabled states.
 public struct VLEmptyState: View {
     public enum Reason { case noResults, noItems, noActivity, allClear }
     public enum Action { case explore, create }
+
     private let reason: Reason
     private let message: String
     private let action: Action?
     private let actionTitle: String
+    private let loading: Bool
+    private let enabled: Bool
     private let onAction: (() -> Void)?
 
-    public init(reason: Reason, message: String, action: Action? = nil, actionTitle: String = "Explore", onAction: (() -> Void)? = nil) {
+    @FocusState private var actionFocused: Bool
+    @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
+    @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = VLTypography.body
+
+    public init(
+        reason: Reason,
+        message: String,
+        action: Action? = nil,
+        actionTitle: String = "Explore",
+        loading: Bool = false,
+        enabled: Bool = true,
+        onAction: (() -> Void)? = nil
+    ) {
         self.reason = reason
         self.message = message
         self.action = action
         self.actionTitle = actionTitle
+        self.loading = loading
+        self.enabled = enabled
         self.onAction = onAction
     }
 
@@ -30,27 +48,65 @@ public struct VLEmptyState: View {
     private var actionSymbol: String { action == .create ? "plus" : "safari" }
 
     public var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: VLSpace.s3) {
             Image(systemName: symbol)
-                .font(.system(size: 24, weight: .regular))
+                .font(.system(size: VLIcon.xlarge, weight: .regular))
                 .foregroundStyle(VLColor.mute)
-            Text(message).font(.system(size: 12)).foregroundStyle(VLColor.mute)
+                .accessibilityHidden(true)
+            Text(message)
+                .font(.system(size: captionSize))
+                .foregroundStyle(VLColor.mute)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             if let action, let onAction {
-                Button(action: onAction) {
+                Button {
+                    if !loading { onAction() }
+                } label: {
                     HStack(spacing: 6) {
-                        Image(systemName: actionSymbol).font(.system(size: 12, weight: .semibold))
-                        Text(actionTitle).font(.system(size: 13, weight: .semibold))
+                        if loading {
+                            ProgressView()
+                                .scaleEffect(0.7)
+                                .tint(VLColor.white)
+                                .accessibilityHidden(true)
+                        } else {
+                            Image(systemName: actionSymbol)
+                                .font(.system(size: VLIcon.small, weight: .semibold))
+                        }
+                        Text(actionTitle)
+                            .font(.system(size: bodySize, weight: .semibold))
                     }
                     .foregroundStyle(VLColor.white)
                     .padding(.horizontal, 18)
-                    .padding(.vertical, 10)
+                    .frame(minHeight: 44)
+                    .frame(minWidth: 44)
                     .background(.thinMaterial, in: Capsule())
-                    .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: 1) }
+                    .overlay {
+                        Capsule().strokeBorder(
+                            actionFocused ? VLColor.white : VLColor.line,
+                            lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
+                        )
+                    }
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(VLEmptyStatePressStyle())
+                .focused($actionFocused)
+                .disabled(!enabled || loading)
+                .opacity(enabled ? 1 : VLOpacity.disabled)
+                .accessibilityLabel(actionTitle)
+                .accessibilityValue(loading ? "Loading" : "")
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 24)
+        .padding(.vertical, VLSpace.s6)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(message)
+    }
+}
+
+private struct VLEmptyStatePressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .opacity(configuration.isPressed ? 0.85 : 1)
+            .animation(.easeOut(duration: VLMotion.fast), value: configuration.isPressed)
     }
 }

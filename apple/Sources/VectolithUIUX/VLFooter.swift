@@ -1,24 +1,83 @@
 import SwiftUI
 
-/// Footer line centred under the content: a muted legal line and an optional note.
+/// Footer line centred under the content: a muted legal line, an optional note and an optional
+/// link action with a 44pt target, above a hairline.
 public struct VLFooter: View {
     private let text: String
     private let note: String?
+    private let compact: Bool
+    private let linkTitle: String?
+    private let linkEnabled: Bool
+    private let onLink: (() -> Void)?
 
-    public init(_ text: String, note: String? = nil) {
+    @FocusState private var linkFocused: Bool
+    @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
+
+    public init(
+        _ text: String,
+        note: String? = nil,
+        compact: Bool = false,
+        linkTitle: String? = nil,
+        linkEnabled: Bool = true,
+        onLink: (() -> Void)? = nil
+    ) {
         self.text = text
         self.note = note
+        self.compact = compact
+        self.linkTitle = linkTitle
+        self.linkEnabled = linkEnabled
+        self.onLink = onLink
     }
 
     public var body: some View {
-        VStack(spacing: 4) {
-            Text(text).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+        VStack(spacing: compact ? 2 : VLSpace.s1) {
+            Text(text)
+                .font(.system(size: captionSize))
+                .foregroundStyle(VLColor.mute)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             if let note {
-                Text(note).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.faint)
+                Text(note)
+                    .font(.system(size: captionSize))
+                    .foregroundStyle(VLColor.faint)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let linkTitle, let onLink {
+                Button(action: onLink) {
+                    Text(linkTitle)
+                        .font(.system(size: captionSize, weight: .semibold))
+                        .foregroundStyle(linkEnabled ? VLColor.white : VLColor.mute)
+                        .padding(.horizontal, VLSpace.s2)
+                        .frame(minHeight: 44)
+                        .frame(minWidth: 44)
+                        .overlay {
+                            if linkFocused {
+                                Capsule().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(4)
+                            }
+                        }
+                }
+                .buttonStyle(VLFooterPressStyle())
+                .focused($linkFocused)
+                .disabled(!linkEnabled)
+                .opacity(linkEnabled ? 1 : VLOpacity.disabled)
+                .accessibilityLabel(linkTitle)
+                .accessibilityHint("Footer link")
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, VLSpace.s4)
-        .overlay(alignment: .top) { VLColor.line.frame(height: VLStroke.hairline) }
+        .padding(.vertical, compact ? VLSpace.s2 : VLSpace.s4)
+        .overlay(alignment: .top) {
+            VLColor.line.frame(height: VLStroke.hairline)
+        }
+        .accessibilityElement(children: .contain)
+    }
+}
+
+private struct VLFooterPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.65 : 1)
+            .animation(.easeOut(duration: VLMotion.fast), value: configuration.isPressed)
     }
 }

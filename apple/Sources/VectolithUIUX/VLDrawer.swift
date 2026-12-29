@@ -1,32 +1,71 @@
 import SwiftUI
 
-/// Side drawer over a scrim: glass panel sliding in from the leading edge with a title and a close control.
+/// Side drawer over a scrim: glass panel sliding in from the leading or trailing edge with a
+/// title, a 44pt close control and modal accessibility.
 public struct VLDrawer<Content: View>: View {
+    public enum Side { case left, right }
+
     private let title: String
     private let open: Bool
+    private let side: Side
     private let onClose: () -> Void
     private let content: Content
 
-    public init(title: String, open: Bool, onClose: @escaping () -> Void, @ViewBuilder content: () -> Content) {
+    @FocusState private var closeFocused: Bool
+    @ScaledMetric(relativeTo: .title) private var titleSize: CGFloat = VLTypography.title
+
+    public init(
+        title: String,
+        open: Bool,
+        side: Side = .left,
+        onClose: @escaping () -> Void,
+        @ViewBuilder content: () -> Content
+    ) {
         self.title = title
         self.open = open
+        self.side = side
         self.onClose = onClose
         self.content = content()
     }
 
+    private var alignment: Alignment { side == .left ? .leading : .trailing }
+    private var edge: Edge { side == .left ? .leading : .trailing }
+
     public var body: some View {
-        ZStack(alignment: .leading) {
+        ZStack(alignment: alignment) {
             if open {
-                Color.black.opacity(VLOpacity.scrim).ignoresSafeArea().onTapGesture(perform: onClose)
+                Color.black.opacity(VLOpacity.scrim)
+                    .ignoresSafeArea()
+                    .contentShape(Rectangle())
+                    .onTapGesture(perform: onClose)
+                    .accessibilityLabel("Close \(title)")
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { onClose() }
+                    .transition(.opacity)
+                    .zIndex(Double(VLZ.sheetScrim))
+
                 VStack(alignment: .leading, spacing: VLSpace.s3) {
                     HStack {
-                        Text(title).font(.system(size: VLTypography.title, weight: .semibold)).foregroundStyle(VLColor.white)
+                        Text(title)
+                            .font(.system(size: titleSize, weight: .semibold))
+                            .foregroundStyle(VLColor.white)
+                            .accessibilityAddTraits(.isHeader)
                         Spacer()
                         Button(action: onClose) {
-                            Image(systemName: "xmark").font(.system(size: VLIcon.medium, weight: .semibold)).foregroundStyle(VLColor.mute)
+                            Image(systemName: "xmark")
+                                .font(.system(size: VLIcon.medium, weight: .semibold))
+                                .foregroundStyle(VLColor.mute)
+                                .frame(width: 44, height: 44)
+                                .overlay {
+                                    if closeFocused {
+                                        Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(4)
+                                    }
+                                }
                         }
                         .buttonStyle(.plain)
+                        .focused($closeFocused)
                         .accessibilityLabel("Close")
+                        .accessibilityHint("Closes the drawer")
                     }
                     content
                     Spacer(minLength: 0)
@@ -34,11 +73,22 @@ public struct VLDrawer<Content: View>: View {
                 .padding(VLSpace.s4)
                 .frame(maxWidth: 320, maxHeight: .infinity, alignment: .topLeading)
                 .background(.ultraThinMaterial)
-                .overlay(alignment: .trailing) { VLColor.line.frame(width: VLStroke.hairline) }
+                .overlay(alignment: side == .left ? .trailing : .leading) {
+                    VLColor.line.frame(width: VLStroke.hairline)
+                }
                 .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-                .transition(.move(edge: .leading))
+                .overlay {
+                    RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
+                        .strokeBorder(VLColor.line, lineWidth: VLStroke.hairline)
+                }
+                .shadow(color: Color.black.opacity(0.32), radius: 18, y: 10)
+                .transition(.move(edge: edge))
+                .zIndex(Double(VLZ.sheet))
+                .accessibilityElement(children: .contain)
+                .accessibilityAddTraits(.isModal)
+                .accessibilityAction(.escape, onClose)
             }
         }
-        .animation(.easeOut(duration: VLMotion.normal), value: open)
+        .animation(.timingCurve(0.2, 0, 0, 1, duration: VLMotion.normal), value: open)
     }
 }

@@ -1,46 +1,80 @@
 import SwiftUI
 
-/// Small Liquid Glass bubble with an arrow, one line of text and an optional action.
+/// Small Liquid Glass bubble with an arrow, one line of text and an optional 44pt action;
+/// opens and closes with the shared motion tokens.
 public struct VLPopover: View {
     private let text: String
     private let actionTitle: String?
     private let action: (() -> Void)?
     private let arrowUp: Bool
+    private let isPresented: Bool
+    private let enabled: Bool
+
+    @FocusState private var actionFocused: Bool
+    @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
+    @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = VLTypography.body
 
     public init(
         _ text: String,
         actionTitle: String? = nil,
         action: (() -> Void)? = nil,
-        arrowUp: Bool = true
+        arrowUp: Bool = true,
+        isPresented: Bool = true,
+        enabled: Bool = true
     ) {
         self.text = text
         self.actionTitle = actionTitle
         self.action = action
         self.arrowUp = arrowUp
+        self.isPresented = isPresented
+        self.enabled = enabled
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            if arrowUp { arrow }
-            VLGlassSurface(.surface) {
-                VStack(alignment: .leading, spacing: VLSpace.s2) {
-                    Text(text)
-                        .font(.system(size: VLTypography.caption))
-                        .foregroundStyle(VLColor.white)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let actionTitle, let action {
-                        Button(actionTitle, action: action)
-                            .font(.system(size: VLTypography.caption, weight: .semibold))
+        if isPresented {
+            VStack(alignment: .leading, spacing: 0) {
+                if arrowUp { arrow }
+                VLGlassSurface(.surface) {
+                    VStack(alignment: .leading, spacing: VLSpace.s2) {
+                        Text(text)
+                            .font(.system(size: captionSize))
                             .foregroundStyle(VLColor.white)
-                            .buttonStyle(.plain)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let actionTitle, let action {
+                            Button {
+                                if enabled { action() }
+                            } label: {
+                                Text(actionTitle)
+                                    .font(.system(size: bodySize, weight: .semibold))
+                                    .foregroundStyle(VLColor.white)
+                                    .padding(.horizontal, VLSpace.s3)
+                                    .frame(minHeight: 44)
+                                    .frame(minWidth: 44)
+                                    .background(Color.white.opacity(0.08), in: Capsule())
+                                    .overlay {
+                                        Capsule().strokeBorder(
+                                            actionFocused ? VLColor.white : VLColor.line,
+                                            lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
+                                        )
+                                    }
+                            }
+                            .buttonStyle(VLPopoverPressStyle())
+                            .focused($actionFocused)
+                            .disabled(!enabled)
+                            .opacity(enabled ? 1 : VLOpacity.disabled)
+                            .accessibilityLabel(actionTitle)
+                        }
                     }
+                    .padding(VLSpace.s3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(VLSpace.s3)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                if !arrowUp { arrow }
             }
-            if !arrowUp { arrow }
+            .frame(maxWidth: 220, alignment: .leading)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(text)
+            .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: arrowUp ? .top : .bottom)))
         }
-        .frame(maxWidth: 220, alignment: .leading)
     }
 
     private var arrow: some View {
@@ -49,6 +83,7 @@ public struct VLPopover: View {
             .frame(width: 14, height: 7)
             .padding(.leading, VLSpace.s6)
             .rotationEffect(arrowUp ? .degrees(0) : .degrees(180))
+            .accessibilityHidden(true)
     }
 }
 
@@ -60,5 +95,13 @@ struct VLTriangle: Shape {
         path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
         path.closeSubpath()
         return path
+    }
+}
+
+private struct VLPopoverPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.easeOut(duration: VLMotion.fast), value: configuration.isPressed)
     }
 }
