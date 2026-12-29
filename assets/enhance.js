@@ -1,5 +1,5 @@
-/* Page enhancements: usage snippets with copy, deep links, sticky group index,
-   keyboard focus order, search count and back to top. Loads after every other pass. */
+/* GLÆ showcase enhancements v1.0.0: usage snippets with copy, deep links, sticky
+   group index, keyboard focus order, search count and back to top. Loads last. */
 (function () {
   var main = document.getElementById("main");
   if (!main) return;
@@ -183,7 +183,7 @@
     index.appendChild(link);
   });
   var header = document.querySelector(".sitehead");
-  if (header && header.parentNode)header.parentNode.insertBefore(index, header.nextSibling);
+  if (header && header.parentNode) header.parentNode.insertBefore(index, header.nextSibling);
   else main.parentNode.insertBefore(index, main);
 
   var countEl = el("div", "glcount");
@@ -197,7 +197,7 @@
   }
   function updateCount() {
     var total = cards.length, shown = visibleCount();
-    countEl.textContent = shown === total ? total + " components" : shon + " of " + total + " components";
+    countEl.textContent = shown === total ? total + " components" : shown + " of " + total + " components";
   }
   updateCount();
 
@@ -214,9 +214,10 @@
         if (ok) shon += 1;
       });
       g.classList.toggle("hide", shon === 0);
-      var link = index.querySelector(('a[data-target="' + g.id + '"]'));
+      var link = index.querySelector('a[data-target="' + g.id + '"]');
       if (link) link.classList.toggle("hide", shon === 0);
     });
+    updateCount();
   }
   if (finder) {
     finder.addEventListener("input", applyFilter);
@@ -249,7 +250,7 @@
     var raw = location.hash ? location.hash.slice(1) : "";
     if (!raw) return;
     var id;
-    try { id = decodeURIComponent(raw); } catch (e) { id = ra{; }
+    try { id = decodeURIComponent(raw); } catch (e) { id = raw; }
     var target = document.getElementById(id) || document.getElementById(slug(id));
     if (!target) return;
     var card = target.closest ? target.closest("article.comp") : null;
