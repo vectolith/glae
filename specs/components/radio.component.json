@@ -1,0 +1,1 @@
+{ "name": "Radio", "description": "Radio option: a ring that fills white with a centered dot when selected.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["color.white", "color.body", "color.line", "radius.pill", "motion.fast", "typography.body"], "states": ["off", "on", "disabled"] }

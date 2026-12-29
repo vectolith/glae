@@ -1,0 +1,1 @@
+{ "name": "AvatarStack", "description": "Overlapping circular avatars with a count badge for the people beyond the first three.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["color.surface2", "color.line", "color.white", "radius.pill", "typography.caption"], "states": ["default"] }

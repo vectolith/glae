@@ -55,6 +55,10 @@
     "Popover": "src/main/kotlin/com/vectolith/uiux/Overlays.kt",
     "Banner": "src/main/kotlin/com/vectolith/uiux/Overlays.kt",
     "SwipeAction": "src/main/kotlin/com/vectolith/uiux/Rows.kt",
-    "SectionHeader": "src/main/kotlin/com/vectolith/uiux/Rows.kt"
+    "SectionHeader": "src/main/kotlin/com/vectolith/uiux/Rows.kt",
+    "Checkbox": "src/main/kotlin/com/vectolith/uiux/Forms.kt",
+    "Radio": "src/main/kotlin/com/vectolith/uiux/Forms.kt",
+    "TextArea": "src/main/kotlin/com/vectolith/uiux/Forms.kt",
+    "AvatarStack": "src/main/kotlin/com/vectolith/uiux/AvatarStack.kt"
   }
 }

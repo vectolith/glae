@@ -1,0 +1,51 @@
+import SwiftUI
+
+/// Multiline glass text box with a placeholder and an optional character counter.
+public struct VLTextArea: View {
+    private let placeholder: String
+    @Binding private var text: String
+    private let limit: Int?
+    @FocusState private var isFocused: Bool
+
+    public init(_ placeholder: String = "", text: Binding<String>, limit: Int? = nil) {
+        self.placeholder = placeholder
+        self._text = text
+        self.limit = limit
+    }
+
+    public var body: some View {
+        VLGlassSurface(.surface) {
+            VStack(alignment: .leading, spacing: VLSpace.s2) {
+                ZStack(alignment: .topLeading) {
+                    if text.isEmpty {
+                        Text(placeholder)
+                            .font(.system(size: VLTypography.body))
+                            .foregroundStyle(VLColor.mute)
+                            .padding(.top, 8)
+                            .padding(.leading, 5)
+                    }
+                    TextEditor(text: $text)
+                        .font(.system(size: VLTypography.body))
+                        .foregroundStyle(VLColor.white)
+                        .scrollContentBackground(.hidden)
+                        .frame(minHeight: 88)
+                        .focused($isFocused)
+                }
+                if let limit {
+                    HStack {
+                        Spacer()
+                        Text("\(text.count)/\(limit)")
+                            .font(.system(size: VLTypography.caption))
+                            .monospacedDigit()
+                            .foregroundStyle(text.count > limit ? VLColor.danger : VLColor.mute)
+                    }
+                }
+            }
+            .padding(VLSpace.s3)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
+                .strokeBorder(isFocused ? VLColor.lineStrong : Color.clear, lineWidth: 1)
+        }
+    }
+}

@@ -55,6 +55,10 @@
     "ContextMenu": "Sources/VectolithUIUX/VLContextMenu.swift",
     "Popover": "Sources/VectolithUIUX/VLPopover.swift",
     "Banner": "Sources/VectolithUIUX/VLBanner.swift",
-    "SectionHeader": "Sources/VectolithUIUX/VLSectionHeader.swift"
+    "SectionHeader": "Sources/VectolithUIUX/VLSectionHeader.swift",
+    "Checkbox": "Sources/VectolithUIUX/VLCheckbox.swift",
+    "Radio": "Sources/VectolithUIUX/VLRadio.swift",
+    "TextArea": "Sources/VectolithUIUX/VLTextArea.swift",
+    "AvatarStack": "Sources/VectolithUIUX/VLAvatarStack.swift"
   }
 }

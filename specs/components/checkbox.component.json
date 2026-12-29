@@ -1,0 +1,1 @@
+{ "name": "Checkbox", "description": "Square glass box that fills white with a check mark when on, with a label beside it.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["color.white", "color.black", "color.line", "radius.small", "motion.fast", "typography.body", "opacity.disabled"], "states": ["off", "on", "disabled"] }
