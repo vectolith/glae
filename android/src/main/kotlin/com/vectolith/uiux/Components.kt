@@ -41,6 +41,25 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.matchParentSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material.icons.filled.Person
 
 enum class VLGlassStyle { Surface, Bar, Pill }
 
@@ -155,26 +174,78 @@ private fun VLButtonSpinner(tint: Color) {
     }
 }
 
-/** Content card on the black canvas: hairline border, or the Liquid Glass surface. */
+/**
+ * Content card on the black canvas with a hairline border or the Liquid Glass surface.
+ * Interactive cards carry pressed scale, focus ring, selected border, disabled dimming and a
+ * loading placeholder; static cards stay a plain surface.
+ */
 @Composable
 fun VLCard(
     glass: Boolean = false,
     modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    onTap: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    if (glass) {
-        VLGlassSurface(VLGlassStyle.Surface, modifier) {
-            Box(Modifier.padding(16.dp), content = content)
-        }
-    } else {
-        val shape = RoundedCornerShape(VLRadius.card.dp)
-        Box(
-            modifier
-                .clip(shape)
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val focused by interaction.collectIsFocusedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.985f else 1f,
+        animationSpec = tween(durationMillis = VLMotion.fast, easing = VLMotion.easing),
+        label = "card-press",
+    )
+    val shape = RoundedCornerShape(VLRadius.card.dp)
+    val borderColor = when {
+        focused -> VLColor.white
+        selected -> VLColor.lineStrong
+        else -> VLColor.line
+    }
+    val borderWidth = when {
+        focused -> VLFocus.width.dp
+        selected -> VLStroke.underline.dp
+        else -> VLStroke.hairline.dp
+    }
+    val base = Modifier
+        .alpha(if (enabled) 1f else VLOpacity.disabled)
+        .graphicsLayer { scaleX = scale; scaleY = scale }
+        .clip(shape)
+        .then(
+            if (glass) Modifier
+                .background(VLGlass.fill.first())
+                .border(1.dp, VLGlass.edge, shape)
+            else Modifier
                 .background(VLColor.surface)
-                .border(1.dp, VLColor.line, shape)
-                .padding(16.dp),
-            content = content,
         )
+        .border(borderWidth, borderColor, shape)
+        .then(
+            if (onTap != null) Modifier.clickable(
+                interactionSource = interaction,
+                indication = null,
+                enabled = enabled && !loading,
+                role = Role.Button,
+                onClick = onTap,
+            ).focusable(enabled = enabled, interactionSource = interaction)
+            else Modifier
+        )
+        .semantics(mergeDescendants = true) {
+            when {
+                loading -> stateDescription = "Loading"
+                selected -> stateDescription = "Selected"
+            }
+        }
+
+    Box(modifier = modifier.then(base).padding(16.dp), contentAlignment = Alignment.CenterStart) {
+        content()
+        if (loading) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.matchParentSize().clip(shape).background(VLColor.surface.copy(alpha = 0.7f)),
+            ) {
+                Box(Modifier.size(18.dp).clip(CircleShape).background(VLColor.mute).semantics { contentDescription = "Loading" })
+            }
+        }
     }
 }
