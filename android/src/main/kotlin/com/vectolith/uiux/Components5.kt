@@ -89,13 +89,14 @@ fun VLToast(
     onAction: (() -> Unit)? = null,
     onDismiss: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     if (!visible) return
     val icon = when (kind) {
         "error" -> Icons.Filled.Close
         "sent" -> Icons.Filled.ArrowUpward
         else -> Icons.Filled.CheckCircle
     }
-    val tint = if (kind == "error") VLColor.danger else VLColor.white
+    val tint = if (kind == "error") theme.danger else theme.ink
     val actionInteraction = remember { MutableInteractionSource() }
     val actionFocused by actionInteraction.collectIsFocusedAsState()
     val dismissInteraction = remember { MutableInteractionSource() }
@@ -121,7 +122,7 @@ fun VLToast(
                     modifier = Modifier
                         .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                         .clip(CircleShape)
-                        .border(if (actionFocused) VLFocus.width.dp else 0.dp, if (actionFocused) VLColor.white else Color.Transparent, CircleShape)
+                        .border(if (actionFocused) VLFocus.width.dp else 0.dp, if (actionFocused) theme.accent else Color.Transparent, CircleShape)
                         .clickable(interactionSource = actionInteraction, indication = null, role = Role.Button) { onAction() }
                         .focusable(interactionSource = actionInteraction)
                         .semantics { contentDescription = actionTitle }
@@ -136,12 +137,12 @@ fun VLToast(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
-                        .border(if (dismissFocused) VLFocus.width.dp else 0.dp, if (dismissFocused) VLColor.white else Color.Transparent, CircleShape)
+                        .border(if (dismissFocused) VLFocus.width.dp else 0.dp, if (dismissFocused) theme.accent else Color.Transparent, CircleShape)
                         .clickable(interactionSource = dismissInteraction, indication = null, role = Role.Button) { onDismiss() }
                         .focusable(interactionSource = dismissInteraction)
                         .semantics { contentDescription = "Dismiss" },
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.small.dp))
+                    Icon(Icons.Filled.Close, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
                 }
             }
         }
@@ -159,6 +160,7 @@ fun VLEmptyState(
     loading: Boolean = false,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val icon: ImageVector = when (reason) {
         "no-items" -> Icons.Filled.Inventory2
         "no-activity" -> Icons.Filled.Schedule
@@ -176,8 +178,8 @@ fun VLEmptyState(
             .padding(vertical = VLSpace.s6.dp)
             .semantics(mergeDescendants = false) { contentDescription = message },
     ) {
-        Icon(icon, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.xlarge.dp))
-        Text(message, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+        Icon(icon, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.xlarge.dp))
+        Text(message, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
         if (actionTitle != null && onAction != null) {
             VLGlassSurface(
                 VLGlassStyle.Pill,
@@ -185,7 +187,7 @@ fun VLEmptyState(
                     .alpha(if (enabled) 1f else VLOpacity.disabled)
                     .border(
                         if (focused) VLFocus.width.dp else 1.dp,
-                        if (focused) VLColor.white else VLColor.line,
+                        if (focused) theme.accent else theme.line,
                         CircleShape,
                     ),
             ) {
@@ -208,11 +210,11 @@ fun VLEmptyState(
                         .padding(horizontal = 18.dp),
                 ) {
                     if (!loading) {
-                        Icon(actionIcon, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.small.dp))
+                        Icon(actionIcon, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.small.dp))
                     }
                     Text(
                         if (loading) "Loading…" else actionTitle,
-                        color = VLColor.white,
+                        color = theme.ink,
                         fontSize = VLTypography.body.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -225,6 +227,7 @@ fun VLEmptyState(
 /** Skeleton: outlined glass rows or one card with a block and two bars, pulsing unless paused. */
 @Composable
 fun VLSkeleton(rows: Int = 3, variant: String = "row", paused: Boolean = false) {
+    val theme = LocalVLTheme.current
     val alpha = if (paused) {
         1f
     } else {
@@ -255,12 +258,12 @@ fun VLSkeleton(rows: Int = 3, variant: String = "row", paused: Boolean = false) 
                 verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, VLColor.line, shape)
+                    .border(1.dp, theme.line, shape)
                     .padding(VLSpace.s3.dp),
             ) {
-                Box(Modifier.fillMaxWidth().height(112.dp).clip(RoundedCornerShape(VLRadius.medium.dp)).background(VLColor.line))
-                Box(Modifier.width(150.dp).height(10.dp).clip(CircleShape).background(VLColor.line))
-                Box(Modifier.width(96.dp).height(10.dp).clip(CircleShape).background(VLColor.line))
+                Box(Modifier.fillMaxWidth().height(112.dp).clip(RoundedCornerShape(VLRadius.medium.dp)).background(theme.line))
+                Box(Modifier.width(150.dp).height(10.dp).clip(CircleShape).background(theme.line))
+                Box(Modifier.width(96.dp).height(10.dp).clip(CircleShape).background(theme.line))
             }
         } else {
             repeat(rows) {
@@ -269,13 +272,13 @@ fun VLSkeleton(rows: Int = 3, variant: String = "row", paused: Boolean = false) 
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, VLColor.line, shape)
+                        .border(1.dp, theme.line, shape)
                         .padding(8.dp),
                 ) {
-                    Box(Modifier.size(34.dp).background(VLColor.line, RoundedCornerShape(8.dp)))
+                    Box(Modifier.size(34.dp).background(theme.line, RoundedCornerShape(8.dp)))
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Box(Modifier.width(110.dp).height(8.dp).background(VLColor.line, CircleShape))
-                        Box(Modifier.width(64.dp).height(8.dp).background(VLColor.line, CircleShape))
+                        Box(Modifier.width(110.dp).height(8.dp).background(theme.line, CircleShape))
+                        Box(Modifier.width(64.dp).height(8.dp).background(theme.line, CircleShape))
                     }
                 }
             }
@@ -296,6 +299,7 @@ fun VLChip(
     enabled: Boolean = true,
     onClick: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val vector: ImageVector = when (icon) {
         "grid" -> Icons.Filled.GridView
         "image" -> Icons.Filled.Image
@@ -323,13 +327,13 @@ fun VLChip(
         modifier = modifier
             .heightIn(min = 44.dp)
             .clip(shape)
-            .background(if (selected) VLColor.white else VLColor.surface2)
+            .background(if (selected) theme.accent else theme.surfaceRaised)
             .border(
                 width = if (focused) VLFocus.width.dp else 1.dp,
                 color = when {
-                    focused -> VLColor.white
+                    focused -> theme.accent
                     selected -> Color.Transparent
-                    else -> VLColor.line
+                    else -> theme.line
                 },
                 shape = shape,
             )
@@ -341,7 +345,7 @@ fun VLChip(
                 this.selected = selected
             },
     ) {
-        Icon(vector, contentDescription = null, tint = if (selected) VLColor.black else VLColor.white, modifier = Modifier.size(11.dp))
-        Text(title, color = if (selected) VLColor.black else VLColor.white, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        Icon(vector, contentDescription = null, tint = if (selected) theme.onAccent else theme.ink, modifier = Modifier.size(11.dp))
+        Text(title, color = if (selected) theme.onAccent else theme.ink, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
     }
 }

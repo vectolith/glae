@@ -51,6 +51,7 @@ fun VLCheckbox(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     val shape = RoundedCornerShape(VLRadius.small.dp)
@@ -79,22 +80,22 @@ fun VLCheckbox(
             modifier = Modifier
                 .size(22.dp)
                 .clip(shape)
-                .background(if (checked) VLColor.white else Color.Transparent)
+                .background(if (checked) theme.accent else Color.Transparent)
                 .border(
                     width = if (focused) VLFocus.width.dp else 1.dp,
                     color = when {
-                        focused -> VLColor.white
+                        focused -> theme.accent
                         checked -> Color.Transparent
-                        else -> VLColor.lineStrong
+                        else -> theme.lineStrong
                     },
                     shape = shape,
                 ),
         ) {
             if (checked) {
-                Icon(Icons.Filled.Check, contentDescription = null, tint = VLColor.black, modifier = Modifier.size(13.dp))
+                Icon(Icons.Filled.Check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(13.dp))
             }
         }
-        if (label != null) Text(label, color = VLColor.white, fontSize = VLTypography.body.sp)
+        if (label != null) Text(label, color = theme.ink, fontSize = VLTypography.body.sp)
     }
 }
 
@@ -110,6 +111,7 @@ fun VLRadio(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     Row(
@@ -144,24 +146,25 @@ fun VLRadio(
                         else -> 1.dp
                     },
                     color = when {
-                        focused -> VLColor.white
-                        selected -> VLColor.white
-                        else -> VLColor.lineStrong
+                        focused -> theme.accent
+                        selected -> theme.accent
+                        else -> theme.lineStrong
                     },
                     shape = CircleShape,
                 ),
         ) {
             if (selected) {
-                Box(Modifier.size(10.dp).clip(CircleShape).background(VLColor.white))
+                Box(Modifier.size(10.dp).clip(CircleShape).background(theme.accent))
             }
         }
-        Text(label, color = if (selected) VLColor.white else VLColor.body, fontSize = VLTypography.body.sp)
+        Text(label, color = if (selected) theme.ink else theme.inkBody, fontSize = VLTypography.body.sp)
     }
 }
 
 /** Multiline glass text box with a placeholder and an optional character counter. */
 @Composable
 fun VLTextArea(value: String, onValueChange: (String) -> Unit, placeholder: String = "", limit: Int? = null) {
+    val theme = LocalVLTheme.current
     VLGlassSurface(VLGlassStyle.Surface, Modifier.fillMaxWidth()) {
         Column(
             verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
@@ -171,16 +174,16 @@ fun VLTextArea(value: String, onValueChange: (String) -> Unit, placeholder: Stri
                 value = value,
                 onValueChange = { next -> onValueChange(if (limit != null) next.take(limit) else next) },
                 modifier = Modifier.fillMaxWidth().height(88.dp),
-                textStyle = TextStyle(color = VLColor.white, fontSize = VLTypography.body.sp),
+                textStyle = TextStyle(color = theme.ink, fontSize = VLTypography.body.sp),
                 decorationBox = { inner ->
-                    if (value.isEmpty()) Text(placeholder, color = VLColor.mute, fontSize = VLTypography.body.sp)
+                    if (value.isEmpty()) Text(placeholder, color = theme.inkMuted, fontSize = VLTypography.body.sp)
                     inner()
                 },
             )
             if (limit != null) {
                 Text(
                     "${value.length}/$limit",
-                    color = if (value.length > limit) VLColor.danger else VLColor.mute,
+                    color = if (value.length > limit) theme.danger else theme.inkMuted,
                     fontSize = VLTypography.caption.sp,
                     modifier = Modifier.align(Alignment.End),
                 )

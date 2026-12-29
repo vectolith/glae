@@ -70,6 +70,7 @@ fun VLGlassSurface(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     val shape: Shape = when (style) {
         VLGlassStyle.Surface -> RoundedCornerShape(VLRadius.card.dp)
         else -> RoundedCornerShape(50)
@@ -77,8 +78,8 @@ fun VLGlassSurface(
     Box(
         modifier
             .clip(shape)
-            .background(Brush.verticalGradient(VLGlass.fill))
-            .border(1.dp, VLGlass.edge, shape)
+            .background(Brush.verticalGradient(listOf(theme.glassFillTop, theme.glassFillBottom)))
+            .border(1.dp, theme.glassEdge, shape)
             .padding(1.dp),
         content = content,
     )
@@ -99,6 +100,7 @@ fun VLButton(
     loading: Boolean = false,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val focused by interaction.collectIsFocusedAsState()
@@ -109,20 +111,20 @@ fun VLButton(
     )
     val active = enabled && !loading
     val container = when (variant) {
-        VLButtonVariant.Primary -> VLColor.white
-        VLButtonVariant.Secondary -> Color.White.copy(alpha = 0.08f)
+        VLButtonVariant.Primary -> theme.accent
+        VLButtonVariant.Secondary -> theme.ink.copy(alpha = 0.08f)
         VLButtonVariant.Ghost -> Color.Transparent
     }
     val content = when (variant) {
-        VLButtonVariant.Primary -> VLColor.black
-        VLButtonVariant.Secondary -> VLColor.white
-        VLButtonVariant.Ghost -> VLColor.mute
+        VLButtonVariant.Primary -> theme.onAccent
+        VLButtonVariant.Secondary -> theme.ink
+        VLButtonVariant.Ghost -> theme.inkMuted
     }
     val shape = RoundedCornerShape(50)
     Box(
         modifier
             .padding(VLFocus.offset.dp)
-            .border(VLFocus.width.dp, if (focused) VLColor.white else Color.Transparent, shape)
+            .border(VLFocus.width.dp, if (focused) theme.accent else Color.Transparent, shape)
             .padding(VLFocus.offset.dp)
             .alpha(if (enabled) 1f else VLOpacity.disabled),
     ) {
@@ -134,7 +136,7 @@ fun VLButton(
                 .graphicsLayer { scaleX = scale; scaleY = scale }
                 .clip(shape)
                 .background(container)
-                .then(if (variant == VLButtonVariant.Secondary) Modifier.border(1.dp, VLColor.line, shape) else Modifier)
+                .then(if (variant == VLButtonVariant.Secondary) Modifier.border(1.dp, theme.line, shape) else Modifier)
                 .clickable(
                     interactionSource = interaction,
                     indication = null,
@@ -189,6 +191,7 @@ fun VLCard(
     onTap: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val focused by interaction.collectIsFocusedAsState()
@@ -199,9 +202,9 @@ fun VLCard(
     )
     val shape = RoundedCornerShape(VLRadius.card.dp)
     val borderColor = when {
-        focused -> VLColor.white
-        selected -> VLColor.lineStrong
-        else -> VLColor.line
+        focused -> theme.accent
+        selected -> theme.lineStrong
+        else -> theme.line
     }
     val borderWidth = when {
         focused -> VLFocus.width.dp
@@ -214,10 +217,10 @@ fun VLCard(
         .clip(shape)
         .then(
             if (glass) Modifier
-                .background(VLGlass.fill.first())
-                .border(1.dp, VLGlass.edge, shape)
+                .background(theme.glassFillTop)
+                .border(1.dp, theme.glassEdge, shape)
             else Modifier
-                .background(VLColor.surface)
+                .background(theme.surface)
         )
         .border(borderWidth, borderColor, shape)
         .then(
@@ -242,9 +245,9 @@ fun VLCard(
         if (loading) {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.matchParentSize().clip(shape).background(VLColor.surface.copy(alpha = 0.7f)),
+                modifier = Modifier.matchParentSize().clip(shape).background(theme.surface.copy(alpha = 0.7f)),
             ) {
-                Box(Modifier.size(18.dp).clip(CircleShape).background(VLColor.mute).semantics { contentDescription = "Loading" })
+                Box(Modifier.size(18.dp).clip(CircleShape).background(theme.inkMuted).semantics { contentDescription = "Loading" })
             }
         }
     }

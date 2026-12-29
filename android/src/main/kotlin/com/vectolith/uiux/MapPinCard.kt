@@ -44,6 +44,7 @@ fun VLMapPinCard(
     enabled: Boolean = true,
     onDirections: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val shape = RoundedCornerShape(VLRadius.card.dp)
     val mapShape = RoundedCornerShape(VLRadius.medium.dp)
     Column(
@@ -51,8 +52,8 @@ fun VLMapPinCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(VLColor.surface)
-            .border(1.dp, VLColor.line, shape)
+            .background(theme.surface)
+            .border(1.dp, theme.line, shape)
             .padding(VLSpace.s3.dp)
             .alpha(if (enabled) 1f else VLOpacity.disabled)
             .semantics { contentDescription = "$title, $address" },
@@ -63,38 +64,38 @@ fun VLMapPinCard(
                 .fillMaxWidth()
                 .height(if (compact) 72.dp else 120.dp)
                 .clip(mapShape)
-                .background(VLColor.surface2)
-                .border(1.dp, VLColor.line, mapShape),
+                .background(theme.surfaceRaised)
+                .border(1.dp, theme.line, mapShape),
         ) {
             Canvas(Modifier.matchParentSize()) {
                 val step = size.width / 4f
                 for (i in 1..3) {
-                    drawLine(VLColor.line, Offset(step * i, 0f), Offset(step * i, size.height), strokeWidth = VLStroke.hairline.toFloat())
+                    drawLine(theme.line, Offset(step * i, 0f), Offset(step * i, size.height), strokeWidth = VLStroke.hairline.toFloat())
                 }
                 val vstep = size.height / 3f
                 for (j in 1..2) {
-                    drawLine(VLColor.line, Offset(0f, vstep * j), Offset(size.width, vstep * j), strokeWidth = VLStroke.hairline.toFloat())
+                    drawLine(theme.line, Offset(0f, vstep * j), Offset(size.width, vstep * j), strokeWidth = VLStroke.hairline.toFloat())
                 }
             }
-            Icon(Icons.Filled.LocationOn, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(28.dp))
+            Icon(Icons.Filled.LocationOn, contentDescription = null, tint = theme.ink, modifier = Modifier.size(28.dp))
         }
         if (compact) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s3.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
-                    Text(title, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                    Text(address, color = VLColor.body, fontSize = VLTypography.caption.sp, maxLines = 1)
+                    Text(title, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(address, color = theme.inkBody, fontSize = VLTypography.caption.sp, maxLines = 1)
                     if (!distance.isNullOrEmpty()) {
-                        Text(distance, color = VLColor.mute, fontSize = VLTypography.numeric.sp, fontFamily = FontFamily.Monospace)
+                        Text(distance, color = theme.inkMuted, fontSize = VLTypography.numeric.sp, fontFamily = FontFamily.Monospace)
                     }
                 }
                 vlDirectionsButton(title, enabled, onDirections)
             }
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Text(address, color = VLColor.body, fontSize = VLTypography.caption.sp, maxLines = 2)
+                Text(title, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(address, color = theme.inkBody, fontSize = VLTypography.caption.sp, maxLines = 2)
                 if (!distance.isNullOrEmpty()) {
-                    Text(distance, color = VLColor.mute, fontSize = VLTypography.numeric.sp, fontFamily = FontFamily.Monospace)
+                    Text(distance, color = theme.inkMuted, fontSize = VLTypography.numeric.sp, fontFamily = FontFamily.Monospace)
                 }
             }
             vlDirectionsButton(title, enabled, onDirections)
@@ -104,17 +105,18 @@ fun VLMapPinCard(
 
 @Composable
 private fun vlDirectionsButton(title: String, enabled: Boolean, onDirections: (() -> Unit)?) {
+    val theme = LocalVLTheme.current
     if (onDirections == null) return
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .clip(CircleShape)
-            .background(VLColor.white)
+            .background(theme.accent)
             .clickable(enabled = enabled, role = Role.Button) { onDirections() }
             .heightIn(min = 44.dp)
             .padding(horizontal = VLSpace.s3.dp)
             .semantics { contentDescription = "Directions to $title" },
     ) {
-        Text("Directions", color = VLColor.black, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+        Text("Directions", color = theme.onAccent, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
     }
 }

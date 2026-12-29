@@ -29,30 +29,31 @@ fun VLDropdownMenu(
     selectedIndex: Int? = null,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     var open by remember { mutableStateOf(false) }
     Column(modifier.alpha(if (enabled) 1f else VLOpacity.disabled)) {
-        Box(Modifier.clip(RoundedCornerShape(50)).background(VLGlass.fill.first())
-            .border(1.dp, VLGlass.edge, RoundedCornerShape(50))
+        Box(Modifier.clip(RoundedCornerShape(50)).background(theme.glassFillTop)
+            .border(1.dp, theme.glassEdge, RoundedCornerShape(50))
             .clickable(enabled = enabled) { open = !open }
             .padding(horizontal = VLSpace.s4.dp).height(44.dp)
             .semantics { contentDescription = "$title, menu" }, contentAlignment = Alignment.Center) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
-                Text(title, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
-                Text(if (open) "\u2303" else "\u2304", color = VLColor.white, fontSize = VLIcon.small.sp)
+                Text(title, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+                Text(if (open) "\u2303" else "\u2304", color = theme.ink, fontSize = VLIcon.small.sp)
             }
         }
         if (open) {
             Column(Modifier.padding(top = VLSpace.s2.dp).widthIn(min = 200.dp).clip(RoundedCornerShape(VLRadius.card.dp))
-                .background(VLColor.surface).border(1.dp, VLGlass.edge, RoundedCornerShape(VLRadius.card.dp))) {
+                .background(theme.surface).border(1.dp, theme.glassEdge, RoundedCornerShape(VLRadius.card.dp))) {
                 items.forEachIndexed { i, item ->
                     val on = selectedIndex == i
                     Row(Modifier.fillMaxWidth().height(44.dp).clickable {
                         onSelect(i); open = false
                     }.padding(horizontal = VLSpace.s3.dp).semantics { selected = on }, verticalAlignment = Alignment.CenterVertically) {
-                        Text(item, color = VLColor.white, fontSize = VLTypography.caption.sp, modifier = Modifier.weight(1f))
-                        if (on) Text("\u2713", color = VLColor.white, fontSize = VLIcon.small.sp)
+                        Text(item, color = theme.ink, fontSize = VLTypography.caption.sp, modifier = Modifier.weight(1f))
+                        if (on) Text("\u2713", color = theme.ink, fontSize = VLIcon.small.sp)
                     }
-                    if (i < items.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+                    if (i < items.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
                 }
             }
         }

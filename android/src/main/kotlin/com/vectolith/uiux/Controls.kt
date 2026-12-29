@@ -75,6 +75,7 @@ fun VLSlider(
     range: ClosedFloatingPointRange<Float> = 0f..1f,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val span = (range.endInclusive - range.start).takeIf { it > 0f } ?: 1f
     val fraction = ((value - range.start) / span).coerceIn(0f, 1f)
     val currentOnValueChange by rememberUpdatedState(onValueChange)
@@ -94,9 +95,9 @@ fun VLSlider(
     Column(modifier.fillMaxWidth().alpha(if (enabled) 1f else VLOpacity.disabled)) {
         if (label != null || valueLabel != null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (label != null) Text(label, color = VLColor.white, fontSize = VLTypography.body.sp)
+                if (label != null) Text(label, color = theme.ink, fontSize = VLTypography.body.sp)
                 Spacer(Modifier.weight(1f))
-                if (valueLabel != null) Text(valueLabel, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                if (valueLabel != null) Text(valueLabel, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
             }
         }
         Box(
@@ -104,7 +105,7 @@ fun VLSlider(
                 .fillMaxWidth()
                 .height(44.dp)
                 .focusable(enabled = enabled, interactionSource = interaction)
-                .then(if (focused) Modifier.border(VLFocus.width.dp, VLColor.white, RoundedCornerShape(12.dp)) else Modifier)
+                .then(if (focused) Modifier.border(VLFocus.width.dp, theme.accent, RoundedCornerShape(12.dp)) else Modifier)
                 .pointerInput(enabled, range) {
                     if (enabled) {
                         detectDragGestures(
@@ -137,19 +138,19 @@ fun VLSlider(
                 val track = 4.dp.toPx()
                 val radius = CornerRadius(track / 2f, track / 2f)
                 drawRoundRect(
-                    color = VLColor.line,
+                    color = theme.line,
                     topLeft = Offset(0f, cy - track / 2f),
                     size = Size(size.width, track),
                     cornerRadius = radius,
                 )
                 drawRoundRect(
-                    color = VLColor.white,
+                    color = theme.ink,
                     topLeft = Offset(0f, cy - track / 2f),
                     size = Size(fraction * size.width, track),
                     cornerRadius = radius,
                 )
                 drawCircle(
-                    color = VLColor.white,
+                    color = theme.ink,
                     radius = thumb / 2f,
                     center = Offset(thumb / 2f + fraction * usable, cy),
                 )
@@ -171,13 +172,14 @@ fun VLStepper(
     range: IntRange = 0..99,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
         modifier = modifier.alpha(if (enabled) 1f else VLOpacity.disabled),
     ) {
         if (title != null) {
-            Text(title, color = VLColor.white, fontSize = VLTypography.body.sp)
+            Text(title, color = theme.ink, fontSize = VLTypography.body.sp)
             Spacer(Modifier.weight(1f))
         }
         VLStepButton(Icons.Filled.Remove, contentDescription = "Decrease ${title ?: "value"}", enabled = enabled && value > range.first) {
@@ -185,7 +187,7 @@ fun VLStepper(
         }
         Text(
             value.toString(),
-            color = VLColor.white,
+            color = theme.ink,
             fontSize = VLTypography.body.sp,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.width(28.dp).semantics { contentDescription = "Value $value" },
@@ -199,18 +201,19 @@ fun VLStepper(
 
 @Composable
 private fun VLStepButton(icon: ImageVector, contentDescription: String, enabled: Boolean, onClick: () -> Unit) {
+    val theme = LocalVLTheme.current
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(44.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.08f))
-            .border(1.dp, VLColor.line, CircleShape)
+            .background(theme.ink.copy(alpha = 0.08f))
+            .border(1.dp, theme.line, CircleShape)
             .clickable(enabled = enabled, onClick = onClick)
             .alpha(if (enabled) 1f else VLOpacity.disabled)
             .semantics { this.contentDescription = contentDescription },
     ) {
-        Icon(icon, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.medium.dp))
+        Icon(icon, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.medium.dp))
     }
 }
 
@@ -226,13 +229,14 @@ fun VLSegmentedControl(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     Row(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(50))
-            .background(VLColor.surface2)
-            .border(1.dp, VLColor.line, RoundedCornerShape(50))
+            .background(theme.surfaceRaised)
+            .border(1.dp, theme.line, RoundedCornerShape(50))
             .padding(3.dp)
             .alpha(if (enabled) 1f else VLOpacity.disabled),
     ) {
@@ -245,7 +249,7 @@ fun VLSegmentedControl(
                     .weight(1f)
                     .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(if (active) VLColor.white else Color.Transparent)
+                    .background(if (active) theme.accent else Color.Transparent)
                     .selectable(
                         selected = active,
                         onClick = { onSelect(index) },
@@ -261,7 +265,7 @@ fun VLSegmentedControl(
             ) {
                 Text(
                     title,
-                    color = if (active) VLColor.black else VLColor.mute,
+                    color = if (active) theme.onAccent else theme.inkMuted,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -284,6 +288,7 @@ fun VLSearchBar(
     onCancel: (() -> Unit)? = null,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     val showCancel = focused || value.isNotEmpty()
@@ -297,7 +302,7 @@ fun VLSearchBar(
             Modifier
                 .weight(1f)
                 .padding(VLFocus.offset.dp)
-                .border(VLFocus.width.dp, if (focused) VLColor.white else Color.Transparent, shape)
+                .border(VLFocus.width.dp, if (focused) theme.accent else Color.Transparent, shape)
                 .padding(VLFocus.offset.dp)
                 .heightIn(min = 44.dp),
         ) {
@@ -313,7 +318,7 @@ fun VLSearchBar(
                     Icon(
                         Icons.Filled.Search,
                         contentDescription = null,
-                        tint = if (focused) VLColor.white else VLColor.mute,
+                        tint = if (focused) theme.ink else theme.inkMuted,
                         modifier = Modifier.size(15.dp),
                     )
                     BasicTextField(
@@ -321,11 +326,11 @@ fun VLSearchBar(
                         onValueChange = onValueChange,
                         enabled = enabled,
                         modifier = Modifier.weight(1f),
-                        textStyle = TextStyle(color = VLColor.white, fontSize = 14.sp),
+                        textStyle = TextStyle(color = theme.ink, fontSize = 14.sp),
                         interactionSource = interaction,
                         singleLine = true,
                         decorationBox = { inner ->
-                            if (value.isEmpty()) Text(placeholder, color = VLColor.mute, fontSize = 14.sp)
+                            if (value.isEmpty()) Text(placeholder, color = theme.inkMuted, fontSize = 14.sp)
                             inner()
                         },
                     )
@@ -338,7 +343,7 @@ fun VLSearchBar(
                                 .clickable(enabled = enabled) { onValueChange("") }
                                 .semantics { contentDescription = "Clear search" },
                         ) {
-                            Icon(Icons.Filled.Close, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Filled.Close, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(15.dp))
                         }
                     }
                 }
@@ -357,7 +362,7 @@ fun VLSearchBar(
                     .padding(horizontal = VLSpace.s1.dp)
                     .semantics { contentDescription = "Cancel search" },
             ) {
-                Text("Cancel", color = VLColor.mute, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text("Cancel", color = theme.inkMuted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -374,19 +379,20 @@ fun VLDatePicker(
     onSelect: (Int) -> Unit,
     today: Int? = null,
 ) {
+    val theme = LocalVLTheme.current
     Column(verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp), modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(title, color = VLColor.body, fontSize = VLTypography.body.sp)
+            Text(title, color = theme.inkBody, fontSize = VLTypography.body.sp)
             Spacer(Modifier.weight(1f))
-            Text(dateLabel, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+            Text(dateLabel, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
         }
-        Text(monthLabel, color = VLColor.white, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+        Text(monthLabel, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 listOf("S", "M", "T", "W", "T", "F", "S").forEach { symbol ->
                     Text(
                         symbol,
-                        color = VLColor.mute,
+                        color = theme.inkMuted,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center,
@@ -408,17 +414,17 @@ fun VLDatePicker(
                                     modifier = Modifier
                                         .size(30.dp)
                                         .clip(CircleShape)
-                                        .background(if (isSelected) VLColor.white else Color.Transparent)
+                                        .background(if (isSelected) theme.accent else Color.Transparent)
                                         .border(
                                             1.dp,
-                                            if (day == today && !isSelected) VLColor.line else Color.Transparent,
+                                            if (day == today && !isSelected) theme.line else Color.Transparent,
                                             CircleShape,
                                         )
                                         .clickable { onSelect(day) },
                                 ) {
                                     Text(
                                         day.toString(),
-                                        color = if (isSelected) VLColor.black else if (day == today) VLColor.white else VLColor.body,
+                                        color = if (isSelected) theme.onAccent else if (day == today) theme.ink else theme.inkBody,
                                         fontSize = 11.sp,
                                     )
                                 }

@@ -42,6 +42,7 @@ fun VLMediaGallery(
     onRemove: (Int) -> Unit = {},
     onAdd: () -> Unit = {},
 ) {
+    val theme = LocalVLTheme.current
     val tileShape = RoundedCornerShape(VLRadius.large.dp)
     Column(
         verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
@@ -50,7 +51,7 @@ fun VLMediaGallery(
         if (items.isEmpty()) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp), modifier = Modifier.fillMaxWidth()) {
                 vlAddTile(enabled, onAdd)
-                Text("No media yet", color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                Text("No media yet", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
             }
         } else {
             Row(
@@ -64,11 +65,11 @@ fun VLMediaGallery(
                             modifier = Modifier
                                 .size(88.dp)
                                 .clip(tileShape)
-                                .background(VLColor.surface2)
-                                .border(1.dp, VLColor.line, tileShape)
+                                .background(theme.surfaceRaised)
+                                .border(1.dp, theme.line, tileShape)
                                 .semantics { contentDescription = item },
                         ) {
-                            Text(item.take(1).uppercase(), color = VLColor.mute, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold)
+                            Text(item.take(1).uppercase(), color = theme.inkMuted, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold)
                         }
                         if (editable) {
                             Box(
@@ -78,12 +79,12 @@ fun VLMediaGallery(
                                     .padding(VLSpace.s1.dp)
                                     .size(28.dp)
                                     .clip(CircleShape)
-                                    .background(VLColor.black.copy(alpha = 0.75f))
-                                    .border(1.dp, VLColor.line, CircleShape)
+                                    .background(theme.canvas.copy(alpha = 0.75f))
+                                    .border(1.dp, theme.line, CircleShape)
                                     .clickable(enabled = enabled, role = Role.Button) { onRemove(index) }
                                     .semantics { contentDescription = "Remove $item" },
                             ) {
-                                Icon(Icons.Filled.Close, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.small.dp))
+                                Icon(Icons.Filled.Close, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.small.dp))
                             }
                         }
                     }
@@ -92,7 +93,7 @@ fun VLMediaGallery(
             }
             Text(
                 "${items.size} ${if (items.size == 1) "item" else "items"}",
-                color = VLColor.mute,
+                color = theme.inkMuted,
                 fontSize = VLTypography.numeric.sp,
                 fontFamily = FontFamily.Monospace,
             )
@@ -102,17 +103,18 @@ fun VLMediaGallery(
 
 @Composable
 private fun vlAddTile(enabled: Boolean, onAdd: () -> Unit) {
+    val theme = LocalVLTheme.current
     val tileShape = RoundedCornerShape(VLRadius.large.dp)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(88.dp)
             .clip(tileShape)
-            .background(VLColor.white.copy(alpha = 0.06f))
-            .border(1.dp, VLColor.line, tileShape)
+            .background(theme.accent.copy(alpha = 0.06f))
+            .border(1.dp, theme.line, tileShape)
             .clickable(enabled = enabled, role = Role.Button) { onAdd() }
             .semantics { contentDescription = "Add media" },
     ) {
-        Icon(Icons.Filled.Add, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.medium.dp))
+        Icon(Icons.Filled.Add, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.medium.dp))
     }
 }

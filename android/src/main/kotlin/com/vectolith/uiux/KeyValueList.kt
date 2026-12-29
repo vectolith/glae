@@ -22,15 +22,16 @@ fun VLKeyValueList(
     items: List<VLKeyValue>,
     modifier: Modifier = Modifier,
 ) {
+    val theme = LocalVLTheme.current
     VLGlassSurface(VLGlassStyle.Surface, modifier.fillMaxWidth()) {
         Column {
             items.forEachIndexed { i, item ->
                 Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = VLSpace.s4.dp)
                     .semantics(mergeDescendants = true) { contentDescription = "${item.key}: ${item.value}" },
                     verticalAlignment = Alignment.CenterVertically) {
-                    Text(item.key, color = VLColor.mute, fontSize = VLTypography.caption.sp, modifier = Modifier.weight(1f))
+                    Text(item.key, color = theme.inkMuted, fontSize = VLTypography.caption.sp, modifier = Modifier.weight(1f))
                     Spacer(Modifier.width(VLSpace.s3.dp))
-                    Text(item.value, color = VLColor.white, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold,
+                    Text(item.value, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.End,
                         fontFamily = if (item.mono) FontFamily.Monospace else FontFamily.Default)
                 }

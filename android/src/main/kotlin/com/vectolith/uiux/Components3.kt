@@ -73,6 +73,7 @@ fun VLVerifiedMark(
     enabled: Boolean = true,
     onTap: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val focused by interaction.collectIsFocusedAsState()
@@ -81,7 +82,7 @@ fun VLVerifiedMark(
         animationSpec = tween(durationMillis = VLMotion.fast, easing = VLMotion.easing),
         label = "verified-press",
     )
-    val tint = if (muted) VLColor.mute else VLColor.white
+    val tint = if (muted) theme.inkMuted else theme.ink
     val mark: @Composable () -> Unit = {
         if (outline) {
             Canvas(Modifier.size(size.dp).graphicsLayer { scaleX = scale; scaleY = scale }) {
@@ -115,7 +116,7 @@ fun VLVerifiedMark(
                     .clip(CircleShape)
                     .border(
                         if (focused) VLFocus.width.dp else 0.dp,
-                        if (focused) VLColor.white else Color.Transparent,
+                        if (focused) theme.accent else Color.Transparent,
                         CircleShape,
                     )
                     .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) { onTap() }
@@ -138,6 +139,7 @@ fun VLLineLoader(
     paused: Boolean = false,
     done: Boolean = false,
 ) {
+    val theme = LocalVLTheme.current
     val still = paused || done
     val spacing = if (variant == "full") 4.dp else 3.dp
     fun level(index: Int): Float = when {
@@ -166,7 +168,7 @@ fun VLLineLoader(
                     Modifier
                         .width(2.dp)
                         .height((height * level(index)).dp)
-                        .background(if (done) VLColor.white.copy(alpha = 0.35f) else VLColor.white.copy(alpha = 0.6f), RoundedCornerShape(50)),
+                        .background(if (done) theme.accent.copy(alpha = 0.35f) else theme.accent.copy(alpha = 0.6f), RoundedCornerShape(50)),
                 )
             }
         } else {
@@ -185,7 +187,7 @@ fun VLLineLoader(
                     Modifier
                         .width(2.dp)
                         .height((height * wave).dp)
-                        .background(VLColor.white.copy(alpha = 0.25f + 0.75f * wave), RoundedCornerShape(50)),
+                        .background(theme.accent.copy(alpha = 0.25f + 0.75f * wave), RoundedCornerShape(50)),
                 )
             }
         }
@@ -195,12 +197,13 @@ fun VLLineLoader(
 /** Thin determinate progress line with a white fill on a hairline track. */
 @Composable
 fun VLProgressLine(value: Float?) {
+    val theme = LocalVLTheme.current
     Box(
-        Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(50)).background(VLColor.line)
+        Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(50)).background(theme.line)
     ) {
         val fraction = value?.coerceIn(0f, 1f) ?: 0.3f
         Box(
-            Modifier.fillMaxWidth(fraction).height(3.dp).clip(RoundedCornerShape(50)).background(VLColor.white)
+            Modifier.fillMaxWidth(fraction).height(3.dp).clip(RoundedCornerShape(50)).background(theme.accent)
         )
     }
 }

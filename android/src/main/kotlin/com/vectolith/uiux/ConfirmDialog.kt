@@ -44,6 +44,7 @@ fun VLConfirmDialog(
     loading: Boolean = false,
     presented: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     if (!presented) return
     Dialog(onDismissRequest = { if (!loading) onCancel() }) {
         VLGlassSurface(VLGlassStyle.Surface, modifier.widthIn(max = 320.dp).fillMaxWidth()) {
@@ -53,19 +54,19 @@ fun VLConfirmDialog(
             ) {
                 Text(
                     title,
-                    color = VLColor.white,
+                    color = theme.ink,
                     fontSize = VLTypography.title.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.semantics { contentDescription = title },
                 )
-                Text(message, color = VLColor.body, fontSize = VLTypography.body.sp)
+                Text(message, color = theme.inkBody, fontSize = VLTypography.body.sp)
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(if (destructive) VLColor.danger else VLColor.white)
+                        .background(if (destructive) theme.danger else theme.accent)
                         .clickable(enabled = !loading, role = Role.Button, onClick = onConfirm)
                         .alpha(if (loading) VLOpacity.disabled else 1f)
                         .semantics {
@@ -75,7 +76,7 @@ fun VLConfirmDialog(
                 ) {
                     Text(
                         if (loading) "$confirmTitle\u2026" else confirmTitle,
-                        color = if (destructive) VLColor.white else VLColor.black,
+                        color = if (destructive) theme.onDanger else theme.onAccent,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -86,13 +87,13 @@ fun VLConfirmDialog(
                         .fillMaxWidth()
                         .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(Color.White.copy(alpha = 0.06f))
-                        .border(1.dp, VLColor.line, RoundedCornerShape(50))
+                        .background(theme.ink.copy(alpha = 0.06f))
+                        .border(1.dp, theme.line, RoundedCornerShape(50))
                         .clickable(enabled = !loading, role = Role.Button, onClick = onCancel)
                         .alpha(if (loading) VLOpacity.disabled else 1f)
                         .semantics { contentDescription = cancelTitle },
                 ) {
-                    Text(cancelTitle, color = VLColor.mute, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(cancelTitle, color = theme.inkMuted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

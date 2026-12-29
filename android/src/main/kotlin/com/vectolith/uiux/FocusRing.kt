@@ -19,12 +19,13 @@ fun VLFocusRing(
     cornerRadius: Int = VLRadius.medium,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     val outer = RoundedCornerShape((cornerRadius + VLFocus.offset).dp)
     val inner = RoundedCornerShape(cornerRadius.dp)
     Box(
         modifier
             .padding(VLFocus.offset.dp)
-            .border(VLFocus.width.dp, if (focused) VLColor.white else Color.Transparent, outer)
+            .border(VLFocus.width.dp, if (focused) theme.accent else Color.Transparent, outer)
             .padding(VLFocus.offset.dp)
             .clip(inner),
         content = content,

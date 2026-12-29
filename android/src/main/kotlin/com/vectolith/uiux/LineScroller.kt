@@ -32,6 +32,7 @@ fun VLLineScroller(
     viewportHeight: Int,
     modifier: Modifier = Modifier,
 ) {
+    val theme = LocalVLTheme.current
     val ticks = 21
     var visible by remember { mutableStateOf(false) }
     val maxValue = state.maxValue.coerceAtLeast(1)
@@ -58,7 +59,7 @@ fun VLLineScroller(
                         .width(if (active) 5.dp else 1.5.dp)
                         .height(if (active) 18.dp else 10.dp)
                         .background(
-                            VLColor.white.copy(alpha = if (active) 1f else 0.35f),
+                            theme.accent.copy(alpha = if (active) 1f else 0.35f),
                             RoundedCornerShape(50),
                         )
                 )

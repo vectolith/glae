@@ -68,6 +68,7 @@ fun VLMarquee(
     durationMillis: Int = VLMotion.loop,
     content: @Composable () -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     val context = LocalContext.current
     val reduceMotion = remember {
         try {
@@ -110,7 +111,7 @@ fun VLMarquee(
             .clip(RoundedCornerShape(VLRadius.medium.dp))
             .border(
                 if (focused) VLFocus.width.dp else 0.dp,
-                if (focused) VLColor.white else Color.Transparent,
+                if (focused) theme.accent else Color.Transparent,
                 RoundedCornerShape(VLRadius.medium.dp),
             )
             .clickable(
@@ -154,6 +155,7 @@ fun VLStatTile(
     enabled: Boolean = true,
     onTap: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val focused by interaction.collectIsFocusedAsState()
@@ -177,13 +179,13 @@ fun VLStatTile(
             verticalArrangement = Arrangement.spacedBy(VLSpace.s1.dp),
             modifier = Modifier.fillMaxWidth().padding(VLSpace.s3.dp),
         ) {
-            Text(label, color = if (accent) VLColor.black.copy(alpha = 0.7f) else VLColor.mute, fontSize = VLTypography.caption.sp, maxLines = 1)
+            Text(label, color = if (accent) theme.onAccent.copy(alpha = 0.7f) else theme.inkMuted, fontSize = VLTypography.caption.sp, maxLines = 1)
             if (loading) {
-                Box(Modifier.width(88.dp).height(20.dp).clip(CircleShape).background(VLColor.line))
+                Box(Modifier.width(88.dp).height(20.dp).clip(CircleShape).background(theme.line))
             } else {
                 Text(
                     value,
-                    color = if (accent) VLColor.black else VLColor.white,
+                    color = if (accent) theme.onAccent else theme.ink,
                     fontSize = VLTypography.title.sp,
                     fontWeight = FontWeight.SemiBold,
                     fontFamily = FontFamily.Monospace,
@@ -194,13 +196,13 @@ fun VLStatTile(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
                         if (deltaUp) "↗" else "↘",
-                        color = if (accent) VLColor.black.copy(alpha = 0.7f) else if (deltaUp) VLColor.body else VLColor.danger,
+                        color = if (accent) theme.onAccent.copy(alpha = 0.7f) else if (deltaUp) theme.inkBody else theme.danger,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
                         delta,
-                        color = if (accent) VLColor.black.copy(alpha = 0.7f) else if (deltaUp) VLColor.body else VLColor.danger,
+                        color = if (accent) theme.onAccent.copy(alpha = 0.7f) else if (deltaUp) theme.inkBody else theme.danger,
                         fontSize = VLTypography.caption.sp,
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = FontFamily.Monospace,
@@ -216,7 +218,7 @@ fun VLStatTile(
             .alpha(if (enabled) 1f else VLOpacity.disabled)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(shape)
-            .background(if (accent) VLColor.white else VLGlass.fill.first())
+            .background(if (accent) theme.accent else theme.glassFillTop)
             .border(
                 when {
                     focused -> VLFocus.width.dp
@@ -224,9 +226,9 @@ fun VLStatTile(
                     else -> 1.dp
                 },
                 when {
-                    focused -> VLColor.white
+                    focused -> theme.accent
                     accent -> Color.Transparent
-                    else -> VLGlass.edge
+                    else -> theme.glassEdge
                 },
                 shape,
             )
@@ -262,6 +264,7 @@ fun VLTokenIcon(
     enabled: Boolean = true,
     onTap: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val focused by interaction.collectIsFocusedAsState()
@@ -288,16 +291,16 @@ fun VLTokenIcon(
                 modifier = Modifier
                     .size(diameter)
                     .clip(CircleShape)
-                    .background(VLColor.surface2)
+                    .background(theme.surfaceRaised)
                     .border(
                         if (focused || selected) VLFocus.width.dp else 1.dp,
-                        if (focused || selected) VLColor.white else VLColor.line,
+                        if (focused || selected) theme.accent else theme.line,
                         CircleShape,
                     ),
             ) {
                 Text(
                     symbol.take(1).uppercase(),
-                    color = VLColor.white,
+                    color = theme.ink,
                     fontSize = if (large) 16.sp else VLTypography.caption.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -307,12 +310,12 @@ fun VLTokenIcon(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(badgeSize)
-                        .background(VLColor.black, CircleShape)
-                        .border(1.dp, VLColor.line, CircleShape),
+                        .background(theme.canvas, CircleShape)
+                        .border(1.dp, theme.line, CircleShape),
                 ) {
                     Text(
                         badge.take(1).uppercase(),
-                        color = VLColor.white,
+                        color = theme.ink,
                         fontSize = (badgeSize.value * 0.58f).sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -354,23 +357,24 @@ fun VLTokenIcon(
 /** Account chip: glass capsule with the avatar, a short handle and a chevron. */
 @Composable
 fun VLAccountChip(address: String, open: Boolean = false, action: () -> Unit = {}) {
+    val theme = LocalVLTheme.current
     val short = if (address.length > 10) address.take(4) + "…" + address.takeLast(4) else address
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         modifier = Modifier
             .clip(CircleShape)
-            .background(VLGlass.fill.first())
-            .border(1.dp, VLColor.line, CircleShape)
+            .background(theme.glassFillTop)
+            .border(1.dp, theme.line, CircleShape)
             .clickable(onClick = action)
             .padding(horizontal = VLSpace.s3.dp, vertical = 8.dp),
     ) {
-        Box(Modifier.size(18.dp).background(VLColor.surface2, CircleShape).border(1.dp, VLColor.line, CircleShape))
-        Text(short, color = VLColor.white, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
+        Box(Modifier.size(18.dp).background(theme.surfaceRaised, CircleShape).border(1.dp, theme.line, CircleShape))
+        Text(short, color = theme.ink, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
         Icon(
             Icons.Filled.KeyboardArrowDown,
             contentDescription = null,
-            tint = VLColor.mute,
+            tint = theme.inkMuted,
             modifier = Modifier
                 .size(VLIcon.small.dp)
                 .graphicsLayer { rotationZ = if (open) 180f else 0f },
@@ -381,16 +385,17 @@ fun VLAccountChip(address: String, open: Boolean = false, action: () -> Unit = {
 /** Upload target: dashed rounded area with an upload glyph, a title and a muted hint. */
 @Composable
 fun VLFileDrop(title: String = "Drop a file", hint: String = "PNG, JPG, GIF, SVG or MP4") {
+    val theme = LocalVLTheme.current
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = Modifier
             .fillMaxWidth()
             .height(140.dp)
-            .background(VLColor.surface, RoundedCornerShape(VLRadius.card.dp))
+            .background(theme.surface, RoundedCornerShape(VLRadius.card.dp))
             .drawBehind {
                 drawRoundRect(
-                    color = VLColor.line,
+                    color = theme.line,
                     cornerRadius = CornerRadius(VLRadius.card.dp.toPx()),
                     style = Stroke(
                         width = 1.dp.toPx(),
@@ -400,9 +405,9 @@ fun VLFileDrop(title: String = "Drop a file", hint: String = "PNG, JPG, GIF, SVG
             }
             .padding(VLSpace.s4.dp),
     ) {
-        Icon(Icons.Filled.Upload, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.large.dp))
-        Text(title, color = VLColor.white, fontSize = VLTypography.body.sp)
-        Text(hint, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+        Icon(Icons.Filled.Upload, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.large.dp))
+        Text(title, color = theme.ink, fontSize = VLTypography.body.sp)
+        Text(hint, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
     }
 }
 
@@ -419,6 +424,7 @@ fun VLStepList(
     enabled: Boolean = true,
     onTap: ((Int) -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     Column(
         verticalArrangement = Arrangement.spacedBy(VLSpace.s1.dp),
         modifier = Modifier,
@@ -445,19 +451,19 @@ fun VLStepList(
                             modifier = Modifier
                                 .size(26.dp)
                                 .clip(CircleShape)
-                                .background(if (isDone || active) VLColor.white else VLColor.surface2)
+                                .background(if (isDone || active) theme.accent else theme.surfaceRaised)
                                 .border(
                                     if (focused) VLFocus.width.dp else if (isDone || active) 0.dp else 1.dp,
-                                    if (focused) VLColor.white else if (isDone || active) Color.Transparent else VLColor.line,
+                                    if (focused) theme.accent else if (isDone || active) Color.Transparent else theme.line,
                                     CircleShape,
                                 ),
                         ) {
                             if (isDone) {
-                                Icon(Icons.Filled.Check, contentDescription = null, tint = VLColor.black, modifier = Modifier.size(12.dp))
+                                Icon(Icons.Filled.Check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(12.dp))
                             } else {
                                 Text(
                                     "${index + 1}",
-                                    color = if (active) VLColor.black else VLColor.white,
+                                    color = if (active) theme.onAccent else theme.ink,
                                     fontSize = VLTypography.caption.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     fontFamily = FontFamily.Monospace,
@@ -468,13 +474,13 @@ fun VLStepList(
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
                         Text(
                             step.first,
-                            color = if (isDone) VLColor.mute else VLColor.white,
+                            color = if (isDone) theme.inkMuted else theme.ink,
                             fontSize = VLTypography.body.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
                             step.second,
-                            color = if (isDone) VLColor.faint else VLColor.body,
+                            color = if (isDone) theme.inkFaint else theme.inkBody,
                             fontSize = VLTypography.caption.sp,
                         )
                     }
@@ -525,10 +531,11 @@ fun VLChecklist(
     emptyMessage: String = "Nothing to do",
     onToggle: ((Int, Boolean) -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     if (items.isEmpty()) {
         Text(
             emptyMessage,
-            color = VLColor.mute,
+            color = theme.inkMuted,
             fontSize = VLTypography.caption.sp,
             modifier = Modifier
                 .fillMaxWidth()
@@ -580,20 +587,20 @@ fun VLChecklist(
                     modifier = Modifier
                         .size(circleSize)
                         .clip(CircleShape)
-                        .background(if (isDone) VLColor.white else Color.Transparent)
+                        .background(if (isDone) theme.accent else Color.Transparent)
                         .border(
                             if (focused) VLFocus.width.dp else 1.dp,
-                            if (focused) VLColor.white else if (isDone) Color.Transparent else VLColor.line,
+                            if (focused) theme.accent else if (isDone) Color.Transparent else theme.line,
                             CircleShape,
                         ),
                 ) {
                     if (isDone) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = VLColor.black, modifier = Modifier.size((circleSize.value * 0.5f).dp))
+                        Icon(Icons.Filled.Check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size((circleSize.value * 0.5f).dp))
                     }
                 }
                 Text(
                     item.first,
-                    color = if (isDone) VLColor.mute else VLColor.body,
+                    color = if (isDone) theme.inkMuted else theme.inkBody,
                     fontSize = fontSize,
                     modifier = Modifier.weight(1f),
                 )

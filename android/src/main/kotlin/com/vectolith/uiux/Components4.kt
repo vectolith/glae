@@ -75,6 +75,7 @@ fun VLListRow(
     onClick: (() -> Unit)? = null,
     leading: @Composable () -> Unit = {},
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val label = listOfNotNull(title, subtitle, trailing).joinToString(", ")
@@ -83,7 +84,7 @@ fun VLListRow(
             .fillMaxWidth()
             .heightIn(min = 44.dp)
             .clip(RoundedCornerShape(VLRadius.large.dp))
-            .background(if (pressed) Color.White.copy(alpha = 0.06f) else Color.Transparent)
+            .background(if (pressed) theme.ink.copy(alpha = 0.06f) else Color.Transparent)
             .clickable(
                 interactionSource = interaction,
                 indication = null,
@@ -103,21 +104,22 @@ fun VLListRow(
     ) {
         leading()
         Column {
-            Text(title, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
-            if (subtitle != null) Text(subtitle, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+            Text(title, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+            if (subtitle != null) Text(subtitle, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
         }
         Spacer(Modifier.weight(1f))
-        if (trailing != null) Text(trailing, color = VLColor.white, fontSize = VLTypography.body.sp)
+        if (trailing != null) Text(trailing, color = theme.ink, fontSize = VLTypography.body.sp)
     }
 }
 
 /** Square artwork tile with rounded edges and a hairline border. */
 @Composable
 fun VLImageTile(modifier: Modifier = Modifier, content: @Composable () -> Unit = {}) {
+    val theme = LocalVLTheme.current
     val shape = RoundedCornerShape(VLRadius.large.dp)
     Box(
         modifier.fillMaxWidth().aspectRatio(1f).clip(shape)
-            .background(VLColor.surface2).border(1.dp, VLColor.line, shape)
+            .background(theme.surfaceRaised).border(1.dp, theme.line, shape)
     ) { content() }
 }
 
@@ -129,12 +131,13 @@ fun VLSheet(
     showClose: Boolean = true,
     content: @Composable () -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
         Box(
             Modifier.matchParentSize()
-                .background(Color.Black.copy(alpha = VLOpacity.scrim))
+                .background(theme.scrim.copy(alpha = VLOpacity.scrim))
                 .clickable(role = Role.Button, onClickLabel = "Close sheet", onClick = onDismiss)
                 .semantics { contentDescription = "Close $title" },
         )
@@ -146,12 +149,12 @@ fun VLSheet(
             ) {
                 Box(
                     Modifier.padding(top = 4.dp).size(width = 36.dp, height = 4.dp)
-                        .background(VLColor.mute, RoundedCornerShape(50)),
+                        .background(theme.inkMuted, RoundedCornerShape(50)),
                 )
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         title,
-                        color = VLColor.white,
+                        color = theme.ink,
                         fontSize = VLTypography.title.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f).semantics { heading() },
@@ -164,14 +167,14 @@ fun VLSheet(
                                 .clip(CircleShape)
                                 .border(
                                     if (focused) VLFocus.width.dp else 0.dp,
-                                    if (focused) VLColor.white else Color.Transparent,
+                                    if (focused) theme.accent else Color.Transparent,
                                     CircleShape,
                                 )
                                 .clickable(interactionSource = interaction, indication = null, role = Role.Button) { onDismiss() }
                                 .focusable(interactionSource = interaction)
                                 .semantics { contentDescription = "Close" },
                         ) {
-                            Icon(Icons.Filled.Close, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.medium.dp))
+                            Icon(Icons.Filled.Close, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.medium.dp))
                         }
                     }
                 }

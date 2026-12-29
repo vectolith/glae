@@ -33,17 +33,18 @@ fun VLFloatingActionButton(
     extended: Boolean = false,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.94f else 1f, label = "fabScale")
     val shape = RoundedCornerShape(50)
     Row(modifier.scale(scale).height(56.dp)
-        .clip(shape).background(VLGlass.fill.first()).border(1.dp, VLGlass.edge, shape)
+        .clip(shape).background(theme.glassFillTop).border(1.dp, theme.glassEdge, shape)
         .clickable(enabled = enabled, interactionSource = interaction, indication = null, onClick = onClick)
         .padding(horizontal = if (extended) VLSpace.s4.dp else 16.dp)
         .alpha(if (enabled) 1f else VLOpacity.disabled)
         .semantics { this.contentDescription = contentDescription },
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-        Text(if (extended) "+  $label" else "+", color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+        Text(if (extended) "+  $label" else "+", color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
     }
 }

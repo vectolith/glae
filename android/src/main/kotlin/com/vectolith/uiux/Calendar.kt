@@ -27,6 +27,7 @@ fun VLCalendar(
     month: YearMonth = YearMonth.from(selection),
     enabledRange: ClosedRange<LocalDate>? = null,
 ) {
+    val theme = LocalVLTheme.current
     var shown by remember(month) { mutableStateOf(month) }
     val labels = listOf("S", "M", "T", "W", "T", "F", "S")
     VLGlassSurface(VLGlassStyle.Surface, modifier.fillMaxWidth()) {
@@ -34,12 +35,12 @@ fun VLCalendar(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 VLBareIconButton("chevron_left", "Previous month") { shown = shown.minusMonths(1) }
                 Text("${shown.month.name.lowercase().replaceFirstChar { it.uppercase() }} ${shown.year}",
-                    color = VLColor.white, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold,
+                    color = theme.ink, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f).semantics { heading() }, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 VLBareIconButton("chevron_right", "Next month") { shown = shown.plusMonths(1) }
             }
             Row(Modifier.fillMaxWidth()) {
-                labels.forEach { l -> Text(l, color = VLColor.mute, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold,
+                labels.forEach { l -> Text(l, color = theme.inkMuted, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f)) }
             }
             val first = shown.atDay(1)
@@ -58,12 +59,12 @@ fun VLCalendar(
                             val today = date == LocalDate.now()
                             val enabled = enabledRange?.let { date in it } ?: true
                             Box(Modifier.weight(1f).height(44.dp).clip(CircleShape)
-                                .background(if (selected) VLColor.white else Color.Transparent)
-                                .then(if (today && !selected) Modifier.border(1.dp, VLColor.lineStrong, CircleShape) else Modifier)
+                                .background(if (selected) theme.accent else Color.Transparent)
+                                .then(if (today && !selected) Modifier.border(1.dp, theme.lineStrong, CircleShape) else Modifier)
                                 .clickable(enabled = enabled) { onSelect(date) }
                                 .semantics { contentDescription = date.toString(); if (selected) selected = true },
                                 contentAlignment = Alignment.Center) {
-                                Text("$day", color = if (selected) VLColor.black else VLColor.white,
+                                Text("$day", color = if (selected) theme.onAccent else theme.ink,
                                     fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                             }
                             day++
@@ -77,8 +78,9 @@ fun VLCalendar(
 
 @Composable
 private fun VLBareIconButton(label: String, description: String, onClick: () -> Unit) {
+    val theme = LocalVLTheme.current
     Box(Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onClick)
         .semantics { contentDescription = description }, contentAlignment = Alignment.Center) {
-        Text(if (label == "chevron_left") "\u2039" else "\u203a", color = VLColor.white, fontSize = 20.sp)
+        Text(if (label == "chevron_left") "\u2039" else "\u203a", color = theme.ink, fontSize = 20.sp)
     }
 }

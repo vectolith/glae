@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.sp
 
 private val VLCodeKeywords = setOf("let","var","func","return","if","else","for","in","while","struct","class","enum","case","switch","guard","import","public","private","static","true","false","nil","try","await","async","throw","init","self","extension","protocol","const","fun","val")
 
-private fun vlHighlightCode(source: String): AnnotatedString = buildAnnotatedString {
+private fun vlHighlightCode(source: String, theme: VLTheme): AnnotatedString = buildAnnotatedString {
     val chars = source.toCharArray()
     var i = 0
     fun add(text: String, color: Color) { pushStyle(SpanStyle(color = color)); append(text); pop() }
@@ -51,31 +51,31 @@ private fun vlHighlightCode(source: String): AnnotatedString = buildAnnotatedStr
                 var j = i + 1
                 while (j < chars.size && chars[j] != '"' && chars[j] != '\n') j++
                 if (j < chars.size && chars[j] == '"') j++
-                add(String(chars, i, j - i), VLColor.syntaxString); i = j
+                add(String(chars, i, j - i), theme.syntaxString); i = j
             }
             ch == '/' && i + 1 < chars.size && chars[i + 1] == '/' -> {
                 var j = i
                 while (j < chars.size && chars[j] != '\n') j++
-                add(String(chars, i, j - i), VLColor.syntaxComment); i = j
+                add(String(chars, i, j - i), theme.syntaxComment); i = j
             }
             ch.isDigit() -> {
                 var j = i
                 while (j < chars.size && (chars[j].isDigit() || chars[j] == '.')) j++
-                add(String(chars, i, j - i), VLColor.syntaxNumber); i = j
+                add(String(chars, i, j - i), theme.syntaxNumber); i = j
             }
             ch.isLetter() || ch == '_' -> {
                 var j = i
                 while (j < chars.size && (chars[j].isLetterOrDigit() || chars[j] == '_')) j++
                 val word = String(chars, i, j - i)
                 val color = when {
-                    VLCodeKeywords.contains(word) -> VLColor.syntaxKeyword
-                    word.first().isUpperCase() -> VLColor.syntaxType
-                    else -> VLColor.syntaxPlain
+                    VLCodeKeywords.contains(word) -> theme.syntaxKeyword
+                    word.first().isUpperCase() -> theme.syntaxType
+                    else -> theme.syntaxPlain
                 }
                 add(word, color); i = j
             }
-            "(){}[],.:;".contains(ch) -> { add(ch.toString(), VLColor.syntaxPunctuation); i++ }
-            else -> { add(ch.toString(), VLColor.syntaxPlain); i++ }
+            "(){}[],.:;".contains(ch) -> { add(ch.toString(), theme.syntaxPunctuation); i++ }
+            else -> { add(ch.toString(), theme.syntaxPlain); i++ }
         }
     }
 }
@@ -92,6 +92,7 @@ fun VLCodeBlock(
     numbered: Boolean = false,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val clipboard = LocalClipboardManager.current
     var copied by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(VLRadius.card.dp)
@@ -100,8 +101,8 @@ fun VLCodeBlock(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(VLColor.black)
-            .border(1.dp, VLColor.line, shape)
+            .background(theme.canvas)
+            .border(1.dp, theme.line, shape)
             .alpha(if (enabled) 1f else VLOpacity.disabled)
             .semantics { contentDescription = "Code block, $language" },
     ) {
@@ -111,7 +112,7 @@ fun VLCodeBlock(
         ) {
             Text(
                 language.uppercase(),
-                color = VLColor.syntaxPrompt,
+                color = theme.syntaxPrompt,
                 fontSize = VLTypography.caption.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
@@ -121,8 +122,8 @@ fun VLCodeBlock(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(if (copied) VLColor.white else Color.White.copy(alpha = 0.08f))
-                    .border(1.dp, if (copied) Color.Transparent else VLColor.line, CircleShape)
+                    .background(if (copied) theme.accent else theme.ink.copy(alpha = 0.08f))
+                    .border(1.dp, if (copied) Color.Transparent else theme.line, CircleShape)
                     .clickable(enabled = enabled, role = Role.Button) {
                         clipboard.setText(AnnotatedString(code))
                         copied = true
@@ -131,7 +132,7 @@ fun VLCodeBlock(
             ) {
                 Text(
                     if (copied) "\u2713" else "\u2398",
-                    color = if (copied) VLColor.black else VLColor.white,
+                    color = if (copied) theme.onAccent else theme.ink,
                     fontSize = VLIcon.small.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -149,7 +150,7 @@ fun VLCodeBlock(
                     lines.indices.forEach { index ->
                         Text(
                             (index + 1).toString(),
-                            color = VLColor.mute,
+                            color = theme.inkMuted,
                             fontSize = VLTypography.numeric.sp,
                             fontFamily = FontFamily.Monospace,
                         )
@@ -157,7 +158,7 @@ fun VLCodeBlock(
                 }
             }
             Text(
-                vlHighlightCode(code),
+                vlHighlightCode(code, theme),
                 fontSize = VLTypography.numeric.sp,
                 fontFamily = FontFamily.Monospace,
             )

@@ -75,6 +75,7 @@ fun VLComposer(
     sending: Boolean = false,
     onSend: () -> Unit = {},
 ) {
+    val theme = LocalVLTheme.current
     val canSend = text.isNotBlank() && !sending
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -82,17 +83,17 @@ fun VLComposer(
         modifier = Modifier
             .fillMaxWidth()
             .clip(CircleShape)
-            .background(VLGlass.fill.first())
-            .border(1.dp, VLColor.line, CircleShape)
+            .background(theme.glassFillTop)
+            .border(1.dp, theme.line, CircleShape)
             .padding(start = VLSpace.s4.dp, end = VLSpace.s1.dp, top = 6.dp, bottom = 6.dp),
     ) {
         BasicTextField(
             value = text,
             onValueChange = onTextChange,
             modifier = Modifier.weight(1f),
-            textStyle = TextStyle(color = VLColor.white, fontSize = VLTypography.body.sp),
+            textStyle = TextStyle(color = theme.ink, fontSize = VLTypography.body.sp),
             decorationBox = { inner ->
-                if (text.isEmpty()) Text(placeholder, color = VLColor.mute, fontSize = VLTypography.body.sp)
+                if (text.isEmpty()) Text(placeholder, color = theme.inkMuted, fontSize = VLTypography.body.sp)
                 inner()
             },
         )
@@ -100,10 +101,10 @@ fun VLComposer(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(34.dp)
-                .background(VLColor.white.copy(alpha = if (canSend) 1f else VLOpacity.disabled), CircleShape)
+                .background(theme.accent.copy(alpha = if (canSend) 1f else VLOpacity.disabled), CircleShape)
                 .clickable(enabled = canSend) { onSend() },
         ) {
-            Icon(Icons.Filled.ArrowUpward, contentDescription = "Send", tint = VLColor.black, modifier = Modifier.size(VLIcon.medium.dp))
+            Icon(Icons.Filled.ArrowUpward, contentDescription = "Send", tint = theme.onAccent, modifier = Modifier.size(VLIcon.medium.dp))
         }
     }
 }
@@ -111,18 +112,19 @@ fun VLComposer(
 /** Chat bubble: a glass bubble on the leading side for received messages, filled white on the trailing side for sent ones. */
 @Composable
 fun VLMessageBubble(text: String, sent: Boolean = false) {
+    val theme = LocalVLTheme.current
     Row(
         horizontalArrangement = if (sent) Arrangement.End else Arrangement.Start,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Text(
             text,
-            color = if (sent) VLColor.black else VLColor.white,
+            color = if (sent) theme.onAccent else theme.ink,
             fontSize = VLTypography.body.sp,
             modifier = Modifier
                 .clip(RoundedCornerShape(VLRadius.card.dp))
-                .background(if (sent) VLColor.white else VLGlass.fill.first())
-                .border(1.dp, if (sent) Color.Transparent else VLColor.line, RoundedCornerShape(VLRadius.card.dp))
+                .background(if (sent) theme.accent else theme.glassFillTop)
+                .border(1.dp, if (sent) Color.Transparent else theme.line, RoundedCornerShape(VLRadius.card.dp))
                 .padding(horizontal = VLSpace.s4.dp, vertical = VLSpace.s3.dp),
         )
     }
@@ -131,6 +133,7 @@ fun VLMessageBubble(text: String, sent: Boolean = false) {
 /** Three dots that light in sequence while the assistant is replying; static when paused. */
 @Composable
 fun VLTypingDots(paused: Boolean = false) {
+    val theme = LocalVLTheme.current
     val transition = rememberInfiniteTransition(label = "typing")
     Row(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -151,7 +154,7 @@ fun VLTypingDots(paused: Boolean = false) {
                 label = "typing-$index",
             )
             val alpha = if (paused) (if (index == 0) 1f else 0.45f) else pulse.value
-            Box(Modifier.size(6.dp).clip(CircleShape).background(if (alpha > 0.7f) VLColor.white else VLColor.mute.copy(alpha = alpha)))
+            Box(Modifier.size(6.dp).clip(CircleShape).background(if (alpha > 0.7f) theme.accent else theme.inkMuted.copy(alpha = alpha)))
         }
     }
 }
@@ -159,6 +162,7 @@ fun VLTypingDots(paused: Boolean = false) {
 /** Assistant identity: round avatar with an idle float, the name and a short status line. */
 @Composable
 fun VLMascot(name: String, status: String = "", glyph: ImageVector? = null) {
+    val theme = LocalVLTheme.current
     val transition = rememberInfiniteTransition(label = "mascot")
     val float = transition.animateFloat(
         initialValue = 2f,
@@ -172,14 +176,14 @@ fun VLMascot(name: String, status: String = "", glyph: ImageVector? = null) {
             modifier = Modifier
                 .size(40.dp)
                 .graphicsLayer { translationY = float.value }
-                .background(VLColor.surface2, CircleShape)
-                .border(1.dp, VLColor.line, CircleShape),
+                .background(theme.surfaceRaised, CircleShape)
+                .border(1.dp, theme.line, CircleShape),
         ) {
-            if (glyph != null) Icon(glyph, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.large.dp))
+            if (glyph != null) Icon(glyph, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.large.dp))
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(name, color = VLColor.white, fontSize = VLTypography.body.sp)
-            if (status.isNotEmpty()) Text(status, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+            Text(name, color = theme.ink, fontSize = VLTypography.body.sp)
+            if (status.isNotEmpty()) Text(status, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
         }
     }
 }
@@ -187,6 +191,7 @@ fun VLMascot(name: String, status: String = "", glyph: ImageVector? = null) {
 /** Terminal panel: monospaced log lines, toned by role (prompt, command, output, success, error) from the syntax tokens. */
 @Composable
 fun VLTerminal(lines: List<String>, title: String = "Terminal") {
+    val theme = LocalVLTheme.current
     fun kindOf(line: String): Int {
         val t = line.trim()
         return when {
@@ -197,28 +202,28 @@ fun VLTerminal(lines: List<String>, title: String = "Terminal") {
         }
     }
     fun tone(kind: Int): Color = when (kind) {
-        0 -> VLColor.syntaxPlain
-        2 -> VLColor.syntaxSuccess
-        3 -> VLColor.syntaxError
-        else -> VLColor.syntaxPunctuation
+        0 -> theme.syntaxPlain
+        2 -> theme.syntaxSuccess
+        3 -> theme.syntaxError
+        else -> theme.syntaxPunctuation
     }
     Column(
         verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(VLRadius.card.dp))
-            .background(VLColor.black)
-            .border(1.dp, VLColor.line, RoundedCornerShape(VLRadius.card.dp))
+            .background(theme.canvas)
+            .border(1.dp, theme.line, RoundedCornerShape(VLRadius.card.dp))
             .padding(VLSpace.s3.dp)
             .semantics { contentDescription = title },
     ) {
-        Text(title.uppercase(), color = VLColor.syntaxPrompt, fontSize = 10.sp)
+        Text(title.uppercase(), color = theme.syntaxPrompt, fontSize = 10.sp)
         lines.forEach { line ->
             val kind = kindOf(line)
             if (kind == 0 && line.isNotEmpty()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(line.first().toString(), color = VLColor.syntaxPrompt, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
-                    Text(line.drop(1).trimStart(), color = VLColor.syntaxPlain, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
+                    Text(line.first().toString(), color = theme.syntaxPrompt, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
+                    Text(line.drop(1).trimStart(), color = theme.syntaxPlain, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
                 }
             } else {
                 Text(line, color = tone(kind), fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)

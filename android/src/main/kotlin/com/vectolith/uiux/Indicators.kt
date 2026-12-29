@@ -19,13 +19,14 @@ import androidx.compose.ui.unit.sp
 /** Circular progress: a white arc on a hairline track with a centered numeric label. */
 @Composable
 fun VLProgressRing(value: Float?, size: Int = 64, stroke: Float = 6f, label: String? = null) {
+    val theme = LocalVLTheme.current
     Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size.dp)) {
         Canvas(Modifier.fillMaxSize()) {
             val sw = stroke.dp.toPx()
             val inset = sw / 2
             val arc = Size(this.size.width - sw, this.size.height - sw)
             drawArc(
-                color = VLColor.line,
+                color = theme.line,
                 startAngle = 0f,
                 sweepAngle = 360f,
                 useCenter = false,
@@ -35,7 +36,7 @@ fun VLProgressRing(value: Float?, size: Int = 64, stroke: Float = 6f, label: Str
             )
             if (value != null) {
                 drawArc(
-                    color = VLColor.white,
+                    color = theme.ink,
                     startAngle = -90f,
                     sweepAngle = 360f * value.coerceIn(0f, 1f),
                     useCenter = false,
@@ -46,7 +47,7 @@ fun VLProgressRing(value: Float?, size: Int = 64, stroke: Float = 6f, label: Str
             }
         }
         if (label != null) {
-            Text(label, color = VLColor.white, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+            Text(label, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }

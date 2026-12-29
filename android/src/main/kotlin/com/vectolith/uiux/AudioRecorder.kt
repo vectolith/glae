@@ -54,6 +54,7 @@ fun VLAudioRecorder(
     onStart: (() -> Unit)? = null,
     onStop: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     var phase by remember { mutableStateOf("idle") }
     val meter = if (levels.isEmpty()) List(24) { 0.3f } else levels.take(24)
     val busy = phase == "recording" || phase == "paused"
@@ -82,8 +83,8 @@ fun VLAudioRecorder(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(VLColor.surface2)
-            .border(1.dp, VLColor.line, shape)
+            .background(theme.surfaceRaised)
+            .border(1.dp, theme.line, shape)
             .padding(VLSpace.s4.dp)
             .alpha(if (enabled) 1f else VLOpacity.disabled),
     ) {
@@ -98,19 +99,19 @@ fun VLAudioRecorder(
                         .width(3.dp)
                         .height((6 + level.coerceIn(0f, 1f) * 26).dp)
                         .clip(CircleShape)
-                        .background(if (phase == "recording") VLColor.white else VLColor.line)
+                        .background(if (phase == "recording") theme.accent else theme.line)
                 )
             }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 vlClock(elapsed),
-                color = if (atLimit) VLColor.danger else VLColor.white,
+                color = if (atLimit) theme.danger else theme.ink,
                 fontSize = VLTypography.title.sp,
                 fontWeight = FontWeight.SemiBold,
                 fontFamily = FontFamily.Monospace,
             )
-            Text(status, color = if (phase == "recording") VLColor.danger else VLColor.mute, fontSize = VLTypography.caption.sp)
+            Text(status, color = if (phase == "recording") theme.danger else theme.inkMuted, fontSize = VLTypography.caption.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s6.dp)) {
             if (busy) {
@@ -119,15 +120,15 @@ fun VLAudioRecorder(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.08f))
-                        .border(1.dp, VLColor.line, CircleShape)
+                        .background(theme.ink.copy(alpha = 0.08f))
+                        .border(1.dp, theme.line, CircleShape)
                         .clickable(enabled = enabled, role = Role.Button) { phase = if (phase == "recording") "paused" else "recording" }
                         .semantics { contentDescription = if (phase == "recording") "Pause recording" else "Resume recording" },
                 ) {
                     Icon(
                         if (phase == "recording") Icons.Filled.Pause else Icons.Filled.PlayArrow,
                         contentDescription = null,
-                        tint = VLColor.white,
+                        tint = theme.ink,
                         modifier = Modifier.size(VLIcon.medium.dp),
                     )
                 }
@@ -137,14 +138,14 @@ fun VLAudioRecorder(
                 modifier = Modifier
                     .size(56.dp)
                     .clip(CircleShape)
-                    .background(if (busy) VLColor.danger else VLColor.white)
+                    .background(if (busy) theme.danger else theme.accent)
                     .clickable(enabled = enabled, role = Role.Button) { main() }
                     .semantics { contentDescription = if (busy) "Stop recording" else "Record" },
             ) {
                 Icon(
                     if (busy) Icons.Filled.Stop else Icons.Filled.Mic,
                     contentDescription = null,
-                    tint = if (busy) VLColor.white else VLColor.black,
+                    tint = if (busy) theme.onDanger else theme.onAccent,
                     modifier = Modifier.size(VLIcon.large.dp),
                 )
             }

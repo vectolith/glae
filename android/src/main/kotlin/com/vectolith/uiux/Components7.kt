@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 /** Chart: the dotted grid is the rectangle (no outline), a white line with a soft fill, range pills below. */
 @Composable
 fun VLChart(points: List<Double>, range: String = "1D", onRange: (String) -> Unit = {}) {
+    val theme = LocalVLTheme.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.fillMaxWidth().height(120.dp)) {
             Canvas(Modifier.fillMaxSize()) {
@@ -36,14 +37,14 @@ fun VLChart(points: List<Double>, range: String = "1D", onRange: (String) -> Uni
                 while (y < size.height) {
                     var x = step / 2
                     while (x < size.width) {
-                        drawCircle(Color.White.copy(alpha = 0.30f), radius = 1.dp.toPx(), center = Offset(x, y))
+                        drawCircle(theme.ink.copy(alpha = 0.30f), radius = 1.dp.toPx(), center = Offset(x, y))
                         x += step
                     }
                     y += step
                 }
                 if (points.size < 2) {
                     drawLine(
-                        color = Color.White.copy(alpha = 0.18f),
+                        color = theme.ink.copy(alpha = 0.18f),
                         start = Offset(0f, size.height / 2),
                         end = Offset(size.width, size.height / 2),
                         strokeWidth = 1.5.dp.toPx(),
@@ -66,11 +67,11 @@ fun VLChart(points: List<Double>, range: String = "1D", onRange: (String) -> Uni
                     lineTo(0f, size.height)
                     close()
                 }
-                drawPath(area, Color.White.copy(alpha = 0.08f))
-                drawPath(line, VLColor.white, style = Stroke(width = 1.5.dp.toPx()))
+                drawPath(area, theme.ink.copy(alpha = 0.08f))
+                drawPath(line, theme.accent, style = Stroke(width = 1.5.dp.toPx()))
             }
             if (points.size < 2) {
-                Text("No data for this range yet", color = VLColor.mute, fontSize = 12.sp, modifier = Modifier.align(Alignment.Center))
+                Text("No data for this range yet", color = theme.inkMuted, fontSize = 12.sp, modifier = Modifier.align(Alignment.Center))
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -78,12 +79,12 @@ fun VLChart(points: List<Double>, range: String = "1D", onRange: (String) -> Uni
                 val selected = option == range
                 Box(
                     Modifier
-                        .background(Color.White.copy(alpha = 0.06f), CircleShape)
-                        .border(1.dp, if (selected) Color.White.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.10f), CircleShape)
+                        .background(theme.ink.copy(alpha = 0.06f), CircleShape)
+                        .border(1.dp, if (selected) theme.ink.copy(alpha = 0.6f) else theme.ink.copy(alpha = 0.10f), CircleShape)
                         .clickable { onRange(option) }
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
-                    Text(option, color = if (selected) VLColor.white else VLColor.mute, fontSize = 12.sp)
+                    Text(option, color = if (selected) theme.ink else theme.inkMuted, fontSize = 12.sp)
                 }
             }
         }

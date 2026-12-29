@@ -28,6 +28,7 @@ fun VLBreadcrumb(
     modifier: Modifier = Modifier,
     onSelect: (VLBreadcrumbItem) -> Unit = {},
 ) {
+    val theme = LocalVLTheme.current
     Row(
         modifier = modifier
             .horizontalScroll(rememberScrollState())
@@ -38,11 +39,11 @@ fun VLBreadcrumb(
         items.forEachIndexed { index, item ->
             val current = index == items.size - 1
             if (index > 0) {
-                Text("\u203a", color = VLColor.mute, fontSize = VLIcon.small.sp)
+                Text("\u203a", color = theme.inkMuted, fontSize = VLIcon.small.sp)
             }
             Text(
                 item.title,
-                color = if (current) VLColor.white else VLColor.body,
+                color = if (current) theme.ink else theme.inkBody,
                 fontSize = VLTypography.caption.sp,
                 fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
                 modifier = Modifier

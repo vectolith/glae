@@ -21,14 +21,15 @@ fun VLKbd(
     keys: List<String>,
     modifier: Modifier = Modifier,
 ) {
+    val theme = LocalVLTheme.current
     Row(modifier.semantics { contentDescription = "Shortcut " + keys.joinToString(" ") },
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s1.dp), verticalAlignment = Alignment.CenterVertically) {
         keys.forEach { key ->
             Box(Modifier.heightIn(min = 24.dp).widthIn(min = 24.dp)
                 .background(androidx.compose.ui.graphics.Color(0x0FFFFFFF), RoundedCornerShape(VLRadius.small.dp))
-                .border(1.dp, VLColor.line, RoundedCornerShape(VLRadius.small.dp))
+                .border(1.dp, theme.line, RoundedCornerShape(VLRadius.small.dp))
                 .padding(horizontal = VLSpace.s2.dp), contentAlignment = Alignment.Center) {
-                Text(key, color = VLColor.body, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold,
+                Text(key, color = theme.inkBody, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold,
                     fontFamily = FontFamily.Monospace)
             }
         }

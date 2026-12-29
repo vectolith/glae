@@ -29,7 +29,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private fun vlMarkdownInline(text: String, body: Color = VLColor.body): AnnotatedString = buildAnnotatedString {
+private fun vlMarkdownInline(text: String, theme: VLTheme, body: Color = theme.inkBody): AnnotatedString = buildAnnotatedString {
     var i = 0
     fun styled(style: SpanStyle, content: String) {
         pushStyle(style)
@@ -41,18 +41,18 @@ private fun vlMarkdownInline(text: String, body: Color = VLColor.body): Annotate
         when {
             rest.startsWith("**") && text.indexOf("**", i + 2) > i -> {
                 val end = text.indexOf("**", i + 2)
-                styled(SpanStyle(fontWeight = FontWeight.SemiBold, color = VLColor.white), text.substring(i + 2, end))
+                styled(SpanStyle(fontWeight = FontWeight.SemiBold, color = theme.ink), text.substring(i + 2, end))
                 i = end + 2
             }
             rest.startsWith("`") && text.indexOf("`", i + 1) > i -> {
                 val end = text.indexOf("`", i + 1)
-                styled(SpanStyle(fontFamily = FontFamily.Monospace, color = VLColor.white, background = VLColor.surface2), text.substring(i + 1, end))
+                styled(SpanStyle(fontFamily = FontFamily.Monospace, color = theme.ink, background = theme.surfaceRaised), text.substring(i + 1, end))
                 i = end + 1
             }
             rest.startsWith("[") && text.indexOf("](", i) > i && text.indexOf(")", text.indexOf("](", i)) > text.indexOf("](", i) -> {
                 val close = text.indexOf("](", i)
                 val end = text.indexOf(")", close)
-                styled(SpanStyle(color = VLColor.white, textDecoration = TextDecoration.Underline), text.substring(i + 1, close))
+                styled(SpanStyle(color = theme.ink, textDecoration = TextDecoration.Underline), text.substring(i + 1, close))
                 i = end + 1
             }
             rest.startsWith("*") && text.indexOf("*", i + 1) > i -> {
@@ -77,6 +77,7 @@ fun VLMarkdownView(
     modifier: Modifier = Modifier,
     compact: Boolean = false,
 ) {
+    val theme = LocalVLTheme.current
     val bodySize = if (compact) VLTypography.caption else VLTypography.body
     val shape = RoundedCornerShape(VLRadius.card.dp)
     Column(
@@ -84,8 +85,8 @@ fun VLMarkdownView(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(VLColor.black)
-            .border(1.dp, VLColor.line, shape)
+            .background(theme.canvas)
+            .border(1.dp, theme.line, shape)
             .padding(if (compact) VLSpace.s2.dp else VLSpace.s4.dp),
     ) {
         SelectionContainer {
@@ -93,20 +94,20 @@ fun VLMarkdownView(
                 source.split("\n").forEach { raw ->
                     val line = raw.trim()
                     when {
-                        line.startsWith("### ") -> Text(vlMarkdownInline(line.drop(4)), color = VLColor.white, fontSize = bodySize.sp, fontWeight = FontWeight.SemiBold)
-                        line.startsWith("## ") -> Text(vlMarkdownInline(line.drop(3)), color = VLColor.white, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold)
-                        line.startsWith("# ") -> Text(vlMarkdownInline(line.drop(2)), color = VLColor.white, fontSize = (if (compact) VLTypography.title else VLTypography.display).sp, fontWeight = FontWeight.SemiBold)
+                        line.startsWith("### ") -> Text(vlMarkdownInline(line.drop(4), theme), color = theme.ink, fontSize = bodySize.sp, fontWeight = FontWeight.SemiBold)
+                        line.startsWith("## ") -> Text(vlMarkdownInline(line.drop(3), theme), color = theme.ink, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold)
+                        line.startsWith("# ") -> Text(vlMarkdownInline(line.drop(2), theme), color = theme.ink, fontSize = (if (compact) VLTypography.title else VLTypography.display).sp, fontWeight = FontWeight.SemiBold)
                         line.startsWith("- ") || line.startsWith("* ") -> Row(horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
-                            Text("\u2022", color = VLColor.mute, fontSize = bodySize.sp)
-                            Text(vlMarkdownInline(line.drop(2)), fontSize = bodySize.sp)
+                            Text("\u2022", color = theme.inkMuted, fontSize = bodySize.sp)
+                            Text(vlMarkdownInline(line.drop(2), theme), fontSize = bodySize.sp)
                         }
                         line.startsWith("> ") -> Row(horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
-                            Box(Modifier.width(2.dp).height(18.dp).background(VLColor.line))
-                            Text(vlMarkdownInline(line.drop(2), VLColor.mute), fontSize = bodySize.sp)
+                            Box(Modifier.width(2.dp).height(18.dp).background(theme.line))
+                            Text(vlMarkdownInline(line.drop(2), theme, theme.inkMuted), fontSize = bodySize.sp)
                         }
-                        line == "---" -> Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+                        line == "---" -> Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
                         line.isEmpty() -> Spacer(Modifier.height(VLSpace.s1.dp))
-                        else -> Text(vlMarkdownInline(line, VLColor.body), fontSize = bodySize.sp)
+                        else -> Text(vlMarkdownInline(line, theme, theme.inkBody), fontSize = bodySize.sp)
                     }
                 }
             }

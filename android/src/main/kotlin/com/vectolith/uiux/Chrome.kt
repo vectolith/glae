@@ -75,15 +75,16 @@ fun VLTopBar(
     leading: @Composable RowScope.() -> Unit = {},
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
+    val theme = LocalVLTheme.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
             .height(52.dp)
-            .background(VLGlass.fill.first())
+            .background(theme.glassFillTop)
             .drawBehind {
                 drawLine(
-                    color = VLColor.line,
+                    color = theme.line,
                     start = Offset(0f, size.height),
                     end = Offset(size.width, size.height),
                     strokeWidth = 1.dp.toPx(),
@@ -107,6 +108,7 @@ fun VLFooter(
     linkEnabled: Boolean = true,
     onLink: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     Column(
@@ -116,7 +118,7 @@ fun VLFooter(
             .fillMaxWidth()
             .drawBehind {
                 drawLine(
-                    color = VLColor.line,
+                    color = theme.line,
                     start = Offset(0f, 0f),
                     end = Offset(size.width, 0f),
                     strokeWidth = 1.dp.toPx(),
@@ -125,15 +127,15 @@ fun VLFooter(
             .padding(vertical = if (compact) VLSpace.s2.dp else VLSpace.s4.dp)
             .semantics(mergeDescendants = true) { contentDescription = listOfNotNull(text, note).joinToString(". ") },
     ) {
-        Text(text, color = VLColor.mute, fontSize = VLTypography.caption.sp)
-        if (note != null) Text(note, color = VLColor.faint, fontSize = VLTypography.caption.sp)
+        Text(text, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
+        if (note != null) Text(note, color = theme.inkFaint, fontSize = VLTypography.caption.sp)
         if (linkTitle != null && onLink != null) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                     .clip(CircleShape)
-                    .border(if (focused) VLFocus.width.dp else 0.dp, if (focused) VLColor.white else Color.Transparent, CircleShape)
+                    .border(if (focused) VLFocus.width.dp else 0.dp, if (focused) theme.accent else Color.Transparent, CircleShape)
                     .clickable(
                         interactionSource = interaction,
                         indication = null,
@@ -146,7 +148,7 @@ fun VLFooter(
             ) {
                 Text(
                     linkTitle,
-                    color = if (linkEnabled) VLColor.white else VLColor.mute,
+                    color = if (linkEnabled) theme.ink else theme.inkMuted,
                     fontSize = VLTypography.caption.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -164,6 +166,7 @@ fun VLWordmark(
     enabled: Boolean = true,
     onTap: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val focused by interaction.collectIsFocusedAsState()
@@ -184,7 +187,7 @@ fun VLWordmark(
                     .clip(CircleShape)
                     .border(
                         if (focused) VLFocus.width.dp else 0.dp,
-                        if (focused) VLColor.white else Color.Transparent,
+                        if (focused) theme.accent else Color.Transparent,
                         CircleShape,
                     )
                     .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) { onTap() }
@@ -200,13 +203,13 @@ fun VLWordmark(
             Icon(
                 glyph,
                 contentDescription = null,
-                tint = VLColor.white,
+                tint = theme.ink,
                 modifier = Modifier.size(if (compact) VLIcon.small.dp else VLIcon.medium.dp),
             )
         }
         Text(
             name,
-            color = VLColor.white,
+            color = theme.ink,
             fontSize = if (compact) (VLTypography.title * 0.8f).sp else VLTypography.title.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
@@ -230,6 +233,7 @@ fun VLPageHeader(
     loading: Boolean = false,
     onAction: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val backInteraction = remember { MutableInteractionSource() }
     val backFocused by backInteraction.collectIsFocusedAsState()
     val actionInteraction = remember { MutableInteractionSource() }
@@ -247,7 +251,7 @@ fun VLPageHeader(
                         modifier = Modifier
                             .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                             .clip(CircleShape)
-                            .border(if (backFocused) VLFocus.width.dp else 0.dp, if (backFocused) VLColor.white else Color.Transparent, CircleShape)
+                            .border(if (backFocused) VLFocus.width.dp else 0.dp, if (backFocused) theme.accent else Color.Transparent, CircleShape)
                             .clickable(
                                 interactionSource = backInteraction,
                                 indication = null,
@@ -258,8 +262,8 @@ fun VLPageHeader(
                             .semantics { contentDescription = backTitle }
                             .padding(horizontal = VLSpace.s2.dp),
                     ) {
-                        Icon(Icons.Filled.KeyboardArrowLeft, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.medium.dp))
-                        Text(backTitle, color = VLColor.white, fontSize = VLTypography.body.sp)
+                        Icon(Icons.Filled.KeyboardArrowLeft, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.medium.dp))
+                        Text(backTitle, color = theme.ink, fontSize = VLTypography.body.sp)
                     }
                 }
                 Spacer(Modifier.weight(1f))
@@ -269,10 +273,10 @@ fun VLPageHeader(
                         modifier = Modifier
                             .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.08f))
+                            .background(theme.ink.copy(alpha = 0.08f))
                             .border(
                                 if (actionFocused) VLFocus.width.dp else 1.dp,
-                                if (actionFocused) VLColor.white else VLColor.line,
+                                if (actionFocused) theme.accent else theme.line,
                                 CircleShape,
                             )
                             .clickable(
@@ -285,7 +289,7 @@ fun VLPageHeader(
                             .semantics { contentDescription = actionTitle }
                             .padding(horizontal = VLSpace.s3.dp),
                     ) {
-                        Text(actionTitle, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+                        Text(actionTitle, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -295,15 +299,15 @@ fun VLPageHeader(
                 verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
                 modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "Loading" },
             ) {
-                Box(Modifier.width(72.dp).height(10.dp).clip(CircleShape).background(VLColor.line))
-                Box(Modifier.width(190.dp).height(24.dp).clip(CircleShape).background(VLColor.line))
-                Box(Modifier.width(260.dp).height(12.dp).clip(CircleShape).background(VLColor.line))
+                Box(Modifier.width(72.dp).height(10.dp).clip(CircleShape).background(theme.line))
+                Box(Modifier.width(190.dp).height(24.dp).clip(CircleShape).background(theme.line))
+                Box(Modifier.width(260.dp).height(12.dp).clip(CircleShape).background(theme.line))
             }
         } else {
             if (eyebrow.isNotEmpty()) {
                 Text(
                     eyebrow.uppercase(),
-                    color = VLColor.mute,
+                    color = theme.inkMuted,
                     fontSize = VLTypography.caption.sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 1.6.sp,
@@ -311,12 +315,12 @@ fun VLPageHeader(
             }
             Text(
                 title,
-                color = VLColor.white,
+                color = theme.ink,
                 fontSize = VLTypography.display.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.semantics { heading() },
             )
-            if (lead != null) Text(lead, color = VLColor.body, fontSize = VLTypography.body.sp)
+            if (lead != null) Text(lead, color = theme.inkBody, fontSize = VLTypography.body.sp)
         }
     }
 }
@@ -330,6 +334,7 @@ fun VLDrawer(
     side: String = "left",
     content: @Composable () -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     if (!open) return
     val closeInteraction = remember { MutableInteractionSource() }
     val closeFocused by closeInteraction.collectIsFocusedAsState()
@@ -337,7 +342,7 @@ fun VLDrawer(
         alignment = if (side == "right") Alignment.TopEnd else Alignment.TopStart,
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.Black.copy(alpha = VLOpacity.scrim))
+            .background(theme.scrim.copy(alpha = VLOpacity.scrim))
             .semantics { contentDescription = "$title drawer" },
     ) {
         Box(
@@ -353,14 +358,14 @@ fun VLDrawer(
                 .fillMaxWidth()
                 .heightIn(min = 220.dp)
                 .clip(RoundedCornerShape(VLRadius.card.dp))
-                .background(VLGlass.fill.first())
-                .border(1.dp, VLGlass.edge, RoundedCornerShape(VLRadius.card.dp))
+                .background(theme.glassFillTop)
+                .border(1.dp, theme.glassEdge, RoundedCornerShape(VLRadius.card.dp))
                 .padding(VLSpace.s4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     title,
-                    color = VLColor.white,
+                    color = theme.ink,
                     fontSize = VLTypography.title.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.semantics { heading() },
@@ -373,7 +378,7 @@ fun VLDrawer(
                         .clip(CircleShape)
                         .border(
                             if (closeFocused) VLFocus.width.dp else 0.dp,
-                            if (closeFocused) VLColor.white else Color.Transparent,
+                            if (closeFocused) theme.accent else Color.Transparent,
                             CircleShape,
                         )
                         .clickable(
@@ -384,7 +389,7 @@ fun VLDrawer(
                         .focusable(interactionSource = closeInteraction)
                         .semantics { contentDescription = "Close" },
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.medium.dp))
+                    Icon(Icons.Filled.Close, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.medium.dp))
                 }
             }
             content()

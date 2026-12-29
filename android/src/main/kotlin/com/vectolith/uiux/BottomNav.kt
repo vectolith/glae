@@ -62,6 +62,7 @@ fun VLBottomNav(
     style: VLNavStyle = VLNavStyle.Automatic,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val showLabels = when (style) {
         VLNavStyle.Labeled -> true
         VLNavStyle.IconOnly -> false
@@ -84,7 +85,7 @@ fun VLBottomNav(
                         .graphicsLayer { scaleX = scale; scaleY = scale }
                         .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(if (on) Color.White.copy(alpha = 0.12f) else Color.Transparent)
+                        .background(if (on) theme.ink.copy(alpha = 0.12f) else Color.Transparent)
                         .selectable(
                             selected = on,
                             onClick = { onSelect(index) },
@@ -114,7 +115,7 @@ fun VLBottomNav(
                             Icon(
                                 item.icon,
                                 contentDescription = null,
-                                tint = if (on) VLColor.white else VLColor.mute,
+                                tint = if (on) theme.ink else theme.inkMuted,
                                 modifier = Modifier.size(VLIcon.medium.dp),
                             )
                             if (item.showDot && item.badge.isNullOrEmpty()) {
@@ -122,20 +123,20 @@ fun VLBottomNav(
                                     Modifier
                                         .size(6.dp)
                                         .clip(CircleShape)
-                                        .background(VLColor.white)
-                                        .border(1.dp, VLColor.black, CircleShape)
+                                        .background(theme.accent)
+                                        .border(1.dp, theme.canvas, CircleShape)
                                 )
                             }
                             if (!item.badge.isNullOrEmpty()) {
                                 Text(
                                     item.badge,
-                                    color = VLColor.white,
+                                    color = theme.ink,
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(50))
-                                        .background(VLColor.surface2)
-                                        .border(1.dp, VLColor.line, RoundedCornerShape(50))
+                                        .background(theme.surfaceRaised)
+                                        .border(1.dp, theme.line, RoundedCornerShape(50))
                                         .padding(horizontal = 4.dp, vertical = 1.dp),
                                 )
                             }
@@ -143,7 +144,7 @@ fun VLBottomNav(
                         if (showLabels) {
                             Text(
                                 item.title,
-                                color = if (on) VLColor.white else VLColor.mute,
+                                color = if (on) theme.ink else theme.inkMuted,
                                 fontSize = 10.sp,
                                 fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
                                 maxLines = 1,

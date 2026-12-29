@@ -45,6 +45,7 @@ fun VLCoachMark(
     pointerTop: Boolean = true,
     nextTitle: String = "Next",
 ) {
+    val theme = LocalVLTheme.current
     val count = total.coerceAtLeast(1)
     val current = step.coerceIn(1, count)
     val last = current >= count
@@ -59,25 +60,25 @@ fun VLCoachMark(
             modifier = Modifier
                 .widthIn(max = 340.dp)
                 .shadow(14.dp, shape)
-                .background(VLColor.surface2, shape)
-                .border(1.dp, VLColor.line, shape)
+                .background(theme.surfaceRaised, shape)
+                .border(1.dp, theme.line, shape)
                 .padding(VLSpace.s4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text("Step $current of $count", color = VLColor.mute, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                Text("Step $current of $count", color = theme.inkMuted, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.weight(1f))
                 Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     for (index in 0 until count) {
                         Box(
                             Modifier
                                 .size(6.dp)
-                                .background(if (index < current) VLColor.white else VLColor.line, CircleShape)
+                                .background(if (index < current) theme.accent else theme.line, CircleShape)
                         )
                     }
                 }
             }
-            Text(title, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
-            Text(message, color = VLColor.body, fontSize = VLTypography.caption.sp)
+            Text(title, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+            Text(message, color = theme.inkBody, fontSize = VLTypography.caption.sp)
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Box(
                     contentAlignment = Alignment.Center,
@@ -87,19 +88,19 @@ fun VLCoachMark(
                         .semantics { contentDescription = "Skip" }
                         .padding(horizontal = VLSpace.s1.dp),
                 ) {
-                    Text("Skip", color = VLColor.mute, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Skip", color = theme.inkMuted, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                 }
                 Spacer(Modifier.weight(1f))
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .heightIn(min = 44.dp)
-                        .background(VLColor.white, CircleShape)
+                        .background(theme.accent, CircleShape)
                         .clickable(role = Role.Button) { onNext() }
                         .padding(horizontal = VLSpace.s4.dp)
                         .semantics { contentDescription = if (last) "Done" else nextTitle },
                 ) {
-                    Text(if (last) "Done" else nextTitle, color = VLColor.black, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                    Text(if (last) "Done" else nextTitle, color = theme.onAccent, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -109,11 +110,12 @@ fun VLCoachMark(
 
 @Composable
 private fun vlCoachPointer() {
+    val theme = LocalVLTheme.current
     Box(
         Modifier
             .size(12.dp)
             .rotate(45f)
-            .background(VLColor.surface2, RectangleShape)
-            .border(1.dp, VLColor.line, RectangleShape)
+            .background(theme.surfaceRaised, RectangleShape)
+            .border(1.dp, theme.line, RectangleShape)
     )
 }

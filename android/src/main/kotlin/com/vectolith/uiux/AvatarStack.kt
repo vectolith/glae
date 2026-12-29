@@ -47,6 +47,7 @@ fun VLAvatarStack(
     enabled: Boolean = true,
     onAvatarClick: ((Int) -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val diameter = if (compact) 24.dp else 32.dp
     val fontSize = if (compact) 11.sp else 12.sp
     if (initials.isEmpty()) {
@@ -57,11 +58,11 @@ fun VLAvatarStack(
         ) {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(diameter).clip(CircleShape).border(1.dp, VLColor.line, CircleShape),
+                modifier = Modifier.size(diameter).clip(CircleShape).border(1.dp, theme.line, CircleShape),
             ) {
-                Icon(Icons.Filled.Person, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.small.dp))
+                Icon(Icons.Filled.Person, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
             }
-            Text("No people", color = VLColor.mute, fontSize = VLTypography.caption.sp)
+            Text("No people", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
         }
         return
     }
@@ -98,10 +99,10 @@ fun VLAvatarStack(
                         .size(diameter)
                         .graphicsLayer { scaleX = scale; scaleY = scale }
                         .clip(CircleShape)
-                        .background(VLColor.surface2)
-                        .border(if (focused) VLFocus.width.dp else 1.dp, if (focused) VLColor.white else VLColor.line, CircleShape),
+                        .background(theme.surfaceRaised)
+                        .border(if (focused) VLFocus.width.dp else 1.dp, if (focused) theme.accent else theme.line, CircleShape),
                 ) {
-                    Text(name.take(1).uppercase(), color = VLColor.white, fontSize = fontSize, fontWeight = FontWeight.SemiBold)
+                    Text(name.take(1).uppercase(), color = theme.ink, fontSize = fontSize, fontWeight = FontWeight.SemiBold)
                 }
             }
             if (onAvatarClick != null) {
@@ -128,11 +129,11 @@ fun VLAvatarStack(
                 modifier = Modifier
                     .size(diameter)
                     .clip(CircleShape)
-                    .background(VLColor.surface2)
-                    .border(1.dp, VLColor.line, CircleShape)
+                    .background(theme.surfaceRaised)
+                    .border(1.dp, theme.line, CircleShape)
                     .semantics { contentDescription = "$overflow more" },
             ) {
-                Text("+$overflow", color = VLColor.white, fontSize = if (compact) 10.sp else 11.sp, fontWeight = FontWeight.SemiBold)
+                Text("+$overflow", color = theme.ink, fontSize = if (compact) 10.sp else 11.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }

@@ -47,6 +47,7 @@ fun VLDataGrid(
     compact: Boolean = false,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     var selected by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     val rowHeight = if (compact) 36.dp else 44.dp
     val shape = RoundedCornerShape(VLRadius.card.dp)
@@ -55,8 +56,8 @@ fun VLDataGrid(
             .fillMaxWidth()
             .height(height.dp)
             .clip(shape)
-            .background(VLColor.surface)
-            .border(1.dp, VLColor.line, shape)
+            .background(theme.surface)
+            .border(1.dp, theme.line, shape)
             .alpha(if (enabled) 1f else VLOpacity.disabled),
     ) {
         Row(Modifier.fillMaxWidth()) {
@@ -65,11 +66,11 @@ fun VLDataGrid(
                     contentAlignment = if (column == 0) Alignment.CenterStart else Alignment.CenterEnd,
                     modifier = Modifier.weight(1f).heightIn(min = rowHeight).padding(horizontal = VLSpace.s2.dp),
                 ) {
-                    Text(name, color = VLColor.mute, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(name, color = theme.inkMuted, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.lineStrong))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(theme.lineStrong))
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             rows.forEachIndexed { rowIndex, row ->
                 Row(Modifier.fillMaxWidth()) {
@@ -82,7 +83,7 @@ fun VLDataGrid(
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = rowHeight)
-                                .background(if (on) VLColor.surface2 else Color.Transparent)
+                                .background(if (on) theme.surfaceRaised else Color.Transparent)
                                 .clickable(enabled = enabled, role = Role.Button) { selected = if (on) null else key }
                                 .semantics {
                                     contentDescription = "$name, $value"
@@ -92,7 +93,7 @@ fun VLDataGrid(
                         ) {
                             Text(
                                 value,
-                                color = if (on) VLColor.white else VLColor.body,
+                                color = if (on) theme.ink else theme.inkBody,
                                 fontSize = VLTypography.numeric.sp,
                                 fontFamily = FontFamily.Monospace,
                                 maxLines = 1,
@@ -100,7 +101,7 @@ fun VLDataGrid(
                         }
                     }
                 }
-                Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+                Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
             }
         }
     }

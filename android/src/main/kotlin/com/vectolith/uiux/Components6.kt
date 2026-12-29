@@ -81,12 +81,13 @@ fun VLCopyField(
     enabled: Boolean = true,
     error: Boolean = false,
 ) {
+    val theme = LocalVLTheme.current
     val clipboard = LocalClipboardManager.current
     val scope = rememberCoroutineScope()
     var copied by remember { mutableStateOf(false) }
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
-    val tint = if (error) VLColor.danger else VLColor.white
+    val tint = if (error) theme.danger else theme.ink
 
     val copyButton: @Composable () -> Unit = {
         Box(
@@ -94,8 +95,8 @@ fun VLCopyField(
             modifier = Modifier
                 .size(44.dp)
                 .clip(CircleShape)
-                .background(if (error) VLColor.danger else VLColor.white)
-                .border(if (focused) VLFocus.width.dp else 0.dp, if (focused) VLColor.white else Color.Transparent, CircleShape)
+                .background(if (error) theme.danger else theme.accent)
+                .border(if (focused) VLFocus.width.dp else 0.dp, if (focused) theme.accent else Color.Transparent, CircleShape)
                 .clickable(
                     interactionSource = interaction,
                     indication = null,
@@ -123,7 +124,7 @@ fun VLCopyField(
             Icon(
                 if (error) Icons.Filled.Warning else if (copied) Icons.Filled.Check else Icons.Filled.ContentCopy,
                 contentDescription = null,
-                tint = if (error) VLColor.danger else VLColor.black,
+                tint = if (error) theme.danger else theme.onAccent,
                 modifier = Modifier.size(VLIcon.medium.dp),
             )
         }
@@ -157,9 +158,9 @@ fun VLCopyField(
             .border(
                 if (focused) VLFocus.width.dp else 1.dp,
                 when {
-                    focused -> VLColor.white
-                    error -> VLColor.danger
-                    else -> VLColor.line
+                    focused -> theme.accent
+                    error -> theme.danger
+                    else -> theme.line
                 },
                 CircleShape,
             ),
@@ -170,7 +171,7 @@ fun VLCopyField(
             modifier = Modifier.padding(start = 16.dp, end = 2.dp, top = 0.dp, bottom = 0.dp),
         ) {
             if (label != null) {
-                Text(label, color = VLColor.mute, fontSize = VLTypography.caption.sp, maxLines = 1)
+                Text(label, color = theme.inkMuted, fontSize = VLTypography.caption.sp, maxLines = 1)
             }
             Text(
                 value,
@@ -222,6 +223,7 @@ fun VLQRPanel(
     enabled: Boolean = true,
     loading: Boolean = false,
 ) {
+    val theme = LocalVLTheme.current
     val clipboard = LocalClipboardManager.current
     val scope = rememberCoroutineScope()
     var copied by remember { mutableStateOf(false) }
@@ -239,8 +241,8 @@ fun VLQRPanel(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(VLRadius.card.dp))
-            .background(VLGlass.fill.first())
-            .border(1.dp, if (hasError) VLColor.danger else VLGlass.edge, RoundedCornerShape(VLRadius.card.dp))
+            .background(theme.glassFillTop)
+            .border(1.dp, if (hasError) theme.danger else theme.glassEdge, RoundedCornerShape(VLRadius.card.dp))
             .alpha(if (enabled) 1f else VLOpacity.disabled)
             .padding(16.dp),
     ) {
@@ -248,7 +250,7 @@ fun VLQRPanel(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(148.dp)
-                .background(VLColor.white, RoundedCornerShape(12.dp))
+                .background(theme.accent, RoundedCornerShape(12.dp))
                 .semantics {
                     contentDescription = when {
                         hasError -> "No address to show"
@@ -258,8 +260,8 @@ fun VLQRPanel(
                 },
         ) {
             when {
-                loading -> Box(Modifier.size(24.dp).clip(CircleShape).background(VLColor.black.copy(alpha = 0.2f)))
-                hasError -> Icon(Icons.Filled.Warning, contentDescription = null, tint = VLColor.black, modifier = Modifier.size(VLIcon.large.dp))
+                loading -> Box(Modifier.size(24.dp).clip(CircleShape).background(theme.canvas.copy(alpha = 0.2f)))
+                hasError -> Icon(Icons.Filled.Warning, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(VLIcon.large.dp))
                 else -> Canvas(Modifier.fillMaxSize().padding(10.dp)) {
                     val matrix = qrMatrix(address)
                     val n = matrix.size
@@ -280,7 +282,7 @@ fun VLQRPanel(
         }
         Text(
             if (hasError) "No address to show" else short,
-            color = if (hasError) VLColor.danger else VLColor.mute,
+            color = if (hasError) theme.danger else theme.inkMuted,
             fontSize = 11.sp,
             fontFamily = FontFamily.Monospace,
             modifier = Modifier.semantics {
@@ -291,10 +293,10 @@ fun VLQRPanel(
             val shareModifier = Modifier
                 .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                 .clip(CircleShape)
-                .background(VLGlass.fill.first())
+                .background(theme.glassFillTop)
                 .border(
                     if (shareFocused) VLFocus.width.dp else 1.dp,
-                    if (shareFocused) VLColor.white else VLGlass.edge,
+                    if (shareFocused) theme.accent else theme.glassEdge,
                     CircleShape,
                 )
                 .clickable(interactionSource = interactionShare, indication = null, enabled = active, role = Role.Button) { onShare?.invoke() }
@@ -306,16 +308,16 @@ fun VLQRPanel(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = shareModifier,
             ) {
-                Icon(Icons.Filled.Share, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.small.dp))
-                Text("Share", color = VLColor.white, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                Icon(Icons.Filled.Share, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.small.dp))
+                Text("Share", color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
             }
             val copyModifier = Modifier
                 .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                 .clip(CircleShape)
-                .background(VLGlass.fill.first())
+                .background(theme.glassFillTop)
                 .border(
                     if (copyFocused) VLFocus.width.dp else 1.dp,
-                    if (copyFocused) VLColor.white else VLGlass.edge,
+                    if (copyFocused) theme.accent else theme.glassEdge,
                     CircleShape,
                 )
                 .clickable(interactionSource = interactionCopy, indication = null, enabled = active, role = Role.Button) {
@@ -341,10 +343,10 @@ fun VLQRPanel(
                 Icon(
                     if (copied) Icons.Filled.Check else Icons.Filled.ContentCopy,
                     contentDescription = null,
-                    tint = VLColor.white,
+                    tint = theme.ink,
                     modifier = Modifier.size(VLIcon.small.dp),
                 )
-                Text(if (copied) "Copied" else "Copy", color = VLColor.white, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                Text(if (copied) "Copied" else "Copy", color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }

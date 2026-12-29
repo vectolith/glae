@@ -69,6 +69,7 @@ fun VLTextField(
     onAttach: (() -> Unit)? = null,
     onSend: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     VLGlassSurface(VLGlassStyle.Pill, Modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -81,24 +82,24 @@ fun VLTextField(
                     .clickable(enabled = onAttach != null) { onAttach?.invoke() },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.Add, contentDescription = "Attach", tint = VLColor.mute)
+                Icon(Icons.Filled.Add, contentDescription = "Attach", tint = theme.inkMuted)
             }
             BasicTextField(
                 value = value,
                 onValueChange = onValueChange,
                 modifier = Modifier.weight(1f),
-                textStyle = TextStyle(color = VLColor.white, fontSize = 14.sp),
+                textStyle = TextStyle(color = theme.ink, fontSize = 14.sp),
                 decorationBox = { inner ->
-                    if (value.isEmpty()) Text(placeholder, color = VLColor.mute, fontSize = 14.sp)
+                    if (value.isEmpty()) Text(placeholder, color = theme.inkMuted, fontSize = 14.sp)
                     inner()
                 },
             )
             Box(
-                Modifier.size(36.dp).clip(CircleShape).background(VLColor.white)
+                Modifier.size(36.dp).clip(CircleShape).background(theme.accent)
                     .clickable(enabled = onSend != null) { onSend?.invoke() },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.ArrowUpward, contentDescription = "Send", tint = VLColor.black)
+                Icon(Icons.Filled.ArrowUpward, contentDescription = "Send", tint = theme.onAccent)
             }
         }
     }
@@ -116,6 +117,7 @@ fun VLToggle(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     val knobOffset by animateDpAsState(
@@ -144,19 +146,19 @@ fun VLToggle(
             }
             .padding(vertical = 4.dp),
     ) {
-        Text(label, color = VLColor.white, fontSize = VLTypography.body.sp, modifier = Modifier.weight(1f))
+        Text(label, color = theme.ink, fontSize = VLTypography.body.sp, modifier = Modifier.weight(1f))
         Box(
             Modifier
                 .padding(start = VLSpace.s2.dp)
                 .size(width = 52.dp, height = 32.dp)
                 .clip(trackShape)
-                .background(if (checked) VLColor.white else VLColor.surface2)
+                .background(if (checked) theme.accent else theme.surfaceRaised)
                 .border(
                     width = if (focused) VLFocus.width.dp else 1.dp,
                     color = when {
-                        focused -> VLColor.white
+                        focused -> theme.accent
                         checked -> Color.Transparent
-                        else -> VLColor.line
+                        else -> theme.line
                     },
                     shape = trackShape,
                 ),
@@ -168,7 +170,7 @@ fun VLToggle(
                     .offset(x = knobOffset)
                     .size(26.dp)
                     .clip(CircleShape)
-                    .background(if (checked) VLColor.black else VLColor.mute),
+                    .background(if (checked) theme.canvas else theme.inkMuted),
             )
         }
     }
@@ -185,6 +187,7 @@ fun VLSegmentedTabs(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     Row(
         horizontalArrangement = Arrangement.spacedBy(20.dp),
         modifier = modifier.alpha(if (enabled) 1f else VLOpacity.disabled),
@@ -211,7 +214,7 @@ fun VLSegmentedTabs(
             ) {
                 Text(
                     title,
-                    color = if (on) VLColor.white else VLColor.mute,
+                    color = if (on) theme.ink else theme.inkMuted,
                     fontSize = 13.sp,
                     fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
                     modifier = Modifier.padding(horizontal = 2.dp),
@@ -220,7 +223,7 @@ fun VLSegmentedTabs(
                     Modifier
                         .align(Alignment.BottomCenter)
                         .size(width = 24.dp, height = VLStroke.underline.dp)
-                        .background(if (on) VLColor.white else Color.Transparent),
+                        .background(if (on) theme.accent else Color.Transparent),
                 )
             }
         }
@@ -230,12 +233,13 @@ fun VLSegmentedTabs(
 /** Pixel-mosaic avatar: a circle holding a blocky letter built from 5x5 cells. */
 @Composable
 fun VLAvatar(initial: String, size: Int = 32) {
+    val theme = LocalVLTheme.current
     val letter = initial.take(1).uppercase()
     val code = letter.firstOrNull()?.code ?: 65
     val cell = (size * 0.12f)
     Box(
-        Modifier.size(size.dp).clip(CircleShape).background(VLColor.surface2)
-            .border(1.dp, VLColor.line, CircleShape),
+        Modifier.size(size.dp).clip(CircleShape).background(theme.surfaceRaised)
+            .border(1.dp, theme.line, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(cell.dp * 0.25f)) {
@@ -246,13 +250,13 @@ fun VLAvatar(initial: String, size: Int = 32) {
                             ((code shr ((row * 5 + col) % 7)) and 1) == 1
                         Box(
                             Modifier.size(cell.dp)
-                                .background(if (on) VLColor.white.copy(alpha = 0.9f) else Color.Transparent)
+                                .background(if (on) theme.accent.copy(alpha = 0.9f) else Color.Transparent)
                         )
                     }
                 }
             }
         }
-        Text(letter, color = VLColor.white, fontSize = (size * 0.42).sp, fontWeight = FontWeight.Bold)
+        Text(letter, color = theme.ink, fontSize = (size * 0.42).sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -266,6 +270,7 @@ fun VLBadge(
     enabled: Boolean = true,
     contentLabel: String? = null,
 ) {
+    val theme = LocalVLTheme.current
     val trimmed = text.trim()
     val display = when {
         style == "count" && (trimmed.toIntOrNull() ?: 0) > 99 -> "99+"
@@ -273,9 +278,9 @@ fun VLBadge(
         else -> trimmed
     }
     val tone = when {
-        muted -> VLColor.mute
-        danger -> VLColor.danger
-        else -> VLColor.white
+        muted -> theme.inkMuted
+        danger -> theme.danger
+        else -> theme.ink
     }
     val spoken = contentLabel ?: if (style == "dot") "Status" else display
     Box(
@@ -289,8 +294,8 @@ fun VLBadge(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(VLColor.surface2)
-                    .border(1.dp, VLColor.line, CircleShape)
+                    .background(theme.surfaceRaised)
+                    .border(1.dp, theme.line, CircleShape)
                     .padding(5.dp),
             ) {
                 Box(Modifier.size(8.dp).clip(CircleShape).background(tone))
@@ -301,8 +306,8 @@ fun VLBadge(
                 modifier = Modifier
                     .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
                     .clip(CircleShape)
-                    .background(VLColor.surface2)
-                    .border(1.dp, VLColor.line, CircleShape)
+                    .background(theme.surfaceRaised)
+                    .border(1.dp, theme.line, CircleShape)
                     .padding(horizontal = 6.dp),
             ) {
                 Text(
