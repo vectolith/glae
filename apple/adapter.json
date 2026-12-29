@@ -91,6 +91,18 @@
         "NotificationItem": "Sources/VectolithUIUX/VLNotificationItem.swift",
         "ProfileHeader": "Sources/VectolithUIUX/VLProfileHeader.swift",
         "CodeBlock": "Sources/VectolithUIUX/VLCodeBlock.swift",
-        "OfflineBanner": "Sources/VectolithUIUX/VLOfflineBanner.swift"
+        "OfflineBanner": "Sources/VectolithUIUX/VLOfflineBanner.swift",
+        "VideoPlayer": "Sources/VectolithUIUX/VLVideoPlayer.swift",
+        "AudioRecorder": "Sources/VectolithUIUX/VLAudioRecorder.swift",
+        "MapPinCard": "Sources/VectolithUIUX/VLMapPinCard.swift",
+        "CoachMark": "Sources/VectolithUIUX/VLCoachMark.swift",
+        "MediaGallery": "Sources/VectolithUIUX/VLMediaGallery.swift",
+        "Table": "Sources/VectolithUIUX/VLTable.swift",
+        "DataGrid": "Sources/VectolithUIUX/VLDataGrid.swift",
+        "TreeView": "Sources/VectolithUIUX/VLTreeView.swift",
+        "MarkdownView": "Sources/VectolithUIUX/VLMarkdownView.swift",
+        "SegmentedToggle": "Sources/VectolithUIUX/VLSegmentedToggle.swift",
+        "ScrollableTabs": "Sources/VectolithUIUX/VLScrollableTabs.swift",
+        "SafeAreaInset": "Sources/VectolithUIUX/VLSafeAreaInset.swift"
     }
 }
