@@ -1,0 +1,1 @@
+{"name":"Kbd","description":"Small keycap glyph naming a keyboard shortcut, inline beside text with a hairline edge and soft key shadow.","platforms":["apple","android"],"variants":["default","inline"],"tokens":["color.white","color.black","color.mute","color.line","radius.small","stroke.hairline","typography.caption"],"states":["default","pressed","disabled"]}

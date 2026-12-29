@@ -59,6 +59,20 @@
     "Checkbox": "src/main/kotlin/com/vectolith/uiux/Forms.kt",
     "Radio": "src/main/kotlin/com/vectolith/uiux/Forms.kt",
     "TextArea": "src/main/kotlin/com/vectolith/uiux/Forms.kt",
-    "AvatarStack": "src/main/kotlin/com/vectolith/uiux/AvatarStack.kt"
+    "AvatarStack": "src/main/kotlin/com/vectolith/uiux/AvatarStack.kt",
+    "Calendar": "src/main/kotlin/com/vectolith/uiux/Calendar.kt",
+    "DropdownMenu": "src/main/kotlin/com/vectolith/uiux/DropdownMenu.kt",
+    "Select": "src/main/kotlin/com/vectolith/uiux/Select.kt",
+    "NumberField": "src/main/kotlin/com/vectolith/uiux/NumberField.kt",
+    "PinPad": "src/main/kotlin/com/vectolith/uiux/PinPad.kt",
+    "OTPField": "src/main/kotlin/com/vectolith/uiux/OTPField.kt",
+    "Rating": "src/main/kotlin/com/vectolith/uiux/Rating.kt",
+    "TagsInput": "src/main/kotlin/com/vectolith/uiux/TagsInput.kt",
+    "PageDots": "src/main/kotlin/com/vectolith/uiux/PageDots.kt",
+    "Tooltip": "src/main/kotlin/com/vectolith/uiux/Tooltip.kt",
+    "FloatingActionButton": "src/main/kotlin/com/vectolith/uiux/FloatingActionButton.kt",
+    "Kbd": "src/main/kotlin/com/vectolith/uiux/Kbd.kt",
+    "StatusPill": "src/main/kotlin/com/vectolith/uiux/StatusPill.kt",
+    "KeyValueList": "src/main/kotlin/com/vectolith/uiux/KeyValueList.kt"
   }
 }

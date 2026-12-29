@@ -1,0 +1,1 @@
+{"name":"Rating","description":"Row of star buttons for a 1-to-5 rating with keyboard and screen-reader adjustable value.","platforms":["apple","android"],"variants":["default","half"],"tokens":["color.white","color.black","color.mute","color.line","motion.fast","icon.medium","icon.large"],"states":["default","selected","disabled"]}

@@ -1,0 +1,1 @@
+{"name":"PageDots","description":"Row of small dots marking the active page, with the current dot elongated; tappable when more than one page.","platforms":["apple","android"],"variants":["default","compact"],"tokens":["color.white","color.black","color.mute","color.line","motion.fast","motion.easing","radius.pill"],"states":["default","active","disabled"]}
