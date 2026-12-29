@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,11 +26,15 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -212,22 +217,138 @@ fun VLSegmentedTabs(
     }
 }
 
-/** Floating Liquid Glass pill of destinations with one active item. */
+/** One destination in the bottom navigation bar. */
+data class VLNavItem(
+    val title: String,
+    val glyph: String,
+    val badge: String? = null,
+    val dot: Boolean = false,
+    val id: String = title,
+)
+
+/**
+ * Floating Liquid Glass tab bar for any app: 2 to 5 destinations plus an overflow menu, each with an
+ * icon and an optional label, count badge or notification dot, and one active item.
+ */
 @Composable
-fun VLBottomNav(items: List<String>, selected: Int, onSelect: (Int) -> Unit) {
-    VLGlassSurface(VLGlassStyle.Pill) {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(6.dp)) {
-            items.forEachIndexed { index, title ->
-                Box(
-                    Modifier
-                        .clip(CircleShape)
-                        .background(if (index == selected) Color(0x1AFFFFFF) else Color.Transparent)
-                        .clickable { onSelect(index) }
-                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                ) {
-                    Text(title, color = if (index == selected) VLColor.white else VLColor.mute, fontSize = 10.sp)
+fun VLBottomNav(
+    items: List<VLNavItem>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    showLabels: Boolean = true,
+    maxTabs: Int = 5,
+    enabled: Boolean = true,
+) {
+    val limit = maxTabs.coerceAtLeast(2)
+    val overflowing = items.size > limit
+    val visible = if (overflowing) (0 until limit - 1).toList() else items.indices.toList()
+    val overflow = if (overflowing) (limit - 1 until items.size).toList() else emptyList()
+    var menuOpen by remember { mutableStateOf(false) }
+    VLGlassSurface(VLGlassStyle.Pill, modifier.alpha(if (enabled) 1f else VLOpacity.disabled)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(6.dp),
+        ) {
+            visible.forEach { index ->
+                VLNavTab(items[index], selected = index == selected, showLabels = showLabels, enabled = enabled) { onSelect(index) }
+            }
+            if (overflow.isNotEmpty()) {
+                Box {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+                            .clip(CircleShape)
+                            .clickable(enabled = enabled, role = Role.Button) { menuOpen = true }
+                            .semantics { contentDescription = "More tabs" },
+                    ) {
+                        Text(
+                            "\u22ef",
+                            color = if (overflow.contains(selected)) VLColor.white else VLColor.mute,
+                            fontSize = VLIcon.medium.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                        overflow.forEach { index ->
+                            DropdownMenuItem(
+                                text = { Text(items[index].title, color = VLColor.white) },
+                                onClick = {
+                                    menuOpen = false
+                                    onSelect(index)
+                                },
+                            )
+                        }
+                    }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun VLNavTab(
+    item: VLNavItem,
+    selected: Boolean,
+    showLabels: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    val label = item.title + (item.badge?.let { ", $it new" } ?: "") + (if (item.dot) ", unread" else "")
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+        modifier = Modifier
+            .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+            .clip(CircleShape)
+            .background(if (selected) Color.White.copy(alpha = 0.10f) else Color.Transparent)
+            .selectable(
+                selected = selected,
+                onClick = onClick,
+                enabled = enabled,
+                role = Role.Tab,
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+            )
+            .padding(horizontal = if (showLabels) 8.dp else 0.dp, vertical = 6.dp)
+            .semantics {
+                contentDescription = label
+                this.selected = selected
+            },
+    ) {
+        Box(contentAlignment = Alignment.TopEnd) {
+            Text(
+                item.glyph,
+                color = if (selected) VLColor.white else VLColor.mute,
+                fontSize = VLIcon.medium.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+            if (item.badge != null) {
+                Text(
+                    item.badge,
+                    color = VLColor.black,
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .offset(x = 10.dp, y = (-6).dp)
+                        .clip(CircleShape)
+                        .background(VLColor.white)
+                        .padding(horizontal = 4.dp),
+                )
+            } else if (item.dot) {
+                Box(Modifier.offset(x = 3.dp, y = (-2).dp).size(7.dp).clip(CircleShape).background(VLColor.white))
+            }
+        }
+        if (showLabels) {
+            Text(
+                item.title,
+                color = if (selected) VLColor.white else VLColor.mute,
+                fontSize = VLTypography.caption.sp,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                maxLines = 1,
+            )
         }
     }
 }

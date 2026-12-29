@@ -70,7 +70,7 @@ fun VLChart(points: List<Double>, range: String = "1D", onRange: (String) -> Uni
                 drawPath(line, VLColor.white, style = Stroke(width = 1.5.dp.toPx()))
             }
             if (points.size < 2) {
-                Text("Value builds as you open the wallet", color = VLColor.mute, fontSize = 12.sp, modifier = Modifier.align(Alignment.Center))
+                Text("No data for this range yet", color = VLColor.mute, fontSize = 12.sp, modifier = Modifier.align(Alignment.Center))
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
