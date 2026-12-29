@@ -69,8 +69,7 @@ fun VLProfileHeader(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s1.dp)) {
                     Text(name, color = VLColor.white, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     if (verified) {
-                        Text("\u2713", color = VLColor.white, fontSize = VLIcon.medium.sp,
-                            modifier = Modifier.semantics { contentDescription = "Verified" })
+                        VLVerifiedMark(size = VLIcon.medium)
                     }
                 }
                 Text(handle, color = VLColor.mute, fontSize = VLTypography.caption.sp)

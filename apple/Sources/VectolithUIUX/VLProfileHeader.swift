@@ -62,10 +62,7 @@ public struct VLProfileHeader: View {
                             .foregroundStyle(VLColor.white)
                             .lineLimit(1)
                         if verified {
-                            Image(systemName: "checkmark.seal.fill")
-                                .font(.system(size: VLIcon.medium))
-                                .foregroundStyle(VLColor.white)
-                                .accessibilityLabel("Verified")
+                            VLVerifiedMark(size: VLIcon.medium)
                         }
                     }
                     Text(handle)
