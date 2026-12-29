@@ -2,7 +2,7 @@
 
 Apple-style components: Liquid Glass surfaces, black and white palette, one contract shared by the Apple and Android implementations.
 
-83 components: GlassSurface, Button, Card, TextField, Toggle, SegmentedControl, SegmentedTabs, BottomNav, Avatar, AvatarStack, Badge, VerifiedMark, LineLoader, ProgressLine, ProgressRing, LineScroller, ListRow, ImageTile, Sheet, Alert, ActionSheet, Popover, ContextMenu, Toast, Banner, EmptyState, Skeleton, Chip, SearchBar, Slider, Stepper, DatePicker, SwipeAction, SectionHeader, Checkbox, Radio, TextArea, CopyField, QRPanel, Chart, TopBar, Footer, Wordmark, PageHeader, Drawer, Marquee, StatTile, TokenIcon, AccountChip, FileDrop, StepList, Checklist, Composer, MessageBubble, TypingDots, Mascot, Terminal, Calendar, DropdownMenu, Select, NumberField, PinPad, OTPField, Rating, TagsInput, PageDots, Tooltip, FloatingActionButton, Kbd, StatusPill, KeyValueList, TimePicker, Timeline, PullToRefresh, ScrollShade, FocusRing, SyncIndicator, Breadcrumb, Pagination, Sidebar, SplitView, ResizablePanel, WebViewFrame.
+89 components: GlassSurface, Button, Card, TextField, Toggle, SegmentedControl, SegmentedTabs, BottomNav, Avatar, AvatarStack, Badge, VerifiedMark, LineLoader, ProgressLine, ProgressRing, LineScroller, ListRow, ImageTile, Sheet, Alert, ActionSheet, Popover, ContextMenu, Toast, Banner, EmptyState, Skeleton, Chip, SearchBar, Slider, Stepper, DatePicker, SwipeAction, SectionHeader, Checkbox, Radio, TextArea, CopyField, QRPanel, Chart, TopBar, Footer, Wordmark, PageHeader, Drawer, Marquee, StatTile, TokenIcon, AccountChip, FileDrop, StepList, Checklist, Composer, MessageBubble, TypingDots, Mascot, Terminal, Calendar, DropdownMenu, Select, NumberField, PinPad, OTPField, Rating, TagsInput, PageDots, Tooltip, FloatingActionButton, Kbd, StatusPill, KeyValueList, TimePicker, Timeline, PullToRefresh, ScrollShade, FocusRing, SyncIndicator, Breadcrumb, Pagination, Sidebar, SplitView, ResizablePanel, WebViewFrame, Snackbar, ConfirmDialog, NotificationItem, ProfileHeader, CodeBlock, OfflineBanner.
 
 
 ## Layout
@@ -12,7 +12,7 @@ Apple-style components: Liquid Glass surfaces, black and white palette, one cont
 - `specs/schemas/`: JSON schemas the specs validate against.
 - `apple/`: SwiftUI implementation.
 - `android/`: Jetpack Compose implementation.
-- `assets/`: `tokens.css`, `preview.html`, `showcase.js` and `components-extra.js`, the public showcase at glae.pages.dev that names every component, describes it and renders a live sample.
+- `assets/`: `tokens.css`, `preview.html`, `showcase.js`, `components-extra.js`, `components-more.js` and `components-next.js`, the public showcase at glae.pages.dev that names every component, describes it and renders a live sample.
 - `tools/`: validation and parity checks.
 
 ## Checks
