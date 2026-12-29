@@ -1,30 +1,47 @@
 import SwiftUI
 
 /// Soft black gradient fade at the edges of a scroll area to signal more content.
+/// Hides when there is nothing to scroll.
 public struct VLScrollShade: View {
     private let edges: Edge.Set
     private let strength: Double
     private let height: CGFloat
+    private let visible: Bool
 
-    public init(edges: Edge.Set = [.top, .bottom], strength: Double = 0.9, height: CGFloat = 24) {
+    public init(edges: Edge.Set = [.top, .bottom], strength: Double = 0.9, height: CGFloat = 24, visible: Bool = true) {
         self.edges = edges
         self.strength = strength
         self.height = height
+        self.visible = visible
     }
 
     public var body: some View {
-        VStack(spacing: 0) {
-            if edges.contains(.top) {
-                LinearGradient(colors: [VLColor.black.opacity(strength), VLColor.black.opacity(0)], startPoint: .top, endPoint: .bottom)
-                    .frame(height: height)
-            }
-            Spacer(minLength: 0)
-            if edges.contains(.bottom) {
-                LinearGradient(colors: [VLColor.black.opacity(0), VLColor.black.opacity(strength)], startPoint: .top, endPoint: .bottom)
-                    .frame(height: height)
+        Group {
+            if visible {
+                VStack(spacing: 0) {
+                    if edges.contains(.top) {
+                        LinearGradient(
+                            colors: [VLColor.black.opacity(strength), VLColor.black.opacity(0)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .frame(height: height)
+                    }
+                    Spacer(minLength: 0)
+                    if edges.contains(.bottom) {
+                        LinearGradient(
+                            colors: [VLColor.black.opacity(0), VLColor.black.opacity(strength)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .frame(height: height)
+                    }
+                }
+                .transition(.opacity)
             }
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+        .animation(.easeOut(duration: VLMotion.normal), value: visible)
     }
 }

@@ -1,33 +1,74 @@
 import SwiftUI
 
-/// Loading placeholder row: outlined glass card with a square block and two bars.
+/// Loading placeholder rows: outlined glass cards holding a square block and two bars of uneven
+/// length, gently pulsing; pauses under reduced motion and exposes a loading label.
 public struct VLSkeleton: View {
+    public enum Variant { case row, card }
     private let rows: Int
-    @State private var pulse = false
+    private let variant: Variant
+    private let paused: Bool
 
-    public init(rows: Int = 3) {
+    @State private var dim = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    public init(rows: Int = 3, variant: Variant = .row, paused: Bool = false) {
         self.rows = rows
+        self.variant = variant
+        self.paused = paused
     }
 
+    private var pulsing: Bool { !paused && !reduceMotion }
+
     public var body: some View {
-        VStack(spacing: 8) {
-            ForEach(0..<rows, id: \.self) { _ in
-                HStack(spacing: 10) {
-                    RoundedRectangle(cornerRadius: 8).fill(VLColor.line).frame(width: 34, height: 34)
-                    VStack(alignment: .leading, spacing: 6) {
-                        Capsule().fill(VLColor.line).frame(width: 110, height: 8)
-                        Capsule().fill(VLColor.line).frame(width: 64, height: 8)
-                    }
-                    Spacer()
+        Group {
+            if variant == .card {
+                cardPlaceholder
+            } else {
+                VStack(spacing: VLSpace.s2) {
+                    ForEach(0..<rows, id: \.self) { _ in rowPlaceholder }
                 }
-                .padding(8)
-                .background(.thinMaterial.opacity(pulse ? 1 : 0.7), in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
-                .overlay { RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous).strokeBorder(VLColor.line, lineWidth: 1) }
             }
         }
+        .opacity(dim ? 0.55 : 1)
         .onAppear {
-            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { pulse = true }
+            guard pulsing else { return }
+            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { dim = true }
         }
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("Loading")
+        .accessibilityValue(paused || reduceMotion ? "Paused" : "Loading")
+    }
+
+    private var rowPlaceholder: some View {
+        HStack(spacing: 10) {
+            RoundedRectangle(cornerRadius: 8).fill(VLColor.line).frame(width: 34, height: 34)
+            VStack(alignment: .leading, spacing: 6) {
+                Capsule().fill(VLColor.line).frame(width: 110, height: 8)
+                Capsule().fill(VLColor.line).frame(width: 64, height: 8)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(VLSpace.s2)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
+                .strokeBorder(VLColor.line, lineWidth: VLStroke.hairline)
+        }
+    }
+
+    private var cardPlaceholder: some View {
+        VStack(alignment: .leading, spacing: VLSpace.s3) {
+            RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous)
+                .fill(VLColor.line)
+                .frame(maxWidth: .infinity, minHeight: 112, maxHeight: 112)
+            Capsule().fill(VLColor.line).frame(width: 150, height: 10)
+            Capsule().fill(VLColor.line).frame(width: 96, height: 10)
+        }
+        .padding(VLSpace.s3)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
+                .strokeBorder(VLColor.line, lineWidth: VLStroke.hairline)
+        }
     }
 }

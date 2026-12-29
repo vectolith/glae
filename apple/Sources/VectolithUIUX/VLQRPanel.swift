@@ -1,24 +1,43 @@
 import SwiftUI
 import CoreImage.CIFilterBuiltins
 
-/// Receive panel: QR block, short address and two glass buttons with share and copy icons.
+/// Receive panel: QR block in a rounded light square, short address and two 44pt glass buttons
+/// with share and copy icons. Copy confirms in place; an empty address shows an error state.
 public struct VLQRPanel: View {
     private let address: String
+    private let enabled: Bool
+    private let loading: Bool
     private let onShare: (() -> Void)?
     private let onCopy: (() -> Void)?
 
-    public init(address: String, onShare: (() -> Void)? = nil, onCopy: (() -> Void)? = nil) {
+    @State private var copied = false
+    @State private var copyTask: Task<Void, Never>?
+    @FocusState private var shareFocused: Bool
+    @FocusState private var copyFocused: Bool
+    @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
+
+    public init(
+        address: String,
+        enabled: Bool = true,
+        loading: Bool = false,
+        onShare: (() -> Void)? = nil,
+        onCopy: (() -> Void)? = nil
+    ) {
         self.address = address
+        self.enabled = enabled
+        self.loading = loading
         self.onShare = onShare
         self.onCopy = onCopy
     }
 
+    private var hasError: Bool { address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     private var short: String {
         guard address.count > 10 else { return address }
         return String(address.prefix(6)) + "…" + String(address.suffix(4))
     }
 
     private var qr: UIImage? {
+        guard !hasError else { return nil }
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(address.utf8)
         guard let output = filter.outputImage?.transformed(by: CGAffineTransform(scaleX: 8, y: 8)) else { return nil }
@@ -26,39 +45,96 @@ public struct VLQRPanel: View {
     }
 
     public var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: VLSpace.s3) {
             ZStack {
                 RoundedRectangle(cornerRadius: 12, style: .continuous).fill(VLColor.white)
-                if let qr {
-                    Image(uiImage: qr).interpolation(.none).resizable().scaledToFit().padding(10)
+                if loading {
+                    ProgressView().tint(VLColor.black).accessibilityLabel("Loading QR code")
+                } else if hasError {
+                    Image(systemName: "exclamationmark.triangle")
+                        .font(.system(size: VLIcon.large, weight: .medium))
+                        .foregroundStyle(VLColor.black)
+                } else if let qr {
+                    Image(uiImage: qr)
+                        .interpolation(.none)
+                        .resizable()
+                        .scaledToFit()
+                        .padding(10)
                         .colorMultiply(VLColor.black)
                 }
             }
             .frame(width: 148, height: 148)
-            Text(short).font(.system(size: 11, design: .monospaced)).foregroundStyle(VLColor.mute)
-            HStack(spacing: 8) {
-                pill("Share", symbol: "square.and.arrow.up", action: onShare)
-                pill("Copy", symbol: "doc.on.doc", action: onCopy)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(hasError ? "No address to show" : "QR code for \(address)")
+
+            Text(hasError ? "No address to show" : short)
+                .font(.system(size: captionSize, design: .monospaced))
+                .foregroundStyle(hasError ? VLColor.danger : VLColor.mute)
+                .accessibilityLabel(hasError ? "Error, no address to show" : "Address \(address)")
+
+            HStack(spacing: VLSpace.s2) {
+                pill("Share", symbol: "square.and.arrow.up", focused: shareFocused, action: onShare)
+                    .focused($shareFocused)
+                    .disabled(!enabled || hasError || loading)
+                pill(
+                    copied ? "Copied" : "Copy",
+                    symbol: copied ? "checkmark" : "doc.on.doc",
+                    focused: copyFocused,
+                    action: {
+                        UIPasteboard.general.string = address
+                        onCopy?()
+                        copied = true
+                        copyTask?.cancel()
+                        copyTask = Task {
+                            try? await Task.sleep(nanoseconds: 1_500_000_000)
+                            if !Task.isCancelled { copied = false }
+                        }
+                    }
+                )
+                .focused($copyFocused)
+                .disabled(!enabled || hasError || loading)
             }
         }
-        .padding(16)
+        .padding(VLSpace.s4)
         .frame(maxWidth: .infinity)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-        .overlay { RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: 1) }
+        .overlay {
+            RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
+                .strokeBorder(hasError ? VLColor.danger : VLColor.line, lineWidth: VLStroke.hairline)
+        }
+        .opacity(enabled ? 1 : VLOpacity.disabled)
+        .animation(.easeOut(duration: VLMotion.fast), value: copied)
+        .onDisappear { copyTask?.cancel() }
     }
 
-    private func pill(_ title: String, symbol: String, action: (() -> Void)?) -> some View {
+    private func pill(_ title: String, symbol: String, focused: Bool, action: (() -> Void)?) -> some View {
         Button { action?() } label: {
             HStack(spacing: 6) {
-                Image(systemName: symbol).font(.system(size: 12, weight: .semibold))
-                Text(title).font(.system(size: 12, weight: .semibold))
+                Image(systemName: symbol).font(.system(size: VLIcon.small, weight: .semibold))
+                Text(title).font(.system(size: captionSize, weight: .semibold))
             }
             .foregroundStyle(VLColor.white)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 9)
+            .padding(.horizontal, VLSpace.s4)
+            .frame(minHeight: 44)
+            .frame(minWidth: 44)
             .background(.thinMaterial, in: Capsule())
-            .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: 1) }
+            .overlay {
+                Capsule().strokeBorder(
+                    focused ? VLColor.white : VLColor.line,
+                    lineWidth: focused ? VLFocus.width : VLStroke.hairline
+                )
+            }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(VLQRPanelPressStyle())
+        .accessibilityLabel(title)
+    }
+}
+
+private struct VLQRPanelPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .opacity(configuration.isPressed ? 0.85 : 1)
+            .animation(.easeOut(duration: VLMotion.fast), value: configuration.isPressed)
     }
 }
