@@ -8,22 +8,20 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.Icon
@@ -32,7 +30,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -51,13 +56,16 @@ fun VLMarquee(content: @Composable () -> Unit) {
         ),
         label = "marquee-shift",
     )
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(VLSpace.s6.dp),
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-    ) {
-        content()
-        content()
-        if (shift.value > 2f) Spacer()
+    BoxWithConstraints(Modifier.fillMaxWidth().height(28.dp).clipToBounds()) {
+        val width = constraints.maxWidth
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(VLSpace.s6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.graphicsLayer { translationX = -shift.value * width },
+        ) {
+            content()
+            content()
+        }
     }
 }
 
@@ -104,7 +112,7 @@ fun VLTokenIcon(symbol: String, badge: String? = null) {
 /** Account chip: glass capsule with the wallet avatar, a short address and a chevron. */
 @Composable
 fun VLAccountChip(address: String, open: Boolean = false, action: () -> Unit = {}) {
-    val short = if (address.length > 10) address.take(4) + "\u2026" + address.takeLast(4) else address
+    val short = if (address.length > 10) address.take(4) + "…" + address.takeLast(4) else address
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -112,6 +120,7 @@ fun VLAccountChip(address: String, open: Boolean = false, action: () -> Unit = {
             .clip(CircleShape)
             .background(VLGlass.fill.first())
             .border(1.dp, VLColor.line, CircleShape)
+            .clickable(onClick = action)
             .padding(horizontal = VLSpace.s3.dp, vertical = 8.dp),
     ) {
         Box(Modifier.size(18.dp).background(VLColor.surface2, CircleShape).border(1.dp, VLColor.line, CircleShape))
@@ -130,7 +139,16 @@ fun VLFileDrop(title: String = "Drop a file", hint: String = "PNG, JPG, GIF, SVG
             .fillMaxWidth()
             .height(140.dp)
             .background(VLColor.surface, RoundedCornerShape(VLRadius.card.dp))
-            .border(1.dp, VLColor.line, RoundedCornerShape(VLRadius.card.dp))
+            .drawBehind {
+                drawRoundRect(
+                    color = VLColor.line,
+                    cornerRadius = CornerRadius(VLRadius.card.dp.toPx()),
+                    style = Stroke(
+                        width = 1.dp.toPx(),
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 6.dp.toPx())),
+                    ),
+                )
+            }
             .padding(VLSpace.s4.dp),
     ) {
         Icon(Icons.Filled.Upload, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.large.dp))

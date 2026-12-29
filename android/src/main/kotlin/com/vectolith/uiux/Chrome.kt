@@ -1,13 +1,7 @@
 package com.vectolith.uiux
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,22 +13,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -51,7 +41,14 @@ fun VLTopBar(
             .fillMaxWidth()
             .height(52.dp)
             .background(VLGlass.fill.first())
-            .border(1.dp, VLColor.line)
+            .drawBehind {
+                drawLine(
+                    color = VLColor.line,
+                    start = Offset(0f, size.height),
+                    end = Offset(size.width, size.height),
+                    strokeWidth = 1.dp.toPx(),
+                )
+            }
             .padding(horizontal = VLSpace.s4.dp),
     ) {
         leading()
@@ -68,7 +65,14 @@ fun VLFooter(text: String, note: String? = null) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, VLColor.line)
+            .drawBehind {
+                drawLine(
+                    color = VLColor.line,
+                    start = Offset(0f, 0f),
+                    end = Offset(size.width, 0f),
+                    strokeWidth = 1.dp.toPx(),
+                )
+            }
             .padding(vertical = VLSpace.s4.dp),
     ) {
         Text(text, color = VLColor.mute, fontSize = VLTypography.caption.sp)
@@ -84,7 +88,7 @@ fun VLWordmark(name: String, glyph: ImageVector? = null) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (glyph != null) Icon(glyph, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.medium.dp))
-        Text(name, color = VLColor.white, fontSize = VLTypography.title.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+        Text(name, color = VLColor.white, fontSize = VLTypography.title.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -96,7 +100,7 @@ fun VLPageHeader(eyebrow: String, title: String, lead: String? = null) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Text(eyebrow.uppercase(), color = VLColor.mute, fontSize = VLTypography.caption.sp)
-        Text(title, color = VLColor.white, fontSize = VLTypography.display.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+        Text(title, color = VLColor.white, fontSize = VLTypography.display.sp, fontWeight = FontWeight.SemiBold)
         if (lead != null) Text(lead, color = VLColor.body, fontSize = VLTypography.body.sp)
     }
 }
@@ -106,19 +110,31 @@ fun VLPageHeader(eyebrow: String, title: String, lead: String? = null) {
 fun VLDrawer(title: String, open: Boolean, onClose: () -> Unit, content: @Composable () -> Unit) {
     if (!open) return
     Box(modifier = Modifier.fillMaxWidth().background(Color.Black.copy(alpha = VLOpacity.scrim))) {
+        Box(Modifier.matchParentSize().clickable(onClick = onClose))
         Column(
             verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
             modifier = Modifier
                 .width(320.dp)
                 .clip(RoundedCornerShape(VLRadius.card.dp))
                 .background(VLGlass.fill.first())
-                .border(1.dp, VLGlass.edge, RoundedCornerShape(VLRadius.card.dp))
+                .drawBehind {
+                    drawRoundRect(
+                        color = VLGlass.edge,
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(VLRadius.card.dp.toPx()),
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()),
+                    )
+                }
                 .padding(VLSpace.s4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(title, color = VLColor.white, fontSize = VLTypography.title.sp)
                 Spacer(Modifier.weight(1f))
-                Text("Close", color = VLColor.mute, fontSize = VLTypography.caption.sp, modifier = Modifier.padding(4.dp))
+                Text(
+                    "Close",
+                    color = VLColor.mute,
+                    fontSize = VLTypography.caption.sp,
+                    modifier = Modifier.clickable(onClick = onClose).padding(4.dp),
+                )
             }
             content()
         }

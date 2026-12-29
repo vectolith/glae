@@ -9,11 +9,13 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,7 +45,7 @@ fun VLGlassSurface(
 
 enum class VLButtonVariant { Primary, Secondary, Ghost }
 
-/** Pill button on the Liquid Glass surface. */
+/** Pill button on the Liquid Glass surface, black and white palette. */
 @Composable
 fun VLButton(
     title: String,
@@ -51,17 +53,29 @@ fun VLButton(
     onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(50)
+    val container = when (variant) {
+        VLButtonVariant.Primary -> VLColor.white
+        VLButtonVariant.Secondary -> VLColor.surface2
+        VLButtonVariant.Ghost -> Color.Transparent
+    }
+    val content = when (variant) {
+        VLButtonVariant.Primary -> VLColor.black
+        VLButtonVariant.Secondary -> VLColor.white
+        VLButtonVariant.Ghost -> VLColor.mute
+    }
     Button(
         onClick = onClick,
         shape = shape,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = container,
+            contentColor = content,
+            disabledContainerColor = VLColor.surface2,
+            disabledContentColor = VLColor.mute,
+        ),
         contentPadding = PaddingValues(horizontal = 18.dp),
         modifier = Modifier.defaultMinSize(minHeight = 42.dp),
     ) {
-        Text(
-            title,
-            color = if (variant == VLButtonVariant.Ghost) VLColor.mute else VLColor.white,
-            fontSize = 13.sp,
-        )
+        Text(title, color = content, fontSize = 13.sp)
     }
 }
 

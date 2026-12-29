@@ -11,7 +11,7 @@ Apple-style components for Vectolith apps: Liquid Glass surfaces, black and whit
 - `specs/schemas/`: JSON schemas the specs validate against.
 - `apple/`: SwiftUI implementation.
 - `android/`: Jetpack Compose implementation.
-- `assets/`: `tokens.css` and `preview.html`, the page at glae.pages.dev.
+- `assets/`: `tokens.css` and `preview.html`, the page at glae.pages.dev that shows every component as app UI.
 - `tools/`: validation and parity checks.
 
 ## Checks
@@ -19,4 +19,5 @@ Apple-style components for Vectolith apps: Liquid Glass surfaces, black and whit
 ```
 python3 tools/validate_specs.py
 python3 tools/check_platform_parity.py
+python3 tools/check_token_drift.py
 ```

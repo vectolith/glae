@@ -2,6 +2,7 @@ package com.vectolith.uiux
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,13 +10,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -57,13 +62,23 @@ fun VLImageTile(modifier: Modifier = Modifier, content: @Composable () -> Unit =
 fun VLSheet(title: String, onDismiss: () -> Unit, content: @Composable () -> Unit) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
         Box(
-            Modifier.matchParentSize().background(
-                androidx.compose.ui.graphics.Color.Black.copy(alpha = VLOpacity.scrim)
-            )
+            Modifier.matchParentSize()
+                .background(Color.Black.copy(alpha = VLOpacity.scrim))
+                .clickable(onClick = onDismiss)
         )
         VLGlassSurface(VLGlassStyle.Surface, Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp)) {Text(title, color = VLColor.white, fontSize = VLTypography.title.sp)}
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(
+                    Modifier.padding(top = 8.dp).size(width = 36.dp, height = 4.dp)
+                        .background(VLColor.mute, RoundedCornerShape(50))
+                )
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, color = VLColor.white, fontSize = VLTypography.title.sp)
+                }
                 content()
             }
         }

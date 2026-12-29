@@ -34,29 +34,30 @@ fun VLVerifiedMark(size: Int = 14, muted: Boolean = false) {
     )
 }
 
-/** Line loader: a row of dots that brighten in sequence, the leading dot drawn as a short capsule. */
+/** Line loader: a row of vertical lines that breathe in sequence. */
 @Composable
-fun VLLineLoader(count: Int = 12, height: Int = 8) {
-    val transition = rememberInfiniteTransition()
+fun VLLineLoader(count: Int = 12, height: Int = 16) {
+    val transition = rememberInfiniteTransition(label = "line-loader")
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
         modifier = Modifier.height(height.dp),
     ) {
         repeat(count) { index ->
             val wave by transition.animateFloat(
-                initialValue = 0.18f,
+                initialValue = 0.35f,
                 targetValue = 1f,
                 animationSpec = infiniteRepeatable(
-                    animation = tween(durationMillis = VLMotion.normal * 3, delayMillis = index * 60),
+                    animation = tween(durationMillis = VLMotion.normal * 3, delayMillis = index * 55),
                     repeatMode = RepeatMode.Reverse,
                 ),
+                label = "line-loader-$index",
             )
             Box(
                 Modifier
-                    .width(if (index == 0) 12.dp else 3.dp)
-                    .height(3.dp)
-                    .background(VLColor.white.copy(alpha = wave), RoundedCornerShape(50)),
+                    .width(2.dp)
+                    .height((height * wave).dp)
+                    .background(VLColor.white.copy(alpha = 0.25f + 0.75f * wave), RoundedCornerShape(50)),
             )
         }
     }

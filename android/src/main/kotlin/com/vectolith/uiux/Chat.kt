@@ -8,24 +8,19 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,7 +28,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,6 +44,7 @@ fun VLComposer(
     sending: Boolean = false,
     onSend: () -> Unit = {},
 ) {
+    val canSend = text.isNotBlank() && !sending
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
@@ -57,18 +55,22 @@ fun VLComposer(
             .border(1.dp, VLColor.line, CircleShape)
             .padding(start = VLSpace.s4.dp, end = VLSpace.s1.dp, top = 6.dp, bottom = 6.dp),
     ) {
-        Text(
-            if (text.isEmpty()) placeholder else text,
-            color = if (text.isEmpty()) VLColor.mute else VLColor.white,
-            fontSize = VLTypography.body.sp,
+        BasicTextField(
+            value = text,
+            onValueChange = onTextChange,
             modifier = Modifier.weight(1f),
+            textStyle = TextStyle(color = VLColor.white, fontSize = VLTypography.body.sp),
+            decorationBox = { inner ->
+                if (text.isEmpty()) Text(placeholder, color = VLColor.mute, fontSize = VLTypography.body.sp)
+                inner()
+            },
         )
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(34.dp)
-                .background(VLColor.white, CircleShape)
-                .border(1.dp, Color.Transparent, CircleShape),
+                .background(VLColor.white.copy(alpha = if (canSend) 1f else VLOpacity.disabled), CircleShape)
+                .clickable(enabled = canSend) { onSend() },
         ) {
             Icon(Icons.Filled.ArrowUpward, contentDescription = "Send", tint = VLColor.black, modifier = Modifier.size(VLIcon.medium.dp))
         }
@@ -99,17 +101,17 @@ fun VLMessageBubble(text: String, sent: Boolean = false) {
 @Composable
 fun VLTypingDots() {
     val transition = rememberInfiniteTransition(label = "typing")
-    val pulse = transition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(VLMotion.fast * 4, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "typing-pulse",
-    )
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        repeat(3) {
+        repeat(3) { index ->
+            val pulse = transition.animateFloat(
+                initialValue = 0.3f,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(VLMotion.fast * 4, delayMillis = index * 140, easing = LinearEasing),
+                    repeatMode = RepeatMode.Reverse,
+                ),
+                label = "typing-$index",
+            )
             Box(Modifier.size(6.dp).background(VLColor.white.copy(alpha = pulse.value), CircleShape))
         }
     }
@@ -120,8 +122,8 @@ fun VLTypingDots() {
 fun VLMascot(name: String, status: String = "", glyph: ImageVector? = null) {
     val transition = rememberInfiniteTransition(label = "mascot")
     val float = transition.animateFloat(
-        initialValue = 0f,
-        targetValue = -4f,
+        initialValue = 2f,
+        targetValue = -2f,
         animationSpec = infiniteRepeatable(animation = tween(1400, easing = LinearEasing), repeatMode = RepeatMode.Reverse),
         label = "mascot-float",
     )
@@ -130,6 +132,7 @@ fun VLMascot(name: String, status: String = "", glyph: ImageVector? = null) {
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(40.dp)
+                .graphicsLayer { translationY = float.value }
                 .background(VLColor.surface2, CircleShape)
                 .border(1.dp, VLColor.line, CircleShape),
         ) {

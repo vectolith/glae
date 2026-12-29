@@ -2,6 +2,7 @@ package com.vectolith.uiux
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +17,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -44,7 +46,8 @@ fun VLTextField(
         ) {
             Box(
                 Modifier.size(36.dp).clip(CircleShape)
-                    .background(Color(0x14FFFFFF)),
+                    .background(Color(0x14FFFFFF))
+                    .clickable(enabled = onAttach != null) { onAttach?.invoke() },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(Icons.Filled.Add, contentDescription = "Attach", tint = VLColor.mute)
@@ -60,7 +63,8 @@ fun VLTextField(
                 },
             )
             Box(
-                Modifier.size(36.dp).clip(CircleShape).background(VLColor.white),
+                Modifier.size(36.dp).clip(CircleShape).background(VLColor.white)
+                    .clickable(enabled = onSend != null) { onSend?.invoke() },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(Icons.Filled.ArrowUpward, contentDescription = "Send", tint = VLColor.black)
@@ -74,7 +78,17 @@ fun VLTextField(
 fun VLToggle(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(label, color = VLColor.white, fontSize = 13.sp)
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = VLColor.black,
+                checkedTrackColor = VLColor.white,
+                uncheckedThumbColor = VLColor.mute,
+                uncheckedTrackColor = VLColor.surface2,
+                uncheckedBorderColor = VLColor.line,
+            ),
+        )
     }
 }
 
@@ -84,7 +98,12 @@ fun VLSegmentedTabs(items: List<String>, selected: Int, onSelect: (Int) -> Unit)
     Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         items.forEachIndexed { index, title ->
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(title, color = if (index == selected) VLColor.white else VLColor.mute, fontSize = 13.sp)
+                Text(
+                    title,
+                    color = if (index == selected) VLColor.white else VLColor.mute,
+                    fontSize = 13.sp,
+                    modifier = Modifier.clickable { onSelect(index) },
+                )
                 Box(
                     Modifier.padding(top = 8.dp).size(width = 24.dp, height = 2.dp)
                         .background(if (index == selected) VLColor.white else Color.Transparent)
@@ -104,6 +123,7 @@ fun VLBottomNav(items: List<String>, selected: Int, onSelect: (Int) -> Unit) {
                     Modifier
                         .clip(CircleShape)
                         .background(if (index == selected) Color(0x1AFFFFFF) else Color.Transparent)
+                        .clickable { onSelect(index) }
                         .padding(horizontal = 14.dp, vertical = 8.dp)
                 ) {
                     Text(title, color = if (index == selected) VLColor.white else VLColor.mute, fontSize = 10.sp)
