@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Horizontal range track with a white fill and a round thumb.
+/// Horizontal range track with a white fill and a round thumb, 44pt touch target and adjustable VoiceOver support.
 public struct VLSlider: View {
     private let label: String?
     private let valueLabel: String?
@@ -26,6 +26,11 @@ public struct VLSlider: View {
         return CGFloat((value - range.lowerBound) / span)
     }
 
+    private func setFraction(_ position: CGFloat) {
+        let clamped = min(max(position, 0), 1)
+        value = range.lowerBound + Double(clamped) * (range.upperBound - range.lowerBound)
+    }
+
     public var body: some View {
         VStack(alignment: .leading, spacing: VLSpace.s2) {
             if label != nil || valueLabel != nil {
@@ -35,14 +40,26 @@ public struct VLSlider: View {
                     }
                     Spacer(minLength: VLSpace.s2)
                     if let valueLabel {
-                        Text(valueLabel).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+                        Text(valueLabel).font(.system(size: VLTypography.caption)).monospacedDigit().foregroundStyle(VLColor.mute)
                     }
                 }
             }
             GeometryReader { proxy in track(width: proxy.size.width) }
-                .frame(height: 28)
+                .frame(height: 44)
+                .accessibilityElement()
+                .accessibilityLabel(label ?? "Slider")
+                .accessibilityValue(valueLabel ?? String(format: "%.2f", value))
+                .accessibilityAdjustableAction { direction in
+                    let step = (range.upperBound - range.lowerBound) / 20
+                    switch direction {
+                    case .increment: value = min(range.upperBound, value + step)
+                    case .decrement: value = max(range.lowerBound, value - step)
+                    @unknown default: break
+                    }
+                }
         }
         .opacity(isEnabled ? 1 : VLOpacity.disabled)
+        .disabled(!isEnabled)
     }
 
     private func track(width: CGFloat) -> some View {
@@ -62,8 +79,7 @@ public struct VLSlider: View {
         .contentShape(Rectangle())
         .gesture(
             DragGesture(minimumDistance: 0).onChanged { gesture in
-                let position = min(max((gesture.location.x - thumb / 2) / usable, 0), 1)
-                value = range.lowerBound + Double(position) * (range.upperBound - range.lowerBound)
+                setFraction((gesture.location.x - thumb / 2) / usable)
             }
         )
     }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Glass search field with a magnifier, a clear control and a cancel action while editing.
+/// Glass search field with a magnifier, a 44pt clear control and a cancel action while editing.
 public struct VLSearchBar: View {
     private let placeholder: String
     @Binding private var text: String
@@ -26,25 +26,35 @@ public struct VLSearchBar: View {
                 HStack(spacing: VLSpace.s2) {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(VLColor.mute)
+                        .foregroundStyle(focused ? VLColor.white : VLColor.mute)
+                        .accessibilityHidden(true)
                     TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(VLColor.mute))
                         .font(.system(size: 14))
                         .foregroundStyle(VLColor.white)
                         .focused($focused)
                         .submitLabel(.search)
                         .onSubmit { onSubmit?() }
+                        .accessibilityLabel(placeholder)
                     if !text.isEmpty {
                         Button { text = "" } label: {
                             Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 14))
+                                .font(.system(size: 15))
                                 .foregroundStyle(VLColor.mute)
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Clear")
+                        .accessibilityLabel("Clear search")
                     }
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 11)
+                .padding(.leading, 14)
+                .padding(.trailing, text.isEmpty ? 14 : 0)
+                .frame(minHeight: 44)
+            }
+            .overlay {
+                if focused {
+                    Capsule().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(-VLFocus.offset)
+                }
             }
             .frame(minHeight: 44)
 
@@ -54,9 +64,11 @@ public struct VLSearchBar: View {
                     focused = false
                     onCancel?()
                 }
-                .font(.system(size: 13))
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(VLColor.mute)
+                .frame(minHeight: 44)
                 .buttonStyle(.plain)
+                .accessibilityLabel("Cancel search")
             }
         }
         .animation(.easeOut(duration: VLMotion.fast), value: focused)

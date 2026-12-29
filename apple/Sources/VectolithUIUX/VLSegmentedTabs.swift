@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Row of tabs with an underline marking the active one.
+/// Row of tabs with an underline marking the active one, on 44pt targets.
 public struct VLSegmentedTabs: View {
     private let items: [String]
     @Binding private var selection: Int
@@ -11,16 +11,27 @@ public struct VLSegmentedTabs: View {
     }
 
     public var body: some View {
-        HStack(spacing: 20) {
-            ForEach(items.indices, id: \.self) { index in
-                Button(items[index]) { selection = index }
-                    .font(.system(size: 13, weight: selection == index ? .semibold : .regular))
-                    .foregroundStyle(selection == index ? VLColor.white : VLColor.mute)
-                    .padding(.bottom, 8)
-                    .overlay(alignment: .bottom) {
-                        if selection == index { Rectangle().fill(VLColor.white).frame(height: 2) }
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 20) {
+                ForEach(items.indices, id: \.self) { index in
+                    let on = selection == index
+                    Button {
+                        withAnimation(.easeOut(duration: VLMotion.fast)) { selection = index }
+                    } label: {
+                        Text(items[index])
+                            .font(.system(size: 13, weight: on ? .semibold : .regular))
+                            .foregroundStyle(on ? VLColor.white : VLColor.mute)
+                            .padding(.horizontal, 2)
+                            .frame(minHeight: 44)
+                            .overlay(alignment: .bottom) {
+                                if on { Rectangle().fill(VLColor.white).frame(height: VLStroke.underline) }
+                            }
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(items[index])
+                    .accessibilityAddTraits(on ? [.isButton, .isSelected] : [.isButton])
+                }
             }
         }
         .overlay(alignment: .bottom) { Rectangle().fill(VLColor.line).frame(height: 1) }

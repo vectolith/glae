@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// Radio option: a ring that fills white with a centered dot when selected.
+/// Radio option: a ring that fills white with a centered dot when selected, on a 44pt row.
 public struct VLRadio: View {
     private let label: String
     private let selected: Bool
     private let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
 
     public init(_ label: String, selected: Bool, action: @escaping () -> Void) {
         self.label = label
@@ -17,8 +18,8 @@ public struct VLRadio: View {
             HStack(spacing: VLSpace.s3) {
                 ZStack {
                     Circle()
-                        .strokeBorder(selected ? VLColor.white : VLColor.line, lineWidth: selected ? 2 : 1)
-                        .frame(width: 20, height: 20)
+                        .strokeBorder(selected ? VLColor.white : VLColor.lineStrong, lineWidth: selected ? 2 : 1)
+                        .frame(width: 22, height: 22)
                     if selected {
                         Circle().fill(VLColor.white).frame(width: 10, height: 10)
                     }
@@ -28,9 +29,15 @@ public struct VLRadio: View {
                     .foregroundStyle(selected ? VLColor.white : VLColor.body)
                 Spacer(minLength: 0)
             }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .disabled(!isEnabled)
+        .opacity(isEnabled ? 1 : VLOpacity.disabled)
         .animation(.easeOut(duration: VLMotion.fast), value: selected)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : [.isButton])
     }
 }

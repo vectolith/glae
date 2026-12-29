@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Minus and plus glass buttons around a numeric value for small step changes.
+/// Minus and plus glass buttons around a numeric value for small step changes, on 44pt targets.
 public struct VLStepper: View {
     private let title: String?
     @Binding private var value: Int
@@ -18,27 +18,28 @@ public struct VLStepper: View {
                 Text(title).font(.system(size: VLTypography.body)).foregroundStyle(VLColor.white)
                 Spacer(minLength: VLSpace.s2)
             }
-            stepButton("minus", enabled: value > range.lowerBound) {
+            stepButton("minus", label: "Decrease \(title ?? "value")", enabled: value > range.lowerBound) {
                 value = max(range.lowerBound, value - 1)
             }
             Text("\(value)")
                 .font(.system(size: VLTypography.body, weight: .semibold))
                 .monospacedDigit()
                 .foregroundStyle(VLColor.white)
-                .frame(minWidth: 24)
-            stepButton("plus", enabled: value < range.upperBound) {
+                .frame(minWidth: 28)
+                .accessibilityLabel("Value \(value)")
+            stepButton("plus", label: "Increase \(title ?? "value")", enabled: value < range.upperBound) {
                 value = min(range.upperBound, value + 1)
             }
         }
         .animation(.easeOut(duration: VLMotion.fast), value: value)
     }
 
-    private func stepButton(_ systemName: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+    private func stepButton(_ systemName: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(VLColor.white)
-                .frame(width: 32, height: 32)
+                .frame(width: 44, height: 44)
                 .background(Color.white.opacity(0.08))
                 .clipShape(Circle())
                 .overlay { Circle().strokeBorder(VLColor.line, lineWidth: 1) }
@@ -46,5 +47,6 @@ public struct VLStepper: View {
         .buttonStyle(.plain)
         .disabled(!enabled)
         .opacity(enabled ? 1 : VLOpacity.disabled)
+        .accessibilityLabel(label)
     }
 }

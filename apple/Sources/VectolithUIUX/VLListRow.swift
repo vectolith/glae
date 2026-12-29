@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Row for a token, collection or setting: leading icon, name, subtitle and trailing value.
+/// Row for a token, collection or setting: leading icon, name, subtitle, trailing value and a 44pt minimum height.
 public struct VLListRow<Leading: View, Trailing: View>: View {
     private let title: String
     private let subtitle: String?
@@ -32,5 +32,8 @@ public struct VLListRow<Leading: View, Trailing: View>: View {
             trailing
         }
         .padding(.vertical, 8)
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
     }
 }

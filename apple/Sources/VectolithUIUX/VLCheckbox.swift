@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Square glass box that fills white with a check mark when on, with a label beside it.
+/// Square box that fills white with a check mark when on, with a 44pt row and accessibility state.
 public struct VLCheckbox: View {
     private let label: String?
     @Binding private var isOn: Bool
@@ -12,19 +12,21 @@ public struct VLCheckbox: View {
     }
 
     public var body: some View {
-        Button { isOn.toggle() } label: {
+        Button {
+            withAnimation(.easeOut(duration: VLMotion.fast)) { isOn.toggle() }
+        } label: {
             HStack(spacing: VLSpace.s3) {
                 ZStack {
                     RoundedRectangle(cornerRadius: VLRadius.small, style: .continuous)
                         .fill(isOn ? VLColor.white : Color.clear)
-                        .frame(width: 20, height: 20)
+                        .frame(width: 22, height: 22)
                         .overlay {
                             RoundedRectangle(cornerRadius: VLRadius.small, style: .continuous)
-                                .strokeBorder(isOn ? Color.clear : VLColor.line, lineWidth: 1)
+                                .strokeBorder(isOn ? Color.clear : VLColor.lineStrong, lineWidth: 1)
                         }
                     if isOn {
                         Image(systemName: "checkmark")
-                            .font(.system(size: 11, weight: .bold))
+                            .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(VLColor.black)
                     }
                 }
@@ -33,11 +35,16 @@ public struct VLCheckbox: View {
                 }
                 Spacer(minLength: 0)
             }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
         .opacity(isEnabled ? 1 : VLOpacity.disabled)
-        .animation(.easeOut(duration: VLMotion.fast), value: isOn)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label ?? "Checkbox")
+        .accessibilityValue(isOn ? "Checked" : "Unchecked")
+        .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : [.isButton])
+        .accessibilityAction { isOn.toggle() }
     }
 }

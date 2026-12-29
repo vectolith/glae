@@ -1,16 +1,18 @@
 import SwiftUI
 
-/// Filter pill with a leading icon: filled white when selected, glass outline when not.
+/// Filter pill with a leading icon: filled white when selected, glass outline when not, 44pt tall.
 public struct VLChip: View {
     public enum Icon { case grid, image, music, tag }
     private let title: String
     private let icon: Icon
     private let selected: Bool
+    private let action: (() -> Void)?
 
-    public init(_ title: String, icon: Icon = .tag, selected: Bool = false) {
+    public init(_ title: String, icon: Icon = .tag, selected: Bool = false, action: (() -> Void)? = nil) {
         self.title = title
         self.icon = icon
         self.selected = selected
+        self.action = action
     }
 
     private var symbol: String {
@@ -23,15 +25,27 @@ public struct VLChip: View {
     }
 
     public var body: some View {
+        Group {
+            if let action {
+                Button(action: action) { label }.buttonStyle(.plain)
+            } else {
+                label
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : [.isButton])
+    }
+
+    private var label: some View {
         HStack(spacing: 5) {
             Image(systemName: symbol).font(.system(size: 11, weight: .semibold))
-            Text(title).font(.system(size: 12, weight: .semibold))
+            Text(title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
         }
         .foregroundStyle(selected ? VLColor.black : VLColor.white)
         .padding(.horizontal, 12)
-        .padding(.vertical, 7)
+        .frame(minHeight: 44)
         .background(selected ? VLColor.white : VLColor.surface2, in: Capsule())
         .overlay { Capsule().strokeBorder(selected ? Color.clear : VLColor.line, lineWidth: 1) }
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

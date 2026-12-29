@@ -1,37 +1,63 @@
 import SwiftUI
 
-/// Pill button on the Liquid Glass surface.
+/// Pill button on the Liquid Glass surface with pressed, disabled, focused and loading states.
 public struct VLButton: View {
     public enum Variant { case primary, secondary, ghost }
-
     private let title: String
     private let variant: Variant
+    private let loading: Bool
     private let action: () -> Void
     @Environment(\.isEnabled) private var isEnabled
+    @State private var pressed = false
+    @FocusState private var focused: Bool
 
-    public init(_ title: String, variant: Variant = .primary, action: @escaping () -> Void) {
+    public init(_ title: String, variant: Variant = .primary, loading: Bool = false, action: @escaping () -> Void) {
         self.title = title
         self.variant = variant
+        self.loading = loading
         self.action = action
     }
 
     public var body: some View {
         Button(action: action) {
-            Text(title)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(variant == .ghost ? VLColor.mute : VLColor.white)
-                .padding(.horizontal, 18)
-                .frame(minHeight: 42)
-                .background {
-                    switch variant {
-                    case .primary, .secondary:
-                        VLGlassSurface(.pill) { Color.clear }
-                    case .ghost:
-                        Color.clear
-                    }
+            HStack(spacing: VLSpace.s2) {
+                if loading {
+                    ProgressView().tint(variant == .primary ? VLColor.black : VLColor.white).scaleEffect(0.8)
                 }
+                Text(title)
+                    .font(.system(size: 13, weight: .semibold))
+                    .lineLimit(1)
+            }
+            .foregroundStyle(variant == .primary ? VLColor.black : (variant == .ghost ? VLColor.mute : VLColor.white))
+            .padding(.horizontal, 18)
+            .frame(minHeight: 44)
+            .frame(minWidth: 44)
+            .background {
+                switch variant {
+                case .primary:
+                    Capsule().fill(VLColor.white)
+                case .secondary:
+                    Capsule().fill(Color.white.opacity(0.08)).overlay(Capsule().strokeBorder(VLColor.line, lineWidth: 1))
+                case .ghost:
+                    Color.clear
+                }
+            }
+            .overlay {
+                if focused {
+                    Capsule().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(-VLFocus.offset)
+                }
+            }
+            .scaleEffect(pressed ? 0.97 : 1)
         }
         .buttonStyle(.plain)
-        .opacity(isEnabled ? 1 : 0.45)
+        .focused($focused)
+        .disabled(!isEnabled || loading)
+        .opacity(isEnabled ? 1 : VLOpacity.disabled)
+        .animation(.easeOut(duration: VLMotion.fast), value: pressed)
+        .animation(.easeOut(duration: VLMotion.fast), value: loading)
+        .accessibilityLabel(title)
+        .accessibilityValue(loading ? "Loading" : "")
+        .accessibilityAddTraits(.isButton)
+        .onLongPressGesture(minimumDuration: 0, maximumDistance: 30, pressing: { pressed = $0 }, perform: {})
     }
 }
