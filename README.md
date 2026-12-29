@@ -11,7 +11,7 @@ Apple-style components: Liquid Glass surfaces, black and white palette, one cont
 - `specs/schemas/`: JSON schemas the specs validate against.
 - `apple/`: SwiftUI implementation.
 - `android/`: Jetpack Compose implementation.
-- `assets/`: `tokens.css` and `preview.html`, the page at glae.pages.dev that shows every component as app UI.
+- `assets/`: `tokens.css`, `preview.html` and `showcase.js`, the public showcase at glae.pages.dev that names every component, describes it and renders a live sample.
 - `tools/`: validation and parity checks.
 
 ## Checks
