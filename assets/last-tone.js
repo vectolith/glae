@@ -3,18 +3,18 @@
    Also generalises leftover sample copy in StepList / Checklist / ListRow. */
 (function () {
   var main = document.getElementById("main"); if (!main) return;
-  function cssVar(n, fb) { var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || fb; }
+  function cssVar(n, fb) { return "var(" + n + ", " + fb + ")"; }
   var C = {
-    plain: cssVar("--vl-color-syntax-plain", "#f5f5f3"),
-    keyword: cssVar("--vl-color-syntax-keyword", "#ffffff"),
-    string: cssVar("--vl-color-syntax-string", "#d6d6d3"),
-    number: cssVar("--vl-color-syntax-number", "#b9b9b6"),
-    type: cssVar("--vl-color-syntax-type", "#e4e4e1"),
-    comment: cssVar("--vl-color-syntax-comment", "#7e7e7c"),
-    punct: cssVar("--vl-color-syntax-punctuation", "#9a9a98"),
-    prompt: cssVar("--vl-color-syntax-prompt", "#6f6f6d"),
-    success: cssVar("--vl-color-syntax-success", "#d0d0ce"),
-    error: cssVar("--vl-color-syntax-error", "#ff7777")
+    plain: cssVar("--vl-theme-syntax-plain", "#f5f5f3"),
+    keyword: cssVar("--vl-theme-syntax-keyword", "#ffffff"),
+    string: cssVar("--vl-theme-syntax-string", "#d6d6d3"),
+    number: cssVar("--vl-theme-syntax-number", "#b9b9b6"),
+    type: cssVar("--vl-theme-syntax-type", "#e4e4e1"),
+    comment: cssVar("--vl-theme-syntax-comment", "#7e7e7c"),
+    punct: cssVar("--vl-theme-syntax-punctuation", "#9a9a98"),
+    prompt: cssVar("--vl-theme-syntax-prompt", "#6f6f6d"),
+    success: cssVar("--vl-theme-syntax-success", "#d0d0ce"),
+    error: cssVar("--vl-theme-syntax-error", "#ff7777")
   };
   function cards() { return Array.prototype.slice.call(main.querySelectorAll("article.comp")); }
   function card(n) { return cards().filter(function (c) { var h = c.querySelector("h3"); return h && h.textContent.trim() === n; })[0]; }

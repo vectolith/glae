@@ -80,7 +80,7 @@
   if (follow) follow.addEventListener("click", function () {
     var on = follow.classList.toggle("following");
     follow.textContent = on ? "Following" : "Follow";
-    follow.style.background = on ? "rgba(255,255,255,.08)" : "";
+    follow.style.background = on ? "color-mix(in srgb,var(--ink) 8%,transparent)" : "";
     follow.style.color = on ? "var(--ink)" : "";
   });
 

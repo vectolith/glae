@@ -48,7 +48,7 @@
       var f = finder(r, c), on;
       if (f !== null) on = f;
       else { var x = (seed ^ Math.imul(r + 1, 73856093) ^ Math.imul(c + 1, 19349663)) >>> 0; x ^= x >>> 13; x = Math.imul(x, 1274126177) >>> 0; x ^= x >>> 16; on = (x & 1) === 1; }
-      if (on) rects += '<rect x="' + c + '" y="' + r + '" width="1.05" height="1.05" fill="#050505"/>';
+      if (on) rects += '<rect x="' + c + '" y="' + r + '" width="1.05" height="1.05" fill="var(--paper)"/>';
     }
     return '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges">' + rects + "</svg>";
   }
@@ -373,7 +373,7 @@
     var d = demo("Popover"); if (!d) return;
     desc("Popover", "Small Liquid Glass bubble with an arrow, one line of text and an optional 44pt action; opens and closes with the shared motion tokens.");
     d.innerHTML = '<div class="qp-popwrap"><button class="qp-btn" id="qppoptoggle" aria-expanded="true" aria-controls="qppop">Price alerts</button>' +
-      '<div class="qp-pop" id="qppop"><svg class="parrow" viewBox="0 0 14 7" aria-hidden="true"><path d="M0 7L7 0l7 7z" fill="rgba(255,255,255,0.07)"/></svg>' +
+      '<div class="qp-pop" id="qppop"><svg class="parrow" viewBox="0 0 14 7" aria-hidden="true"><path d="M0 7L7 0l7 7z" fill="var(--vl-theme-glass-fill-top)"/></svg>' +
       '<div class="glass qp-popbody"><b>Price alerts are on</b><small>We\'ll tell you when this item moves.</small>' +
       '<button id="qppopact">Turn off</button></div></div></div>';
     var pop = document.getElementById("qppop"), tog = document.getElementById("qppoptoggle");
@@ -405,11 +405,11 @@
     shr.addEventListener("click", function () { toast("Share opened"); });
     function state(kind) {
       if (kind === "err") {
-        panel.classList.add("err"); qrEl.innerHTML = IC.warn; qrEl.style.color = "#050505";
-        qrEl.setAttribute("aria-label", "No address to show"); sh.textContent = "No address to show"; sh.style.color = "#ff7777";
+        panel.classList.add("err"); qrEl.innerHTML = IC.warn; qrEl.style.color = "var(--paper)";
+        qrEl.setAttribute("aria-label", "No address to show"); sh.textContent = "No address to show"; sh.style.color = "var(--vl-theme-danger)";
         cp.disabled = true; shr.disabled = true;
       } else if (kind === "loading") {
-        panel.classList.remove("err"); qrEl.innerHTML = '<i class="qp-spin"></i>'; qrEl.style.color = "#050505";
+        panel.classList.remove("err"); qrEl.innerHTML = '<i class="qp-spin"></i>'; qrEl.style.color = "var(--paper)";
         qrEl.setAttribute("aria-label", "Loading QR code"); sh.textContent = "Loading…"; sh.style.color = "";
         cp.disabled = true; shr.disabled = true;
       } else {
