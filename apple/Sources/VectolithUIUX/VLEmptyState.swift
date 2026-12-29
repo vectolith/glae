@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Empty list state: a reason icon, one muted line and one glass button that carries its own icon.
 public struct VLEmptyState: View {
-    public enum Reason { case noResults, noHoldings, noActivity, allClear }
+    public enum Reason { case noResults, noItems, noActivity, allClear }
     public enum Action { case explore, create }
     private let reason: Reason
     private let message: String
@@ -21,7 +21,7 @@ public struct VLEmptyState: View {
     private var symbol: String {
         switch reason {
         case .noResults: return "magnifyingglass"
-        case .noHoldings: return "wallet.pass"
+        case .noItems: return "shippingbox"
         case .noActivity: return "clock"
         case .allClear: return "tray"
         }

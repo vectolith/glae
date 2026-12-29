@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Account chip: glass capsule with the wallet avatar, a short address and a chevron.
+/// Account chip: glass capsule with an avatar, a short handle and a chevron.
 public struct VLAccountChip: View {
     private let address: String
     private let open: Bool
@@ -14,7 +14,7 @@ public struct VLAccountChip: View {
 
     private var short: String {
         guard address.count > 10 else { return address }
-        return "\(address.prefix(4))…\(address.suffix(4))"
+        return "\(address.prefix(4))\u{2026}\(address.suffix(4))"
     }
 
     public var body: some View {

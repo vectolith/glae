@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Infinite ticker strip: the content is duplicated and scrolls horizontally on a continuous loop.
+/// Infinite scrolling strip: the content is duplicated and scrolls horizontally on a continuous loop.
 public struct VLMarquee<Content: View>: View {
     private let duration: Double
     private let content: Content

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Round token icon with the ticker initial and an optional chain badge at the bottom corner.
+/// Round icon with an initial and an optional badge at the bottom corner.
 public struct VLTokenIcon: View {
     private let symbol: String
     private let badge: String?
