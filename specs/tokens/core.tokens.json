@@ -221,5 +221,106 @@
     "dialog": {
       "value": "70"
     }
+  },
+  "theme": {
+    "canvas": {
+      "value": "#050505"
+    },
+    "surface": {
+      "value": "#0B0B0C"
+    },
+    "surfaceRaised": {
+      "value": "#141416"
+    },
+    "ink": {
+      "value": "#F5F5F3"
+    },
+    "inkBody": {
+      "value": "#D0D0CE"
+    },
+    "inkMuted": {
+      "value": "#A1A1A0"
+    },
+    "inkFaint": {
+      "value": "#777776"
+    },
+    "line": {
+      "value": "rgba(255,255,255,0.10)"
+    },
+    "lineStrong": {
+      "value": "rgba(255,255,255,0.22)"
+    },
+    "accent": {
+      "value": "#F5F5F3"
+    },
+    "onAccent": {
+      "value": "#050505"
+    },
+    "danger": {
+      "value": "#FF7777"
+    },
+    "onDanger": {
+      "value": "#F5F5F3"
+    },
+    "scrim": {
+      "value": "#000000"
+    },
+    "qrBackground": {
+      "value": "#F5F5F3"
+    },
+    "qrForeground": {
+      "value": "#050505"
+    },
+    "glassFillTop": {
+      "value": "rgba(255,255,255,0.07)"
+    },
+    "glassFillBottom": {
+      "value": "rgba(255,255,255,0.03)"
+    },
+    "glassFillHoverTop": {
+      "value": "rgba(255,255,255,0.11)"
+    },
+    "glassFillHoverBottom": {
+      "value": "rgba(255,255,255,0.05)"
+    },
+    "glassEdge": {
+      "value": "rgba(255,255,255,0.12)"
+    },
+    "glassSheen": {
+      "value": "rgba(255,255,255,0.14)"
+    },
+    "glassShadow": {
+      "value": "#000000"
+    },
+    "syntaxPlain": {
+      "value": "#F5F5F3"
+    },
+    "syntaxKeyword": {
+      "value": "#FFFFFF"
+    },
+    "syntaxString": {
+      "value": "#D6D6D3"
+    },
+    "syntaxNumber": {
+      "value": "#B9B9B6"
+    },
+    "syntaxType": {
+      "value": "#E4E4E1"
+    },
+    "syntaxComment": {
+      "value": "#7E7E7C"
+    },
+    "syntaxPunctuation": {
+      "value": "#9A9A98"
+    },
+    "syntaxPrompt": {
+      "value": "#6F6F6D"
+    },
+    "syntaxSuccess": {
+      "value": "#D0D0CE"
+    },
+    "syntaxError": {
+      "value": "#FF7777"
+    }
   }
 }

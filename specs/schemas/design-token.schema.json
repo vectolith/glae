@@ -1,2 +1,2 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Design tokens", "type": "object", "required": ["name", "color", "glass", "radius", "space", "motion"],
-  "properties": { "name": { "type": "string" }, "color": { "type": "object" }, "glass": { "type": "object" }, "radius": { "type": "object" }, "space": { "type": "object" }, "motion": { "type": "object" } } }
+  "properties": { "name": { "type": "string" }, "color": { "type": "object" }, "theme": { "type": "object" }, "glass": { "type": "object" }, "radius": { "type": "object" }, "space": { "type": "object" }, "motion": { "type": "object" } } }

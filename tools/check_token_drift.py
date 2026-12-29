@@ -11,7 +11,7 @@ FILES = {
     "apple": ROOT / "apple" / "Sources" / "VectolithUIUX" / "VLTheme.swift",
     "android": ROOT / "android" / "src" / "main" / "kotlin" / "com" / "vectolith" / "uiux" / "Theme.kt",
 }
-GROUPS = ("color", "radius", "motion", "space", "typography", "icon", "opacity", "stroke", "elevation", "focus", "z")
+GROUPS = ("color", "theme", "radius", "motion", "space", "typography", "icon", "opacity", "stroke", "elevation", "focus", "z")
 
 
 def constant_name(group, leaf):

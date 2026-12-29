@@ -1,5 +1,40 @@
 /* Vectolith tokens for web. Mirrors specs/tokens/core.tokens.json. */
 :root {
+  /* Theme roles — the default is Black and White. */
+  --vl-theme-canvas: #050505;
+  --vl-theme-surface: #0b0b0c;
+  --vl-theme-surface-raised: #141416;
+  --vl-theme-ink: #f5f5f3;
+  --vl-theme-ink-body: #d0d0ce;
+  --vl-theme-ink-muted: #a1a1a0;
+  --vl-theme-ink-faint: #777776;
+  --vl-theme-line: rgba(255, 255, 255, 0.10);
+  --vl-theme-line-strong: rgba(255, 255, 255, 0.22);
+  --vl-theme-accent: #f5f5f3;
+  --vl-theme-on-accent: #050505;
+  --vl-theme-danger: #ff7777;
+  --vl-theme-on-danger: #f5f5f3;
+  --vl-theme-scrim: #000000;
+  --vl-theme-qr-background: #f5f5f3;
+  --vl-theme-qr-foreground: #050505;
+  --vl-theme-glass-fill-top: rgba(255, 255, 255, 0.07);
+  --vl-theme-glass-fill-bottom: rgba(255, 255, 255, 0.03);
+  --vl-theme-glass-fill-hover-top: rgba(255, 255, 255, 0.11);
+  --vl-theme-glass-fill-hover-bottom: rgba(255, 255, 255, 0.05);
+  --vl-theme-glass-edge: rgba(255, 255, 255, 0.12);
+  --vl-theme-glass-sheen: rgba(255, 255, 255, 0.14);
+  --vl-theme-glass-shadow: #000000;
+  --vl-theme-syntax-plain: #f5f5f3;
+  --vl-theme-syntax-keyword: #ffffff;
+  --vl-theme-syntax-string: #d6d6d3;
+  --vl-theme-syntax-number: #b9b9b6;
+  --vl-theme-syntax-type: #e4e4e1;
+  --vl-theme-syntax-comment: #7e7e7c;
+  --vl-theme-syntax-punctuation: #9a9a98;
+  --vl-theme-syntax-prompt: #6f6f6d;
+  --vl-theme-syntax-success: #d0d0ce;
+  --vl-theme-syntax-error: #ff7777;
+
   --vl-color-black: #050505;
   --vl-color-surface: #0b0b0c;
   --vl-color-surface-2: #141416;
@@ -10,22 +45,22 @@
   --vl-color-line: rgba(255, 255, 255, 0.10);
   --vl-color-line-strong: rgba(255, 255, 255, 0.22);
   --vl-color-danger: #ff7777;
-  --vl-color-syntax-plain: #f5f5f3;
-  --vl-color-syntax-keyword: #ffffff;
-  --vl-color-syntax-string: #d6d6d3;
-  --vl-color-syntax-number: #b9b9b6;
-  --vl-color-syntax-type: #e4e4e1;
-  --vl-color-syntax-comment: #7e7e7c;
-  --vl-color-syntax-punctuation: #9a9a98;
-  --vl-color-syntax-prompt: #6f6f6d;
-  --vl-color-syntax-success: #d0d0ce;
-  --vl-color-syntax-error: #ff7777;
+  --vl-color-syntax-plain: var(--vl-theme-syntax-plain);
+  --vl-color-syntax-keyword: var(--vl-theme-syntax-keyword);
+  --vl-color-syntax-string: var(--vl-theme-syntax-string);
+  --vl-color-syntax-number: var(--vl-theme-syntax-number);
+  --vl-color-syntax-type: var(--vl-theme-syntax-type);
+  --vl-color-syntax-comment: var(--vl-theme-syntax-comment);
+  --vl-color-syntax-punctuation: var(--vl-theme-syntax-punctuation);
+  --vl-color-syntax-prompt: var(--vl-theme-syntax-prompt);
+  --vl-color-syntax-success: var(--vl-theme-syntax-success);
+  --vl-color-syntax-error: var(--vl-theme-syntax-error);
 
-  --vl-glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
-  --vl-glass-fill-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
-  --vl-glass-edge: rgba(255, 255, 255, 0.12);
-  --vl-glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --vl-glass-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  --vl-glass-fill: linear-gradient(180deg, var(--vl-theme-glass-fill-top), var(--vl-theme-glass-fill-bottom));
+  --vl-glass-fill-hover: linear-gradient(180deg, var(--vl-theme-glass-fill-hover-top), var(--vl-theme-glass-fill-hover-bottom));
+  --vl-glass-edge: var(--vl-theme-glass-edge);
+  --vl-glass-sheen: inset 0 1px 0 var(--vl-theme-glass-sheen);
+  --vl-glass-shadow: 0 6px 18px color-mix(in srgb, var(--vl-theme-glass-shadow) 32%, transparent);
   --vl-glass-blur: 14px;
 
   --vl-radius-small: 4px;
@@ -36,4 +71,78 @@
 
   --vl-motion-fast: 120ms;
   --vl-motion-normal: 180ms;
+}
+
+/* Example theme: Ocean. Set data-theme="ocean" on the root element. */
+[data-theme="ocean"] {
+  --vl-theme-canvas: #03141f;
+  --vl-theme-surface: #062130;
+  --vl-theme-surface-raised: #0a2e42;
+  --vl-theme-ink: #d6f1ff;
+  --vl-theme-ink-body: #b3d8ea;
+  --vl-theme-ink-muted: #83aec4;
+  --vl-theme-ink-faint: #5c839a;
+  --vl-theme-line: rgba(130, 205, 245, 0.18);
+  --vl-theme-line-strong: rgba(130, 205, 245, 0.38);
+  --vl-theme-accent: #4fc3ff;
+  --vl-theme-on-accent: #03141f;
+  --vl-theme-danger: #ff7b7b;
+  --vl-theme-on-danger: #03141f;
+  --vl-theme-scrim: #000000;
+  --vl-theme-qr-background: #d6f1ff;
+  --vl-theme-qr-foreground: #03141f;
+  --vl-theme-glass-fill-top: rgba(140, 215, 255, 0.11);
+  --vl-theme-glass-fill-bottom: rgba(140, 215, 255, 0.04);
+  --vl-theme-glass-fill-hover-top: rgba(140, 215, 255, 0.17);
+  --vl-theme-glass-fill-hover-bottom: rgba(140, 215, 255, 0.07);
+  --vl-theme-glass-edge: rgba(140, 215, 255, 0.22);
+  --vl-theme-glass-sheen: rgba(180, 230, 255, 0.22);
+  --vl-theme-glass-shadow: #000000;
+  --vl-theme-syntax-plain: #d6f1ff;
+  --vl-theme-syntax-keyword: #7fd4ff;
+  --vl-theme-syntax-string: #9fe0c8;
+  --vl-theme-syntax-number: #ffc98a;
+  --vl-theme-syntax-type: #a9c9ff;
+  --vl-theme-syntax-comment: #5c839a;
+  --vl-theme-syntax-punctuation: #83aec4;
+  --vl-theme-syntax-prompt: #4f7488;
+  --vl-theme-syntax-success: #9fe0c8;
+  --vl-theme-syntax-error: #ff7b7b;
+}
+
+/* Example theme: Sunset. Set data-theme="sunset" on the root element. */
+[data-theme="sunset"] {
+  --vl-theme-canvas: #170b06;
+  --vl-theme-surface: #22110a;
+  --vl-theme-surface-raised: #301810;
+  --vl-theme-ink: #ffe6cd;
+  --vl-theme-ink-body: #edc7a6;
+  --vl-theme-ink-muted: #bd9173;
+  --vl-theme-ink-faint: #8c664e;
+  --vl-theme-line: rgba(255, 190, 130, 0.18);
+  --vl-theme-line-strong: rgba(255, 190, 130, 0.38);
+  --vl-theme-accent: #ff9a4d;
+  --vl-theme-on-accent: #170b06;
+  --vl-theme-danger: #ff6f6f;
+  --vl-theme-on-danger: #170b06;
+  --vl-theme-scrim: #000000;
+  --vl-theme-qr-background: #ffe6cd;
+  --vl-theme-qr-foreground: #170b06;
+  --vl-theme-glass-fill-top: rgba(255, 190, 130, 0.11);
+  --vl-theme-glass-fill-bottom: rgba(255, 190, 130, 0.04);
+  --vl-theme-glass-fill-hover-top: rgba(255, 190, 130, 0.17);
+  --vl-theme-glass-fill-hover-bottom: rgba(255, 190, 130, 0.07);
+  --vl-theme-glass-edge: rgba(255, 190, 130, 0.22);
+  --vl-theme-glass-sheen: rgba(255, 215, 175, 0.22);
+  --vl-theme-glass-shadow: #000000;
+  --vl-theme-syntax-plain: #ffe6cd;
+  --vl-theme-syntax-keyword: #ffb26b;
+  --vl-theme-syntax-string: #d8c48a;
+  --vl-theme-syntax-number: #ff9a4d;
+  --vl-theme-syntax-type: #f2b48f;
+  --vl-theme-syntax-comment: #8c664e;
+  --vl-theme-syntax-punctuation: #bd9173;
+  --vl-theme-syntax-prompt: #77543f;
+  --vl-theme-syntax-success: #c9d38f;
+  --vl-theme-syntax-error: #ff6f6f;
 }

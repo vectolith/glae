@@ -24,6 +24,145 @@ public enum VLColor {
     public static let syntaxError = Color(red: 255/255, green: 119/255, blue: 119/255)
 }
 
+/// Semantic colour roles for every GLÆ component. The default theme is the black and white
+/// palette; a consumer app overrides any role it wants and applies it once with `.vlTheme(_:)`.
+public struct VLTheme: Equatable {
+    // Surfaces
+    public var canvas: Color
+    public var surface: Color
+    public var surfaceRaised: Color
+    // Text and icons
+    public var ink: Color
+    public var inkBody: Color
+    public var inkMuted: Color
+    public var inkFaint: Color
+    // Lines
+    public var line: Color
+    public var lineStrong: Color
+    // Interactive accent
+    public var accent: Color
+    public var onAccent: Color
+    public var danger: Color
+    public var onDanger: Color
+    // Overlays and fixed-contrast surfaces
+    public var scrim: Color
+    public var qrBackground: Color
+    public var qrForeground: Color
+    // Liquid Glass
+    public var glassFillTop: Color
+    public var glassFillBottom: Color
+    public var glassFillHoverTop: Color
+    public var glassFillHoverBottom: Color
+    public var glassEdge: Color
+    public var glassSheen: Color
+    public var glassShadow: Color
+    // Syntax highlights
+    public var syntaxPlain: Color
+    public var syntaxKeyword: Color
+    public var syntaxString: Color
+    public var syntaxNumber: Color
+    public var syntaxType: Color
+    public var syntaxComment: Color
+    public var syntaxPunctuation: Color
+    public var syntaxPrompt: Color
+    public var syntaxSuccess: Color
+    public var syntaxError: Color
+
+    public init(
+        canvas: Color = VLColor.black,
+        surface: Color = VLColor.surface,
+        surfaceRaised: Color = VLColor.surface2,
+        ink: Color = VLColor.white,
+        inkBody: Color = VLColor.body,
+        inkMuted: Color = VLColor.mute,
+        inkFaint: Color = VLColor.faint,
+        line: Color = VLColor.line,
+        lineStrong: Color = VLColor.lineStrong,
+        accent: Color = VLColor.white,
+        onAccent: Color = VLColor.black,
+        danger: Color = VLColor.danger,
+        onDanger: Color = VLColor.white,
+        scrim: Color = Color.black,
+        qrBackground: Color = VLColor.white,
+        qrForeground: Color = VLColor.black,
+        glassFillTop: Color = Color.white.opacity(0.07),
+        glassFillBottom: Color = Color.white.opacity(0.03),
+        glassFillHoverTop: Color = Color.white.opacity(0.11),
+        glassFillHoverBottom: Color = Color.white.opacity(0.05),
+        glassEdge: Color = Color.white.opacity(0.12),
+        glassSheen: Color = Color.white.opacity(0.14),
+        glassShadow: Color = Color.black,
+        syntaxPlain: Color = VLColor.syntaxPlain,
+        syntaxKeyword: Color = VLColor.syntaxKeyword,
+        syntaxString: Color = VLColor.syntaxString,
+        syntaxNumber: Color = VLColor.syntaxNumber,
+        syntaxType: Color = VLColor.syntaxType,
+        syntaxComment: Color = VLColor.syntaxComment,
+        syntaxPunctuation: Color = VLColor.syntaxPunctuation,
+        syntaxPrompt: Color = VLColor.syntaxPrompt,
+        syntaxSuccess: Color = VLColor.syntaxSuccess,
+        syntaxError: Color = VLColor.syntaxError
+    ) {
+        self.canvas = canvas
+        self.surface = surface
+        self.surfaceRaised = surfaceRaised
+        self.ink = ink
+        self.inkBody = inkBody
+        self.inkMuted = inkMuted
+        self.inkFaint = inkFaint
+        self.line = line
+        self.lineStrong = lineStrong
+        self.accent = accent
+        self.onAccent = onAccent
+        self.danger = danger
+        self.onDanger = onDanger
+        self.scrim = scrim
+        self.qrBackground = qrBackground
+        self.qrForeground = qrForeground
+        self.glassFillTop = glassFillTop
+        self.glassFillBottom = glassFillBottom
+        self.glassFillHoverTop = glassFillHoverTop
+        self.glassFillHoverBottom = glassFillHoverBottom
+        self.glassEdge = glassEdge
+        self.glassSheen = glassSheen
+        self.glassShadow = glassShadow
+        self.syntaxPlain = syntaxPlain
+        self.syntaxKeyword = syntaxKeyword
+        self.syntaxString = syntaxString
+        self.syntaxNumber = syntaxNumber
+        self.syntaxType = syntaxType
+        self.syntaxComment = syntaxComment
+        self.syntaxPunctuation = syntaxPunctuation
+        self.syntaxPrompt = syntaxPrompt
+        self.syntaxSuccess = syntaxSuccess
+        self.syntaxError = syntaxError
+    }
+
+    /// The black and white Liquid Glass theme every component uses when no other theme is set.
+    public static let blackAndWhite = VLTheme()
+    public static let `default` = VLTheme.blackAndWhite
+}
+
+private struct VLThemeKey: EnvironmentKey {
+    static let defaultValue = VLTheme.blackAndWhite
+}
+
+public extension EnvironmentValues {
+    /// The active GLÆ colour theme. Defaults to `VLTheme.blackAndWhite`.
+    var vlTheme: VLTheme {
+        get { self[VLThemeKey.self] }
+        set { self[VLThemeKey.self] = newValue }
+    }
+}
+
+public extension View {
+    /// Applies a GLÆ colour theme to this view and every GLÆ component inside it.
+    /// Example: `.vlTheme(VLTheme(accent: .indigo, onAccent: .white))`
+    func vlTheme(_ theme: VLTheme) -> some View {
+        environment(\.vlTheme, theme)
+    }
+}
+
 public enum VLRadius {
     public static let small: CGFloat = 4
     public static let medium: CGFloat = 10

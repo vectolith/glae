@@ -1,6 +1,9 @@
 package com.vectolith.uiux
 
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /** Black and white palette shared with the Apple implementation. */
@@ -104,3 +107,65 @@ object VLGlass {
     val edge = Color(0x1FFFFFFF)
     val sheen = Color(0x24FFFFFF)
 }
+
+
+/**
+ * Semantic colour roles for every GLÆ component. The default theme is the black and white
+ * palette; a consumer app overrides any role it wants and provides it once with
+ * `CompositionLocalProvider(LocalVLTheme provides myTheme) { ... }`.
+ */
+data class VLTheme(
+    // Surfaces
+    val canvas: Color = VLColor.black,
+    val surface: Color = VLColor.surface,
+    val surfaceRaised: Color = VLColor.surface2,
+    // Text and icons
+    val ink: Color = VLColor.white,
+    val inkBody: Color = VLColor.body,
+    val inkMuted: Color = VLColor.mute,
+    val inkFaint: Color = VLColor.faint,
+    // Lines
+    val line: Color = VLColor.line,
+    val lineStrong: Color = VLColor.lineStrong,
+    // Interactive accent
+    val accent: Color = VLColor.white,
+    val onAccent: Color = VLColor.black,
+    val danger: Color = VLColor.danger,
+    val onDanger: Color = VLColor.white,
+    // Overlays and fixed-contrast surfaces
+    val scrim: Color = Color.Black,
+    val qrBackground: Color = VLColor.white,
+    val qrForeground: Color = VLColor.black,
+    // Liquid Glass
+    val glassFillTop: Color = Color.White.copy(alpha = 0.07f),
+    val glassFillBottom: Color = Color.White.copy(alpha = 0.03f),
+    val glassFillHoverTop: Color = Color.White.copy(alpha = 0.11f),
+    val glassFillHoverBottom: Color = Color.White.copy(alpha = 0.05f),
+    val glassEdge: Color = Color.White.copy(alpha = 0.12f),
+    val glassSheen: Color = Color.White.copy(alpha = 0.14f),
+    val glassShadow: Color = Color.Black,
+    // Syntax highlights
+    val syntaxPlain: Color = VLColor.syntaxPlain,
+    val syntaxKeyword: Color = VLColor.syntaxKeyword,
+    val syntaxString: Color = VLColor.syntaxString,
+    val syntaxNumber: Color = VLColor.syntaxNumber,
+    val syntaxType: Color = VLColor.syntaxType,
+    val syntaxComment: Color = VLColor.syntaxComment,
+    val syntaxPunctuation: Color = VLColor.syntaxPunctuation,
+    val syntaxPrompt: Color = VLColor.syntaxPrompt,
+    val syntaxSuccess: Color = VLColor.syntaxSuccess,
+    val syntaxError: Color = VLColor.syntaxError,
+) {
+    companion object {
+        /** The black and white Liquid Glass theme every component uses when no other theme is provided. */
+        val BlackAndWhite = VLTheme()
+        val Default = BlackAndWhite
+    }
+}
+
+/** Provides the active GLÆ colour theme to every component below it. Defaults to black and white. */
+val LocalVLTheme = compositionLocalOf { VLTheme.BlackAndWhite }
+
+/** The active GLÆ theme inside a composable. */
+val vlTheme: VLTheme
+    @Composable @ReadOnlyComposable get() = LocalVLTheme.current
