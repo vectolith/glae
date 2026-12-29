@@ -3,14 +3,18 @@ package com.vectolith.uiux
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -30,10 +34,19 @@ import androidx.compose.material.icons.filled.Wallet
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -113,24 +126,65 @@ fun VLSkeleton(rows: Int = 3) {
     }
 }
 
-/** Chip: filter pill with a leading icon; filled white when selected. */
+/**
+ * Chip: filter pill with a leading icon, 44dp tall; filled white when selected, glass outline when
+ * not, with selectable semantics, a focus ring and selected state.
+ */
 @Composable
-fun VLChip(title: String, icon: String = "tag", selected: Boolean = false) {
+fun VLChip(
+    title: String,
+    modifier: Modifier = Modifier,
+    icon: String = "tag",
+    selected: Boolean = false,
+    enabled: Boolean = true,
+    onClick: (() -> Unit)? = null,
+) {
     val vector: ImageVector = when (icon) {
         "grid" -> Icons.Filled.GridView
         "image" -> Icons.Filled.Image
         "music" -> Icons.Filled.MusicNote
         else -> Icons.Filled.Sell
     }
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val shape = CircleShape
+    val interactionModifier = if (onClick != null) {
+        Modifier.selectable(
+            selected = selected,
+            onClick = onClick,
+            enabled = enabled,
+            role = Role.Tab,
+            interactionSource = interaction,
+            indication = null,
+        )
+    } else {
+        Modifier
+    }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
-        modifier = Modifier
-            .background(if (selected) VLColor.white else VLColor.surface2, CircleShape)
-            .border(1.dp, if (selected) Color.Transparent else VLColor.line, CircleShape)
-            .padding(horizontal = 12.dp, vertical = 7.dp),
+        modifier = modifier
+            .heightIn(min = 44.dp)
+            .clip(shape)
+            .background(if (selected) VLColor.white else VLColor.surface2)
+            .border(
+                width = if (focused) VLFocus.width.dp else 1.dp,
+                color = when {
+                    focused -> VLColor.white
+                    selected -> Color.Transparent
+                    else -> VLColor.line
+                },
+                shape = shape,
+            )
+            .then(interactionModifier)
+            .padding(horizontal = 12.dp)
+            .alpha(if (enabled) 1f else VLOpacity.disabled)
+            .semantics {
+                contentDescription = title
+                this.selected = selected
+            },
     ) {
         Icon(vector, contentDescription = null, tint = if (selected) VLColor.black else VLColor.white, modifier = Modifier.size(11.dp))
-        Text(title, color = if (selected) VLColor.black else VLColor.white, fontSize = 12.sp)
+        Text(title, color = if (selected) VLColor.black else VLColor.white, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
     }
 }

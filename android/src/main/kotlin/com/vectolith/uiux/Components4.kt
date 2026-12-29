@@ -3,6 +3,8 @@ package com.vectolith.uiux
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,36 +12,69 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Row for a token, collection or setting: leading icon, name, subtitle and trailing value. */
+/**
+ * Row for a token, collection or setting: leading icon, name, subtitle and trailing value on a
+ * 44dp minimum height, with pressed feedback when tappable and one combined screen-reader label.
+ */
 @Composable
 fun VLListRow(
     title: String,
+    modifier: Modifier = Modifier,
     subtitle: String? = null,
     trailing: String? = null,
+    enabled: Boolean = true,
+    onClick: (() -> Unit)? = null,
     leading: @Composable () -> Unit = {},
 ) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val label = listOfNotNull(title, subtitle, trailing).joinToString(", ")
+    val rowModifier = if (onClick != null) {
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 44.dp)
+            .clip(RoundedCornerShape(VLRadius.large.dp))
+            .background(if (pressed) Color.White.copy(alpha = 0.06f) else Color.Transparent)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                enabled = enabled,
+                role = Role.Button,
+                onClick = onClick,
+            )
+    } else {
+        modifier.fillMaxWidth().heightIn(min = 44.dp)
+    }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.padding(vertical = 8.dp),
+        modifier = rowModifier
+            .padding(vertical = 8.dp)
+            .semantics(mergeDescendants = true) { contentDescription = label },
     ) {
         leading()
         Column {
-            Text(title, color = VLColor.white, fontSize = VLTypography.body.sp)
+            Text(title, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
             if (subtitle != null) Text(subtitle, color = VLColor.mute, fontSize = VLTypography.caption.sp)
         }
         Spacer(Modifier.weight(1f))
