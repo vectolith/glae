@@ -1,0 +1,88 @@
+import SwiftUI
+
+/// Media picker strip: square thumbnails with a remove control on each, an add tile and a count label.
+public struct VLMediaGallery: View {
+    private let items: [String]
+    private let editable: Bool
+    private let onRemove: (Int) -> Void
+    private let onAdd: () -> Void
+
+    public init(items: [String], editable: Bool = true, onRemove: @escaping (Int) -> Void = { _ in }, onAdd: @escaping () -> Void = {}) {
+        self.items = items
+        self.editable = editable
+        self.onRemove = onRemove
+        self.onAdd = onAdd
+    }
+
+    private var tile: some View {
+        RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
+            .fill(VLColor.surface2)
+            .frame(width: 88, height: 88)
+            .overlay(RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+    }
+
+    private var addTile: some View {
+        Button(action: onAdd) {
+            Image(systemName: "plus")
+                .font(.system(size: VLIcon.medium, weight: .semibold))
+                .foregroundStyle(VLColor.white)
+                .frame(width: 88, height: 88)
+                .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
+                        .strokeBorder(VLColor.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [4, 4]))
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Add media")
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: VLSpace.s2) {
+            if items.isEmpty {
+                VStack(spacing: VLSpace.s2) {
+                    addTile
+                    Text("No media yet")
+                        .font(.system(size: VLTypography.caption))
+                        .foregroundStyle(VLColor.mute)
+                }
+                .frame(maxWidth: .infinity)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: VLSpace.s2) {
+                        ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                            ZStack(alignment: .topTrailing) {
+                                tile.overlay(
+                                    Text(String(item.prefix(1)).uppercased())
+                                        .font(.system(size: VLTypography.title, weight: .semibold))
+                                        .foregroundStyle(VLColor.mute)
+                                )
+                                if editable {
+                                    Button { onRemove(index) } label: {
+                                        Image(systemName: "xmark")
+                                            .font(.system(size: VLIcon.small, weight: .bold))
+                                            .foregroundStyle(VLColor.white)
+                                            .frame(width: 28, height: 28)
+                                            .background(VLColor.black.opacity(0.75), in: Circle())
+                                            .overlay(Circle().strokeBorder(VLColor.line, lineWidth: 1))
+                                    }
+                                    .buttonStyle(.plain)
+                                    .padding(VLSpace.s1)
+                                    .accessibilityLabel("Remove \(item)")
+                                }
+                            }
+                            .accessibilityElement(children: .contain)
+                            .accessibilityLabel(item)
+                        }
+                        if editable { addTile }
+                    }
+                }
+            }
+            if !items.isEmpty {
+                Text("\(items.count) \(items.count == 1 ? "item" : "items")")
+                    .font(.system(size: VLTypography.numeric, design: .monospaced))
+                    .foregroundStyle(VLColor.mute)
+            }
+        }
+    }
+}
