@@ -30,6 +30,36 @@
     },
     "danger": {
       "value": "#FF7777"
+    },
+    "syntaxPlain": {
+      "value": "#F5F5F3"
+    },
+    "syntaxKeyword": {
+      "value": "#FFFFFF"
+    },
+    "syntaxString": {
+      "value": "#D6D6D3"
+    },
+    "syntaxNumber": {
+      "value": "#B9B9B6"
+    },
+    "syntaxType": {
+      "value": "#E4E4E1"
+    },
+    "syntaxComment": {
+      "value": "#7E7E7C"
+    },
+    "syntaxPunctuation": {
+      "value": "#9A9A98"
+    },
+    "syntaxPrompt": {
+      "value": "#6F6F6D"
+    },
+    "syntaxSuccess": {
+      "value": "#D0D0CE"
+    },
+    "syntaxError": {
+      "value": "#FF7777"
     }
   },
   "glass": {

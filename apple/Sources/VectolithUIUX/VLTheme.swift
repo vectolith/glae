@@ -12,6 +12,16 @@ public enum VLColor {
     public static let line = Color.white.opacity(0.10)
     public static let lineStrong = Color.white.opacity(0.22)
     public static let danger = Color(red: 1.0, green: 119/255, blue: 119/255)
+    public static let syntaxPlain = Color(red: 245/255, green: 245/255, blue: 243/255)
+    public static let syntaxKeyword = Color(red: 255/255, green: 255/255, blue: 255/255)
+    public static let syntaxString = Color(red: 214/255, green: 214/255, blue: 211/255)
+    public static let syntaxNumber = Color(red: 185/255, green: 185/255, blue: 182/255)
+    public static let syntaxType = Color(red: 228/255, green: 228/255, blue: 225/255)
+    public static let syntaxComment = Color(red: 126/255, green: 126/255, blue: 124/255)
+    public static let syntaxPunctuation = Color(red: 154/255, green: 154/255, blue: 152/255)
+    public static let syntaxPrompt = Color(red: 111/255, green: 111/255, blue: 109/255)
+    public static let syntaxSuccess = Color(red: 208/255, green: 208/255, blue: 206/255)
+    public static let syntaxError = Color(red: 255/255, green: 119/255, blue: 119/255)
 }
 
 public enum VLRadius {

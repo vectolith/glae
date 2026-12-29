@@ -30,6 +30,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -145,9 +147,24 @@ fun VLMascot(name: String, status: String = "", glyph: ImageVector? = null) {
     }
 }
 
-/** Terminal panel: monospaced log lines on the dark surface inside a hairline rounded box. */
+/** Terminal panel: monospaced log lines, toned by role (prompt, command, output, success, error) from the syntax tokens. */
 @Composable
 fun VLTerminal(lines: List<String>, title: String = "Terminal") {
+    fun kindOf(line: String): Int {
+        val t = line.trim()
+        return when {
+            t.startsWith("$ ") || t.startsWith("> ") -> 0
+            t.startsWith("\u2713") || t.startsWith("ok ", true) || t.startsWith("done", true) -> 2
+            t.startsWith("\u2717") || t.startsWith("error", true) || t.startsWith("failed", true) -> 3
+            else -> 1
+        }
+    }
+    fun tone(kind: Int): Color = when (kind) {
+        0 -> VLColor.syntaxPlain
+        2 -> VLColor.syntaxSuccess
+        3 -> VLColor.syntaxError
+        else -> VLColor.syntaxPunctuation
+    }
     Column(
         verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
         modifier = Modifier
@@ -155,11 +172,20 @@ fun VLTerminal(lines: List<String>, title: String = "Terminal") {
             .clip(RoundedCornerShape(VLRadius.card.dp))
             .background(VLColor.black)
             .border(1.dp, VLColor.line, RoundedCornerShape(VLRadius.card.dp))
-            .padding(VLSpace.s3.dp),
+            .padding(VLSpace.s3.dp)
+            .semantics { contentDescription = title },
     ) {
-        Text(title.uppercase(), color = VLColor.mute, fontSize = 10.sp)
+        Text(title.uppercase(), color = VLColor.syntaxPrompt, fontSize = 10.sp)
         lines.forEach { line ->
-            Text(line, color = VLColor.white, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
+            val kind = kindOf(line)
+            if (kind == 0 && line.isNotEmpty()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(line.first().toString(), color = VLColor.syntaxPrompt, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
+                    Text(line.drop(1).trimStart(), color = VLColor.syntaxPlain, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
+                }
+            } else {
+                Text(line, color = tone(kind), fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
+            }
         }
     }
 }

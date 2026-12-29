@@ -10,6 +10,16 @@
   --vl-color-line: rgba(255, 255, 255, 0.10);
   --vl-color-line-strong: rgba(255, 255, 255, 0.22);
   --vl-color-danger: #ff7777;
+  --vl-color-syntax-plain: #f5f5f3;
+  --vl-color-syntax-keyword: #ffffff;
+  --vl-color-syntax-string: #d6d6d3;
+  --vl-color-syntax-number: #b9b9b6;
+  --vl-color-syntax-type: #e4e4e1;
+  --vl-color-syntax-comment: #7e7e7c;
+  --vl-color-syntax-punctuation: #9a9a98;
+  --vl-color-syntax-prompt: #6f6f6d;
+  --vl-color-syntax-success: #d0d0ce;
+  --vl-color-syntax-error: #ff7777;
 
   --vl-glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
   --vl-glass-fill-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));

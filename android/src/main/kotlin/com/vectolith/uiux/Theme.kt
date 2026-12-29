@@ -15,6 +15,16 @@ object VLColor {
     val line = Color(0x1AFFFFFF)
     val lineStrong = Color(0x38FFFFFF)
     val danger = Color(0xFFFF7777)
+    val syntaxPlain = Color(0xFFF5F5F3)
+    val syntaxKeyword = Color(0xFFFFFFFF)
+    val syntaxString = Color(0xFFD6D6D3)
+    val syntaxNumber = Color(0xFFB9B9B6)
+    val syntaxType = Color(0xFFE4E4E1)
+    val syntaxComment = Color(0xFF7E7E7C)
+    val syntaxPunctuation = Color(0xFF9A9A98)
+    val syntaxPrompt = Color(0xFF6F6F6D)
+    val syntaxSuccess = Color(0xFFD0D0CE)
+    val syntaxError = Color(0xFFFF7777)
 }
 
 object VLRadius {

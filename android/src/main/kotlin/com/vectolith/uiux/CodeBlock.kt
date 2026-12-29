@@ -30,10 +30,55 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+
+private val VLCodeKeywords = setOf("let","var","func","return","if","else","for","in","while","struct","class","enum","case","switch","guard","import","public","private","static","true","false","nil","try","await","async","throw","init","self","extension","protocol","const","fun","val")
+
+private fun vlHighlightCode(source: String): AnnotatedString = buildAnnotatedString {
+    val chars = source.toCharArray()
+    var i = 0
+    fun add(text: String, color: Color) { pushStyle(SpanStyle(color = color)); append(text); pop() }
+    while (i < chars.size) {
+        val ch = chars[i]
+        when {
+            ch == '"' -> {
+                var j = i + 1
+                while (j < chars.size && chars[j] != '"' && chars[j] != '\n') j++
+                if (j < chars.size && chars[j] == '"') j++
+                add(String(chars, i, j - i), VLColor.syntaxString); i = j
+            }
+            ch == '/' && i + 1 < chars.size && chars[i + 1] == '/' -> {
+                var j = i
+                while (j < chars.size && chars[j] != '\n') j++
+                add(String(chars, i, j - i), VLColor.syntaxComment); i = j
+            }
+            ch.isDigit() -> {
+                var j = i
+                while (j < chars.size && (chars[j].isDigit() || chars[j] == '.')) j++
+                add(String(chars, i, j - i), VLColor.syntaxNumber); i = j
+            }
+            ch.isLetter() || ch == '_' -> {
+                var j = i
+                while (j < chars.size && (chars[j].isLetterOrDigit() || chars[j] == '_')) j++
+                val word = String(chars, i, j - i)
+                val color = when {
+                    VLCodeKeywords.contains(word) -> VLColor.syntaxKeyword
+                    word.first().isUpperCase() -> VLColor.syntaxType
+                    else -> VLColor.syntaxPlain
+                }
+                add(word, color); i = j
+            }
+            "(){}[],.:;".contains(ch) -> { add(ch.toString(), VLColor.syntaxPunctuation); i++ }
+            else -> { add(ch.toString(), VLColor.syntaxPlain); i++ }
+        }
+    }
+}
 
 /**
  * Monospaced code panel with a language label, optional line numbers, horizontal scroll and a copy
@@ -66,7 +111,7 @@ fun VLCodeBlock(
         ) {
             Text(
                 language.uppercase(),
-                color = VLColor.mute,
+                color = VLColor.syntaxPrompt,
                 fontSize = VLTypography.caption.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
@@ -112,8 +157,7 @@ fun VLCodeBlock(
                 }
             }
             Text(
-                code,
-                color = VLColor.white,
+                vlHighlightCode(code),
                 fontSize = VLTypography.numeric.sp,
                 fontFamily = FontFamily.Monospace,
             )

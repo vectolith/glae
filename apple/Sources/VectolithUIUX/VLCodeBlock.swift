@@ -1,12 +1,15 @@
 import SwiftUI
 
 /// Monospaced code panel with a language label, optional line numbers and a copy control.
+/// Syntax roles take the shared syntax colour tokens so both platforms render the same tones.
 public struct VLCodeBlock: View {
     private let code: String
     private let language: String
     private let numbered: Bool
     private let disabled: Bool
     @State private var copied = false
+
+    private static let keywords: Set<String> = ["let","var","func","return","if","else","for","in","while","struct","class","enum","case","switch","guard","import","public","private","static","true","false","nil","try","await","async","throw","init","self","extension","protocol","const","fun","val"]
 
     public init(_ code: String, language: String = "text", numbered: Bool = false, disabled: Bool = false) {
         self.code = code
@@ -17,13 +20,62 @@ public struct VLCodeBlock: View {
 
     private var lines: [String] { code.components(separatedBy: "\n") }
 
+    private func wordTone(_ word: String) -> Color {
+        if Self.keywords.contains(word) { return VLColor.syntaxKeyword }
+        if let f = word.first, f.isUppercase { return VLColor.syntaxType }
+        return VLColor.syntaxPlain
+    }
+
+    private func highlight(_ source: String) -> AttributedString {
+        var result = AttributedString()
+        let chars = Array(source)
+        var i = 0
+        func append(_ text: String, _ color: Color) {
+            var part = AttributedString(text)
+            part.foregroundColor = color
+            result += part
+        }
+        while i < chars.count {
+            let ch = chars[i]
+            if ch == "\"" {
+                var j = i + 1
+                while j < chars.count && chars[j] != "\"" && chars[j] != "\n" { j += 1 }
+                if j < chars.count && chars[j] == "\"" { j += 1 }
+                append(String(chars[i..<j]), VLColor.syntaxString)
+                i = j
+            } else if ch == "/" && i + 1 < chars.count && chars[i + 1] == "/" {
+                var j = i
+                while j < chars.count && chars[j] != "\n" { j += 1 }
+                append(String(chars[i..<j]), VLColor.syntaxComment)
+                i = j
+            } else if ch.isNumber {
+                var j = i
+                while j < chars.count && (chars[j].isNumber || chars[j] == ".") { j += 1 }
+                append(String(chars[i..<j]), VLColor.syntaxNumber)
+                i = j
+            } else if ch.isLetter || ch == "_" {
+                var j = i
+                while j < chars.count && (chars[j].isLetter || chars[j].isNumber || chars[j] == "_") { j += 1 }
+                append(String(chars[i..<j]), wordTone(String(chars[i..<j])))
+                i = j
+            } else if "(){}[],.:;".contains(ch) {
+                append(String(ch), VLColor.syntaxPunctuation)
+                i += 1
+            } else {
+                append(String(ch), VLColor.syntaxPlain)
+                i += 1
+            }
+        }
+        return result
+    }
+
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text(language.uppercased())
                     .font(.system(size: VLTypography.caption, weight: .semibold))
                     .kerning(1.2)
-                    .foregroundStyle(VLColor.mute)
+                    .foregroundStyle(VLColor.syntaxPrompt)
                 Spacer(minLength: VLSpace.s2)
                 Button {
                     UIPasteboard.general.string = code
@@ -49,14 +101,13 @@ public struct VLCodeBlock: View {
                             ForEach(lines.indices, id: \.self) { index in
                                 Text("\(index + 1)")
                                     .font(.system(size: VLTypography.numeric, design: .monospaced))
-                                    .foregroundStyle(VLColor.mute)
+                                    .foregroundStyle(VLColor.syntaxComment)
                             }
                         }
                         .accessibilityHidden(true)
                     }
-                    Text(code)
+                    Text(highlight(code))
                         .font(.system(size: VLTypography.numeric, design: .monospaced))
-                        .foregroundStyle(VLColor.white)
                         .textSelection(.enabled)
                         .fixedSize(horizontal: true, vertical: false)
                 }

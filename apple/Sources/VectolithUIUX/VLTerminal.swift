@@ -1,13 +1,55 @@
 import SwiftUI
 
 /// Terminal panel: monospaced log lines on the dark surface inside a hairline rounded box.
+/// Lines are toned by role: prompt, command, output, success and error, all from the syntax tokens.
 public struct VLTerminal: View {
-    private let lines: [String]
+    public enum Kind { case prompt, output, success, error }
+    public struct Line { public let text: String; public let kind: Kind
+        public init(_ text: String, kind: Kind = .output) { self.text = text; self.kind = kind } }
+    private let lines: [Line]
     private let title: String
 
-    public init(_ lines: [String], title: String = "Terminal") {
+    public init(_ raw: [String], title: String = "Terminal") {
+        self.lines = raw.map { text in
+            let trimmed = text.trimmingCharacters(in: .whitespaces)
+            if trimmed.hasPrefix("$ ") || trimmed.hasPrefix("> ") { return Line(text, kind: .prompt) }
+            if trimmed.hasPrefix("\u{2713}") || trimmed.lowercased().hasPrefix("ok ") || trimmed.lowercased().hasPrefix("done") { return Line(text, kind: .success) }
+            if trimmed.hasPrefix("\u{2717}") || trimmed.lowercased().hasPrefix("error") || trimmed.lowercased().hasPrefix("failed") { return Line(text, kind: .error) }
+            return Line(text, kind: .output)
+        }
+        self.title = title
+    }
+
+    public init(_ lines: [Line], title: String = "Terminal") {
         self.lines = lines
         self.title = title
+    }
+
+    private func tone(_ kind: Kind) -> Color {
+        switch kind {
+        case .prompt: return VLColor.syntaxPlain
+        case .output: return VLColor.syntaxPunctuation
+        case .success: return VLColor.syntaxSuccess
+        case .error: return VLColor.syntaxError
+        }
+    }
+
+    @ViewBuilder
+    private func body(for line: Line) -> some View {
+        if line.kind == .prompt, let first = line.text.first {
+            HStack(alignment: .top, spacing: 6) {
+                Text(String(first)).foregroundStyle(VLColor.syntaxPrompt)
+                Text(line.text.dropFirst().trimmingCharacters(in: .whitespaces))
+                    .foregroundStyle(VLColor.syntaxPlain)
+            }
+            .font(.system(size: VLTypography.caption, design: .monospaced))
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            Text(line.text)
+                .font(.system(size: VLTypography.caption, design: .monospaced))
+                .foregroundStyle(tone(line.kind))
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
     public var body: some View {
@@ -15,12 +57,9 @@ public struct VLTerminal: View {
             Text(title.uppercased())
                 .font(.system(size: 10, weight: .semibold))
                 .tracking(1.2)
-                .foregroundStyle(VLColor.mute)
+                .foregroundStyle(VLColor.syntaxPrompt)
             ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
-                Text(line)
-                    .font(.system(size: VLTypography.caption, design: .monospaced))
-                    .foregroundStyle(VLColor.white)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                body(for: line)
             }
         }
         .padding(VLSpace.s3)
@@ -29,5 +68,7 @@ public struct VLTerminal: View {
             RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
                 .strokeBorder(VLColor.line, lineWidth: VLStroke.hairline)
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(title)
     }
 }
