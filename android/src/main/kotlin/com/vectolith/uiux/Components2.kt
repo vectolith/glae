@@ -47,6 +47,18 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.matchParentSize
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material.icons.filled.Person
 
 /** Floating composer capsule the size of a search bar: glass surface, attachment button, input, send button. */
 @Composable
@@ -244,14 +256,64 @@ fun VLAvatar(initial: String, size: Int = 32) {
     }
 }
 
-/** Small count or status pill over a dark edge. */
+/** Small count or status pill over a dark edge: count, status and dot styles with danger and muted tones. */
 @Composable
-fun VLBadge(text: String, danger: Boolean = false) {
+fun VLBadge(
+    text: String,
+    danger: Boolean = false,
+    style: String = "count",
+    muted: Boolean = false,
+    enabled: Boolean = true,
+    contentLabel: String? = null,
+) {
+    val trimmed = text.trim()
+    val display = when {
+        style == "count" && (trimmed.toIntOrNull() ?: 0) > 99 -> "99+"
+        style == "status" -> trimmed.uppercase()
+        else -> trimmed
+    }
+    val tone = when {
+        muted -> VLColor.mute
+        danger -> VLColor.danger
+        else -> VLColor.white
+    }
+    val spoken = contentLabel ?: if (style == "dot") "Status" else display
     Box(
-        Modifier.clip(CircleShape).background(VLColor.surface2)
-            .border(1.dp, VLColor.line, CircleShape)
-            .padding(horizontal = 6.dp, vertical = 2.dp)
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .alpha(if (enabled) 1f else VLOpacity.disabled)
+            .semantics(mergeDescendants = true) { contentDescription = spoken },
     ) {
-        Text(text, color = if (danger) VLColor.danger else VLColor.white, fontSize = 10.sp)
+        if (style == "dot") {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(VLColor.surface2)
+                    .border(1.dp, VLColor.line, CircleShape)
+                    .padding(5.dp),
+            ) {
+                Box(Modifier.size(8.dp).clip(CircleShape).background(tone))
+            }
+        } else {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
+                    .clip(CircleShape)
+                    .background(VLColor.surface2)
+                    .border(1.dp, VLColor.line, CircleShape)
+                    .padding(horizontal = 6.dp),
+            ) {
+                Text(
+                    display,
+                    color = tone,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
     }
 }
