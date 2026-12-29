@@ -91,6 +91,18 @@
     "NotificationItem": "src/main/kotlin/com/vectolith/uiux/NotificationItem.kt",
     "ProfileHeader": "src/main/kotlin/com/vectolith/uiux/ProfileHeader.kt",
     "CodeBlock": "src/main/kotlin/com/vectolith/uiux/CodeBlock.kt",
-    "OfflineBanner": "src/main/kotlin/com/vectolith/uiux/OfflineBanner.kt"
+    "OfflineBanner": "src/main/kotlin/com/vectolith/uiux/OfflineBanner.kt",
+    "VideoPlayer": "src/main/kotlin/com/vectolith/uiux/VideoPlayer.kt",
+    "AudioRecorder": "src/main/kotlin/com/vectolith/uiux/AudioRecorder.kt",
+    "MapPinCard": "src/main/kotlin/com/vectolith/uiux/MapPinCard.kt",
+    "CoachMark": "src/main/kotlin/com/vectolith/uiux/CoachMark.kt",
+    "MediaGallery": "src/main/kotlin/com/vectolith/uiux/MediaGallery.kt",
+    "Table": "src/main/kotlin/com/vectolith/uiux/Table.kt",
+    "DataGrid": "src/main/kotlin/com/vectolith/uiux/DataGrid.kt",
+    "TreeView": "src/main/kotlin/com/vectolith/uiux/TreeView.kt",
+    "MarkdownView": "src/main/kotlin/com/vectolith/uiux/MarkdownView.kt",
+    "SegmentedToggle": "src/main/kotlin/com/vectolith/uiux/SegmentedToggle.kt",
+    "ScrollableTabs": "src/main/kotlin/com/vectolith/uiux/ScrollableTabs.kt",
+    "SafeAreaInset": "src/main/kotlin/com/vectolith/uiux/SafeAreaInset.kt"
   }
 }
