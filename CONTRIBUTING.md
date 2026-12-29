@@ -21,7 +21,7 @@ node --test tools/showcase.test.mjs
 swift test --package-path apple   # manual workflow: .github/workflows/apple.yml
 ```
 
-The three Python scripts need only the standard library. The Node test needs Node 20 or newer. The Swift tests need Xcode 15+ on macOS.
+The three Python scripts need only the standard library. The Node test needs Node 20 or newer. The Swift tests need Xcode 26+ on macOS (iOS 26 / macOS 26).
 
 ## Building the Android library
 

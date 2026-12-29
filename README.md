@@ -52,7 +52,7 @@ The two adapter files map each spec name to the file that implements it. Compone
 
 ### Apple (SwiftUI)
 
-The Swift package is the `apple/` folder. `apple/Package.swift` declares the library product and module `VectolithUIUX`, for iOS 17 and macOS 14. The manifest is not at the repository root, so add the `apple/` folder as a local package, from Xcode (File > Add Package Dependencies > Add Local) or in `Package.swift`:
+The Swift package is the `apple/` folder. `apple/Package.swift` declares the library product and module `VectolithUIUX`, for iOS 26 and macOS 26. The manifest is not at the repository root, so add the `apple/` folder as a local package, from Xcode (File > Add Package Dependencies > Add Local) or in `Package.swift`:
 
 ```swift
 // Package.swift
@@ -206,7 +206,7 @@ specs/
   schemas/                  component.schema.json, design-token.schema.json
   tokens/core.tokens.json   design tokens
 apple/
-  Package.swift             VectolithUIUX library, iOS 17 / macOS 14
+  Package.swift             VectolithUIUX library, iOS 26 / macOS 26
   adapter.json
   Sources/VectolithUIUX/    102 Swift files: 101 views plus VLTheme.swift
   Tests/VectolithUIUXTests/ contract and smoke tests

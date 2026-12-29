@@ -23,3 +23,4 @@ First tagged release: 101 components shared by one JSON contract, a SwiftUI pack
 - Component names follow the `VL<Name>` contract everywhere: LineScroller is now `VLLineScroller` in Swift and Compose.
 - Interactive TextField and AccountChip samples now have handlers.
 - README Android section documents the Gradle module.
+- Apple minimum platforms raised to iOS 26 and macOS 26 (from iOS 17 and macOS 14), matching the Liquid Glass design target; the manual Apple workflow runs on `macos-26`.

@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "VectolithUIUX",
-    platforms: [.iOS(.v17), .macOS(.v14)],
+    platforms: [.iOS("26.0"), .macOS("26.0")],
     products: [.library(name: "VectolithUIUX", targets: ["VectolithUIUX"])],
     targets: [
         .target(name: "VectolithUIUX"),
