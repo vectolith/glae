@@ -28,6 +28,35 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.matchParentSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
 
 /** One action in an alert or action sheet. */
 data class VLAlertAction(val title: String, val destructive: Boolean = false, val onClick: () -> Unit = {})
@@ -171,15 +200,20 @@ fun VLContextMenu(items: List<VLContextMenuItem>, modifier: Modifier = Modifier)
     }
 }
 
-/** Small Liquid Glass bubble with an arrow, one line of text and an optional action. */
+/** Small Liquid Glass bubble with an arrow, one line of text and an optional 44dp action. */
 @Composable
 fun VLPopover(
     text: String,
     actionTitle: String? = null,
     onAction: (() -> Unit)? = null,
     arrowUp: Boolean = true,
+    isPresented: Boolean = true,
+    enabled: Boolean = true,
 ) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    if (!isPresented) return
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.semantics(mergeDescendants = actionTitle == null) { contentDescription = text }) {
         if (arrowUp) {
             Box(
                 Modifier.size(12.dp).rotate(45f)
@@ -194,13 +228,34 @@ fun VLPopover(
             ) {
                 Text(text, color = VLColor.white, fontSize = VLTypography.caption.sp)
                 if (actionTitle != null && onAction != null) {
-                    Text(
-                        actionTitle,
-                        color = VLColor.white,
-                        fontSize = VLTypography.caption.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.clickable { onAction() },
-                    )
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.08f))
+                            .border(
+                                if (focused) VLFocus.width.dp else 1.dp,
+                                if (focused) VLColor.white else VLColor.line,
+                                CircleShape,
+                            )
+                            .clickable(
+                                interactionSource = interaction,
+                                indication = null,
+                                enabled = enabled,
+                                role = Role.Button,
+                            ) { onAction() }
+                            .focusable(enabled = enabled, interactionSource = interaction)
+                            .semantics { contentDescription = actionTitle }
+                            .padding(horizontal = VLSpace.s3.dp),
+                    ) {
+                        Text(
+                            actionTitle,
+                            color = VLColor.white,
+                            fontSize = VLTypography.body.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
                 }
             }
         }
@@ -214,7 +269,10 @@ fun VLPopover(
     }
 }
 
-/** Inline glass notice across the width: icon, title, one line of body text, an optional action and dismiss. */
+/**
+ * Inline glass notice across the width: leading icon, title, one line of body text, an optional
+ * 44dp action with a loading state and a 44dp dismiss control.
+ */
 @Composable
 fun VLBanner(
     title: String,
@@ -224,20 +282,28 @@ fun VLBanner(
     actionTitle: String? = null,
     onAction: (() -> Unit)? = null,
     onDismiss: (() -> Unit)? = null,
+    success: Boolean = false,
+    actionLoading: Boolean = false,
+    enabled: Boolean = true,
 ) {
-    VLGlassSurface(VLGlassStyle.Surface, Modifier.fillMaxWidth()) {
+    val tint = if (warning) VLColor.danger else VLColor.white
+    val actionInteraction = remember { MutableInteractionSource() }
+    val actionFocused by actionInteraction.collectIsFocusedAsState()
+    val dismissInteraction = remember { MutableInteractionSource() }
+    val dismissFocused by dismissInteraction.collectIsFocusedAsState()
+    VLGlassSurface(VLGlassStyle.Surface, Modifier.fillMaxWidth().alpha(if (enabled) 1f else VLOpacity.disabled)) {
         Row(
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.padding(VLSpace.s3.dp),
+            modifier = Modifier.padding(horizontal = VLSpace.s3.dp, vertical = 4.dp),
         ) {
-            Icon(
-                icon,
-                contentDescription = null,
-                tint = if (warning) VLColor.danger else VLColor.white,
-                modifier = Modifier.size(VLIcon.medium.dp),
-            )
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.padding(top = 2.dp).size(VLIcon.medium.dp))
+            Column(
+                Modifier.weight(1f).semantics(mergeDescendants = true) {
+                    contentDescription = if (message != null) "$title. $message" else title
+                },
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
                 Text(title, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
                 if (message != null) {
                     Text(message, color = VLColor.mute, fontSize = VLTypography.caption.sp)
@@ -245,22 +311,50 @@ fun VLBanner(
             }
             if (actionTitle != null && onAction != null) {
                 Box(
+                    contentAlignment = Alignment.Center,
                     modifier = Modifier
+                        .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                         .clip(CircleShape)
                         .background(Color.White.copy(alpha = 0.10f))
-                        .clickable { onAction() }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                        .border(
+                            if (actionFocused) VLFocus.width.dp else 1.dp,
+                            if (actionFocused) VLColor.white else VLColor.line,
+                            CircleShape,
+                        )
+                        .clickable(
+                            interactionSource = actionInteraction,
+                            indication = null,
+                            enabled = enabled && !actionLoading,
+                            role = Role.Button,
+                        ) { onAction() }
+                        .focusable(enabled = enabled, interactionSource = actionInteraction)
+                        .semantics {
+                            contentDescription = actionTitle
+                            if (actionLoading) stateDescription = "Loading"
+                        }
+                        .padding(horizontal = 10.dp),
                 ) {
-                    Text(actionTitle, color = VLColor.white, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        if (actionLoading) "…" else actionTitle,
+                        color = VLColor.white,
+                        fontSize = VLTypography.caption.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
                 }
             }
             if (onDismiss != null) {
-                Icon(
-                    Icons.Filled.Close,
-                    contentDescription = "Dismiss",
-                    tint = VLColor.mute,
-                    modifier = Modifier.size(VLIcon.medium.dp).clickable { onDismiss() },
-                )
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .border(if (dismissFocused) VLFocus.width.dp else 0.dp, if (dismissFocused) VLColor.white else Color.Transparent, CircleShape)
+                        .clickable(interactionSource = dismissInteraction, indication = null, role = Role.Button) { onDismiss() }
+                        .focusable(interactionSource = dismissInteraction)
+                        .semantics { contentDescription = "Dismiss" },
+                ) {
+                    Icon(Icons.Filled.Close, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.small.dp))
+                }
             }
         }
     }
