@@ -142,6 +142,136 @@
 
   .sheet { height: 92px; border-radius: 20px 20px 0 0; position: relative; }
   .sheet i { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 34px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.35); }
+
+  /* search bar */
+  .searchbar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 999px; }
+  .searchbar svg { width: 15px; height: 15px; color: var(--mute); flex: none; }
+  .searchbar input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font-family: var(--font-body); font-size: 13px; }
+  .searchbar input::placeholder { color: var(--mute); }
+  .searchbar .clr { display: none; border: 0; background: none; padding: 0; color: var(--mute); cursor: pointer; }
+  .searchbar.has-text .clr { display: block; }
+
+  /* segmented control */
+  .seg { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+  .seg button { flex: 1; height: 30px; border: 0; border-radius: 999px; background: none; color: var(--mute); font-family: var(--font-heading); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .seg button.on { background: var(--ink); color: var(--paper); }
+
+  /* banner */
+  .banner { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 16px; }
+  .banner .bic { width: 16px; height: 16px; flex: none; color: var(--ink); margin-top: 1px; }
+  .banner .btxt { flex: 1; min-width: 0; }
+  .banner .btxt b { display: block; font-size: 12px; font-weight: 600; }
+  .banner .btxt small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.45; color: var(--mute); }
+  .banner .bact { flex: none; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.10); color: var(--ink); font-family: var(--font-heading); font-size: 10.5px; font-weight: 600; cursor: pointer; }
+
+  /* section header */
+  .sechead { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px; border-bottom: 1px solid var(--line); }
+  .sechead span { font-family: var(--font-heading); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: var(--mute); }
+  .sechead button { background: none; border: 0; padding: 0; color: var(--ink); font-family: var(--font-heading); font-size: 10.5px; font-weight: 600; cursor: pointer; }
+
+  /* swipe action row */
+  .swipe { position: relative; border-radius: 14px; overflow: hidden; }
+  .swipe .later { position: absolute; top: 0; right: 0; bottom: 0; width: 92px; display: grid; place-items: center; border: 0;
+    background: var(--surface-2); color: #ff7777; font-family: var(--font-heading); font-size: 10.5px; font-weight: 600; cursor: pointer; }
+  .swipe .row { position: relative; background: var(--paper); transition: transform 180ms cubic-bezier(0.2,0,0,1); }
+  .swipe.open .row { transform: translateX(-92px); }
+
+  /* context menu */
+  .ctxmenu { width: 220px; align-self: flex-end; padding: 4px 0; border-radius: 16px; overflow: hidden; }
+  .ctxmenu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 14px; border: 0; background: none;
+    color: var(--ink); font-family: var(--font-body); font-size: 12px; text-align: left; cursor: pointer; }
+  .ctxmenu button + button { border-top: 1px solid var(--line); }
+  .ctxmenu button svg { width: 15px; height: 15px; flex: none; }
+  .ctxmenu button.danger { color: #ff7777; }
+
+  /* goal card, ring, slider, stepper */
+  .goal { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 16px; }
+  .ring { position: relative; width: 68px; height: 68px; flex: none; }
+  .ring svg { width: 68px; height: 68px; transform: rotate(-90deg); }
+  .ring span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; }
+  .gmeta b { display: block; font-size: 12px; font-weight: 600; }
+  .gmeta small { display: block; margin-top: 3px; font-size: 10.5px; color: var(--mute); }
+  .control { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+  .control .ct { flex: none; }
+  .slider { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 4px; margin: 0; border-radius: 999px; outline: 0;
+    background: linear-gradient(90deg, var(--ink) 0 var(--p, 40%), var(--line) var(--p, 40%) 100%); }
+  .slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 999px; background: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.4); cursor: pointer; }
+  .slider::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 999px; background: var(--ink); }
+  .valnum { flex: none; min-width: 30px; text-align: right; font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--mute); }
+  .stepper { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
+  .stepper button { width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.08);
+    color: var(--ink); font-size: 15px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+  .stepper button:disabled { opacity: 0.45; cursor: default; }
+  .stepper .num { min-width: 16px; text-align: center; font-size: 13px; }
+
+  /* date picker calendar */
+  .cal { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 16px; }
+  .cal .chead { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+  .cal .chead span { color: var(--body); }
+  .cal .chead b { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; }
+  .cal .cmonth { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-heading); font-size: 12px; font-weight: 600; }
+  .cal .cmonth .nav { display: flex; gap: 6px; }
+  .cal .cmonth button { width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; font-size: 13px; line-height: 1; }
+  .cal .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal .grid .wd { font-family: var(--font-heading); font-size: 9px; font-weight: 600; letter-spacing: 0.08em; color: var(--mute); padding: 2px 0; }
+  .cal .grid button { height: 30px; border-radius: 999px; border: 1px solid transparent; background: none; color: var(--body);
+    font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 11px; cursor: pointer; padding: 0; }
+  .cal .grid button.on { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .cal .grid button.today { border-color: var(--line); color: var(--ink); }
+  .cal .grid .blank { height: 30px; }
+
+  /* popover */
+  .pop { max-width: 240px; }
+  .pop .parrow { width: 14px; height: 7px; margin-left: 24px; display: block; }
+  .pop .pbody { padding: 12px; border-radius: 16px; }
+  .pop .pbody b { display: block; font-size: 11.5px; font-weight: 600; }
+  .pop .pbody small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.4; color: var(--mute); }
+  .pop .pact { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--font-heading); font-size: 10.5px; font-weight: 600; cursor: pointer; }
+
+  /* alert */
+  .alert { align-self: center; width: 100%; max-width: 300px; padding: 18px; border-radius: 16px; box-shadow: var(--glass-sheen), 0 10px 30px rgba(0,0,0,0.42); }
+  .alert b { display: block; font-size: 12.5px; font-weight: 600; }
+  .alert p { margin: 6px 0 14px; font-size: 10.5px; line-height: 1.5; color: var(--mute); }
+  .alert .acts { display: flex; flex-direction: column; gap: 8px; }
+  .alert .acts button { height: 42px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.06);
+    color: var(--ink); font-family: var(--font-heading); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .alert .acts .primary { background: var(--ink); border-color: transparent; color: var(--paper); }
+  .alert .acts .danger { color: #ff7777; }
+
+  /* action sheet */
+  .sheetgroup { display: flex; flex-direction: column; gap: 8px; }
+  .actionsheet { border-radius: 16px; overflow: hidden; }
+  .actionsheet .ahead { padding: 12px 16px; text-align: center; border-bottom: 1px solid var(--line); }
+  .actionsheet .ahead b { display: block; font-size: 12px; font-weight: 600; }
+  .actionsheet .ahead small { display: block; margin-top: 2px; font-size: 10px; color: var(--mute); }
+  .actionsheet button { display: block; width: 100%; height: 46px; border: 0; background: none; border-top: 1px solid var(--line);
+    color: var(--ink); font-family: var(--font-heading); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .actionsheet button:first-of-type { border-top: 0; }
+  .actionsheet button.danger { color: #ff7777; }
+  .cancelbtn { height: 46px; border-radius: 999px; color: var(--ink); font-family: var(--font-heading); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+
+  /* checkbox, radio, text area, avatar stack */
+  .checks { display: flex; flex-wrap: wrap; gap: 18px; }
+  .checkrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; }
+  .checkrow .box { width: 20px; height: 20px; border-radius: 4px; border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
+  .checkrow.on .box { background: var(--ink); border-color: transparent; }
+  .checkrow .box svg { width: 11px; height: 11px; color: var(--paper); opacity: 0; }
+  .checkrow.on .box svg { opacity: 1; }
+  .checkrow .box.radio { border-radius: 999px; }
+  .checkrow .box.radio::after { content: ""; width: 10px; height: 10px; border-radius: 999px; background: var(--ink); opacity: 0; }
+  .checkrow.on .box.radio { background: none; border-color: var(--ink); border-width: 2px; }
+  .checkrow.on .box.radio::after { opacity: 1; }
+  .checkrow.on .box.radio svg { display: none; }
+  .note { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 16px; }
+  .note textarea { min-height: 76px; resize: none; background: transparent; border: 0; outline: 0; color: var(--ink); font-family: var(--font-body); font-size: 12px; line-height: 1.5; }
+  .note textarea::placeholder { color: var(--mute); }
+  .note small { align-self: flex-end; font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 10px; color: var(--mute); }
+  .stack { display: flex; align-items: center; gap: 12px; }
+  .stack .faces { display: flex; }
+  .stack .faces span { width: 32px; height: 32px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line);
+    display: grid; place-items: center; font-family: var(--font-heading); font-size: 11px; font-weight: 600; margin-left: -10px; }
+  .stack .faces span:first-child { margin-left: 0; }
+  .stack small { font-size: 10.5px; color: var(--mute); }
 </style>
 </head>
 <body>
@@ -163,8 +293,22 @@
       </div>
     </div>
 
+    <div class="glass searchbar" id="searchbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="search" placeholder="Search collection" />
+      <button class="clr" id="clear" aria-label="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 8l8 8M16 8l-8 8"/></svg></button>
+    </div>
+
     <div class="chart" id="chart"></div>
     <div class="ranges" id="ranges"><button class="on">1D</button><button>1W</button><button>1M</button></div>
+
+    <div class="seg" id="seg"><button class="on">Overview</button><button>Activity</button><button>Insights</button></div>
+
+    <div class="glass banner" id="banner">
+      <svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.8"/><circle cx="12" cy="16.4" r="0.9" fill="currentColor" stroke="none"/></svg>
+      <div class="btxt"><b>Backup paused</b><small>Storage is full. New items stay on this device.</small></div>
+      <button class="bact" id="resume">Resume</button>
+    </div>
 
     <div class="glass card">
       <div class="thumb"></div>
@@ -180,9 +324,21 @@
       <button class="fchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="1.6"/></svg>Tags</button>
     </div>
 
+    <div class="sechead"><span>Collection</span><button>See all</button></div>
+
     <div class="list">
       <div class="glass row"><span class="sq"></span><span class="meta"><b>Item Title</b><small class="num">&#8593; 12%</small></span><span class="val num">$142</span></div>
       <div class="glass row"><span class="sq"></span><span class="meta"><b>Night Harbor</b><small class="num">&#8595; 4%</small></span><span class="val num">$86</span></div>
+      <div class="swipe open" id="swipe">
+        <button class="later" id="swipeact">Remove</button>
+        <div class="glass row" id="swiperow"><span class="sq"></span><span class="meta"><b>Dune Print</b><small class="num">&#8593; 3%</small></span><span class="val num">$54</span></div>
+      </div>
+    </div>
+
+    <div class="glass ctxmenu">
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg>Share</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Duplicate</button>
+      <button class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/></svg>Remove</button>
     </div>
 
     <div class="skeleton">
@@ -206,7 +362,66 @@
       <div class="loader" id="loader"></div>
     </div>
 
+    <div class="glass goal">
+      <div class="ring">
+        <svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="29" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="6"/><circle cx="34" cy="34" r="29" fill="none" stroke="#f5f5f3" stroke-width="6" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="51"/></svg>
+        <span>72%</span>
+      </div>
+      <div class="gmeta"><b>Monthly goal</b><small>18 of 25 items added</small></div>
+    </div>
+
+    <div class="control">
+      <span class="ct">Daily limit</span>
+      <input class="slider" id="slider" type="range" min="0" max="100" step="5" value="40" aria-label="Daily limit" />
+      <span class="valnum" id="sliderval">$40</span>
+    </div>
+
+    <div class="control">
+      <span class="ct">Items per page</span>
+      <span class="stepper">
+        <button id="minus" aria-label="Decrease">&minus;</button>
+        <span class="num" id="count">2</span>
+        <button id="plus" aria-label="Increase">+</button>
+      </span>
+    </div>
+
     <div class="toggle-wrap"><span>Live updates</span><div class="track" id="toggle"><span class="knob"></span></div></div>
+
+    <div class="glass cal">
+      <div class="chead"><span>Reminder</span><b id="dateday">Fri, Jan 1</b></div>
+      <div class="cmonth"><span id="calmonth">January 2027</span><span class="nav"><button id="prevmonth" aria-label="Previous month">&#8249;</button><button id="nextmonth" aria-label="Next month">&#8250;</button></span></div>
+      <div class="grid" id="calgrid"></div>
+    </div>
+
+    <div class="checks">
+      <label class="checkrow on"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Include sold</label>
+      <label class="checkrow"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Show prices</label>
+    </div>
+
+    <div class="checks" id="sorting">
+      <label class="checkrow on"><span class="box radio"></span>Recent first</label>
+      <label class="checkrow"><span class="box radio"></span>Price</label>
+      <label class="checkrow"><span class="box radio"></span>Name</label>
+    </div>
+
+    <div class="glass note">
+      <textarea id="note" placeholder="Add a note to this collection..."></textarea>
+      <small id="notecount">0/140</small>
+    </div>
+
+    <div class="stack">
+      <div class="faces"><span>M</span><span>A</span><span>J</span><span>+3</span></div>
+      <small>Maya, Alex, June and 3 others</small>
+    </div>
+
+    <div class="pop" id="pop">
+      <svg class="parrow" viewBox="0 0 14 7"><path d="M0 7L7 0l7 7z" fill="rgba(255,255,255,0.07)"/></svg>
+      <div class="glass pbody">
+        <b>Price alerts are on</b>
+        <small>We'll tell you when this item moves.</small>
+        <button class="pact" id="popact">Turn off</button>
+      </div>
+    </div>
 
     <button class="btn num" id="btn">Continue</button>
 
@@ -214,6 +429,22 @@
       <span class="clip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></span>
       <input id="field" placeholder="Write a message..." />
       <button class="send" id="send" aria-label="Send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="glass alert" id="alert">
+      <b>Remove Dune Print?</b>
+      <p>It will be taken out of your collection. This can't be undone.</p>
+      <div class="acts"><button class="primary" id="alertkeep">Keep</button><button class="danger" id="alertremove">Remove</button></div>
+    </div>
+
+    <div class="sheetgroup" id="sheetgroup">
+      <div class="glass actionsheet">
+        <div class="ahead"><b>Dune Print</b><small>Choose an action</small></div>
+        <button>Share</button>
+        <button>Duplicate</button>
+        <button class="danger">Remove from collection</button>
+      </div>
+      <button class="glass cancelbtn" id="sheetcancel">Cancel</button>
     </div>
 
     <div class="glass sheet"><i></i></div>
@@ -250,6 +481,91 @@
     document.querySelectorAll("#nav button").forEach((x) => x.classList.remove("on"));
     b.classList.add("on");
   }));
+
+  document.querySelectorAll("#seg button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#seg button").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+  }));
+
+  // Search: show the clear control only while there is text.
+  const search = q("#search");
+  search.addEventListener("input", () => q("#searchbar").classList.toggle("has-text", search.value.length > 0));
+  q("#clear").addEventListener("click", () => { search.value = ""; q("#searchbar").classList.remove("has-text"); search.focus(); });
+
+  // Banner dismisses on Resume.
+  q("#resume").addEventListener("click", () => q("#banner").remove());
+
+  // Swipe row: tap the row to reveal or hide the trailing action.
+  q("#swiperow").addEventListener("click", () => q("#swipe").classList.toggle("open"));
+  q("#swipeact").addEventListener("click", () => q("#swipe").classList.remove("open"));
+
+  // Slider.
+  const slider = q("#slider");
+  function drawSlider() {
+    slider.style.setProperty("--p", slider.value + "%");
+    q("#sliderval").textContent = "$" + slider.value;
+  }
+  slider.addEventListener("input", drawSlider);
+  drawSlider();
+
+  // Stepper.
+  let count = 2;
+  function drawCount() {
+    q("#count").textContent = count;
+    q("#minus").disabled = count <= 1;
+    q("#plus").disabled = count >= 9;
+  }
+  q("#minus").addEventListener("click", () => { count = Math.max(1, count - 1); drawCount(); });
+  q("#plus").addEventListener("click", () => { count = Math.min(9, count + 1); drawCount(); });
+  drawCount();
+
+  // Calendar.
+  (function calendar() {
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    let year = 2027, month = 0, selected = new Date(2027, 0, 1);
+    const grid = q("#calgrid"), label = q("#calmonth"), dayLabel = q("#dateday");
+
+    function draw() {
+      const first = new Date(year, month, 1);
+      const days = new Date(year, month + 1, 0).getDate();
+      label.textContent = months[month] + " " + year;
+      dayLabel.textContent = weekdays[selected.getDay()] + ", " + months[selected.getMonth()].slice(0, 3) + " " + selected.getDate();
+      let html = ["S", "M", "T", "W", "T", "F", "S"].map((d) => '<span class="wd">' + d + "</span>").join("");
+      for (let i = 0; i < first.getDay(); i++) html += '<span class="blank"></span>';
+      for (let d = 1; d <= days; d++) {
+        const on = selected.getFullYear() === year && selected.getMonth() === month && selected.getDate() === d;
+        html += '<button class="' + (on ? "on" : "") + '" data-day="' + d + '">' + d + "</button>";
+      }
+      grid.innerHTML = html;
+      grid.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        selected = new Date(year, month, Number(b.dataset.day));
+        draw();
+      }));
+    }
+    q("#prevmonth").addEventListener("click", () => { month -= 1; if (month < 0) { month = 11; year -= 1; } draw(); });
+    q("#nextmonth").addEventListener("click", () => { month += 1; if (month > 11) { month = 0; year += 1; } draw(); });
+    draw();
+  })();
+
+  // Checkboxes and radio options.
+  document.querySelectorAll(".checkrow .box:not(.radio)").forEach((box) => box.parentElement.addEventListener("click", () => box.parentElement.classList.toggle("on")));
+  document.querySelectorAll("#sorting .checkrow").forEach((row) => row.addEventListener("click", () => {
+    document.querySelectorAll("#sorting .checkrow").forEach((x) => x.classList.remove("on"));
+    row.classList.add("on");
+  }));
+
+  // Note field.
+  const note = q("#note");
+  note.addEventListener("input", () => { q("#notecount").textContent = note.value.length + "/140"; });
+
+  // Popover action.
+  q("#popact").addEventListener("click", () => q("#pop").remove());
+
+  // Alert and action sheet close on their buttons.
+  q("#alertkeep").addEventListener("click", () => q("#alert").remove());
+  q("#alertremove").addEventListener("click", () => q("#alert").remove());
+  q("#sheetcancel").addEventListener("click", () => q("#sheetgroup").remove());
 
   // Chart: white line with soft fill over the dotted grid (the grid is the rectangle, no outline).
   (function drawChart() {
