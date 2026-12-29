@@ -1,0 +1,41 @@
+import SwiftUI
+
+/// Small arrow bubble naming a control; shows on long-press or focus and dismisses on tap-away.
+public struct VLTooltip<Content: View>: View {
+    private let text: String
+    private let content: Content
+    @State private var showing = false
+
+    public init(_ text: String, @ViewBuilder content: () -> Content) {
+        self.text = text
+        self.content = content()
+    }
+
+    public var body: some View {
+        content
+            .onLongPressGesture(minimumDuration: 0.3) {
+                withAnimation(VLMotion.fast) { showing = true }
+            }
+            .overlay(alignment: .bottom) {
+                if showing {
+                    VStack(spacing: -1) {
+                        Text(text)
+                            .font(.system(size: VLTypography.caption))
+                            .foregroundStyle(VLColor.white)
+                            .padding(.horizontal, VLSpace.s3)
+                            .padding(.vertical, VLSpace.s2)
+                            .background { VLGlassSurface(.surface) { Color.clear } }
+                            .overlay(RoundedRectangle(cornerRadius: VLRadius.medium).stroke(VLColor.line, lineWidth: 1))
+                            .accessibilityLabel(text)
+                        Image(systemName: "arrowtriangle.down.fill")
+                            .font(.system(size: 8))
+                            .foregroundStyle(VLColor.surface)
+                    }
+                    .offset(y: 44)
+                    .transition(.opacity)
+                    .onTapGesture { withAnimation(VLMotion.fast) { showing = false } }
+                }
+            }
+            .accessibilityHint("Long-press for \(text)")
+    }
+}
