@@ -45,6 +45,7 @@ fun VLTable(
     emptyMessage: String = "Nothing to show",
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     var sortColumn by remember { mutableStateOf(-1) }
     var ascending by remember { mutableStateOf(true) }
     var selected by remember { mutableStateOf(-1) }
@@ -64,8 +65,8 @@ fun VLTable(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(VLColor.surface)
-            .border(1.dp, VLColor.line, shape)
+            .background(theme.surface)
+            .border(1.dp, theme.line, shape)
             .alpha(if (enabled) 1f else VLOpacity.disabled),
     ) {
         Row(Modifier.fillMaxWidth()) {
@@ -93,19 +94,19 @@ fun VLTable(
                 ) {
                     Text(
                         name,
-                        color = if (active) VLColor.white else VLColor.mute,
+                        color = if (active) theme.ink else theme.inkMuted,
                         fontSize = VLTypography.caption.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                     )
-                    if (active) Text(if (ascending) "\u25B2" else "\u25BC", color = VLColor.white, fontSize = 9.sp)
+                    if (active) Text(if (ascending) "\u25B2" else "\u25BC", color = theme.ink, fontSize = 9.sp)
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
         if (rows.isEmpty()) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp)) {
-                Text(emptyMessage, color = VLColor.mute, fontSize = VLTypography.body.sp)
+                Text(emptyMessage, color = theme.inkMuted, fontSize = VLTypography.body.sp)
             }
         } else {
             order.forEach { index ->
@@ -113,7 +114,7 @@ fun VLTable(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(if (on) VLColor.surface2 else Color.Transparent)
+                        .background(if (on) theme.surfaceRaised else Color.Transparent)
                         .clickable(enabled = selectable && enabled, role = Role.Button) { selected = if (on) -1 else index }
                         .semantics { this.selected = on },
                 ) {
@@ -124,14 +125,14 @@ fun VLTable(
                         ) {
                             Text(
                                 rows[index].getOrElse(column) { "" },
-                                color = if (column == 0) VLColor.white else VLColor.body,
+                                color = if (column == 0) theme.ink else theme.inkBody,
                                 fontSize = VLTypography.numeric.sp,
                                 maxLines = 1,
                             )
                         }
                     }
                 }
-                Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+                Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
             }
         }
     }

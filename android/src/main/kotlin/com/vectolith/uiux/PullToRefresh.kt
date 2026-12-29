@@ -35,6 +35,7 @@ fun VLPullToRefresh(
     state: LazyListState = rememberLazyListState(),
     content: @Composable () -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     var pulled by remember { mutableFloatStateOf(0f) }
     val progress = (pulled / 90f).coerceIn(0f, 1f)
     val rotation by animateFloatAsState(if (refreshing) 360f else progress * 180f, label = "pullRotate")
@@ -61,10 +62,10 @@ fun VLPullToRefresh(
                 .semantics { contentDescription = if (refreshing) "Refreshing" else "Pull down to refresh" },
         ) {
             if (refreshing) {
-                Text("\u21bb", color = VLColor.white, fontSize = VLTypography.body.sp,
+                Text("\u21bb", color = theme.ink, fontSize = VLTypography.body.sp,
                     modifier = Modifier.graphicsLayer { rotationZ = rotation })
             } else {
-                Text("\u2193", color = VLColor.mute, fontSize = VLIcon.medium.sp,
+                Text("\u2193", color = theme.inkMuted, fontSize = VLIcon.medium.sp,
                     modifier = Modifier
                         .graphicsLayer { rotationZ = rotation; alpha = (progress * 2f).coerceAtMost(1f) })
             }

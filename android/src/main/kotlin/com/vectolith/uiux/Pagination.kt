@@ -33,6 +33,7 @@ fun VLPagination(
     modifier: Modifier = Modifier,
     compact: Boolean = false,
 ) {
+    val theme = LocalVLTheme.current
     val total = totalPages.coerceAtLeast(1)
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s1.dp)) {
         Arrow("\u2039", "Previous page", page > 1) { onChange((page - 1).coerceAtLeast(1)) }
@@ -45,17 +46,17 @@ fun VLPagination(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(if (on) VLColor.white else Color.Transparent)
+                        .background(if (on) theme.accent else Color.Transparent)
                         .clickable { onChange(value) }
                         .semantics { contentDescription = "Page $value"; selected = on },
                 ) {
-                    Text("$value", color = if (on) VLColor.black else VLColor.white,
+                    Text("$value", color = if (on) theme.onAccent else theme.ink,
                         fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         } else {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.heightIn(min = 44.dp)) {
-                Text("Page $page of $total", color = VLColor.white, fontSize = VLTypography.caption.sp,
+                Text("Page $page of $total", color = theme.ink, fontSize = VLTypography.caption.sp,
                     fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { contentDescription = "Page $page of $total" })
             }
         }
@@ -65,17 +66,18 @@ fun VLPagination(
 
 @Composable
 private fun Arrow(glyph: String, label: String, enabled: Boolean, onClick: () -> Unit) {
+    val theme = LocalVLTheme.current
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(44.dp)
             .alpha(if (enabled) 1f else VLOpacity.disabled)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.06f))
-            .border(1.dp, VLColor.line, CircleShape)
+            .background(theme.ink.copy(alpha = 0.06f))
+            .border(1.dp, theme.line, CircleShape)
             .clickable(enabled = enabled, onClick = onClick)
             .semantics { contentDescription = label },
     ) {
-        Text(glyph, color = VLColor.white, fontSize = VLIcon.large.sp)
+        Text(glyph, color = theme.ink, fontSize = VLIcon.large.sp)
     }
 }

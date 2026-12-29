@@ -44,6 +44,7 @@ fun VLNotificationItem(
     enabled: Boolean = true,
     onOpen: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val label = "$title, $body, $time" + if (unread) ", unread" else ""
     Row(
         verticalAlignment = Alignment.Top,
@@ -71,27 +72,27 @@ fun VLNotificationItem(
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
-                .background(VLColor.surface2)
-                .border(1.dp, VLColor.line, CircleShape),
+                .background(theme.surfaceRaised)
+                .border(1.dp, theme.line, CircleShape),
         ) {
-            Text(initial, color = VLColor.white, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Text(initial, color = theme.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
                 Text(
                     title,
-                    color = VLColor.white,
+                    color = theme.ink,
                     fontSize = VLTypography.body.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 if (unread) {
-                    Box(Modifier.size(8.dp).clip(CircleShape).background(VLColor.white))
+                    Box(Modifier.size(8.dp).clip(CircleShape).background(theme.accent))
                 }
-                Text(time, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                Text(time, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
             }
-            Text(body, color = VLColor.body, fontSize = VLTypography.caption.sp, maxLines = 2)
+            Text(body, color = theme.inkBody, fontSize = VLTypography.caption.sp, maxLines = 2)
             if (actionTitle != null && onAction != null) {
                 Box(
                     contentAlignment = Alignment.Center,
@@ -99,13 +100,13 @@ fun VLNotificationItem(
                         .padding(top = VLSpace.s1.dp)
                         .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(Color.White.copy(alpha = 0.08f))
-                        .border(1.dp, VLColor.line, RoundedCornerShape(50))
+                        .background(theme.ink.copy(alpha = 0.08f))
+                        .border(1.dp, theme.line, RoundedCornerShape(50))
                         .clickable(enabled = enabled, role = Role.Button, onClick = onAction)
                         .padding(horizontal = VLSpace.s3.dp)
                         .semantics { contentDescription = actionTitle },
                 ) {
-                    Text(actionTitle, color = VLColor.white, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                    Text(actionTitle, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

@@ -29,6 +29,7 @@ fun VLPinPad(
     enabled: Boolean = true,
     onComplete: (String) -> Unit = {},
 ) {
+    val theme = LocalVLTheme.current
     Column(modifier.alpha(if (enabled) 1f else VLOpacity.disabled), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(VLSpace.s6.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
@@ -36,8 +37,8 @@ fun VLPinPad(
             repeat(length) { i ->
                 val filled = i < pin.length
                 Box(Modifier.size(12.dp).clip(CircleShape)
-                    .background(if (filled) (if (error) VLColor.danger else VLColor.white) else Color.Transparent)
-                    .border(1.dp, VLColor.lineStrong, CircleShape))
+                    .background(if (filled) (if (error) theme.danger else theme.accent) else Color.Transparent)
+                    .border(1.dp, theme.lineStrong, CircleShape))
             }
         }
         val keys = listOf("1","2","3","4","5","6","7","8","9","","0","del")
@@ -50,16 +51,16 @@ fun VLPinPad(
                             "del" -> Box(Modifier.weight(1f).height(52.dp).clip(CircleShape).clickable(enabled = enabled) {
                                 if (pin.isNotEmpty()) onPinChange(pin.dropLast(1))
                             }.semantics { contentDescription = "Delete digit" }, contentAlignment = Alignment.Center) {
-                                Text("\u232b", color = VLColor.white, fontSize = VLIcon.large.sp)
+                                Text("\u232b", color = theme.ink, fontSize = VLIcon.large.sp)
                             }
                             else -> Box(Modifier.weight(1f).height(52.dp).clip(CircleShape)
-                                .background(VLGglassFill()).border(1.dp, VLGlass.edge, CircleShape)
+                                .background(VLGglassFill(theme)).border(1.dp, theme.glassEdge, CircleShape)
                                 .clickable(enabled = enabled && pin.length < length) {
                                     val next = pin + key
                                     onPinChange(next)
                                     if (next.length == length) onComplete(next)
                                 }.semantics { contentDescription = "Digit $key" }, contentAlignment = Alignment.Center) {
-                                Text(key, color = VLColor.white, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold)
+                                Text(key, color = theme.ink, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -69,4 +70,4 @@ fun VLPinPad(
     }
 }
 
-private fun VLGglassFill() = androidx.compose.ui.graphics.Brush.verticalGradient(VLGlass.fill)
+private fun VLGglassFill(theme: VLTheme) = androidx.compose.ui.graphics.Brush.verticalGradient(listOf(theme.glassFillTop, theme.glassFillBottom))

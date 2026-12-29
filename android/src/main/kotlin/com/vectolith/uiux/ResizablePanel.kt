@@ -33,6 +33,7 @@ fun VLResizablePanel(
     maxWidth: Dp = 520.dp,
     content: @Composable () -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     var dragging by remember { mutableStateOf(false) }
     val density = LocalDensity.current
     val minPx = with(density) { minWidth.toPx() }
@@ -44,7 +45,7 @@ fun VLResizablePanel(
             Modifier
                 .width(5.dp)
                 .fillMaxHeight()
-                .background(if (dragging) VLColor.white else VLColor.lineStrong)
+                .background(if (dragging) theme.accent else theme.lineStrong)
                 .pointerInput(width, minPx, maxPx) {
                     detectHorizontalDragGestures(
                         onDragStart = { dragging = true; dragTotal = 0f },

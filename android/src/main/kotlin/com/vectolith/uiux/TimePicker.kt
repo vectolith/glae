@@ -39,6 +39,7 @@ fun VLTimePicker(
     use24Hour: Boolean = true,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val pill = RoundedCornerShape(50)
     val hours = if (use24Hour) (0 until 24).toList() else (1..12).toList()
     val shownHour = if (use24Hour) hour else hour % 12.let { if (it == 0) 12 else it }
@@ -52,7 +53,7 @@ fun VLTimePicker(
                 val h = if (use24Hour) v else (v % 12) + if (hour >= 12) 12 else 0
                 onChange(h, minute)
             }
-            Text(":", color = VLColor.mute, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold)
+            Text(":", color = theme.inkMuted, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold)
             Wheel((0 until 60).toList(), minute, "Minute", enabled, Modifier.weight(1f)) { v ->
                 onChange(hour, v)
             }
@@ -61,13 +62,13 @@ fun VLTimePicker(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .clip(pill)
-                        .background(VLColor.white)
+                        .background(theme.accent)
                         .clickable(enabled = enabled) { onChange((hour + 12) % 24, minute) }
                         .height(44.dp)
                         .width(52.dp)
                         .semantics { contentDescription = "AM or PM, currently " + if (hour < 12) "AM" else "PM" },
                 ) {
-                    Text(if (hour < 12) "AM" else "PM", color = VLColor.black, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                    Text(if (hour < 12) "AM" else "PM", color = theme.onAccent, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -83,6 +84,7 @@ private fun Wheel(
     modifier: Modifier = Modifier,
     onPick: (Int) -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     val state = rememberLazyListState()
     val pill = RoundedCornerShape(50)
     LazyColumn(state = state, modifier = modifier.height(154.dp)) {
@@ -94,13 +96,13 @@ private fun Wheel(
                     .fillMaxWidth()
                     .height(44.dp)
                     .clip(pill)
-                    .background(if (on) VLColor.white else Color.Transparent)
+                    .background(if (on) theme.accent else Color.Transparent)
                     .clickable(enabled = enabled) { onPick(v) }
                     .semantics { contentDescription = "$label $v"; this.selected = on },
             ) {
                 Text(
                     v.toString().padStart(2, '0'),
-                    color = if (on) VLColor.black else VLColor.white,
+                    color = if (on) theme.onAccent else theme.ink,
                     fontSize = VLTypography.title.sp,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Center,

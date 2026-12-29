@@ -31,6 +31,7 @@ fun VLTagsInput(
     placeholder: String = "Add a tag",
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     var draft by remember { mutableStateOf("") }
     val shape = RoundedCornerShape(VLRadius.card.dp)
     fun commit() {
@@ -38,23 +39,23 @@ fun VLTagsInput(
         if (tag.isNotEmpty() && tag !in tags) onTagsChange(tags + tag)
         draft = ""
     }
-    FlowRowCompat(Modifier.fillMaxWidth().clip(shape).background(VLGlass.fill.first())
-        .border(1.dp, VLGlass.edge, shape).padding(VLSpace.s3.dp),
+    FlowRowCompat(Modifier.fillMaxWidth().clip(shape).background(theme.glassFillTop)
+        .border(1.dp, theme.glassEdge, shape).padding(VLSpace.s3.dp),
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp), verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
         tags.forEach { tag ->
-            Row(Modifier.clip(RoundedCornerShape(50)).background(VLColor.white).padding(horizontal = VLSpace.s3.dp).height(30.dp),
+            Row(Modifier.clip(RoundedCornerShape(50)).background(theme.accent).padding(horizontal = VLSpace.s3.dp).height(30.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                Text(tag, color = VLColor.black, fontSize = VLTypography.caption.sp)
+                Text(tag, color = theme.onAccent, fontSize = VLTypography.caption.sp)
                 Spacer(Modifier.width(VLSpace.s1.dp))
                 Box(Modifier.size(24.dp).clickable(enabled = enabled) { onTagsChange(tags - tag) }
                     .semantics { contentDescription = "Remove $tag" }, contentAlignment = Alignment.Center) {
-                    Text("\u00d7", color = VLColor.black, fontSize = VLTypography.caption.sp)
+                    Text("\u00d7", color = theme.onAccent, fontSize = VLTypography.caption.sp)
                 }
             }
         }
         BasicTextField(draft, { draft = it }, enabled = enabled, singleLine = true,
-            textStyle = TextStyle(color = VLColor.white, fontSize = VLTypography.caption.sp),
-            cursorBrush = SolidColor(VLColor.white),
+            textStyle = TextStyle(color = theme.ink, fontSize = VLTypography.caption.sp),
+            cursorBrush = SolidColor(theme.accent),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { commit() }),
             modifier = Modifier.widthIn(min = 100.dp).height(44.dp).semantics { contentDescription = "Add a tag" })

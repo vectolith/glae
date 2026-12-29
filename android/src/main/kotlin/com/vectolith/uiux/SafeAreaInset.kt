@@ -44,18 +44,19 @@ fun VLSafeAreaInset(
 
 @Composable
 private fun vlInsetBar(horizontal: Boolean, trailing: Boolean, bar: @Composable () -> Unit) {
-    val fill = Brush.verticalGradient(VLGlass.fill)
+    val theme = LocalVLTheme.current
+    val fill = Brush.verticalGradient(listOf(theme.glassFillTop, theme.glassFillBottom))
     if (horizontal) {
         Column(Modifier.fillMaxWidth().background(fill)) {
-            if (trailing) Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+            if (trailing) Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
             bar()
-            if (!trailing) Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+            if (!trailing) Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
         }
     } else {
         Row(Modifier.fillMaxHeight().background(fill)) {
-            if (trailing) Box(Modifier.width(1.dp).fillMaxHeight().background(VLColor.line))
+            if (trailing) Box(Modifier.width(1.dp).fillMaxHeight().background(theme.line))
             bar()
-            if (!trailing) Box(Modifier.width(1.dp).fillMaxHeight().background(VLColor.line))
+            if (!trailing) Box(Modifier.width(1.dp).fillMaxHeight().background(theme.line))
         }
     }
 }

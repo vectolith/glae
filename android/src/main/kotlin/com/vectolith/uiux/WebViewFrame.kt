@@ -29,13 +29,14 @@ fun VLWebViewFrame(
     modifier: Modifier = Modifier,
     onStateChange: (Boolean) -> Unit = {},
 ) {
+    val theme = LocalVLTheme.current
     var loading by remember { mutableStateOf(true) }
     val shape = RoundedCornerShape(VLRadius.card.dp)
     Box(
         modifier
             .heightIn(min = 180.dp)
             .clip(shape)
-            .border(1.dp, VLColor.line, shape)
+            .border(1.dp, theme.line, shape)
             .semantics { contentDescription = "Web page" },
     ) {
         AndroidView(
@@ -60,7 +61,7 @@ fun VLWebViewFrame(
         )
         if (loading) {
             CircularProgressIndicator(
-                color = VLColor.white,
+                color = theme.ink,
                 strokeWidth = 2.dp,
                 modifier = Modifier.align(Alignment.TopCenter).padding(16.dp),
             )

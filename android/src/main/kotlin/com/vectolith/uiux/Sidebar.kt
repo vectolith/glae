@@ -43,10 +43,11 @@ fun VLSidebar(
     modifier: Modifier = Modifier,
     title: String? = null,
 ) {
+    val theme = LocalVLTheme.current
     VLGlassSurface(VLGlassStyle.Surface, modifier) {
         Column(Modifier.padding(VLSpace.s2.dp), verticalArrangement = Arrangement.spacedBy(VLSpace.s1.dp)) {
             if (title != null) {
-                Text(title, color = VLColor.mute, fontSize = VLTypography.caption.sp,
+                Text(title, color = theme.inkMuted, fontSize = VLTypography.caption.sp,
                     fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = VLSpace.s3.dp, vertical = VLSpace.s2.dp))
             }
             items.forEach { item ->
@@ -59,7 +60,7 @@ fun VLSidebar(
                         .fillMaxWidth()
                         .heightIn(min = 44.dp)
                         .clip(shape)
-                        .background(if (on) VLColor.white else Color.Transparent)
+                        .background(if (on) theme.accent else Color.Transparent)
                         .clickable { onSelect(item.id) }
                         .padding(horizontal = VLSpace.s3.dp)
                         .semantics {
@@ -67,15 +68,15 @@ fun VLSidebar(
                             selected = on
                         },
                 ) {
-                    Text(item.glyph, color = if (on) VLColor.black else VLColor.white, fontSize = VLIcon.medium.sp,
+                    Text(item.glyph, color = if (on) theme.onAccent else theme.ink, fontSize = VLIcon.medium.sp,
                         modifier = Modifier.width(20.dp))
-                    Text(item.title, color = if (on) VLColor.black else VLColor.white,
+                    Text(item.title, color = if (on) theme.onAccent else theme.ink,
                         fontSize = VLTypography.body.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
                     Spacer(Modifier.weight(1f))
                     if (item.badge != null) {
-                        Box(Modifier.clip(CircleShape).background(if (on) Color.Black.copy(alpha = 0.15f) else Color.White.copy(alpha = 0.08f))
+                        Box(Modifier.clip(CircleShape).background(if (on) theme.scrim.copy(alpha = 0.15f) else theme.ink.copy(alpha = 0.08f))
                             .padding(horizontal = 6.dp, vertical = 2.dp)) {
-                            Text(item.badge, color = if (on) VLColor.black else VLColor.white,
+                            Text(item.badge, color = if (on) theme.onAccent else theme.ink,
                                 fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }

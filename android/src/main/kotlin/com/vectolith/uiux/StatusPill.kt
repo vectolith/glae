@@ -24,18 +24,19 @@ fun VLStatusPill(
     modifier: Modifier = Modifier,
     status: VLStatus = VLStatus.Neutral,
 ) {
+    val theme = LocalVLTheme.current
     val dot = when (status) {
-        VLStatus.Live -> VLColor.white
-        VLStatus.Pending -> VLColor.mute
-        VLStatus.Error -> VLColor.danger
-        VLStatus.Neutral -> VLColor.faint
+        VLStatus.Live -> theme.ink
+        VLStatus.Pending -> theme.inkMuted
+        VLStatus.Error -> theme.danger
+        VLStatus.Neutral -> theme.inkFaint
     }
-    Row(modifier.heightIn(min = 26.dp).border(1.dp, if (status == VLStatus.Error) VLColor.danger.copy(alpha = 0.5f) else VLColor.line, RoundedCornerShape(50))
+    Row(modifier.heightIn(min = 26.dp).border(1.dp, if (status == VLStatus.Error) theme.danger.copy(alpha = 0.5f) else theme.line, RoundedCornerShape(50))
         .background(androidx.compose.ui.graphics.Color(0x0FFFFFFF), RoundedCornerShape(50))
         .padding(horizontal = VLSpace.s3.dp)
         .semantics { contentDescription = "$label, ${status.name.lowercase()}" },
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
         Box(Modifier.size(6.dp).background(dot, CircleShape))
-        Text(label, color = VLColor.white, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+        Text(label, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
     }
 }

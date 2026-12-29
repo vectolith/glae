@@ -38,6 +38,7 @@ fun VLSyncIndicator(
     modifier: Modifier = Modifier,
     detail: String? = null,
 ) {
+    val theme = LocalVLTheme.current
     val label = when (state) {
         VLSyncState.Syncing -> "Syncing\u2026"
         VLSyncState.Synced -> "Synced"
@@ -60,14 +61,14 @@ fun VLSyncIndicator(
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
     ) {
         when (state) {
-            VLSyncState.Syncing -> Icon(Icons.Filled.Refresh, null, tint = VLColor.white, modifier = spin)
-            VLSyncState.Synced -> Icon(Icons.Filled.CheckCircle, null, tint = VLColor.white)
-            VLSyncState.Offline -> Icon(Icons.Filled.Close, null, tint = VLColor.mute)
-            VLSyncState.Error -> Icon(Icons.Filled.Warning, null, tint = VLColor.danger)
+            VLSyncState.Syncing -> Icon(Icons.Filled.Refresh, null, tint = theme.ink, modifier = spin)
+            VLSyncState.Synced -> Icon(Icons.Filled.CheckCircle, null, tint = theme.ink)
+            VLSyncState.Offline -> Icon(Icons.Filled.Close, null, tint = theme.inkMuted)
+            VLSyncState.Error -> Icon(Icons.Filled.Warning, null, tint = theme.danger)
         }
         Column {
-            Text(label, color = VLColor.white, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
-            detail?.let { Text(it, color = VLColor.mute, fontSize = VLTypography.caption.sp) }
+            Text(label, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+            detail?.let { Text(it, color = theme.inkMuted, fontSize = VLTypography.caption.sp) }
         }
     }
 }

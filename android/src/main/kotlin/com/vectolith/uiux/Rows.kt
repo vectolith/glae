@@ -73,6 +73,7 @@ fun VLSwipeAction(
     destructive: Boolean = false,
     content: @Composable () -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     var revealed by remember { mutableStateOf(false) }
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -99,7 +100,7 @@ fun VLSwipeAction(
                 modifier = Modifier
                     .width(88.dp)
                     .fillMaxHeight()
-                    .background(VLColor.surface2)
+                    .background(theme.surfaceRaised)
                     .clickable {
                         revealed = false
                         onAction()
@@ -107,7 +108,7 @@ fun VLSwipeAction(
             ) {
                 Text(
                     title,
-                    color = if (destructive) VLColor.danger else VLColor.white,
+                    color = if (destructive) theme.danger else theme.onDanger,
                     fontSize = VLTypography.caption.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -124,6 +125,7 @@ fun VLSectionHeader(
     onAction: (() -> Unit)? = null,
     actionEnabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     Column(
@@ -133,7 +135,7 @@ fun VLSectionHeader(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 title.uppercase(),
-                color = VLColor.mute,
+                color = theme.inkMuted,
                 fontSize = VLTypography.caption.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.2.sp,
@@ -147,7 +149,7 @@ fun VLSectionHeader(
                         .clip(CircleShape)
                         .border(
                             if (focused) VLFocus.width.dp else 0.dp,
-                            if (focused) VLColor.white else Color.Transparent,
+                            if (focused) theme.accent else Color.Transparent,
                             CircleShape,
                         )
                         .clickable(
@@ -166,13 +168,13 @@ fun VLSectionHeader(
                 ) {
                     Text(
                         actionTitle,
-                        color = if (actionEnabled) VLColor.white else VLColor.mute,
+                        color = if (actionEnabled) theme.ink else theme.inkMuted,
                         fontSize = VLTypography.caption.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(VLStroke.hairline.dp).background(VLColor.line))
+        Box(Modifier.fillMaxWidth().height(VLStroke.hairline.dp).background(theme.line))
     }
 }

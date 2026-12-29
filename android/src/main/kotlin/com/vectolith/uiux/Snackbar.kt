@@ -36,6 +36,7 @@ fun VLSnackbar(
     onDismiss: (() -> Unit)? = null,
     visible: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     if (!visible) return
     VLGlassSurface(VLGlassStyle.Surface, modifier.fillMaxWidth()) {
         Row(
@@ -48,7 +49,7 @@ fun VLSnackbar(
         ) {
             Text(
                 message,
-                color = VLColor.white,
+                color = theme.ink,
                 fontSize = VLTypography.body.sp,
                 maxLines = 2,
                 modifier = Modifier.weight(1f).semantics { contentDescription = message },
@@ -59,12 +60,12 @@ fun VLSnackbar(
                     modifier = Modifier
                         .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(VLColor.white)
+                        .background(theme.accent)
                         .clickable(role = Role.Button, onClick = onAction)
                         .padding(horizontal = 14.dp)
                         .semantics { contentDescription = actionTitle },
                 ) {
-                    Text(actionTitle, color = VLColor.black, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(actionTitle, color = theme.onAccent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                 }
             }
             if (onDismiss != null) {
@@ -76,7 +77,7 @@ fun VLSnackbar(
                         .clickable(role = Role.Button, onClick = onDismiss)
                         .semantics { contentDescription = "Dismiss" },
                 ) {
-                    Text("\u2715", color = VLColor.mute, fontSize = 13.sp)
+                    Text("\u2715", color = theme.inkMuted, fontSize = 13.sp)
                 }
             }
         }

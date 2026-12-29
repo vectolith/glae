@@ -36,22 +36,23 @@ fun VLNumberField(
     showsStepper: Boolean = true,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     var text by remember(value) { mutableStateOf(value.toString()) }
     val shape = RoundedCornerShape(50)
     fun apply(next: Int) { onValueChange(next.coerceIn(range.first, range.last)) }
     Column(modifier.alpha(if (enabled) 1f else VLOpacity.disabled)) {
-        Text(label, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+        Text(label, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
         Spacer(Modifier.height(VLSpace.s1.dp))
-        Row(Modifier.fillMaxWidth().height(44.dp).clip(shape).background(VLGlass.fill.first())
-            .border(1.dp, VLGlass.edge, shape).padding(horizontal = VLSpace.s2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(44.dp).clip(shape).background(theme.glassFillTop)
+            .border(1.dp, theme.glassEdge, shape).padding(horizontal = VLSpace.s2.dp), verticalAlignment = Alignment.CenterVertically) {
             if (showsStepper) {
                 StepBtn("\u2212", "Decrease $label", enabled && value > range.first) { apply(value - step) }
             }
             BasicTextField(text, { s -> text = s.filter { it.isDigit() }.take(6); intOrNull(text)?.let { apply(it) } },
                 enabled = enabled, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                singleLine = true, textStyle = androidx.compose.ui.text.TextStyle(color = VLColor.white,
+                singleLine = true, textStyle = androidx.compose.ui.text.TextStyle(color = theme.ink,
                     fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
-                cursorBrush = SolidColor(VLColor.white),
+                cursorBrush = SolidColor(theme.accent),
                 modifier = Modifier.weight(1f).semantics { contentDescription = "$label, $value" })
             if (showsStepper) {
                 StepBtn("+", "Increase $label", enabled && value < range.last) { apply(value + step) }
@@ -64,8 +65,9 @@ private fun intOrNull(s: String): Int? = s.toIntOrNull()
 
 @Composable
 private fun StepBtn(glyph: String, hint: String, enabled: Boolean, onClick: () -> Unit) {
+    val theme = LocalVLTheme.current
     Box(Modifier.size(44.dp).clip(CircleShape).clickable(enabled = enabled, onClick = onClick)
         .semantics { contentDescription = hint }, contentAlignment = Alignment.Center) {
-        Text(glyph, color = if (enabled) VLColor.white else VLColor.mute, fontSize = 16.sp)
+        Text(glyph, color = if (enabled) theme.ink else theme.inkMuted, fontSize = 16.sp)
     }
 }

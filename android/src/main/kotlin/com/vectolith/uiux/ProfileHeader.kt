@@ -49,6 +49,7 @@ fun VLProfileHeader(
     onPrimary: () -> Unit = {},
     onSecondary: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     val avatarSize = if (compact) 44.dp else 64.dp
     Column(
         verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
@@ -60,30 +61,30 @@ fun VLProfileHeader(
                 modifier = Modifier
                     .size(avatarSize)
                     .clip(CircleShape)
-                    .background(VLColor.surface2)
-                    .border(1.dp, VLColor.line, CircleShape),
+                    .background(theme.surfaceRaised)
+                    .border(1.dp, theme.line, CircleShape),
             ) {
-                Text(initial, color = VLColor.white, fontSize = if (compact) 15.sp else 20.sp, fontWeight = FontWeight.Bold)
+                Text(initial, color = theme.ink, fontSize = if (compact) 15.sp else 20.sp, fontWeight = FontWeight.Bold)
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s1.dp)) {
-                    Text(name, color = VLColor.white, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(name, color = theme.ink, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     if (verified) {
                         VLVerifiedMark(size = VLIcon.medium)
                     }
                 }
-                Text(handle, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                Text(handle, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
             }
         }
         if (!compact && bio.isNotEmpty()) {
-            Text(bio, color = VLColor.body, fontSize = VLTypography.body.sp)
+            Text(bio, color = theme.inkBody, fontSize = VLTypography.body.sp)
         }
         if (stats.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(VLSpace.s4.dp)) {
                 stats.forEach { (label, value) ->
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(value, color = VLColor.white, fontSize = VLTypography.numeric.sp, fontWeight = FontWeight.SemiBold)
-                        Text(label, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                        Text(value, color = theme.ink, fontSize = VLTypography.numeric.sp, fontWeight = FontWeight.SemiBold)
+                        Text(label, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
                     }
                 }
             }
@@ -95,14 +96,14 @@ fun VLProfileHeader(
                     .weight(1f)
                     .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(VLColor.white)
+                    .background(theme.accent)
                     .clickable(enabled = enabled && !loading, role = Role.Button, onClick = onPrimary)
                     .semantics {
                         contentDescription = primaryTitle
                         if (loading) stateDescription = "Loading"
                     },
             ) {
-                Text(if (loading) "$primaryTitle\u2026" else primaryTitle, color = VLColor.black, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(if (loading) "$primaryTitle\u2026" else primaryTitle, color = theme.onAccent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
             if (secondaryTitle != null && onSecondary != null) {
                 Box(
@@ -111,12 +112,12 @@ fun VLProfileHeader(
                         .weight(1f)
                         .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(Color.White.copy(alpha = 0.08f))
-                        .border(1.dp, VLColor.line, RoundedCornerShape(50))
+                        .background(theme.ink.copy(alpha = 0.08f))
+                        .border(1.dp, theme.line, RoundedCornerShape(50))
                         .clickable(enabled = enabled && !loading, role = Role.Button, onClick = onSecondary)
                         .semantics { contentDescription = secondaryTitle },
                 ) {
-                    Text(secondaryTitle, color = VLColor.white, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(secondaryTitle, color = theme.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

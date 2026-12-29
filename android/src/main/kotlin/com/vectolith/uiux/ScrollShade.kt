@@ -72,6 +72,7 @@ fun VLScrollShade(
     height: Dp = 24.dp,
     visible: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     if (!visible) return
     Column(modifier = modifier.clearAndSetSemantics {}) {
         if (top) {
@@ -79,7 +80,7 @@ fun VLScrollShade(
                 Modifier
                     .fillMaxWidth()
                     .height(height)
-                    .background(Brush.verticalGradient(listOf(VLColor.black.copy(alpha = strength), VLColor.black.copy(alpha = 0f)))),
+                    .background(Brush.verticalGradient(listOf(theme.canvas.copy(alpha = strength), theme.canvas.copy(alpha = 0f)))),
             )
         }
         Spacer(Modifier.weight(1f))
@@ -88,7 +89,7 @@ fun VLScrollShade(
                 Modifier
                     .fillMaxWidth()
                     .height(height)
-                    .background(Brush.verticalGradient(listOf(VLColor.black.copy(alpha = 0f), VLColor.black.copy(alpha = strength)))),
+                    .background(Brush.verticalGradient(listOf(theme.canvas.copy(alpha = 0f), theme.canvas.copy(alpha = strength)))),
             )
         }
     }

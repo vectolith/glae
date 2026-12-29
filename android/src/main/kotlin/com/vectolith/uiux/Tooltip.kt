@@ -23,6 +23,7 @@ fun VLTooltip(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     var showing by remember { mutableStateOf(false) }
     Box(modifier) {
         Box(Modifier.pointerInput(Unit) {
@@ -30,11 +31,11 @@ fun VLTooltip(
         }) { content() }
         if (showing) {
             Box(Modifier.offset(y = 44.dp).align(androidx.compose.ui.Alignment.BottomCenter)
-                .clip(RoundedCornerShape(VLRadius.medium.dp)).background(VLColor.surface)
-                .border(1.dp, VLColor.line, RoundedCornerShape(VLRadius.medium.dp))
+                .clip(RoundedCornerShape(VLRadius.medium.dp)).background(theme.surface)
+                .border(1.dp, theme.line, RoundedCornerShape(VLRadius.medium.dp))
                 .padding(horizontal = VLSpace.s3.dp, vertical = VLSpace.s2.dp)
                 .semantics { contentDescription = text }) {
-                Text(text, color = VLColor.white, fontSize = VLTypography.caption.sp)
+                Text(text, color = theme.ink, fontSize = VLTypography.caption.sp)
             }
         }
     }

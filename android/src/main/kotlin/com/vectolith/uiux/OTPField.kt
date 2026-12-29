@@ -34,6 +34,7 @@ fun VLOTPField(
     error: Boolean = false,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val focus = remember { List(length) { FocusRequester() } }
     val shape = RoundedCornerShape(VLRadius.medium.dp)
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
@@ -57,12 +58,12 @@ fun VLOTPField(
                 enabled = enabled,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                textStyle = TextStyle(color = VLColor.white, fontSize = VLTypography.title.sp,
+                textStyle = TextStyle(color = theme.ink, fontSize = VLTypography.title.sp,
                     fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
-                cursorBrush = SolidColor(VLColor.white),
+                cursorBrush = SolidColor(theme.accent),
                 modifier = Modifier.width(44.dp).height(52.dp).clip(shape)
                     .background(Color(0x0DFFFFFF))
-                    .border(1.dp, if (error) VLColor.danger else VLColor.line, shape)
+                    .border(1.dp, if (error) theme.danger else theme.line, shape)
                     .focusRequester(focus[i])
                     .semantics { contentDescription = "Digit ${i + 1} of $length${if (ch.isNotEmpty()) ", $ch" else ", empty"}" },
             )

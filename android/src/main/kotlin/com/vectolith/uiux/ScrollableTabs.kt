@@ -46,6 +46,7 @@ fun VLScrollableTabs(
     disabled: Set<Int> = emptySet(),
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val state = rememberLazyListState()
     LaunchedEffect(selected) {
         if (tabs.isNotEmpty()) state.animateScrollToItem(selected.coerceIn(0, tabs.lastIndex))
@@ -79,7 +80,7 @@ fun VLScrollableTabs(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text(
                         title,
-                        color = if (on) VLColor.white else VLColor.mute,
+                        color = if (on) theme.ink else theme.inkMuted,
                         fontSize = 13.sp,
                         fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
                         maxLines = 1,
@@ -88,18 +89,18 @@ fun VLScrollableTabs(
                     if (!count.isNullOrEmpty()) {
                         Text(
                             count,
-                            color = if (on) VLColor.black else VLColor.mute,
+                            color = if (on) theme.onAccent else theme.inkMuted,
                             fontSize = VLTypography.numeric.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(if (on) VLColor.white else VLColor.surface2)
+                                .background(if (on) theme.accent else theme.surfaceRaised)
                                 .padding(horizontal = 6.dp, vertical = 1.dp),
                         )
                     }
                 }
                 Spacer(Modifier.height(4.dp))
-                Box(Modifier.width(24.dp).height(VLStroke.underline.dp).background(if (on) VLColor.white else Color.Transparent))
+                Box(Modifier.width(24.dp).height(VLStroke.underline.dp).background(if (on) theme.accent else Color.Transparent))
             }
         }
     }

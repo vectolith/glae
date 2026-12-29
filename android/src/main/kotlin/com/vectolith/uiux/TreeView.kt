@@ -52,6 +52,7 @@ fun VLTreeView(
     initiallyExpanded: Set<String> = emptySet(),
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     var expanded by remember { mutableStateOf(initiallyExpanded) }
     var selected by remember { mutableStateOf<String?>(null) }
     val rows = mutableListOf<Pair<VLTreeNode, Int>>()
@@ -72,7 +73,7 @@ fun VLTreeView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 44.dp)
-                    .background(if (on) VLColor.surface2 else Color.Transparent)
+                    .background(if (on) theme.surfaceRaised else Color.Transparent)
                     .clickable(enabled = enabled, role = Role.Button) { selected = node.id }
                     .semantics {
                         contentDescription = node.title
@@ -82,7 +83,7 @@ fun VLTreeView(
             ) {
                 if (leaf) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.width(28.dp).height(44.dp)) {
-                        Icon(Icons.Filled.Description, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.small.dp))
+                        Icon(Icons.Filled.Description, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
                     }
                 } else {
                     Box(
@@ -98,14 +99,14 @@ fun VLTreeView(
                         Icon(
                             if (open) Icons.Filled.KeyboardArrowDown else Icons.Filled.KeyboardArrowRight,
                             contentDescription = null,
-                            tint = VLColor.mute,
+                            tint = theme.inkMuted,
                             modifier = Modifier.size(VLIcon.small.dp),
                         )
                     }
                 }
                 Text(
                     node.title,
-                    color = if (on) VLColor.white else VLColor.body,
+                    color = if (on) theme.ink else theme.inkBody,
                     fontSize = VLTypography.body.sp,
                     fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
                     maxLines = 1,

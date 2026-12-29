@@ -64,11 +64,12 @@ data class VLAlertAction(val title: String, val destructive: Boolean = false, va
 /** Centered Liquid Glass dialog over a scrim: title, message and stacked actions. */
 @Composable
 fun VLAlert(title: String, message: String? = null, actions: List<VLAlertAction>, onDismiss: () -> Unit) {
+    val theme = LocalVLTheme.current
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.Black.copy(alpha = VLOpacity.scrim))
+            .background(theme.scrim.copy(alpha = VLOpacity.scrim))
             .clickable { onDismiss() },
     ) {
         VLGlassSurface(VLGlassStyle.Surface, Modifier.padding(28.dp)) {
@@ -76,9 +77,9 @@ fun VLAlert(title: String, message: String? = null, actions: List<VLAlertAction>
                 verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
                 modifier = Modifier.padding(18.dp),
             ) {
-                Text(title, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+                Text(title, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
                 if (message != null) {
-                    Text(message, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                    Text(message, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
                 }
                 actions.forEachIndexed { index, action ->
                     val primary = index == 0 && !action.destructive
@@ -87,8 +88,8 @@ fun VLAlert(title: String, message: String? = null, actions: List<VLAlertAction>
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(CircleShape)
-                            .background(if (primary) VLColor.white else VLGlass.fill.first())
-                            .border(1.dp, if (primary) Color.Transparent else VLColor.line, CircleShape)
+                            .background(if (primary) theme.accent else theme.glassFillTop)
+                            .border(1.dp, if (primary) Color.Transparent else theme.line, CircleShape)
                             .clickable {
                                 onDismiss()
                                 action.onClick()
@@ -97,7 +98,7 @@ fun VLAlert(title: String, message: String? = null, actions: List<VLAlertAction>
                     ) {
                         Text(
                             action.title,
-                            color = if (primary) VLColor.black else if (action.destructive) VLColor.danger else VLColor.white,
+                            color = if (primary) theme.onAccent else if (action.destructive) theme.danger else theme.ink,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -116,11 +117,12 @@ fun VLActionSheet(
     title: String? = null,
     message: String? = null,
 ) {
+    val theme = LocalVLTheme.current
     Box(
         contentAlignment = Alignment.BottomCenter,
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.Black.copy(alpha = VLOpacity.scrim))
+            .background(theme.scrim.copy(alpha = VLOpacity.scrim))
             .clickable { onCancel() },
     ) {
         Column(
@@ -136,23 +138,23 @@ fun VLActionSheet(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
                         ) {
                             if (title != null) {
-                                Text(title, color = VLColor.white, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                Text(title, color = theme.ink, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             }
                             if (message != null) {
-                                Text(message, color = VLColor.mute, fontSize = 11.sp)
+                                Text(message, color = theme.inkMuted, fontSize = 11.sp)
                             }
                         }
-                        Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+                        Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
                     }
                     actions.forEachIndexed { index, action ->
-                        if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+                        if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
                         Box(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier.fillMaxWidth().clickable { action.onClick() }.padding(vertical = 14.dp),
                         ) {
                             Text(
                                 action.title,
-                                color = if (action.destructive) VLColor.danger else VLColor.white,
+                                color = if (action.destructive) theme.danger else theme.ink,
                                 fontSize = VLTypography.body.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
@@ -165,7 +167,7 @@ fun VLActionSheet(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.fillMaxWidth().clickable { onCancel() }.padding(vertical = 14.dp),
                 ) {
-                    Text("Cancel", color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Cancel", color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -178,10 +180,11 @@ data class VLContextMenuItem(val title: String, val icon: ImageVector, val destr
 /** Floating Liquid Glass menu of long-press actions with leading icons and a hairline between rows. */
 @Composable
 fun VLContextMenu(items: List<VLContextMenuItem>, modifier: Modifier = Modifier) {
+    val theme = LocalVLTheme.current
     VLGlassSurface(VLGlassStyle.Surface, modifier.widthIn(max = 240.dp)) {
         Column(Modifier.fillMaxWidth()) {
             items.forEachIndexed { index, item ->
-                if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(VLColor.line))
+                if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(theme.line))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -190,10 +193,10 @@ fun VLContextMenu(items: List<VLContextMenuItem>, modifier: Modifier = Modifier)
                     Icon(
                         item.icon,
                         contentDescription = null,
-                        tint = if (item.destructive) VLColor.danger else VLColor.white,
+                        tint = if (item.destructive) theme.danger else theme.ink,
                         modifier = Modifier.size(VLIcon.medium.dp),
                     )
-                    Text(item.title, color = if (item.destructive) VLColor.danger else VLColor.white, fontSize = 13.sp)
+                    Text(item.title, color = if (item.destructive) theme.danger else theme.ink, fontSize = 13.sp)
                 }
             }
         }
@@ -210,6 +213,7 @@ fun VLPopover(
     isPresented: Boolean = true,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     if (!isPresented) return
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
@@ -217,8 +221,8 @@ fun VLPopover(
         if (arrowUp) {
             Box(
                 Modifier.size(12.dp).rotate(45f)
-                    .background(Color.White.copy(alpha = 0.07f))
-                    .border(1.dp, VLGlass.edge),
+                    .background(theme.ink.copy(alpha = 0.07f))
+                    .border(1.dp, theme.glassEdge),
             )
         }
         VLGlassSurface(VLGlassStyle.Surface) {
@@ -226,17 +230,17 @@ fun VLPopover(
                 verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
                 modifier = Modifier.padding(VLSpace.s3.dp),
             ) {
-                Text(text, color = VLColor.white, fontSize = VLTypography.caption.sp)
+                Text(text, color = theme.ink, fontSize = VLTypography.caption.sp)
                 if (actionTitle != null && onAction != null) {
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.08f))
+                            .background(theme.ink.copy(alpha = 0.08f))
                             .border(
                                 if (focused) VLFocus.width.dp else 1.dp,
-                                if (focused) VLColor.white else VLColor.line,
+                                if (focused) theme.accent else theme.line,
                                 CircleShape,
                             )
                             .clickable(
@@ -251,7 +255,7 @@ fun VLPopover(
                     ) {
                         Text(
                             actionTitle,
-                            color = VLColor.white,
+                            color = theme.ink,
                             fontSize = VLTypography.body.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -262,8 +266,8 @@ fun VLPopover(
         if (!arrowUp) {
             Box(
                 Modifier.size(12.dp).rotate(45f)
-                    .background(Color.White.copy(alpha = 0.07f))
-                    .border(1.dp, VLGlass.edge),
+                    .background(theme.ink.copy(alpha = 0.07f))
+                    .border(1.dp, theme.glassEdge),
             )
         }
     }
@@ -286,7 +290,8 @@ fun VLBanner(
     actionLoading: Boolean = false,
     enabled: Boolean = true,
 ) {
-    val tint = if (warning) VLColor.danger else VLColor.white
+    val theme = LocalVLTheme.current
+    val tint = if (warning) theme.danger else theme.ink
     val actionInteraction = remember { MutableInteractionSource() }
     val actionFocused by actionInteraction.collectIsFocusedAsState()
     val dismissInteraction = remember { MutableInteractionSource() }
@@ -304,9 +309,9 @@ fun VLBanner(
                 },
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text(title, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+                Text(title, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
                 if (message != null) {
-                    Text(message, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                    Text(message, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
                 }
             }
             if (actionTitle != null && onAction != null) {
@@ -315,10 +320,10 @@ fun VLBanner(
                     modifier = Modifier
                         .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.10f))
+                        .background(theme.ink.copy(alpha = 0.10f))
                         .border(
                             if (actionFocused) VLFocus.width.dp else 1.dp,
-                            if (actionFocused) VLColor.white else VLColor.line,
+                            if (actionFocused) theme.accent else theme.line,
                             CircleShape,
                         )
                         .clickable(
@@ -336,7 +341,7 @@ fun VLBanner(
                 ) {
                     Text(
                         if (actionLoading) "…" else actionTitle,
-                        color = VLColor.white,
+                        color = theme.ink,
                         fontSize = VLTypography.caption.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -348,12 +353,12 @@ fun VLBanner(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
-                        .border(if (dismissFocused) VLFocus.width.dp else 0.dp, if (dismissFocused) VLColor.white else Color.Transparent, CircleShape)
+                        .border(if (dismissFocused) VLFocus.width.dp else 0.dp, if (dismissFocused) theme.accent else Color.Transparent, CircleShape)
                         .clickable(interactionSource = dismissInteraction, indication = null, role = Role.Button) { onDismiss() }
                         .focusable(interactionSource = dismissInteraction)
                         .semantics { contentDescription = "Dismiss" },
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.small.dp))
+                    Icon(Icons.Filled.Close, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
                 }
             }
         }

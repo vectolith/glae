@@ -21,6 +21,7 @@ fun VLSplitView(
     sidebar: @Composable () -> Unit,
     detail: @Composable () -> Unit,
 ) {
+    val theme = LocalVLTheme.current
     if (compact) {
         Column(modifier) {
             sidebar()
@@ -29,7 +30,7 @@ fun VLSplitView(
     } else {
         Row(modifier) {
             Box(Modifier.width(sidebarWidth).fillMaxHeight()) { sidebar() }
-            Box(Modifier.width(1.dp).fillMaxHeight().background(VLColor.line))
+            Box(Modifier.width(1.dp).fillMaxHeight().background(theme.line))
             Box(Modifier.fillMaxSize()) { detail() }
         }
     }

@@ -22,6 +22,7 @@ fun VLPageDots(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         repeat(count) { index ->
             val active = index == page
@@ -29,7 +30,7 @@ fun VLPageDots(
                 .semantics { contentDescription = "Page ${index + 1} of $count"; selected = active },
                 contentAlignment = Alignment.Center) {
                 Box(Modifier.width(if (active) 22.dp else 8.dp).height(8.dp).clip(RoundedCornerShape(50))
-                    .background(if (active) VLColor.white else VLColor.mute.copy(alpha = VLOpacity.thumb)))
+                    .background(if (active) theme.accent else theme.inkMuted.copy(alpha = VLOpacity.thumb)))
             }
         }
     }

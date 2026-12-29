@@ -43,12 +43,13 @@ fun VLSegmentedToggle(
     icons: List<ImageVector> = emptyList(),
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val shape = RoundedCornerShape(50)
     Row(
         modifier = modifier
             .clip(shape)
-            .background(VLColor.surface2)
-            .border(1.dp, VLColor.line, shape)
+            .background(theme.surfaceRaised)
+            .border(1.dp, theme.line, shape)
             .padding(3.dp)
             .alpha(if (enabled) 1f else VLOpacity.disabled),
     ) {
@@ -63,8 +64,8 @@ fun VLSegmentedToggle(
                     .weight(1f)
                     .heightIn(min = 44.dp)
                     .clip(shape)
-                    .background(if (on) VLColor.white else Color.Transparent)
-                    .border(if (focused) VLFocus.width.dp else 0.dp, if (focused) VLColor.white else Color.Transparent, shape)
+                    .background(if (on) theme.accent else Color.Transparent)
+                    .border(if (focused) VLFocus.width.dp else 0.dp, if (focused) theme.accent else Color.Transparent, shape)
                     .selectable(
                         selected = on,
                         onClick = { onSelect(index) },
@@ -80,9 +81,9 @@ fun VLSegmentedToggle(
                     .padding(horizontal = VLSpace.s3.dp),
             ) {
                 if (index < icons.size) {
-                    Icon(icons[index], contentDescription = null, tint = if (on) VLColor.black else VLColor.mute, modifier = Modifier.size(VLIcon.medium.dp))
+                    Icon(icons[index], contentDescription = null, tint = if (on) theme.onAccent else theme.inkMuted, modifier = Modifier.size(VLIcon.medium.dp))
                 }
-                Text(title, color = if (on) VLColor.black else VLColor.mute, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(title, color = if (on) theme.onAccent else theme.inkMuted, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
         }
     }

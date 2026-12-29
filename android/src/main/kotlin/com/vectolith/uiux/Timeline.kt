@@ -39,6 +39,7 @@ fun VLTimeline(
     modifier: Modifier = Modifier,
     compact: Boolean = false,
 ) {
+    val theme = LocalVLTheme.current
     Column(modifier) {
         events.forEachIndexed { index, event ->
             val lit = event.active || event.done
@@ -57,15 +58,15 @@ fun VLTimeline(
                             .width(if (compact) 8.dp else 10.dp)
                             .height(if (compact) 8.dp else 10.dp)
                             .clip(CircleShape)
-                            .background(if (lit) VLColor.white else VLColor.surface2)
-                            .border(1.dp, if (lit) Color.Transparent else VLColor.lineStrong, CircleShape),
+                            .background(if (lit) theme.accent else theme.surfaceRaised)
+                            .border(1.dp, if (lit) Color.Transparent else theme.lineStrong, CircleShape),
                     )
                     if (index < events.size - 1) {
                         Spacer(
                             Modifier
                                 .width(1.dp)
                                 .height(if (compact) 28.dp else 44.dp)
-                                .background(VLColor.line),
+                                .background(theme.line),
                         )
                     }
                 }
@@ -76,14 +77,14 @@ fun VLTimeline(
                 ) {
                     Text(
                         event.title,
-                        color = if (lit) VLColor.white else VLColor.body,
+                        color = if (lit) theme.ink else theme.inkBody,
                         fontSize = (if (compact) VLTypography.caption else VLTypography.body).sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                     if (event.detail != null && !compact) {
-                        Text(event.detail, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                        Text(event.detail, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
                     }
-                    Text(event.time, color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                    Text(event.time, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
                 }
             }
         }

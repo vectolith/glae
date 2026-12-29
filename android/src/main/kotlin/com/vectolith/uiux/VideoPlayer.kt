@@ -57,6 +57,7 @@ fun VLVideoPlayer(
     duration: Float = 90f,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     val total = duration.coerceAtLeast(1f)
     var playing by remember { mutableStateOf(false) }
     var ended by remember { mutableStateOf(false) }
@@ -70,8 +71,8 @@ fun VLVideoPlayer(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(VLColor.black)
-            .border(1.dp, VLColor.line, shape)
+            .background(theme.canvas)
+            .border(1.dp, theme.line, shape)
             .alpha(if (enabled) 1f else VLOpacity.disabled),
     ) {
         Box(
@@ -79,19 +80,19 @@ fun VLVideoPlayer(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(16f / 9f)
-                .background(Brush.linearGradient(listOf(VLColor.surface2, VLColor.black)))
+                .background(Brush.linearGradient(listOf(theme.surfaceRaised, theme.canvas)))
                 .clickable(enabled = enabled, role = Role.Button) { toggle() }
                 .semantics { contentDescription = if (playing) "Pause video" else "Play video" },
         ) {
             if (!playing) {
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(56.dp).clip(CircleShape).background(VLColor.white),
+                    modifier = Modifier.size(56.dp).clip(CircleShape).background(theme.accent),
                 ) {
                     Icon(
                         if (ended) Icons.Filled.Refresh else Icons.Filled.PlayArrow,
                         contentDescription = null,
-                        tint = VLColor.black,
+                        tint = theme.onAccent,
                         modifier = Modifier.size(VLIcon.large.dp),
                     )
                 }
@@ -99,14 +100,14 @@ fun VLVideoPlayer(
             if (title.isNotEmpty()) {
                 Text(
                     title,
-                    color = VLColor.white,
+                    color = theme.ink,
                     fontSize = VLTypography.caption.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .padding(VLSpace.s3.dp)
                         .clip(CircleShape)
-                        .background(VLColor.black.copy(alpha = VLOpacity.scrim))
+                        .background(theme.canvas.copy(alpha = VLOpacity.scrim))
                         .padding(horizontal = VLSpace.s3.dp, vertical = VLSpace.s2.dp),
                 )
             }
@@ -127,11 +128,11 @@ fun VLVideoPlayer(
                 Icon(
                     if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                     contentDescription = null,
-                    tint = VLColor.white,
+                    tint = theme.ink,
                     modifier = Modifier.size(VLIcon.medium.dp),
                 )
             }
-            Text(vlClock(time), color = VLColor.white, fontSize = VLTypography.numeric.sp, fontFamily = FontFamily.Monospace)
+            Text(vlClock(time), color = theme.ink, fontSize = VLTypography.numeric.sp, fontFamily = FontFamily.Monospace)
             VLSlider(
                 value = time.coerceIn(0f, total),
                 onValueChange = { onTimeChange(it); if (ended) ended = false },
@@ -141,7 +142,7 @@ fun VLVideoPlayer(
                 range = 0f..total,
                 enabled = enabled,
             )
-            Text(vlClock(total), color = VLColor.mute, fontSize = VLTypography.numeric.sp, fontFamily = FontFamily.Monospace)
+            Text(vlClock(total), color = theme.inkMuted, fontSize = VLTypography.numeric.sp, fontFamily = FontFamily.Monospace)
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -153,7 +154,7 @@ fun VLVideoPlayer(
                 Icon(
                     if (muted) Icons.Filled.VolumeOff else Icons.Filled.VolumeUp,
                     contentDescription = null,
-                    tint = if (muted) VLColor.mute else VLColor.white,
+                    tint = if (muted) theme.inkMuted else theme.ink,
                     modifier = Modifier.size(VLIcon.medium.dp),
                 )
             }

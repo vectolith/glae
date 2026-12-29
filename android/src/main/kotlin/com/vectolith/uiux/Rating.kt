@@ -25,6 +25,7 @@ fun VLRating(
     maximum: Int = 5,
     enabled: Boolean = true,
 ) {
+    val theme = LocalVLTheme.current
     Row(modifier.alpha(if (enabled) 1f else VLOpacity.disabled),
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s1.dp), verticalAlignment = Alignment.CenterVertically) {
         for (star in 1..maximum) {
@@ -32,7 +33,7 @@ fun VLRating(
             Box(Modifier.size(44.dp).clip(CircleShape).clickable(enabled = enabled) { onChange(star) }
                 .semantics { contentDescription = "$star star${if (star == 1) "" else "s"}"; selected = on },
                 contentAlignment = Alignment.Center) {
-                Text(if (on) "\u2605" else "\u2606", color = if (on) VLColor.white else VLColor.mute, fontSize = VLIcon.large.sp)
+                Text(if (on) "\u2605" else "\u2606", color = if (on) theme.ink else theme.inkMuted, fontSize = VLIcon.large.sp)
             }
         }
     }

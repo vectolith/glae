@@ -35,6 +35,7 @@ fun VLOfflineBanner(
     lastSync: String? = null,
     onRetry: (() -> Unit)? = null,
 ) {
+    val theme = LocalVLTheme.current
     if (state == VLConnectivity.Hidden) return
     val label = if (state == VLConnectivity.Reconnecting) "Reconnecting" else "You're offline" + (lastSync?.let { ", last synced $it" } ?: "")
     VLGlassSurface(VLGlassStyle.Pill, modifier.fillMaxWidth()) {
@@ -49,19 +50,19 @@ fun VLOfflineBanner(
         ) {
             Text(
                 if (state == VLConnectivity.Reconnecting) "\u21bb" else "\u2298",
-                color = if (state == VLConnectivity.Reconnecting) VLColor.white else VLColor.danger,
+                color = if (state == VLConnectivity.Reconnecting) theme.ink else theme.danger,
                 fontSize = VLIcon.medium.sp,
                 fontWeight = FontWeight.SemiBold,
             )
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
                     if (state == VLConnectivity.Reconnecting) "Reconnecting\u2026" else "You're offline",
-                    color = VLColor.white,
+                    color = theme.ink,
                     fontSize = VLTypography.caption.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
                 if (lastSync != null) {
-                    Text("Last synced $lastSync", color = VLColor.mute, fontSize = VLTypography.caption.sp)
+                    Text("Last synced $lastSync", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
                 }
             }
             if (state == VLConnectivity.Offline && onRetry != null) {
@@ -70,12 +71,12 @@ fun VLOfflineBanner(
                     modifier = Modifier
                         .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(VLColor.white)
+                        .background(theme.accent)
                         .clickable(role = Role.Button, onClick = onRetry)
                         .padding(horizontal = VLSpace.s3.dp)
                         .semantics { contentDescription = "Retry connection" },
                 ) {
-                    Text("Retry", color = VLColor.black, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Retry", color = theme.onAccent, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
