@@ -213,9 +213,10 @@ android/
 assets/                     showcase page (preview.html), sample scripts, tokens.css, CSS passes
 index.html                  redirects to assets/preview.html
 tools/                      validate_specs.py, check_platform_parity.py, check_token_drift.py
+LICENSE
 README.md
 ```
 
 ## Licence
 
-No licence file is included in this repository, so no licence is granted for reuse.
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Vectolith.
