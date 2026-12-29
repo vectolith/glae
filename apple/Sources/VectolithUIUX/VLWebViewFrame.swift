@@ -1,0 +1,82 @@
+import SwiftUI
+import WebKit
+
+/// Hosts a WKWebView for a URL with loading and failure states.
+public struct VLWebViewFrame: View {
+    private let url: URL
+    @State private var isLoading = true
+    @State private var failed = false
+    @State private var reloadToken = 0
+
+    public init(url: URL) {
+        self.url = url
+    }
+
+    public var body: some View {
+        ZStack(alignment: .top) {
+            VLWebViewRepresentable(url: url, reloadToken: reloadToken, isLoading: $isLoading, failed: $failed)
+                .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: 1))
+            if isLoading {
+                ProgressView().tint(VLColor.white).padding(.top, VLSpace.s4)
+                    .accessibilityLabel("Loading page")
+            }
+            if failed {
+                VStack(spacing: VLSpace.s2) {
+                    Text("Could not load page").font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(VLColor.white)
+                    Text(url.host ?? "").font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+                    Button {
+                        failed = false
+                        isLoading = true
+                        reloadToken += 1
+                    } label: {
+                        Text("Retry").font(.system(size: VLTypography.caption, weight: .semibold))
+                            .foregroundStyle(VLColor.black).padding(.horizontal, 14).frame(minHeight: 44)
+                            .background(VLColor.white, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Retry loading page")
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(VLColor.surface.opacity(0.9))
+            }
+        }
+        .frame(minHeight: 180)
+        .accessibilityElement(children: .contain)
+    }
+}
+
+private struct VLWebViewRepresentable: UIViewRepresentable {
+    let url: URL
+    let reloadToken: Int
+    @Binding var isLoading: Bool
+    @Binding var failed: Bool
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let view = WKWebView()
+        view.navigationDelegate = context.coordinator
+        view.isOpaque = false
+        view.backgroundColor = .clear
+        view.load(URLRequest(url: url))
+        return view
+    }
+
+    func updateUIView(_ view: WKWebView, context: Context) {
+        if context.coordinator.lastToken != reloadToken {
+            context.coordinator.lastToken = reloadToken
+            view.load(URLRequest(url: url))
+        }
+    }
+
+    final class Coordinator: NSObject, WKNavigationDelegate {
+        var parent: VLWebViewRepresentable
+        var lastToken = 0
+        init(_ parent: VLWebViewRepresentable) { self.parent = parent; self.lastToken = parent.reloadToken }
+        func webViewDidStartLoad(_ webView: WKWebView) { parent.isLoading = true }
+        func webViewDidFinishLoad(_ webView: WKWebView) { parent.isLoading = false; parent.failed = false }
+        func webView(_ webView: WKWebView, didFail nav: WKNavigation!, withError error: Error) { parent.isLoading = false; parent.failed = true }
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { parent.isLoading = false; parent.failed = true }
+    }
+}

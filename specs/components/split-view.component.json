@@ -1,0 +1,1 @@
+{"name":"SplitView","description":"Two-pane layout with a sidebar and detail area separated by a hairline divider; collapses to a single column on compact width.","platforms":["apple","android"],"variants":["default","compact"],"tokens":["color.line","color.surface","radius.card"],"states":["default","collapsed"]}

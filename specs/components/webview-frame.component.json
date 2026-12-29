@@ -1,0 +1,1 @@
+{"name":"WebViewFrame","description":"Container that hosts a web view for a URL with a loading bar, error message and retry control.","platforms":["apple","android"],"variants":["default"],"tokens":["glass.fill","glass.edge","color.white","color.mute","color.danger","color.line","radius.card","motion.fast"],"states":["loading","loaded","error"]}

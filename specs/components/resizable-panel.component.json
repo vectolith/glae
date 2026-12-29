@@ -1,0 +1,1 @@
+{"name":"ResizablePanel","description":"Panel with a draggable vertical handle that resizes a bound width between a minimum and a maximum.","platforms":["apple","android"],"variants":["default"],"tokens":["glass.fill","glass.edge","color.lineStrong","color.white","focus.width","motion.fast"],"states":["default","dragging","focused"]}
