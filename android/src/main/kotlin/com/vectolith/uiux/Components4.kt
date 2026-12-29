@@ -31,6 +31,35 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.matchParentSize
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * Row for a token, collection or setting: leading icon, name, subtitle and trailing value on a
@@ -92,27 +121,59 @@ fun VLImageTile(modifier: Modifier = Modifier, content: @Composable () -> Unit =
     ) { content() }
 }
 
-/** Liquid Glass bottom sheet over a scrim, with a grabber and a title row. */
+/** Liquid Glass bottom sheet over a scrim, with a grabber, a title row and a 44dp close control. */
 @Composable
-fun VLSheet(title: String, onDismiss: () -> Unit, content: @Composable () -> Unit) {
+fun VLSheet(
+    title: String,
+    onDismiss: () -> Unit,
+    showClose: Boolean = true,
+    content: @Composable () -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
         Box(
             Modifier.matchParentSize()
                 .background(Color.Black.copy(alpha = VLOpacity.scrim))
-                .clickable(onClick = onDismiss)
+                .clickable(role = Role.Button, onClickLabel = "Close sheet", onClick = onDismiss)
+                .semantics { contentDescription = "Close $title" },
         )
         VLGlassSurface(VLGlassStyle.Surface, Modifier.fillMaxWidth()) {
             Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(
-                    Modifier.padding(top = 8.dp).size(width = 36.dp, height = 4.dp)
-                        .background(VLColor.mute, RoundedCornerShape(50))
+                    Modifier.padding(top = 4.dp).size(width = 36.dp, height = 4.dp)
+                        .background(VLColor.mute, RoundedCornerShape(50)),
                 )
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, color = VLColor.white, fontSize = VLTypography.title.sp)
+                    Text(
+                        title,
+                        color = VLColor.white,
+                        fontSize = VLTypography.title.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f).semantics { heading() },
+                    )
+                    if (showClose) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .border(
+                                    if (focused) VLFocus.width.dp else 0.dp,
+                                    if (focused) VLColor.white else Color.Transparent,
+                                    CircleShape,
+                                )
+                                .clickable(interactionSource = interaction, indication = null, role = Role.Button) { onDismiss() }
+                                .focusable(interactionSource = interaction)
+                                .semantics { contentDescription = "Close" },
+                        ) {
+                            Icon(Icons.Filled.Close, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.medium.dp))
+                        }
+                    }
                 }
                 content()
             }

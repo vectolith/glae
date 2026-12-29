@@ -28,6 +28,41 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.matchParentSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** List row that slides to reveal one trailing action, destructive or neutral. */
 @Composable
@@ -81,11 +116,18 @@ fun VLSwipeAction(
     }
 }
 
-/** Uppercase caption above a group of rows, with an optional trailing action and a hairline under it. */
+/** Uppercase caption above a group of rows, with an optional trailing 44dp action and a hairline under it. */
 @Composable
-fun VLSectionHeader(title: String, actionTitle: String? = null, onAction: (() -> Unit)? = null) {
+fun VLSectionHeader(
+    title: String,
+    actionTitle: String? = null,
+    onAction: (() -> Unit)? = null,
+    actionEnabled: Boolean = true,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     Column(
-        verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
+        verticalArrangement = Arrangement.spacedBy(VLSpace.s1.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = VLSpace.s4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -95,16 +137,40 @@ fun VLSectionHeader(title: String, actionTitle: String? = null, onAction: (() ->
                 fontSize = VLTypography.caption.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.2.sp,
+                modifier = Modifier.weight(1f).semantics { heading() },
             )
-            Spacer(Modifier.weight(1f))
             if (actionTitle != null && onAction != null) {
-                Text(
-                    actionTitle,
-                    color = VLColor.white,
-                    fontSize = VLTypography.caption.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clickable { onAction() },
-                )
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+                        .clip(CircleShape)
+                        .border(
+                            if (focused) VLFocus.width.dp else 0.dp,
+                            if (focused) VLColor.white else Color.Transparent,
+                            CircleShape,
+                        )
+                        .clickable(
+                            interactionSource = interaction,
+                            indication = null,
+                            enabled = actionEnabled,
+                            role = Role.Button,
+                        ) { onAction() }
+                        .focusable(enabled = actionEnabled, interactionSource = interaction)
+                        .semantics {
+                            contentDescription = actionTitle
+                            stateDescription = "Section action for $title"
+                        }
+                        .alpha(if (actionEnabled) 1f else VLOpacity.disabled)
+                        .padding(horizontal = VLSpace.s2.dp),
+                ) {
+                    Text(
+                        actionTitle,
+                        color = if (actionEnabled) VLColor.white else VLColor.mute,
+                        fontSize = VLTypography.caption.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
             }
         }
         Box(Modifier.fillMaxWidth().height(VLStroke.hairline.dp).background(VLColor.line))
