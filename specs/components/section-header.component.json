@@ -1,0 +1,1 @@
+{ "name": "SectionHeader", "description": "Uppercase caption above a group of rows, with an optional trailing action and a hairline under it.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["color.mute", "color.white", "color.line", "typography.caption", "stroke.hairline", "space.2", "space.4"], "states": ["default", "with-action"] }

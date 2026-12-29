@@ -1,0 +1,1 @@
+{ "name": "Slider", "description": "Horizontal range track with a white fill and a round thumb.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["color.white", "color.line", "color.mute", "radius.pill", "typography.body", "typography.caption", "opacity.disabled", "motion.fast"], "states": ["default", "dragging", "disabled"] }

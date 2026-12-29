@@ -1,0 +1,1 @@
+{ "name": "Popover", "description": "Small Liquid Glass bubble with an arrow, one line of text and an optional action.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["glass.fill", "glass.edge", "glass.sheen", "glass.shadow", "glass.blur", "color.white", "color.mute", "color.line", "radius.card"], "states": ["closed", "open"] }

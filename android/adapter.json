@@ -42,6 +42,19 @@
     "MessageBubble": "src/main/kotlin/com/vectolith/uiux/Chat.kt",
     "TypingDots": "src/main/kotlin/com/vectolith/uiux/Chat.kt",
     "Mascot": "src/main/kotlin/com/vectolith/uiux/Chat.kt",
-    "Terminal": "src/main/kotlin/com/vectolith/uiux/Chat.kt"
+    "Terminal": "src/main/kotlin/com/vectolith/uiux/Chat.kt",
+    "Slider": "src/main/kotlin/com/vectolith/uiux/Controls.kt",
+    "Stepper": "src/main/kotlin/com/vectolith/uiux/Controls.kt",
+    "SegmentedControl": "src/main/kotlin/com/vectolith/uiux/Controls.kt",
+    "SearchBar": "src/main/kotlin/com/vectolith/uiux/Controls.kt",
+    "DatePicker": "src/main/kotlin/com/vectolith/uiux/Controls.kt",
+    "ProgressRing": "src/main/kotlin/com/vectolith/uiux/Indicators.kt",
+    "Alert": "src/main/kotlin/com/vectolith/uiux/Overlays.kt",
+    "ActionSheet": "src/main/kotlin/com/vectolith/uiux/Overlays.kt",
+    "ContextMenu": "src/main/kotlin/com/vectolith/uiux/Overlays.kt",
+    "Popover": "src/main/kotlin/com/vectolith/uiux/Overlays.kt",
+    "Banner": "src/main/kotlin/com/vectolith/uiux/Overlays.kt",
+    "SwipeAction": "src/main/kotlin/com/vectolith/uiux/Rows.kt",
+    "SectionHeader": "src/main/kotlin/com/vectolith/uiux/Rows.kt"
   }
 }

@@ -1,0 +1,1 @@
+{ "name": "Stepper", "description": "Minus and plus glass buttons around a numeric value for small step changes.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["glass.fill", "glass.edge", "color.white", "color.line", "color.mute", "opacity.disabled", "radius.pill", "motion.fast", "typography.body"], "states": ["default", "pressed", "disabled"] }

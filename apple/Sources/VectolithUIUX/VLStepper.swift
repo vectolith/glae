@@ -1,0 +1,50 @@
+import SwiftUI
+
+/// Minus and plus glass buttons around a numeric value for small step changes.
+public struct VLStepper: View {
+    private let title: String?
+    @Binding private var value: Int
+    private let range: ClosedRange<Int>
+
+    public init(_ title: String? = nil, value: Binding<Int>, in range: ClosedRange<Int> = 0...99) {
+        self.title = title
+        self._value = value
+        self.range = range
+    }
+
+    public var body: some View {
+        HStack(spacing: VLSpace.s3) {
+            if let title {
+                Text(title).font(.system(size: VLTypography.body)).foregroundStyle(VLColor.white)
+                Spacer(minLength: VLSpace.s2)
+            }
+            stepButton("minus", enabled: value > range.lowerBound) {
+                value = max(range.lowerBound, value - 1)
+            }
+            Text("\(value)")
+                .font(.system(size: VLTypography.body, weight: .semibold))
+                .monospacedDigit()
+                .foregroundStyle(VLColor.white)
+                .frame(minWidth: 24)
+            stepButton("plus", enabled: value < range.upperBound) {
+                value = min(range.upperBound, value + 1)
+            }
+        }
+        .animation(.easeOut(duration: VLMotion.fast), value: value)
+    }
+
+    private func stepButton(_ systemName: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: systemName)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(VLColor.white)
+                .frame(width: 32, height: 32)
+                .background(Color.white.opacity(0.08))
+                .clipShape(Circle())
+                .overlay { Circle().strokeBorder(VLColor.line, lineWidth: 1) }
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : VLOpacity.disabled)
+    }
+}

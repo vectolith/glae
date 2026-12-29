@@ -1,0 +1,1 @@
+{ "name": "ProgressRing", "description": "Circular progress: a white arc on a hairline track with a centered numeric label.", "platforms": ["apple", "android"], "variants": ["default", "indeterminate"], "tokens": ["color.white", "color.line", "color.mute", "typography.caption", "motion.normal"], "states": ["default", "complete", "indeterminate"] }

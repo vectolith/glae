@@ -1,0 +1,56 @@
+import SwiftUI
+
+/// One row in a context menu.
+public struct VLContextMenuItem {
+    public let title: String
+    public let systemImage: String
+    public let destructive: Bool
+    public let action: () -> Void
+
+    public init(_ title: String, systemImage: String, destructive: Bool = false, action: @escaping () -> Void = {}) {
+        self.title = title
+        self.systemImage = systemImage
+        self.destructive = destructive
+        self.action = action
+    }
+}
+
+/// Floating Liquid Glass menu of long-press actions with leading icons and a hairline between rows.
+public struct VLContextMenu: View {
+    private let items: [VLContextMenuItem]
+
+    public init(items: [VLContextMenuItem]) {
+        self.items = items
+    }
+
+    public var body: some View {
+        VLGlassSurface(.surface) {
+            VStack(spacing: 0) {
+                ForEach(items.indices, id: \.self) { index in
+                    if index > 0 {
+                        Rectangle().fill(VLColor.line).frame(height: 1)
+                    }
+                    Button {
+                        items[index].action()
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: items[index].systemImage)
+                                .font(.system(size: 14))
+                                .foregroundStyle(items[index].destructive ? VLColor.danger : VLColor.white)
+                                .frame(width: 20)
+                            Text(items[index].title)
+                                .font(.system(size: 13))
+                                .foregroundStyle(items[index].destructive ? VLColor.danger : VLColor.white)
+                            Spacer(minLength: VLSpace.s2)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 11)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .frame(maxWidth: 240)
+    }
+}

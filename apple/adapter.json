@@ -42,6 +42,19 @@
     "MessageBubble": "Sources/VectolithUIUX/VLMessageBubble.swift",
     "TypingDots": "Sources/VectolithUIUX/VLTypingDots.swift",
     "Mascot": "Sources/VectolithUIUX/VLMascot.swift",
-    "Terminal": "Sources/VectolithUIUX/VLTerminal.swift"
+    "Terminal": "Sources/VectolithUIUX/VLTerminal.swift",
+    "Slider": "Sources/VectolithUIUX/VLSlider.swift",
+    "Stepper": "Sources/VectolithUIUX/VLStepper.swift",
+    "SegmentedControl": "Sources/VectolithUIUX/VLSegmentedControl.swift",
+    "SearchBar": "Sources/VectolithUIUX/VLSearchBar.swift",
+    "ProgressRing": "Sources/VectolithUIUX/VLProgressRing.swift",
+    "Alert": "Sources/VectolithUIUX/VLAlert.swift",
+    "ActionSheet": "Sources/VectolithUIUX/VLActionSheet.swift",
+    "DatePicker": "Sources/VectolithUIUX/VLDatePicker.swift",
+    "SwipeAction": "Sources/VectolithUIUX/VLSwipeAction.swift",
+    "ContextMenu": "Sources/VectolithUIUX/VLContextMenu.swift",
+    "Popover": "Sources/VectolithUIUX/VLPopover.swift",
+    "Banner": "Sources/VectolithUIUX/VLBanner.swift",
+    "SectionHeader": "Sources/VectolithUIUX/VLSectionHeader.swift"
   }
 }
