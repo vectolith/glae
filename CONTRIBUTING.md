@@ -2,6 +2,28 @@
 
 GLÆ keeps one contract per component: a JSON spec, a SwiftUI view and a Jetpack Compose composable, all driven by the same design tokens. Changes go directly to `main`; pull requests are not required.
 
+## Components by group
+
+Components by group, as they appear on the showcase page.
+
+| Group | Count | Components |
+| --- | --- | --- |
+| Surfaces & controls | 8 | GlassSurface, Button, Card, Toggle, Chip, Slider, Stepper, SegmentedControl |
+| Inputs & forms | 10 | TextField, TextArea, SearchBar, Checkbox, Radio, DatePicker, CopyField, QRPanel, FileDrop, SwipeAction |
+| Selection & input | 7 | Select, DropdownMenu, NumberField, OTPField, PinPad, TagsInput, Rating |
+| Pickers & time | 4 | TimePicker, Timeline, PullToRefresh, ScrollShade |
+| Navigation | 13 | TopBar, BottomNav, PageHeader, SectionHeader, SegmentedTabs, Drawer, AccountChip, Footer, LineScroller, Breadcrumb, Pagination, Sidebar, SplitView |
+| Overlays | 7 | Sheet, Alert, ActionSheet, Popover, ContextMenu, Banner, Toast |
+| Feedback & status | 7 | Badge, VerifiedMark, ProgressLine, ProgressRing, LineLoader, Skeleton, EmptyState |
+| Actions & status | 4 | FloatingActionButton, Tooltip, StatusPill, Kbd |
+| Actions & messages | 3 | Snackbar, ConfirmDialog, OfflineBanner |
+| Content & data | 12 | Chart, ListRow, ImageTile, StatTile, TokenIcon, Marquee, StepList, Checklist, Terminal, Avatar, AvatarStack, Wordmark |
+| Planning & data | 3 | Calendar, KeyValueList, PageDots |
+| Interaction & feedback | 4 | FocusRing, ResizablePanel, WebViewFrame, SyncIndicator |
+| Chat | 4 | Composer, MessageBubble, TypingDots, Mascot |
+| People & content | 3 | NotificationItem, ProfileHeader, CodeBlock |
+| Media, input & data | 12 | VideoPlayer, AudioRecorder, MapPinCard, CoachMark, MediaGallery, Table, DataGrid, TreeView, MarkdownView, SegmentedToggle, ScrollableTabs, SafeAreaInset |
+
 ## Adding a component
 
 1. Add `specs/components/<name>.component.json` with `name`, `description`, `platforms` (`["apple", "android"]`), `variants`, `tokens` and `states`. The schema is `specs/schemas/component.schema.json`; every token must exist in `specs/tokens/core.tokens.json`.
@@ -37,7 +59,7 @@ Or build it standalone from the `android/` folder with Gradle 8.9+ and an Androi
 
 ## Style
 
-- Black and white palette only: black canvas, white ink, greys for body text, one danger tone, syntax tones for code.
+- Default palette is black and white: black canvas, white ink, greys for body text, one danger tone, syntax tones for code. Components paint with the `VLTheme` roles through `theme.*` / `LocalVLTheme.current` / `.vlTheme(_:)`, never with literal colours, so a consumer theme can override them. The showcase uses the matching `--vl-theme-*` variables from `assets/tokens.css`.
 - Liquid Glass surfaces come from the `glass` tokens.
 - Interactive controls are at least 44pt, carry accessibility labels and honour disabled, focused and pressed states.
 - UI on the showcase page follows `assets/tokens.css`; no other brand names, GLÆ only.

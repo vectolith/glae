@@ -2,6 +2,20 @@
 
 All notable changes to GLÆ are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Theme roles: 32 semantic colour roles in the `theme` group of `specs/tokens/core.tokens.json` (canvas, surfaces, ink, lines, accent, danger, scrim, QR, glass and syntax roles). Black and White stays the default theme.
+- SwiftUI theming: `VLTheme` with `EnvironmentValues.vlTheme` and the `.vlTheme(_:)` view modifier in `VLTheme.swift`. Every `VL*` view now reads its colours from `@Environment(\.vlTheme)` instead of the fixed `VLColor` constants.
+- Compose theming: `VLTheme`, `LocalVLTheme` and the `vlTheme` getter in `Theme.kt`. Every composable reads its colours from the active theme.
+- Showcase theme control: `assets/preview.html` has a theme switcher (Black & white default, Ocean, Sunset) wired by `assets/themes.js`; `assets/tokens.css` exposes the roles as `--vl-theme-*` custom properties plus the two example themes via `data-theme`. Showcase samples now paint with the role variables, so the page recolours when the theme changes.
+- `tools/check_token_drift.py` now checks the `theme` group against `VLTheme.swift` and `Theme.kt`, and `specs/schemas/design-token.schema.json` allows the `theme` group.
+
+### Changed
+
+- README trimmed to a short front page: badges, intro, what's inside, minimal SwiftUI and Compose examples, theming, checks and licence. The component group table and the step-by-step "Adding a component" guide moved to `CONTRIBUTING.md`, and the README points to `glae.pages.dev` for the full component list.
+
 ## [1.0.0] - 2026-12-29
 
 First tagged release: 101 components shared by one JSON contract, a SwiftUI package and a Jetpack Compose library, with a live showcase at [glae.pages.dev](https://glae.pages.dev).
