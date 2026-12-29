@@ -1,29 +1,45 @@
 package com.vectolith.uiux
 
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -73,40 +89,123 @@ fun VLTextField(
     }
 }
 
-/** On/off switch in the black and white palette. */
+/**
+ * On/off switch in the black and white palette: a 44dp row with the label and a custom glass track
+ * holding a sliding white knob, with switch semantics and a focus ring.
+ */
 @Composable
-fun VLToggle(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, color = VLColor.white, fontSize = 13.sp)
-        Switch(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = VLColor.black,
-                checkedTrackColor = VLColor.white,
-                uncheckedThumbColor = VLColor.mute,
-                uncheckedTrackColor = VLColor.surface2,
-                uncheckedBorderColor = VLColor.line,
-            ),
-        )
+fun VLToggle(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val knobOffset by animateDpAsState(
+        targetValue = if (checked) 20.dp else 0.dp,
+        animationSpec = tween(durationMillis = VLMotion.normal, easing = VLMotion.easing),
+        label = "vl.toggle.knob",
+    )
+    val trackShape = RoundedCornerShape(50)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 44.dp)
+            .toggleable(
+                value = checked,
+                onValueChange = onCheckedChange,
+                enabled = enabled,
+                role = Role.Switch,
+                interactionSource = interaction,
+                indication = null,
+            )
+            .alpha(if (enabled) 1f else VLOpacity.disabled)
+            .semantics(mergeDescendants = true) {
+                contentDescription = label
+                stateDescription = if (checked) "On" else "Off"
+            }
+            .padding(vertical = 4.dp),
+    ) {
+        Text(label, color = VLColor.white, fontSize = VLTypography.body.sp, modifier = Modifier.weight(1f))
+        Box(
+            Modifier
+                .padding(start = VLSpace.s2.dp)
+                .size(width = 52.dp, height = 32.dp)
+                .clip(trackShape)
+                .background(if (checked) VLColor.white else VLColor.surface2)
+                .border(
+                    width = if (focused) VLFocus.width.dp else 1.dp,
+                    color = when {
+                        focused -> VLColor.white
+                        checked -> Color.Transparent
+                        else -> VLColor.line
+                    },
+                    shape = trackShape,
+                ),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Box(
+                Modifier
+                    .padding(3.dp)
+                    .offset(x = knobOffset)
+                    .size(26.dp)
+                    .clip(CircleShape)
+                    .background(if (checked) VLColor.black else VLColor.mute),
+            )
+        }
     }
 }
 
-/** Row of tabs with an underline marking the active one. */
+/**
+ * Row of tabs with an underline marking the active one, 44dp targets, tab semantics and disabled state.
+ */
 @Composable
-fun VLSegmentedTabs(items: List<String>, selected: Int, onSelect: (Int) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+fun VLSegmentedTabs(
+    items: List<String>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(20.dp),
+        modifier = modifier.alpha(if (enabled) 1f else VLOpacity.disabled),
+    ) {
         items.forEachIndexed { index, title ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            val on = index == selected
+            val interaction = remember { MutableInteractionSource() }
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .heightIn(min = 44.dp)
+                    .selectable(
+                        selected = on,
+                        onClick = { onSelect(index) },
+                        enabled = enabled,
+                        role = Role.Tab,
+                        interactionSource = interaction,
+                        indication = null,
+                    )
+                    .semantics {
+                        contentDescription = title
+                        this.selected = on
+                    },
+            ) {
                 Text(
                     title,
-                    color = if (index == selected) VLColor.white else VLColor.mute,
+                    color = if (on) VLColor.white else VLColor.mute,
                     fontSize = 13.sp,
-                    modifier = Modifier.clickable { onSelect(index) },
+                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
+                    modifier = Modifier.padding(horizontal = 2.dp),
                 )
                 Box(
-                    Modifier.padding(top = 8.dp).size(width = 24.dp, height = 2.dp)
-                        .background(if (index == selected) VLColor.white else Color.Transparent)
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .size(width = 24.dp, height = VLStroke.underline.dp)
+                        .background(if (on) VLColor.white else Color.Transparent),
                 )
             }
         }
