@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Row of tabs with an underline marking the active one, on 44pt targets.
 public struct VLSegmentedTabs: View {
+    @Environment(\.vlTheme) private var theme
     private let items: [String]
     @Binding private var selection: Int
 
@@ -20,11 +21,11 @@ public struct VLSegmentedTabs: View {
                     } label: {
                         Text(items[index])
                             .font(.system(size: 13, weight: on ? .semibold : .regular))
-                            .foregroundStyle(on ? VLColor.white : VLColor.mute)
+                            .foregroundStyle(on ? theme.ink : theme.inkMuted)
                             .padding(.horizontal, 2)
                             .frame(minHeight: 44)
                             .overlay(alignment: .bottom) {
-                                if on { Rectangle().fill(VLColor.white).frame(height: VLStroke.underline) }
+                                if on { Rectangle().fill(theme.accent).frame(height: VLStroke.underline) }
                             }
                             .contentShape(Rectangle())
                     }
@@ -34,6 +35,6 @@ public struct VLSegmentedTabs: View {
                 }
             }
         }
-        .overlay(alignment: .bottom) { Rectangle().fill(VLColor.line).frame(height: 1) }
+        .overlay(alignment: .bottom) { Rectangle().fill(theme.line).frame(height: 1) }
     }
 }

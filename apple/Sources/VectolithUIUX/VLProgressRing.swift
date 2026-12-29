@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Circular progress: a white arc on a hairline track with a centered label.
 public struct VLProgressRing: View {
+    @Environment(\.vlTheme) private var theme
     private let value: Double?
     private let size: CGFloat
     private let lineWidth: CGFloat
@@ -19,17 +20,17 @@ public struct VLProgressRing: View {
     public var body: some View {
         ZStack {
             Circle()
-                .stroke(VLColor.line, lineWidth: lineWidth)
+                .stroke(theme.line, lineWidth: lineWidth)
             if let value {
                 Circle()
                     .trim(from: 0, to: max(0, min(1, value)))
-                    .stroke(VLColor.white, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    .stroke(theme.accent, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(.easeOut(duration: VLMotion.normal), value: value)
             } else {
                 Circle()
                     .trim(from: 0, to: 0.25)
-                    .stroke(VLColor.white, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    .stroke(theme.accent, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                     .rotationEffect(.degrees(spinning ? 360 : 0))
                     .animation(.linear(duration: 1).repeatForever(autoreverses: false), value: spinning)
                     .onAppear { spinning = true }
@@ -38,7 +39,7 @@ public struct VLProgressRing: View {
                 Text(label)
                     .font(.system(size: VLTypography.caption, weight: .semibold))
                     .monospacedDigit()
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
             }
         }
         .frame(width: size, height: size)

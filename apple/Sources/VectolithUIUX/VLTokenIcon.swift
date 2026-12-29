@@ -3,6 +3,7 @@ import SwiftUI
 /// Round icon with an initial and an optional badge at the bottom corner.
 /// Supports compact, large, selected, pressed, focused and disabled states.
 public struct VLTokenIcon: View {
+    @Environment(\.vlTheme) private var theme
     private let symbol: String
     private let badge: String?
     private let compact: Bool
@@ -47,22 +48,22 @@ public struct VLTokenIcon: View {
         ZStack(alignment: .bottomTrailing) {
             Text(String(symbol.prefix(1)).uppercased())
                 .font(.system(size: large ? 16 : captionSize, weight: .bold))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .frame(width: diameter, height: diameter)
-                .background(VLColor.surface2, in: Circle())
+                .background(theme.surfaceRaised, in: Circle())
                 .overlay {
                     Circle().strokeBorder(
-                        focused ? VLColor.white : (selected ? VLColor.white : VLColor.line),
+                        focused ? theme.accent : (selected ? theme.accent : theme.line),
                         lineWidth: focused || selected ? VLFocus.width : VLStroke.hairline
                     )
                 }
             if let badge {
                 Text(String(badge.prefix(1)).uppercased())
                     .font(.system(size: badgeSize * 0.58, weight: .bold))
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
                     .frame(width: badgeSize, height: badgeSize)
-                    .background(VLColor.black, in: Circle())
-                    .overlay { Circle().strokeBorder(VLColor.line, lineWidth: 1) }
+                    .background(theme.canvas, in: Circle())
+                    .overlay { Circle().strokeBorder(theme.line, lineWidth: 1) }
                     .offset(x: badgeSize * 0.18, y: badgeSize * 0.18)
             }
         }

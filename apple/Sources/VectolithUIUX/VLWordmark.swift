@@ -3,6 +3,7 @@ import SwiftUI
 /// Product wordmark: an optional glyph beside the name in the heading face, with compact sizing
 /// and interactive pressed, focused and disabled states.
 public struct VLWordmark: View {
+    @Environment(\.vlTheme) private var theme
     private let name: String
     private let glyph: String?
     private let compact: Bool
@@ -26,18 +27,18 @@ public struct VLWordmark: View {
             if let glyph {
                 Image(systemName: glyph)
                     .font(.system(size: compact ? VLIcon.small : VLIcon.medium, weight: .bold))
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
                     .accessibilityHidden(true)
             }
             Text(name)
                 .font(.system(size: compact ? titleSize * 0.8 : titleSize, weight: .bold))
-                .foregroundStyle(enabled ? VLColor.white : VLColor.mute)
+                .foregroundStyle(enabled ? theme.ink : theme.inkMuted)
                 .lineLimit(1)
         }
         .overlay {
             if focused {
                 RoundedRectangle(cornerRadius: VLRadius.small, style: .continuous)
-                    .strokeBorder(VLColor.white, lineWidth: VLFocus.width)
+                    .strokeBorder(theme.accent, lineWidth: VLFocus.width)
                     .padding(-VLFocus.offset)
             }
         }

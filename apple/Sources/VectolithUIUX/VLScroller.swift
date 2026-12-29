@@ -3,6 +3,7 @@ import SwiftUI
 /// Line scroller: a strip of vertical tick lines with one bright capsule that moves
 /// along them as the content scrolls.
 public struct VLLineScroller<Content: View>: View {
+    @Environment(\.vlTheme) private var theme
     private let content: Content
     @State private var progress: CGFloat = 0
     @State private var visible = false
@@ -41,7 +42,7 @@ public struct VLLineScroller<Content: View>: View {
                     let position = CGFloat(index) / CGFloat(ticks - 1)
                     let active = abs(position - progress) < 0.045
                     Capsule()
-                        .fill(VLColor.white.opacity(active ? 1 : 0.35))
+                        .fill(theme.accent.opacity(active ? 1 : 0.35))
                         .frame(width: active ? 5 : 1.5, height: active ? 18 : 10)
                 }
             }

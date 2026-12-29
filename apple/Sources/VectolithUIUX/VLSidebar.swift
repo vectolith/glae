@@ -17,6 +17,7 @@ public struct VLSidebarItem: Identifiable, Hashable {
 
 /// Vertical glass navigation rail.
 public struct VLSidebar: View {
+    @Environment(\.vlTheme) private var theme
     private let items: [VLSidebarItem]
     @Binding private var selection: String
     private let title: String?
@@ -33,7 +34,7 @@ public struct VLSidebar: View {
                 if let title {
                     Text(title)
                         .font(.system(size: VLTypography.caption, weight: .semibold))
-                        .foregroundStyle(VLColor.mute)
+                        .foregroundStyle(theme.inkMuted)
                         .padding(.horizontal, VLSpace.s3)
                         .padding(.top, VLSpace.s3)
                         .accessibilityAddTraits(.isHeader)
@@ -51,13 +52,13 @@ public struct VLSidebar: View {
                                 Text(badge)
                                     .font(.system(size: VLTypography.caption, weight: .semibold)).monospacedDigit()
                                     .padding(.horizontal, 6).padding(.vertical, 2)
-                                    .background(on ? Color.black.opacity(0.15) : Color.white.opacity(0.08), in: Capsule())
+                                    .background(on ? theme.scrim.opacity(0.15) : theme.ink.opacity(0.08), in: Capsule())
                             }
                         }
-                        .foregroundStyle(on ? VLColor.black : VLColor.white)
+                        .foregroundStyle(on ? theme.onAccent : theme.ink)
                         .padding(.horizontal, VLSpace.s3)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .background(on ? VLColor.white : Color.clear, in: RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous))
+                        .background(on ? theme.accent : Color.clear, in: RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous))
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)

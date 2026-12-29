@@ -3,6 +3,7 @@ import SwiftUI
 /// Two-option toggle built as a two-segment pill: a white thumb slides to the active option, with
 /// optional leading icons, 44pt targets and selected traits.
 public struct VLSegmentedToggle: View {
+    @Environment(\.vlTheme) private var theme
     private let options: [String]
     private let icons: [String]
     @Binding private var selection: Int
@@ -31,12 +32,12 @@ public struct VLSegmentedToggle: View {
                             .font(.system(size: VLTypography.caption, weight: .semibold))
                             .lineLimit(1)
                     }
-                    .foregroundStyle(on ? VLColor.black : VLColor.mute)
+                    .foregroundStyle(on ? theme.onAccent : theme.inkMuted)
                     .padding(.horizontal, VLSpace.s3)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .background {
                         if on {
-                            Capsule().fill(VLColor.white).matchedGeometryEffect(id: "vl.segtoggle", in: thumb)
+                            Capsule().fill(theme.accent).matchedGeometryEffect(id: "vl.segtoggle", in: thumb)
                         }
                     }
                     .contentShape(Capsule())
@@ -47,8 +48,8 @@ public struct VLSegmentedToggle: View {
             }
         }
         .padding(3)
-        .background(Capsule().fill(VLColor.surface2))
-        .overlay(Capsule().strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+        .background(Capsule().fill(theme.surfaceRaised))
+        .overlay(Capsule().strokeBorder(theme.line, lineWidth: VLStroke.hairline))
         .opacity(isEnabled ? 1 : VLOpacity.disabled)
         .disabled(!isEnabled)
     }

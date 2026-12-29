@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Profile header: avatar, name with an optional verified mark, handle, bio, stats row and actions.
 public struct VLProfileHeader: View {
+    @Environment(\.vlTheme) private var theme
     private let name: String
     private let handle: String
     private let bio: String
@@ -47,11 +48,11 @@ public struct VLProfileHeader: View {
         VStack(alignment: .leading, spacing: VLSpace.s3) {
             HStack(spacing: VLSpace.s3) {
                 ZStack {
-                    Circle().fill(VLColor.surface2)
-                    Circle().strokeBorder(VLColor.line, lineWidth: 1)
+                    Circle().fill(theme.surfaceRaised)
+                    Circle().strokeBorder(theme.line, lineWidth: 1)
                     Text(initial)
                         .font(.system(size: compact ? 15 : 20, weight: .bold))
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                 }
                 .frame(width: compact ? 44 : 64, height: compact ? 44 : 64)
                 .accessibilityHidden(true)
@@ -59,7 +60,7 @@ public struct VLProfileHeader: View {
                     HStack(spacing: VLSpace.s1) {
                         Text(name)
                             .font(.system(size: VLTypography.title, weight: .semibold))
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .lineLimit(1)
                         if verified {
                             VLVerifiedMark(size: VLIcon.medium)
@@ -67,14 +68,14 @@ public struct VLProfileHeader: View {
                     }
                     Text(handle)
                         .font(.system(size: VLTypography.caption))
-                        .foregroundStyle(VLColor.mute)
+                        .foregroundStyle(theme.inkMuted)
                 }
                 Spacer(minLength: 0)
             }
             if !compact && !bio.isEmpty {
                 Text(bio)
                     .font(.system(size: VLTypography.body))
-                    .foregroundStyle(VLColor.body)
+                    .foregroundStyle(theme.inkBody)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if !stats.isEmpty {
@@ -84,10 +85,10 @@ public struct VLProfileHeader: View {
                             Text(stats[index].1)
                                 .font(.system(size: VLTypography.numeric, weight: .semibold))
                                 .monospacedDigit()
-                                .foregroundStyle(VLColor.white)
+                                .foregroundStyle(theme.ink)
                             Text(stats[index].0)
                                 .font(.system(size: VLTypography.caption))
-                                .foregroundStyle(VLColor.mute)
+                                .foregroundStyle(theme.inkMuted)
                         }
                     }
                 }
@@ -99,13 +100,13 @@ public struct VLProfileHeader: View {
                 } label: {
                     HStack(spacing: VLSpace.s2) {
                         if loading {
-                            ProgressView().tint(VLColor.black).scaleEffect(0.8)
+                            ProgressView().tint(theme.onAccent).scaleEffect(0.8)
                         }
                         Text(primaryTitle).font(.system(size: 13, weight: .semibold))
                     }
-                    .foregroundStyle(VLColor.black)
+                    .foregroundStyle(theme.onAccent)
                     .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(VLColor.white, in: Capsule())
+                    .background(theme.accent, in: Capsule())
                 }
                 .buttonStyle(.plain)
                 .disabled(loading)
@@ -114,10 +115,10 @@ public struct VLProfileHeader: View {
                 if let secondaryTitle, let onSecondary {
                     Button(secondaryTitle) { onSecondary() }
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(Color.white.opacity(0.08), in: Capsule())
-                        .overlay(Capsule().strokeBorder(VLColor.line, lineWidth: 1))
+                        .background(theme.ink.opacity(0.08), in: Capsule())
+                        .overlay(Capsule().strokeBorder(theme.line, lineWidth: 1))
                         .buttonStyle(.plain)
                         .disabled(loading)
                         .opacity(loading ? VLOpacity.disabled : 1)

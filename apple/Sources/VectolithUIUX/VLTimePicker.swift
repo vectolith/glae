@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Wheel-style hour and minute selector in a glass panel.
 public struct VLTimePicker: View {
+    @Environment(\.vlTheme) private var theme
     @Binding private var hour: Int
     @Binding private var minute: Int
     private let use24Hour: Bool
@@ -29,7 +30,7 @@ public struct VLTimePicker: View {
         VLGlassSurface(.surface) {
             HStack(spacing: VLSpace.s2) {
                 wheel(values: hours, current: selectedHour, label: "Hour") { setHour($0) }
-                Text(":").font(.system(size: VLTypography.title, weight: .semibold)).foregroundStyle(VLColor.mute).accessibilityHidden(true)
+                Text(":").font(.system(size: VLTypography.title, weight: .semibold)).foregroundStyle(theme.inkMuted).accessibilityHidden(true)
                 wheel(values: Array(0..<60), current: minute, label: "Minute") { minute = $0 }
                 if !use24Hour {
                     Button {
@@ -37,10 +38,10 @@ public struct VLTimePicker: View {
                     } label: {
                         Text(hour < 12 ? "AM" : "PM")
                             .font(.system(size: VLTypography.caption, weight: .semibold))
-                            .foregroundStyle(VLColor.black)
+                            .foregroundStyle(theme.onAccent)
                             .padding(.horizontal, VLSpace.s3)
                             .frame(minWidth: 44, minHeight: 44)
-                            .background(VLColor.white, in: Capsule())
+                            .background(theme.accent, in: Capsule())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("AM or PM, currently \(hour < 12 ? "AM" : "PM")")
@@ -66,8 +67,8 @@ public struct VLTimePicker: View {
                                 .font(.system(size: VLTypography.title, weight: .semibold))
                                 .monospacedDigit()
                                 .frame(maxWidth: .infinity, minHeight: 44)
-                                .foregroundStyle(on ? VLColor.black : VLColor.white)
-                                .background(on ? VLColor.white : Color.clear, in: Capsule())
+                                .foregroundStyle(on ? theme.onAccent : theme.ink)
+                                .background(on ? theme.accent : Color.clear, in: Capsule())
                         }
                         .buttonStyle(.plain)
                         .disabled(!isEnabled)

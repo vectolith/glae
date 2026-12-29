@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Bottom action bar: a Liquid Glass surface holding a short message, an optional action and a dismiss control.
 public struct VLSnackbar: View {
+    @Environment(\.vlTheme) private var theme
     public enum State { case hidden, visible, dismissed }
     private let message: String
     private let actionTitle: String?
@@ -29,16 +30,16 @@ public struct VLSnackbar: View {
                 HStack(spacing: VLSpace.s3) {
                     Text(message)
                         .font(.system(size: VLTypography.body))
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .lineLimit(2)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     if let actionTitle {
                         Button(actionTitle) { onAction?() }
                             .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(VLColor.black)
+                            .foregroundStyle(theme.onAccent)
                             .padding(.horizontal, VLSpace.s4)
                             .frame(minHeight: 44)
-                            .background(VLColor.white, in: Capsule())
+                            .background(theme.accent, in: Capsule())
                             .buttonStyle(.plain)
                             .accessibilityLabel(actionTitle)
                     }
@@ -46,7 +47,7 @@ public struct VLSnackbar: View {
                         Button { onDismiss() } label: {
                             Image(systemName: "xmark")
                                 .font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(VLColor.mute)
+                                .foregroundStyle(theme.inkMuted)
                                 .frame(width: 44, height: 44)
                                 .contentShape(Rectangle())
                         }

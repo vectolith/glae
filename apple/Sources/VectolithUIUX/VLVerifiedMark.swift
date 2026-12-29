@@ -3,6 +3,7 @@ import SwiftUI
 /// Seal with a check marking a verified account or asset, in solid and outline variants with
 /// muted, pressed, focused and disabled states.
 public struct VLVerifiedMark: View {
+    @Environment(\.vlTheme) private var theme
     private let size: CGFloat
     private let muted: Bool
     private let outline: Bool
@@ -30,10 +31,10 @@ public struct VLVerifiedMark: View {
     private var mark: some View {
         Image(systemName: outline ? "checkmark.seal" : "checkmark.seal.fill")
             .font(.system(size: max(size, scaledSize * (size / 14)), weight: .semibold))
-            .foregroundStyle(muted ? VLColor.mute : VLColor.white)
+            .foregroundStyle(muted ? theme.inkMuted : theme.ink)
             .overlay {
                 if focused {
-                    Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(-2)
+                    Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(-2)
                 }
             }
     }

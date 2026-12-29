@@ -21,6 +21,7 @@ public struct VLTimelineEvent: Identifiable {
 
 /// Vertical event rail with a hairline connector, dots, titles and timestamps.
 public struct VLTimeline: View {
+    @Environment(\.vlTheme) private var theme
     private let events: [VLTimelineEvent]
     private let compact: Bool
 
@@ -35,11 +36,11 @@ public struct VLTimeline: View {
                 HStack(alignment: .top, spacing: VLSpace.s3) {
                     VStack(spacing: 0) {
                         Circle()
-                            .fill(event.active || event.done ? VLColor.white : VLColor.surface2)
+                            .fill(event.active || event.done ? theme.accent : theme.surfaceRaised)
                             .frame(width: compact ? 8 : 10, height: compact ? 8 : 10)
-                            .overlay(Circle().stroke(event.active || event.done ? Color.clear : VLColor.lineStrong, lineWidth: 1))
+                            .overlay(Circle().stroke(event.active || event.done ? Color.clear : theme.lineStrong, lineWidth: 1))
                         if index < events.count - 1 {
-                            Rectangle().fill(VLColor.line).frame(width: 1).frame(maxHeight: .infinity)
+                            Rectangle().fill(theme.line).frame(width: 1).frame(maxHeight: .infinity)
                         }
                     }
                     .frame(width: 12)
@@ -47,13 +48,13 @@ public struct VLTimeline: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(event.title)
                             .font(.system(size: compact ? VLTypography.caption : VLTypography.body, weight: .semibold))
-                            .foregroundStyle(event.active || event.done ? VLColor.white : VLColor.body)
+                            .foregroundStyle(event.active || event.done ? theme.ink : theme.inkBody)
                         if let detail = event.detail, !compact {
-                            Text(detail).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+                            Text(detail).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
                         }
                         Text(event.time)
                             .font(.system(size: VLTypography.caption)).monospacedDigit()
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                     }
                     .padding(.bottom, index < events.count - 1 ? (compact ? VLSpace.s3 : VLSpace.s4) : 0)
                     Spacer(minLength: 0)

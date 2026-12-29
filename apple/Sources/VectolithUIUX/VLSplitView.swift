@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Two-pane layout: sidebar and detail separated by a hairline, stacked when compact.
 public struct VLSplitView<Side: View, Detail: View>: View {
+    @Environment(\.vlTheme) private var theme
     private let sidebarWidth: CGFloat
     private let side: Side
     private let detail: Detail
@@ -19,7 +20,7 @@ public struct VLSplitView<Side: View, Detail: View>: View {
         } else {
             HStack(spacing: 0) {
                 side.frame(width: sidebarWidth)
-                Rectangle().fill(VLColor.line).frame(width: 1).accessibilityHidden(true)
+                Rectangle().fill(theme.line).frame(width: 1).accessibilityHidden(true)
                 detail.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }

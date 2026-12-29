@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Minus and plus glass buttons around a numeric value for small step changes, on 44pt targets.
 public struct VLStepper: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String?
     @Binding private var value: Int
     private let range: ClosedRange<Int>
@@ -15,7 +16,7 @@ public struct VLStepper: View {
     public var body: some View {
         HStack(spacing: VLSpace.s3) {
             if let title {
-                Text(title).font(.system(size: VLTypography.body)).foregroundStyle(VLColor.white)
+                Text(title).font(.system(size: VLTypography.body)).foregroundStyle(theme.ink)
                 Spacer(minLength: VLSpace.s2)
             }
             stepButton("minus", label: "Decrease \(title ?? "value")", enabled: value > range.lowerBound) {
@@ -24,7 +25,7 @@ public struct VLStepper: View {
             Text("\(value)")
                 .font(.system(size: VLTypography.body, weight: .semibold))
                 .monospacedDigit()
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .frame(minWidth: 28)
                 .accessibilityLabel("Value \(value)")
             stepButton("plus", label: "Increase \(title ?? "value")", enabled: value < range.upperBound) {
@@ -38,11 +39,11 @@ public struct VLStepper: View {
         Button(action: action) {
             Image(systemName: systemName)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .frame(width: 44, height: 44)
-                .background(Color.white.opacity(0.08))
+                .background(theme.ink.opacity(0.08))
                 .clipShape(Circle())
-                .overlay { Circle().strokeBorder(VLColor.line, lineWidth: 1) }
+                .overlay { Circle().strokeBorder(theme.line, lineWidth: 1) }
         }
         .buttonStyle(.plain)
         .disabled(!enabled)

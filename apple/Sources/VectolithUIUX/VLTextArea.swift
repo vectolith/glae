@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Multiline glass text box with a placeholder and an optional character counter.
 public struct VLTextArea: View {
+    @Environment(\.vlTheme) private var theme
     private let placeholder: String
     @Binding private var text: String
     private let limit: Int?
@@ -20,13 +21,13 @@ public struct VLTextArea: View {
                     if text.isEmpty {
                         Text(placeholder)
                             .font(.system(size: VLTypography.body))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                             .padding(.top, 8)
                             .padding(.leading, 5)
                     }
                     TextEditor(text: $text)
                         .font(.system(size: VLTypography.body))
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .scrollContentBackground(.hidden)
                         .frame(minHeight: 88)
                         .focused($isFocused)
@@ -37,7 +38,7 @@ public struct VLTextArea: View {
                         Text("\(text.count)/\(limit)")
                             .font(.system(size: VLTypography.caption))
                             .monospacedDigit()
-                            .foregroundStyle(text.count > limit ? VLColor.danger : VLColor.mute)
+                            .foregroundStyle(text.count > limit ? theme.danger : theme.inkMuted)
                     }
                 }
             }
@@ -45,7 +46,7 @@ public struct VLTextArea: View {
         }
         .overlay {
             RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
-                .strokeBorder(isFocused ? VLColor.lineStrong : Color.clear, lineWidth: 1)
+                .strokeBorder(isFocused ? theme.lineStrong : Color.clear, lineWidth: 1)
         }
     }
 }

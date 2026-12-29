@@ -3,6 +3,7 @@ import SwiftUI
 /// Sortable table: a header row whose columns toggle ascending and descending order with a sort
 /// chevron, hairlines between rows, an optional selected row and an empty state.
 public struct VLTable: View {
+    @Environment(\.vlTheme) private var theme
     private let columns: [String]
     private let rows: [[String]]
     private let selectable: Bool
@@ -57,7 +58,7 @@ public struct VLTable: View {
                 }
                 Spacer(minLength: 0)
             }
-            .foregroundStyle(active ? VLColor.white : VLColor.mute)
+            .foregroundStyle(active ? theme.ink : theme.inkMuted)
             .padding(.horizontal, VLSpace.s3)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
@@ -76,13 +77,13 @@ public struct VLTable: View {
                 ForEach(columns.indices, id: \.self) { column in
                     Text(value(index, column))
                         .font(.system(size: VLTypography.numeric))
-                        .foregroundStyle(column == 0 ? VLColor.white : VLColor.body)
+                        .foregroundStyle(column == 0 ? theme.ink : theme.inkBody)
                         .lineLimit(1)
                         .padding(.horizontal, VLSpace.s3)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
             }
-            .background(on ? VLColor.surface2 : Color.clear)
+            .background(on ? theme.surfaceRaised : Color.clear)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -96,21 +97,21 @@ public struct VLTable: View {
             HStack(spacing: 0) {
                 ForEach(columns.indices, id: \.self) { column in header(column) }
             }
-            Rectangle().fill(VLColor.line).frame(height: VLStroke.hairline)
+            Rectangle().fill(theme.line).frame(height: VLStroke.hairline)
             if rows.isEmpty {
                 Text(emptyMessage)
                     .font(.system(size: VLTypography.body))
-                    .foregroundStyle(VLColor.mute)
+                    .foregroundStyle(theme.inkMuted)
                     .frame(maxWidth: .infinity, minHeight: 88)
             } else {
                 ForEach(order, id: \.self) { index in
                     row(index)
-                    Rectangle().fill(VLColor.line).frame(height: VLStroke.hairline)
+                    Rectangle().fill(theme.line).frame(height: VLStroke.hairline)
                 }
             }
         }
-        .background(VLColor.surface)
+        .background(theme.surface)
         .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline))
     }
 }

@@ -3,6 +3,7 @@ import WebKit
 
 /// Hosts a WKWebView for a URL with loading and failure states.
 public struct VLWebViewFrame: View {
+    @Environment(\.vlTheme) private var theme
     private let url: URL
     @State private var isLoading = true
     @State private var failed = false
@@ -16,29 +17,29 @@ public struct VLWebViewFrame: View {
         ZStack(alignment: .top) {
             VLWebViewRepresentable(url: url, reloadToken: reloadToken, isLoading: $isLoading, failed: $failed)
                 .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: 1))
+                .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: 1))
             if isLoading {
-                ProgressView().tint(VLColor.white).padding(.top, VLSpace.s4)
+                ProgressView().tint(theme.ink).padding(.top, VLSpace.s4)
                     .accessibilityLabel("Loading page")
             }
             if failed {
                 VStack(spacing: VLSpace.s2) {
-                    Text("Could not load page").font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(VLColor.white)
-                    Text(url.host ?? "").font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+                    Text("Could not load page").font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(theme.ink)
+                    Text(url.host ?? "").font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
                     Button {
                         failed = false
                         isLoading = true
                         reloadToken += 1
                     } label: {
                         Text("Retry").font(.system(size: VLTypography.caption, weight: .semibold))
-                            .foregroundStyle(VLColor.black).padding(.horizontal, 14).frame(minHeight: 44)
-                            .background(VLColor.white, in: Capsule())
+                            .foregroundStyle(theme.onAccent).padding(.horizontal, 14).frame(minHeight: 44)
+                            .background(theme.accent, in: Capsule())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Retry loading page")
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(VLColor.surface.opacity(0.9))
+                .background(theme.surface.opacity(0.9))
             }
         }
         .frame(minHeight: 180)

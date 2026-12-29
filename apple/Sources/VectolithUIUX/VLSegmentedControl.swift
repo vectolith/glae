@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Pill track of options with one active segment filled white, 44pt targets and selected traits.
 public struct VLSegmentedControl: View {
+    @Environment(\.vlTheme) private var theme
     private let items: [String]
     @Binding private var selection: Int
     @Namespace private var namespace
@@ -21,13 +22,13 @@ public struct VLSegmentedControl: View {
                 } label: {
                     Text(items[index])
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(on ? VLColor.black : VLColor.mute)
+                        .foregroundStyle(on ? theme.onAccent : theme.inkMuted)
                         .lineLimit(1)
                         .padding(.horizontal, VLSpace.s2)
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .background {
                             if on {
-                                Capsule().fill(VLColor.white).matchedGeometryEffect(id: "vl.segment", in: namespace)
+                                Capsule().fill(theme.accent).matchedGeometryEffect(id: "vl.segment", in: namespace)
                             }
                         }
                 }
@@ -37,8 +38,8 @@ public struct VLSegmentedControl: View {
             }
         }
         .padding(3)
-        .background { Capsule().fill(VLColor.surface2) }
-        .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: 1) }
+        .background { Capsule().fill(theme.surfaceRaised) }
+        .overlay { Capsule().strokeBorder(theme.line, lineWidth: 1) }
         .opacity(isEnabled ? 1 : VLOpacity.disabled)
         .disabled(!isEnabled)
     }

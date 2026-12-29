@@ -3,6 +3,7 @@ import SwiftUI
 /// Small Liquid Glass bubble with an arrow, one line of text and an optional 44pt action;
 /// opens and closes with the shared motion tokens.
 public struct VLPopover: View {
+    @Environment(\.vlTheme) private var theme
     private let text: String
     private let actionTitle: String?
     private let action: (() -> Void)?
@@ -38,7 +39,7 @@ public struct VLPopover: View {
                     VStack(alignment: .leading, spacing: VLSpace.s2) {
                         Text(text)
                             .font(.system(size: captionSize))
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .fixedSize(horizontal: false, vertical: true)
                         if let actionTitle, let action {
                             Button {
@@ -46,14 +47,14 @@ public struct VLPopover: View {
                             } label: {
                                 Text(actionTitle)
                                     .font(.system(size: bodySize, weight: .semibold))
-                                    .foregroundStyle(VLColor.white)
+                                    .foregroundStyle(theme.ink)
                                     .padding(.horizontal, VLSpace.s3)
                                     .frame(minHeight: 44)
                                     .frame(minWidth: 44)
-                                    .background(Color.white.opacity(0.08), in: Capsule())
+                                    .background(theme.ink.opacity(0.08), in: Capsule())
                                     .overlay {
                                         Capsule().strokeBorder(
-                                            actionFocused ? VLColor.white : VLColor.line,
+                                            actionFocused ? theme.accent : theme.line,
                                             lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
                                         )
                                     }
@@ -79,7 +80,7 @@ public struct VLPopover: View {
 
     private var arrow: some View {
         VLTriangle()
-            .fill(Color.white.opacity(0.07))
+            .fill(theme.ink.opacity(0.07))
             .frame(width: 14, height: 7)
             .padding(.leading, VLSpace.s6)
             .rotationEffect(arrowUp ? .degrees(0) : .degrees(180))

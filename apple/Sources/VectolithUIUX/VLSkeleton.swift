@@ -3,6 +3,7 @@ import SwiftUI
 /// Loading placeholder rows: outlined glass cards holding a square block and two bars of uneven
 /// length, gently pulsing; pauses under reduced motion and exposes a loading label.
 public struct VLSkeleton: View {
+    @Environment(\.vlTheme) private var theme
     public enum Variant { case row, card }
     private let rows: Int
     private let variant: Variant
@@ -41,10 +42,10 @@ public struct VLSkeleton: View {
 
     private var rowPlaceholder: some View {
         HStack(spacing: 10) {
-            RoundedRectangle(cornerRadius: 8).fill(VLColor.line).frame(width: 34, height: 34)
+            RoundedRectangle(cornerRadius: 8).fill(theme.line).frame(width: 34, height: 34)
             VStack(alignment: .leading, spacing: 6) {
-                Capsule().fill(VLColor.line).frame(width: 110, height: 8)
-                Capsule().fill(VLColor.line).frame(width: 64, height: 8)
+                Capsule().fill(theme.line).frame(width: 110, height: 8)
+                Capsule().fill(theme.line).frame(width: 64, height: 8)
             }
             Spacer(minLength: 0)
         }
@@ -52,23 +53,23 @@ public struct VLSkeleton: View {
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                .strokeBorder(VLColor.line, lineWidth: VLStroke.hairline)
+                .strokeBorder(theme.line, lineWidth: VLStroke.hairline)
         }
     }
 
     private var cardPlaceholder: some View {
         VStack(alignment: .leading, spacing: VLSpace.s3) {
             RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous)
-                .fill(VLColor.line)
+                .fill(theme.line)
                 .frame(maxWidth: .infinity, minHeight: 112, maxHeight: 112)
-            Capsule().fill(VLColor.line).frame(width: 150, height: 10)
-            Capsule().fill(VLColor.line).frame(width: 96, height: 10)
+            Capsule().fill(theme.line).frame(width: 150, height: 10)
+            Capsule().fill(theme.line).frame(width: 96, height: 10)
         }
         .padding(VLSpace.s3)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                .strokeBorder(VLColor.line, lineWidth: VLStroke.hairline)
+                .strokeBorder(theme.line, lineWidth: VLStroke.hairline)
         }
     }
 }

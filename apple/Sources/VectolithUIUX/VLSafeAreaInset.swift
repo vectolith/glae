@@ -3,6 +3,7 @@ import SwiftUI
 /// Safe area inset container: pins a glass bar to the leading, trailing, top or bottom safe edge
 /// with a hairline separator and blurred material, keeping scrolling content clear of it.
 public struct VLSafeAreaInset<Content: View, Bar: View>: View {
+    @Environment(\.vlTheme) private var theme
     public enum Edge: String { case top, bottom, leading, trailing }
     private let edge: Edge
     private let visible: Bool
@@ -24,7 +25,7 @@ public struct VLSafeAreaInset<Content: View, Bar: View>: View {
             .background(.ultraThinMaterial)
             .overlay(
                 Rectangle()
-                    .fill(VLColor.line)
+                    .fill(theme.line)
                     .frame(width: edge == .top || edge == .bottom ? nil : VLStroke.hairline, height: edge == .top || edge == .bottom ? VLStroke.hairline : nil),
                 alignment: edge == .top ? .bottom : edge == .bottom ? .top : edge == .leading ? .trailing : .leading
             )

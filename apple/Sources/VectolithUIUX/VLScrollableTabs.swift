@@ -3,6 +3,7 @@ import SwiftUI
 /// Horizontally scrolling tab strip: any number of tabs with an optional count badge on each, an
 /// underline on the active tab and 44pt targets, scrolled into view when selected.
 public struct VLScrollableTabs: View {
+    @Environment(\.vlTheme) private var theme
     private let tabs: [String]
     private let counts: [String?]
     private let disabled: Set<Int>
@@ -29,20 +30,20 @@ public struct VLScrollableTabs: View {
                                 HStack(spacing: 5) {
                                     Text(tabs[index])
                                         .font(.system(size: 13, weight: on ? .semibold : .regular))
-                                        .foregroundStyle(on ? VLColor.white : VLColor.mute)
+                                        .foregroundStyle(on ? theme.ink : theme.inkMuted)
                                         .lineLimit(1)
                                     if index < counts.count, let count = counts[index], !count.isEmpty {
                                         Text(count)
                                             .font(.system(size: VLTypography.numeric, weight: .semibold))
                                             .monospacedDigit()
-                                            .foregroundStyle(on ? VLColor.black : VLColor.mute)
+                                            .foregroundStyle(on ? theme.onAccent : theme.inkMuted)
                                             .padding(.horizontal, 6)
                                             .padding(.vertical, 1)
-                                            .background(on ? VLColor.white : VLColor.surface2, in: Capsule())
+                                            .background(on ? theme.accent : theme.surfaceRaised, in: Capsule())
                                     }
                                 }
                                 Capsule()
-                                    .fill(on ? VLColor.white : Color.clear)
+                                    .fill(on ? theme.accent : Color.clear)
                                     .frame(width: 24, height: VLStroke.underline)
                             }
                             .frame(minHeight: 44, alignment: .bottom)

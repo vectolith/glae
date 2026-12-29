@@ -3,6 +3,7 @@ import SwiftUI
 /// Small floating glass capsule confirming an action: leading icon plus one short line, with an
 /// optional 44pt action and dismiss control.
 public struct VLToast: View {
+    @Environment(\.vlTheme) private var theme
     public enum Kind { case success, error, sent }
     private let text: String
     private let kind: Kind
@@ -39,7 +40,7 @@ public struct VLToast: View {
         }
     }
 
-    private var tint: Color { kind == .error ? VLColor.danger : VLColor.white }
+    private var tint: Color { kind == .error ? theme.danger : theme.ink }
 
     public var body: some View {
         if visible {
@@ -70,11 +71,11 @@ public struct VLToast: View {
                     Button(action: onDismiss) {
                         Image(systemName: "xmark")
                             .font(.system(size: VLIcon.small, weight: .semibold))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                             .frame(width: 44, height: 44)
                             .overlay {
                                 if dismissFocused {
-                                    Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(4)
+                                    Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
                                 }
                             }
                     }
@@ -87,8 +88,8 @@ public struct VLToast: View {
             .padding(.trailing, onDismiss != nil || actionTitle != nil ? 2 : VLSpace.s4)
             .frame(minHeight: 44)
             .background(.thinMaterial, in: Capsule())
-            .overlay { Capsule().strokeBorder(kind == .error ? VLColor.danger.opacity(0.5) : VLColor.line, lineWidth: VLStroke.hairline) }
-            .shadow(color: Color.black.opacity(0.32), radius: 9, y: 6)
+            .overlay { Capsule().strokeBorder(kind == .error ? theme.danger.opacity(0.5) : theme.line, lineWidth: VLStroke.hairline) }
+            .shadow(color: theme.scrim.opacity(0.32), radius: 9, y: 6)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(text)
             .transition(.opacity.combined(with: .scale(scale: 0.96)))
@@ -100,7 +101,7 @@ private extension View {
     @ViewBuilder
     func epsilonOverlay(focused: Bool) -> some View {
         if focused {
-            self.overlay { Capsule().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(2) }
+            self.overlay { Capsule().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(2) }
         } else {
             self
         }

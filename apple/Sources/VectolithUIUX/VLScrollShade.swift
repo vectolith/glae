@@ -3,6 +3,7 @@ import SwiftUI
 /// Soft black gradient fade at the edges of a scroll area to signal more content.
 /// Hides when there is nothing to scroll.
 public struct VLScrollShade: View {
+    @Environment(\.vlTheme) private var theme
     private let edges: Edge.Set
     private let strength: Double
     private let height: CGFloat
@@ -21,7 +22,7 @@ public struct VLScrollShade: View {
                 VStack(spacing: 0) {
                     if edges.contains(.top) {
                         LinearGradient(
-                            colors: [VLColor.black.opacity(strength), VLColor.black.opacity(0)],
+                            colors: [theme.canvas.opacity(strength), theme.canvas.opacity(0)],
                             startPoint: .top,
                             endPoint: .bottom
                         )
@@ -30,7 +31,7 @@ public struct VLScrollShade: View {
                     Spacer(minLength: 0)
                     if edges.contains(.bottom) {
                         LinearGradient(
-                            colors: [VLColor.black.opacity(0), VLColor.black.opacity(strength)],
+                            colors: [theme.canvas.opacity(0), theme.canvas.opacity(strength)],
                             startPoint: .top,
                             endPoint: .bottom
                         )

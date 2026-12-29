@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Row that slides to reveal one trailing action, destructive or neutral.
 public struct VLSwipeAction<Content: View>: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let destructive: Bool
     private let action: () -> Void
@@ -23,7 +24,7 @@ public struct VLSwipeAction<Content: View>: View {
     public var body: some View {
         content
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(VLColor.black)
+            .background(theme.canvas)
             .offset(x: revealed ? -92 : 0)
             .gesture(
                 DragGesture(minimumDistance: 12).onEnded { gesture in
@@ -40,10 +41,10 @@ public struct VLSwipeAction<Content: View>: View {
                 } label: {
                     Text(title)
                         .font(.system(size: VLTypography.caption, weight: .semibold))
-                        .foregroundStyle(destructive ? VLColor.danger : VLColor.white)
+                        .foregroundStyle(destructive ? theme.danger : theme.ink)
                         .frame(width: 92)
                         .frame(maxHeight: .infinity)
-                        .background(VLColor.surface2)
+                        .background(theme.surfaceRaised)
                 }
                 .buttonStyle(.plain)
                 .opacity(revealed ? 1 : 0)

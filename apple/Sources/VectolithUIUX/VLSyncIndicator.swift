@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Compact sync status row with a state glyph and label.
 public struct VLSyncIndicator: View {
+    @Environment(\.vlTheme) private var theme
     public enum State { case syncing, synced, offline, error }
     private let state: State
     private let detail: String?
@@ -36,11 +37,11 @@ public struct VLSyncIndicator: View {
                 .font(.system(size: VLIcon.medium, weight: .semibold))
                 .rotationEffect(.degrees(state == .syncing && spin ? 360 : 0))
                 .animation(state == .syncing ? .linear(duration: VLMotion.loop / 6).repeatForever(autoreverses: false) : .default, value: spin)
-                .foregroundStyle(state == .error ? VLColor.danger : VLColor.white)
+                .foregroundStyle(state == .error ? theme.danger : theme.ink)
             VStack(alignment: .leading, spacing: 1) {
-                Text(label).font(.system(size: VLTypography.caption, weight: .semibold)).foregroundStyle(VLColor.white)
+                Text(label).font(.system(size: VLTypography.caption, weight: .semibold)).foregroundStyle(theme.ink)
                 if let detail {
-                    Text(detail).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+                    Text(detail).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
                 }
             }
         }

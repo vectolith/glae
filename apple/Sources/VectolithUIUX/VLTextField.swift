@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Floating composer capsule the size of a search bar: glass surface, attachment button, input, send button.
 public struct VLTextField: View {
+    @Environment(\.vlTheme) private var theme
     private let placeholder: String
     @Binding private var text: String
     private let onAttach: (() -> Void)?
@@ -25,24 +26,24 @@ public struct VLTextField: View {
                 Button { onAttach?() } label: {
                     Image(systemName: "plus")
                         .font(.system(size: 15, weight: .medium))
-                        .foregroundStyle(VLColor.mute)
+                        .foregroundStyle(theme.inkMuted)
                         .frame(width: 36, height: 36)
-                        .background(Color.white.opacity(0.08))
+                        .background(theme.ink.opacity(0.08))
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
 
-                TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(VLColor.mute))
+                TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkMuted))
                     .font(.system(size: 14))
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 Button { onSend?() } label: {
                     Image(systemName: "arrow.up")
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(VLColor.black)
+                        .foregroundStyle(theme.onAccent)
                         .frame(width: 36, height: 36)
-                        .background(VLColor.white)
+                        .background(theme.accent)
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)

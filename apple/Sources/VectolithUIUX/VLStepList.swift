@@ -3,6 +3,7 @@ import SwiftUI
 /// Numbered steps: a circled index beside a title and a short body, one per row, with active,
 /// done and disabled states and 44pt rows.
 public struct VLStepList: View {
+    @Environment(\.vlTheme) private var theme
     public struct Step: Identifiable {
         public let id = UUID()
         public let title: String
@@ -55,35 +56,35 @@ public struct VLStepList: View {
             if !plain {
                 ZStack {
                     Circle()
-                        .fill(step.done || active ? VLColor.white : VLColor.surface2)
+                        .fill(step.done || active ? theme.accent : theme.surfaceRaised)
                     Circle()
-                        .strokeBorder(step.done || active ? Color.clear : VLColor.line, lineWidth: VLStroke.hairline)
+                        .strokeBorder(step.done || active ? Color.clear : theme.line, lineWidth: VLStroke.hairline)
                     if step.done {
                         Image(systemName: "checkmark")
                             .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(VLColor.black)
+                            .foregroundStyle(theme.onAccent)
                     } else {
                         Text("\(index + 1)")
                             .font(.system(size: captionSize, weight: .semibold))
                             .monospacedDigit()
-                            .foregroundStyle(active ? VLColor.black : VLColor.white)
+                            .foregroundStyle(active ? theme.onAccent : theme.ink)
                     }
                 }
                 .frame(width: 26, height: 26)
                 .overlay {
                     if focusedIndex == index {
-                        Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(-VLFocus.offset)
+                        Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(-VLFocus.offset)
                     }
                 }
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(step.title)
                     .font(.system(size: bodySize, weight: .semibold))
-                    .foregroundStyle(step.done ? VLColor.mute : VLColor.white)
+                    .foregroundStyle(step.done ? theme.inkMuted : theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(step.body)
                     .font(.system(size: captionSize))
-                    .foregroundStyle(step.done ? VLColor.faint : VLColor.body)
+                    .foregroundStyle(step.done ? theme.inkFaint : theme.inkBody)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)

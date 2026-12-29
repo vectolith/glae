@@ -3,6 +3,7 @@ import SwiftUI
 /// Video player frame: a 16:9 stage with a centred play control, play and pause, a scrubbable
 /// progress bar with elapsed and total time, and a mute toggle, all on 44pt targets.
 public struct VLVideoPlayer: View {
+    @Environment(\.vlTheme) private var theme
     public enum Playback: String { case idle, playing, paused, buffering, ended }
     private let title: String
     private let total: Double
@@ -37,16 +38,16 @@ public struct VLVideoPlayer: View {
     public var body: some View {
         VStack(spacing: 0) {
             ZStack {
-                LinearGradient(colors: [VLColor.surface2, VLColor.black], startPoint: .topLeading, endPoint: .bottomTrailing)
+                LinearGradient(colors: [theme.surfaceRaised, theme.canvas], startPoint: .topLeading, endPoint: .bottomTrailing)
                 if state == .buffering {
-                    ProgressView().tint(VLColor.white).accessibilityLabel("Buffering")
+                    ProgressView().tint(theme.ink).accessibilityLabel("Buffering")
                 } else if !active {
                     Button(action: toggle) {
                         Image(systemName: state == .ended ? "arrow.counterclockwise" : "play.fill")
                             .font(.system(size: VLIcon.large, weight: .semibold))
-                            .foregroundStyle(VLColor.black)
+                            .foregroundStyle(theme.onAccent)
                             .frame(width: 56, height: 56)
-                            .background(VLColor.white, in: Circle())
+                            .background(theme.accent, in: Circle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(state == .ended ? "Replay" : "Play")
@@ -57,10 +58,10 @@ public struct VLVideoPlayer: View {
                         HStack {
                             Text(title)
                                 .font(.system(size: VLTypography.caption, weight: .semibold))
-                                .foregroundStyle(VLColor.white)
+                                .foregroundStyle(theme.ink)
                                 .padding(.horizontal, VLSpace.s3)
                                 .padding(.vertical, VLSpace.s2)
-                                .background(VLColor.black.opacity(VLOpacity.scrim), in: Capsule())
+                                .background(theme.scrim.opacity(VLOpacity.scrim), in: Capsule())
                                 .padding(VLSpace.s3)
                             Spacer()
                         }
@@ -76,7 +77,7 @@ public struct VLVideoPlayer: View {
                 Button(action: toggle) {
                     Image(systemName: active ? "pause.fill" : "play.fill")
                         .font(.system(size: VLIcon.medium, weight: .semibold))
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .frame(width: 44, height: 44)
                 }
                 .buttonStyle(.plain)
@@ -84,13 +85,13 @@ public struct VLVideoPlayer: View {
 
                 Text(clock(time))
                     .font(.system(size: VLTypography.numeric, design: .monospaced))
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
 
                 GeometryReader { geo in
                     let progress = CGFloat(min(1, max(0, time / total)))
                     ZStack(alignment: .leading) {
-                        Capsule().fill(VLColor.line).frame(height: 4)
-                        Capsule().fill(VLColor.white).frame(width: geo.size.width * progress, height: 4)
+                        Capsule().fill(theme.line).frame(height: 4)
+                        Capsule().fill(theme.accent).frame(width: geo.size.width * progress, height: 4)
                     }
                     .frame(maxHeight: .infinity)
                     .contentShape(Rectangle())
@@ -113,12 +114,12 @@ public struct VLVideoPlayer: View {
 
                 Text(clock(total))
                     .font(.system(size: VLTypography.numeric, design: .monospaced))
-                    .foregroundStyle(VLColor.mute)
+                    .foregroundStyle(theme.inkMuted)
 
                 Button { muted.toggle() } label: {
                     Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
                         .font(.system(size: VLIcon.medium, weight: .semibold))
-                        .foregroundStyle(muted ? VLColor.mute : VLColor.white)
+                        .foregroundStyle(muted ? theme.inkMuted : theme.ink)
                         .frame(width: 44, height: 44)
                 }
                 .buttonStyle(.plain)
@@ -127,8 +128,8 @@ public struct VLVideoPlayer: View {
             .padding(.horizontal, VLSpace.s2)
             .padding(.vertical, VLSpace.s2)
         }
-        .background(VLColor.black)
+        .background(theme.canvas)
         .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline))
     }
 }

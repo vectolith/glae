@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Star rating control with adjustable accessibility value and keyboard-friendly buttons.
 public struct VLRating: View {
+    @Environment(\.vlTheme) private var theme
     @Binding private var value: Int
     private let maximum: Int
     private let onCommit: ((Int) -> Void)?
@@ -24,7 +25,7 @@ public struct VLRating: View {
                 } label: {
                     Image(systemName: star <= value ? "star.fill" : "star")
                         .font(.system(size: VLIcon.large))
-                        .foregroundStyle(star <= value ? VLColor.white : VLColor.mute)
+                        .foregroundStyle(star <= value ? theme.ink : theme.inkMuted)
                         .frame(minWidth: 44, minHeight: 44)
                 }
                 .buttonStyle(.plain)

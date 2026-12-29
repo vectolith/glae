@@ -3,6 +3,7 @@ import SwiftUI
 /// Uppercase caption above a group of rows, with an optional trailing 44pt action and a hairline
 /// under it; carries header semantics.
 public struct VLSectionHeader: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let actionTitle: String?
     private let actionEnabled: Bool
@@ -24,20 +25,20 @@ public struct VLSectionHeader: View {
                 Text(title.uppercased())
                     .font(.system(size: captionSize, weight: .semibold))
                     .tracking(1.2)
-                    .foregroundStyle(VLColor.mute)
+                    .foregroundStyle(theme.inkMuted)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: VLSpace.s2)
                 if let actionTitle, let onAction {
                     Button(action: onAction) {
                         Text(actionTitle)
                             .font(.system(size: captionSize, weight: .semibold))
-                            .foregroundStyle(actionEnabled ? VLColor.white : VLColor.mute)
+                            .foregroundStyle(actionEnabled ? theme.ink : theme.inkMuted)
                             .padding(.horizontal, VLSpace.s2)
                             .frame(minHeight: 44)
                             .frame(minWidth: 44)
                             .overlay {
                                 if actionFocused {
-                                    Capsule().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(2)
+                                    Capsule().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(2)
                                 }
                             }
                     }
@@ -50,7 +51,7 @@ public struct VLSectionHeader: View {
                 }
             }
             .padding(.bottom, -10)
-            Rectangle().fill(VLColor.line).frame(height: VLStroke.hairline)
+            Rectangle().fill(theme.line).frame(height: VLStroke.hairline)
         }
         .padding(.horizontal, VLSpace.s4)
         .accessibilityElement(children: .contain)

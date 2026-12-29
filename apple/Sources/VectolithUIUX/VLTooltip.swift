@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Small arrow bubble naming a control; shows on long-press or focus and dismisses on tap-away.
 public struct VLTooltip<Content: View>: View {
+    @Environment(\.vlTheme) private var theme
     private let text: String
     private let content: Content
     @State private var showing = false
@@ -21,15 +22,15 @@ public struct VLTooltip<Content: View>: View {
                     VStack(spacing: -1) {
                         Text(text)
                             .font(.system(size: VLTypography.caption))
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .padding(.horizontal, VLSpace.s3)
                             .padding(.vertical, VLSpace.s2)
                             .background { VLGlassSurface(.surface) { Color.clear } }
-                            .overlay(RoundedRectangle(cornerRadius: VLRadius.medium).stroke(VLColor.line, lineWidth: 1))
+                            .overlay(RoundedRectangle(cornerRadius: VLRadius.medium).stroke(theme.line, lineWidth: 1))
                             .accessibilityLabel(text)
                         Image(systemName: "arrowtriangle.down.fill")
                             .font(.system(size: 8))
-                            .foregroundStyle(VLColor.surface)
+                            .foregroundStyle(theme.surface)
                     }
                     .offset(y: 44)
                     .transition(.opacity)

@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Numeric keypad for PIN entry with masked dots and backspace.
 public struct VLPinPad: View {
+    @Environment(\.vlTheme) private var theme
     private let length: Int
     @Binding private var pin: String
     private let error: Bool
@@ -20,9 +21,9 @@ public struct VLPinPad: View {
             HStack(spacing: VLSpace.s3) {
                 ForEach(0..<length, id: \.self) { i in
                     Circle()
-                        .fill(i < pin.count ? (error ? VLColor.danger : VLColor.white) : Color.clear)
+                        .fill(i < pin.count ? (error ? theme.danger : theme.accent) : Color.clear)
                         .frame(width: 12, height: 12)
-                        .overlay(Circle().stroke(VLColor.lineStrong, lineWidth: 1))
+                        .overlay(Circle().stroke(theme.lineStrong, lineWidth: 1))
                 }
             }
             .accessibilityElement(children: .ignore)
@@ -52,7 +53,7 @@ public struct VLPinPad: View {
                     }
                 }
             }
-            .foregroundStyle(VLColor.white)
+            .foregroundStyle(theme.ink)
         }
         .disabled(!isEnabled)
         .opacity(isEnabled ? 1 : VLOpacity.disabled)

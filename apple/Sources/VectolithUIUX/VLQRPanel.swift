@@ -4,6 +4,7 @@ import CoreImage.CIFilterBuiltins
 /// Receive panel: QR block in a rounded light square, short address and two 44pt glass buttons
 /// with share and copy icons. Copy confirms in place; an empty address shows an error state.
 public struct VLQRPanel: View {
+    @Environment(\.vlTheme) private var theme
     private let address: String
     private let enabled: Bool
     private let loading: Bool
@@ -47,20 +48,20 @@ public struct VLQRPanel: View {
     public var body: some View {
         VStack(spacing: VLSpace.s3) {
             ZStack {
-                RoundedRectangle(cornerRadius: 12, style: .continuous).fill(VLColor.white)
+                RoundedRectangle(cornerRadius: 12, style: .continuous).fill(theme.qrBackground)
                 if loading {
-                    ProgressView().tint(VLColor.black).accessibilityLabel("Loading QR code")
+                    ProgressView().tint(theme.qrForeground).accessibilityLabel("Loading QR code")
                 } else if hasError {
                     Image(systemName: "exclamationmark.triangle")
                         .font(.system(size: VLIcon.large, weight: .medium))
-                        .foregroundStyle(VLColor.black)
+                        .foregroundStyle(theme.qrForeground)
                 } else if let qr {
                     Image(uiImage: qr)
                         .interpolation(.none)
                         .resizable()
                         .scaledToFit()
                         .padding(10)
-                        .colorMultiply(VLColor.black)
+                        .colorMultiply(theme.qrForeground)
                 }
             }
             .frame(width: 148, height: 148)
@@ -69,7 +70,7 @@ public struct VLQRPanel: View {
 
             Text(hasError ? "No address to show" : short)
                 .font(.system(size: captionSize, design: .monospaced))
-                .foregroundStyle(hasError ? VLColor.danger : VLColor.mute)
+                .foregroundStyle(hasError ? theme.danger : theme.inkMuted)
                 .accessibilityLabel(hasError ? "Error, no address to show" : "Address \(address)")
 
             HStack(spacing: VLSpace.s2) {
@@ -100,7 +101,7 @@ public struct VLQRPanel: View {
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
-                .strokeBorder(hasError ? VLColor.danger : VLColor.line, lineWidth: VLStroke.hairline)
+                .strokeBorder(hasError ? theme.danger : theme.line, lineWidth: VLStroke.hairline)
         }
         .opacity(enabled ? 1 : VLOpacity.disabled)
         .animation(.easeOut(duration: VLMotion.fast), value: copied)
@@ -113,14 +114,14 @@ public struct VLQRPanel: View {
                 Image(systemName: symbol).font(.system(size: VLIcon.small, weight: .semibold))
                 Text(title).font(.system(size: captionSize, weight: .semibold))
             }
-            .foregroundStyle(VLColor.white)
+            .foregroundStyle(theme.ink)
             .padding(.horizontal, VLSpace.s4)
             .frame(minHeight: 44)
             .frame(minWidth: 44)
             .background(.thinMaterial, in: Capsule())
             .overlay {
                 Capsule().strokeBorder(
-                    focused ? VLColor.white : VLColor.line,
+                    focused ? theme.accent : theme.line,
                     lineWidth: focused ? VLFocus.width : VLStroke.hairline
                 )
             }

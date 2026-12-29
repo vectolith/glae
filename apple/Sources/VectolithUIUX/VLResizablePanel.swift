@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Panel whose width is adjusted by dragging a hairline handle.
 public struct VLResizablePanel<Content: View>: View {
+    @Environment(\.vlTheme) private var theme
     @Binding private var width: CGFloat
     private let minWidth: CGFloat
     private let maxWidth: CGFloat
@@ -20,7 +21,7 @@ public struct VLResizablePanel<Content: View>: View {
         HStack(spacing: 0) {
             content.frame(width: width).frame(maxHeight: .infinity)
             Rectangle()
-                .fill(dragging ? VLColor.white : VLColor.lineStrong)
+                .fill(dragging ? theme.accent : theme.lineStrong)
                 .frame(width: VLFocus.width)
                 .frame(maxHeight: .infinity)
                 .padding(.horizontal, 8)

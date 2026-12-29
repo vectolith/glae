@@ -3,6 +3,7 @@ import SwiftUI
 /// Stat tile: a small label over a tabular value on the glass surface, with an optional trend
 /// line, loading placeholder and interactive pressed, focused and disabled states.
 public struct VLStatTile: View {
+    @Environment(\.vlTheme) private var theme
     private let label: String
     private let value: String
     private let delta: String?
@@ -47,15 +48,15 @@ public struct VLStatTile: View {
         let tile = VStack(alignment: .leading, spacing: VLSpace.s1) {
             Text(label)
                 .font(.system(size: captionSize))
-                .foregroundStyle(VLColor.mute)
+                .foregroundStyle(theme.inkMuted)
                 .lineLimit(1)
             if loading {
-                Capsule().fill(VLColor.line).frame(width: 88, height: 20)
+                Capsule().fill(theme.line).frame(width: 88, height: 20)
             } else {
                 Text(value)
                     .font(.system(size: titleSize, weight: .semibold))
                     .monospacedDigit()
-                    .foregroundStyle(accent ? VLColor.black : VLColor.white)
+                    .foregroundStyle(accent ? theme.onAccent : theme.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -67,27 +68,27 @@ public struct VLStatTile: View {
                         .font(.system(size: captionSize, weight: .semibold))
                         .monospacedDigit()
                 }
-                .foregroundStyle(accent ? VLColor.black.opacity(0.7) : (deltaUp ? VLColor.body : VLColor.danger))
+                .foregroundStyle(accent ? theme.onAccent.opacity(0.7) : (deltaUp ? theme.inkBody : theme.danger))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(VLSpace.s3)
         .background {
             if accent {
-                RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous).fill(VLColor.white)
+                RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous).fill(theme.accent)
             } else {
                 RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
                     .fill(.thinMaterial)
                     .overlay {
                         RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                            .fill(LinearGradient(colors: [Color.white.opacity(0.07), Color.white.opacity(0.03)], startPoint: .top, endPoint: .bottom))
+                            .fill(LinearGradient(colors: [theme.ink.opacity(0.07), theme.ink.opacity(0.03)], startPoint: .top, endPoint: .bottom))
                     }
             }
         }
         .overlay {
             RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
                 .strokeBorder(
-                    focused ? VLColor.white : (accent ? Color.clear : VLColor.line),
+                    focused ? theme.accent : (accent ? Color.clear : theme.line),
                     lineWidth: focused ? VLFocus.width : VLStroke.hairline
                 )
                 .padding(focused ? -VLFocus.offset : 0)

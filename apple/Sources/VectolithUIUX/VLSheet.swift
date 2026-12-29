@@ -3,6 +3,7 @@ import SwiftUI
 /// Liquid Glass bottom sheet over a scrim, with a grabber, a title row, a 44pt close control and
 /// modal accessibility.
 public struct VLSheet<Content: View>: View {
+    @Environment(\.vlTheme) private var theme
     @Binding private var isPresented: Bool
     private let title: String
     private let showClose: Bool
@@ -27,7 +28,7 @@ public struct VLSheet<Content: View>: View {
     public var body: some View {
         ZStack(alignment: .bottom) {
             if isPresented {
-                Color.black.opacity(VLOpacity.scrim)
+                theme.scrim.opacity(VLOpacity.scrim)
                     .ignoresSafeArea()
                     .onTapGesture(perform: dismiss)
                     .accessibilityLabel("Close \(title)")
@@ -39,25 +40,25 @@ public struct VLSheet<Content: View>: View {
                 VLGlassSurface(.surface) {
                     VStack(spacing: VLSpace.s3) {
                         Capsule()
-                            .fill(VLColor.mute)
+                            .fill(theme.inkMuted)
                             .frame(width: 36, height: 4)
                             .padding(.top, VLSpace.s2)
                             .accessibilityHidden(true)
                         HStack(spacing: VLSpace.s2) {
                             Text(title)
                                 .font(.system(size: titleSize, weight: .semibold))
-                                .foregroundStyle(VLColor.white)
+                                .foregroundStyle(theme.ink)
                                 .accessibilityAddTraits(.isHeader)
                             Spacer()
                             if showClose {
                                 Button(action: dismiss) {
                                     Image(systemName: "xmark")
                                         .font(.system(size: VLIcon.medium, weight: .semibold))
-                                        .foregroundStyle(VLColor.mute)
+                                        .foregroundStyle(theme.inkMuted)
                                         .frame(width: 44, height: 44)
                                         .overlay {
                                             if closeFocused {
-                                                Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(4)
+                                                Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
                                             }
                                         }
                                 }

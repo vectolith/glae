@@ -3,6 +3,7 @@ import SwiftUI
 /// Three dots that fade in sequence while the assistant is replying; static under reduced motion
 /// or when paused.
 public struct VLTypingDots: View {
+    @Environment(\.vlTheme) private var theme
     private let paused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var step = 0
@@ -17,7 +18,7 @@ public struct VLTypingDots: View {
         HStack(spacing: 5) {
             ForEach(0..<3, id: \.self) { index in
                 Circle()
-                    .fill(still ? (index == 0 ? VLColor.white : VLColor.mute) : (index == step ? VLColor.white : VLColor.mute))
+                    .fill(still ? (index == 0 ? theme.accent : theme.inkMuted) : (index == step ? theme.accent : theme.inkMuted))
                     .frame(width: 6, height: 6)
                     .scaleEffect(!still && index == step ? 1.15 : 1)
             }

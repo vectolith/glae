@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Tag field holding removable chips with an inline input.
 public struct VLTagsInput: View {
+    @Environment(\.vlTheme) private var theme
     @Binding private var tags: [String]
     private let placeholder: String
     @State private var draft = ""
@@ -25,23 +26,23 @@ public struct VLTagsInput: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel("Remove \(tag)")
                     }
-                    .foregroundStyle(VLColor.black)
+                    .foregroundStyle(theme.onAccent)
                     .padding(.horizontal, VLSpace.s3)
                     .frame(minHeight: 30)
-                    .background(VLColor.white, in: Capsule())
+                    .background(theme.accent, in: Capsule())
                 }
                 TextField(placeholder, text: $draft)
                     .focused($focused)
                     .submitLabel(.done)
                     .onSubmit(commit)
                     .font(.system(size: VLTypography.caption))
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
                     .frame(minWidth: 100, minHeight: 44)
                     .accessibilityLabel("Add a tag")
             }
             .padding(VLSpace.s3)
             .background { VLGlassSurface(.surface) { Color.clear } }
-            .overlay(RoundedRectangle(cornerRadius: VLRadius.card).stroke(focused ? VLColor.lineStrong : Color.clear, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: VLRadius.card).stroke(focused ? theme.lineStrong : Color.clear, lineWidth: 1))
         }
         .disabled(!isEnabled)
         .opacity(isEnabled ? 1 : VLOpacity.disabled)

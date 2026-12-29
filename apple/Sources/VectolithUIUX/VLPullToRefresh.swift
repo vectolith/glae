@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Scroll container that triggers an async refresh when pulled past the threshold.
 public struct VLPullToRefresh<Content: View>: View {
+    @Environment(\.vlTheme) private var theme
     private let onRefresh: () async -> Void
     private let content: Content
     @State private var refreshing = false
@@ -35,12 +36,12 @@ public struct VLPullToRefresh<Content: View>: View {
 
     @ViewBuilder private var indicator: some View {
         if refreshing {
-            ProgressView().tint(VLColor.white)
+            ProgressView().tint(theme.ink)
                 .accessibilityLabel("Refreshing")
         } else {
             Image(systemName: "arrow.down")
                 .font(.system(size: VLIcon.medium, weight: .semibold))
-                .foregroundStyle(VLColor.mute)
+                .foregroundStyle(theme.inkMuted)
                 .rotationEffect(.degrees(Double(progress) * 180))
                 .opacity(Double(min(1, progress * 2)))
                 .animation(.easeOut(duration: VLMotion.fast), value: progress)

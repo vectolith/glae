@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Single-choice select field: glass capsule showing the current value, with a menu of options.
 public struct VLSelect<Item: Identifiable>: View {
+    @Environment(\.vlTheme) private var theme
     private let label: String
     private let options: [Item]
     private let optionLabel: (Item) -> String
@@ -23,22 +24,22 @@ public struct VLSelect<Item: Identifiable>: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: VLSpace.s1) {
-            Text(label).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+            Text(label).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
             Button {
                 withAnimation(VLMotion.easing) { open.toggle() }
             } label: {
                 HStack {
                     Text(current.map(optionLabel) ?? "Choose")
                         .font(.system(size: VLTypography.body))
-                        .foregroundStyle(current == nil ? VLColor.mute : VLColor.white)
+                        .foregroundStyle(current == nil ? theme.inkMuted : theme.ink)
                     Spacer()
                     Image(systemName: open ? "chevron.up" : "chevron.down").font(.system(size: VLIcon.small))
-                        .foregroundStyle(VLColor.mute)
+                        .foregroundStyle(theme.inkMuted)
                 }
                 .padding(.horizontal, VLSpace.s4)
                 .frame(minHeight: 44)
                 .background { VLGlassSurface(.pill) { Color.clear } }
-                .overlay(Capsule().stroke(error != nil ? VLColor.danger : Color.clear, lineWidth: 1))
+                .overlay(Capsule().stroke(error != nil ? theme.danger : Color.clear, lineWidth: 1))
             }
             .buttonStyle(.plain)
             .disabled(!isEnabled)
@@ -46,7 +47,7 @@ public struct VLSelect<Item: Identifiable>: View {
             .accessibilityLabel("\(label): \(current.map(optionLabel) ?? "none")")
             .accessibilityHint("Opens options")
             if let error {
-                Text(error).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.danger)
+                Text(error).font(.system(size: VLTypography.caption)).foregroundStyle(theme.danger)
             }
             if open {
                 VStack(spacing: 0) {
@@ -60,7 +61,7 @@ public struct VLSelect<Item: Identifiable>: View {
                                 Spacer()
                                 if selection == option.id { Image(systemName: "checkmark") }
                             }
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .padding(.horizontal, VLSpace.s3)
                             .frame(minHeight: 44)
                         }

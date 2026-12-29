@@ -16,6 +16,7 @@ public struct VLTreeNode: Identifiable {
 /// Collapsible tree: nested rows with a disclosure chevron, indentation per depth, single
 /// selection and a leaf or branch icon on 44pt rows.
 public struct VLTreeView: View {
+    @Environment(\.vlTheme) private var theme
     private let roots: [VLTreeNode]
     @State private var expanded: Set<String>
     @State private var selected: String?
@@ -51,7 +52,7 @@ public struct VLTreeView: View {
                     if leaf {
                         Image(systemName: "doc")
                             .font(.system(size: VLIcon.small))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                             .frame(width: 28)
                             .accessibilityHidden(true)
                     } else {
@@ -62,7 +63,7 @@ public struct VLTreeView: View {
                         } label: {
                             Image(systemName: open ? "chevron.down" : "chevron.right")
                                 .font(.system(size: VLIcon.small, weight: .semibold))
-                                .foregroundStyle(VLColor.mute)
+                                .foregroundStyle(theme.inkMuted)
                                 .frame(width: 28, height: 44)
                         }
                         .buttonStyle(.plain)
@@ -70,14 +71,14 @@ public struct VLTreeView: View {
                     }
                     Text(row.node.title)
                         .font(.system(size: VLTypography.body, weight: on ? .semibold : .regular))
-                        .foregroundStyle(on ? VLColor.white : VLColor.body)
+                        .foregroundStyle(on ? theme.ink : theme.inkBody)
                         .lineLimit(1)
                     Spacer(minLength: 0)
                 }
                 .padding(.leading, CGFloat(row.depth) * 16)
                 .padding(.trailing, VLSpace.s3)
                 .frame(minHeight: 44)
-                .background(on ? VLColor.surface2 : Color.clear)
+                .background(on ? theme.surfaceRaised : Color.clear)
                 .contentShape(Rectangle())
                 .onTapGesture { selected = row.node.id }
                 .accessibilityElement(children: .contain)

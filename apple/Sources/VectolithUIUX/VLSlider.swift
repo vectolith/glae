@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Horizontal range track with a white fill and a round thumb, 44pt touch target and adjustable VoiceOver support.
 public struct VLSlider: View {
+    @Environment(\.vlTheme) private var theme
     private let label: String?
     private let valueLabel: String?
     @Binding private var value: Double
@@ -36,11 +37,11 @@ public struct VLSlider: View {
             if label != nil || valueLabel != nil {
                 HStack {
                     if let label {
-                        Text(label).font(.system(size: VLTypography.body)).foregroundStyle(VLColor.white)
+                        Text(label).font(.system(size: VLTypography.body)).foregroundStyle(theme.ink)
                     }
                     Spacer(minLength: VLSpace.s2)
                     if let valueLabel {
-                        Text(valueLabel).font(.system(size: VLTypography.caption)).monospacedDigit().foregroundStyle(VLColor.mute)
+                        Text(valueLabel).font(.system(size: VLTypography.caption)).monospacedDigit().foregroundStyle(theme.inkMuted)
                     }
                 }
             }
@@ -67,10 +68,10 @@ public struct VLSlider: View {
         let usable = max(1, width - thumb)
         let clamped = max(0, min(1, fraction))
         return ZStack(alignment: .leading) {
-            Capsule().fill(VLColor.line).frame(height: 4)
-            Capsule().fill(VLColor.white).frame(width: clamped * width, height: 4)
+            Capsule().fill(theme.line).frame(height: 4)
+            Capsule().fill(theme.accent).frame(width: clamped * width, height: 4)
             Circle()
-                .fill(VLColor.white)
+                .fill(theme.accent)
                 .frame(width: thumb, height: thumb)
                 .shadow(color: .black.opacity(0.30), radius: 4, y: 2)
                 .offset(x: clamped * usable)
