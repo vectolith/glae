@@ -4,6 +4,7 @@ import SwiftUI
 /// icon and optional label, optional count badge or notification dot, one selected item and
 /// disabled items. Scales from 2 to 7 items, icon-only or labelled, on 44pt targets.
 public struct VLBottomNav: View {
+    @Environment(\.vlTheme) private var theme
     public struct Item: Identifiable {
         public let id: String
         public let title: String
@@ -82,20 +83,20 @@ public struct VLBottomNav: View {
                     .frame(width: 24, height: 24)
                 if item.showsDot, (item.badge ?? "").isEmpty {
                     Circle()
-                        .fill(VLColor.white)
+                        .fill(theme.accent)
                         .frame(width: 6, height: 6)
-                        .overlay { Circle().strokeBorder(VLColor.black, lineWidth: VLStroke.hairline) }
+                        .overlay { Circle().strokeBorder(theme.canvas, lineWidth: VLStroke.hairline) }
                         .offset(x: 2, y: -1)
                 }
                 if let badge = item.badge, !badge.isEmpty {
                     Text(badge)
                         .font(.system(size: 9, weight: .semibold))
                         .monospacedDigit()
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .padding(.horizontal, 4)
                         .frame(minWidth: 15, minHeight: 15)
-                        .background(VLColor.surface2, in: Capsule())
-                        .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: VLStroke.hairline) }
+                        .background(theme.surfaceRaised, in: Capsule())
+                        .overlay { Capsule().strokeBorder(theme.line, lineWidth: VLStroke.hairline) }
                         .offset(x: 8, y: -5)
                 }
             }
@@ -106,13 +107,13 @@ public struct VLBottomNav: View {
                     .minimumScaleFactor(0.75)
             }
         }
-        .foregroundStyle(selected ? VLColor.white : VLColor.mute)
+        .foregroundStyle(selected ? theme.ink : theme.inkMuted)
         .padding(.horizontal, showsLabels ? VLSpace.s3 : VLSpace.s2)
         .frame(minWidth: 44, minHeight: 44)
         .background {
             if selected {
                 Capsule()
-                    .fill(Color.white.opacity(0.12))
+                    .fill(theme.ink.opacity(0.12))
                     .matchedGeometryEffect(id: "nav-pill", in: pill)
             }
         }

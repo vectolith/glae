@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Round or extended Liquid Glass floating action button.
 public struct VLFloatingActionButton: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String?
     private let systemImage: String
     private let action: () -> Void
@@ -21,11 +22,11 @@ public struct VLFloatingActionButton: View {
                     Text(title).font(.system(size: VLTypography.body, weight: .semibold))
                 }
             }
-            .foregroundStyle(VLColor.white)
+            .foregroundStyle(theme.ink)
             .padding(.horizontal, title == nil ? 0 : VLSpace.s4)
             .frame(minWidth: 56, minHeight: 56)
             .background { VLGlassSurface(.pill) { Color.clear } }
-            .shadow(color: Color.black.opacity(0.42), radius: 15, y: 10)
+            .shadow(color: theme.scrim.opacity(0.42), radius: 15, y: 10)
         }
         .buttonStyle(FABStyle())
         .disabled(!isEnabled)

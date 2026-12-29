@@ -3,6 +3,7 @@ import SwiftUI
 /// Glass capsule holding a monospaced value with a 44pt copy control; copying flips the icon to a
 /// check and announces "Copied", with focused, disabled and error states.
 public struct VLCopyField: View {
+    @Environment(\.vlTheme) private var theme
     private let value: String
     private let label: String?
     private let inline: Bool
@@ -43,7 +44,7 @@ public struct VLCopyField: View {
                 HStack(spacing: VLSpace.s2) {
                     Text(value)
                         .font(.system(size: captionSize, design: .monospaced))
-                        .foregroundStyle(error ? VLColor.danger : VLColor.white)
+                        .foregroundStyle(error ? theme.danger : theme.ink)
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .textSelection(.enabled)
@@ -54,12 +55,12 @@ public struct VLCopyField: View {
                     if let label {
                         Text(label)
                             .font(.system(size: captionSize))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                             .lineLimit(1)
                     }
                     Text(value)
                         .font(.system(size: captionSize, design: .monospaced))
-                        .foregroundStyle(error ? VLColor.danger : VLColor.white)
+                        .foregroundStyle(error ? theme.danger : theme.ink)
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .textSelection(.enabled)
@@ -72,7 +73,7 @@ public struct VLCopyField: View {
                 .background(.thinMaterial, in: Capsule())
                 .overlay {
                     Capsule().strokeBorder(
-                        focused ? VLColor.white : (error ? VLColor.danger : VLColor.line),
+                        focused ? theme.accent : (error ? theme.danger : theme.line),
                         lineWidth: focused ? VLFocus.width : VLStroke.hairline
                     )
                 }
@@ -99,12 +100,12 @@ public struct VLCopyField: View {
         } label: {
             Image(systemName: error ? "exclamationmark" : (copied ? "checkmark" : "doc.on.doc"))
                 .font(.system(size: VLIcon.medium, weight: .semibold))
-                .foregroundStyle(error ? VLColor.danger : VLColor.black)
+                .foregroundStyle(error ? theme.danger : theme.onAccent)
                 .frame(width: 44, height: 44)
-                .background((error ? VLColor.danger : VLColor.white), in: Circle())
+                .background((error ? theme.danger : theme.accent), in: Circle())
                 .overlay {
                     if focused {
-                        Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(2)
+                        Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(2)
                     }
                 }
                 .scaleEffect(copied ? 0.94 : 1)

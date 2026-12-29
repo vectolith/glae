@@ -3,6 +3,7 @@ import SwiftUI
 /// Small count or status pill over a dark edge: count, status and dot variants with danger and
 /// muted tones, truncating counts past 99.
 public struct VLBadge: View {
+    @Environment(\.vlTheme) private var theme
     public enum Style { case count, status, dot }
     private let text: String
     private let style: Style
@@ -36,8 +37,8 @@ public struct VLBadge: View {
     }
 
     private var tone: Color {
-        if muted { return VLColor.mute }
-        return danger ? VLColor.danger : VLColor.white
+        if muted { return theme.inkMuted }
+        return danger ? theme.danger : theme.ink
     }
 
     private var spoken: String {
@@ -52,8 +53,8 @@ public struct VLBadge: View {
                     .fill(tone)
                     .frame(width: 8, height: 8)
                     .padding(5)
-                    .background(VLColor.surface2, in: Capsule())
-                    .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: VLStroke.hairline) }
+                    .background(theme.surfaceRaised, in: Capsule())
+                    .overlay { Capsule().strokeBorder(theme.line, lineWidth: VLStroke.hairline) }
             } else {
                 Text(display)
                     .font(.system(size: captionSize, weight: .semibold))
@@ -63,8 +64,8 @@ public struct VLBadge: View {
                     .foregroundStyle(tone)
                     .padding(.horizontal, 6)
                     .frame(minWidth: 18, minHeight: 18)
-                    .background(VLColor.surface2, in: Capsule())
-                    .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: VLStroke.hairline) }
+                    .background(theme.surfaceRaised, in: Capsule())
+                    .overlay { Capsule().strokeBorder(theme.line, lineWidth: VLStroke.hairline) }
             }
         }
         .opacity(enabled ? 1 : VLOpacity.disabled)

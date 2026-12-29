@@ -3,6 +3,7 @@ import SwiftUI
 /// Modal dialog over a scrim asking the user to confirm: title, message, an optional destructive style,
 /// loading and disabled states and a 44pt confirm and cancel action.
 public struct VLConfirmDialog: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let message: String
     private let confirmTitle: String
@@ -38,7 +39,7 @@ public struct VLConfirmDialog: View {
     public var body: some View {
         if presented {
             ZStack {
-                VLColor.black.opacity(VLOpacity.scrim)
+                theme.scrim.opacity(VLOpacity.scrim)
                     .ignoresSafeArea()
                     .onTapGesture { if !loading { onCancel() } }
                     .accessibilityHidden(true)
@@ -46,11 +47,11 @@ public struct VLConfirmDialog: View {
                     VStack(alignment: .leading, spacing: VLSpace.s3) {
                         Text(title)
                             .font(.system(size: VLTypography.title, weight: .semibold))
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .accessibilityAddTraits(.isHeader)
                         Text(message)
                             .font(.system(size: VLTypography.body))
-                            .foregroundStyle(VLColor.body)
+                            .foregroundStyle(theme.inkBody)
                             .fixedSize(horizontal: false, vertical: true)
                         VStack(spacing: VLSpace.s2) {
                             Button {
@@ -58,13 +59,13 @@ public struct VLConfirmDialog: View {
                             } label: {
                                 HStack(spacing: VLSpace.s2) {
                                     if loading {
-                                        ProgressView().tint(destructive ? VLColor.white : VLColor.black).scaleEffect(0.8)
+                                        ProgressView().tint(destructive ? theme.onDanger : theme.onAccent).scaleEffect(0.8)
                                     }
                                     Text(confirmTitle).font(.system(size: 13, weight: .semibold))
                                 }
-                                .foregroundStyle(destructive ? VLColor.white : VLColor.black)
+                                .foregroundStyle(destructive ? theme.onDanger : theme.onAccent)
                                 .frame(maxWidth: .infinity, minHeight: 44)
-                                .background(destructive ? VLColor.danger : VLColor.white, in: Capsule())
+                                .background(destructive ? theme.danger : theme.accent, in: Capsule())
                             }
                             .buttonStyle(.plain)
                             .disabled(loading)
@@ -72,10 +73,10 @@ public struct VLConfirmDialog: View {
                             .accessibilityValue(loading ? "Loading" : "")
                             Button(cancelTitle) { onCancel() }
                                 .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(VLColor.mute)
+                                .foregroundStyle(theme.inkMuted)
                                 .frame(maxWidth: .infinity, minHeight: 44)
-                                .background(Color.white.opacity(0.06), in: Capsule())
-                                .overlay(Capsule().strokeBorder(VLColor.line, lineWidth: 1))
+                                .background(theme.ink.opacity(0.06), in: Capsule())
+                                .overlay(Capsule().strokeBorder(theme.line, lineWidth: 1))
                                 .buttonStyle(.plain)
                                 .disabled(loading)
                                 .opacity(loading ? VLOpacity.disabled : 1)

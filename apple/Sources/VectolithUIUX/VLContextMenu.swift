@@ -17,6 +17,7 @@ public struct VLContextMenuItem {
 
 /// Floating Liquid Glass menu of long-press actions with leading icons and a hairline between rows.
 public struct VLContextMenu: View {
+    @Environment(\.vlTheme) private var theme
     private let items: [VLContextMenuItem]
 
     public init(items: [VLContextMenuItem]) {
@@ -28,7 +29,7 @@ public struct VLContextMenu: View {
             VStack(spacing: 0) {
                 ForEach(items.indices, id: \.self) { index in
                     if index > 0 {
-                        Rectangle().fill(VLColor.line).frame(height: 1)
+                        Rectangle().fill(theme.line).frame(height: 1)
                     }
                     Button {
                         items[index].action()
@@ -36,11 +37,11 @@ public struct VLContextMenu: View {
                         HStack(spacing: 10) {
                             Image(systemName: items[index].systemImage)
                                 .font(.system(size: 14))
-                                .foregroundStyle(items[index].destructive ? VLColor.danger : VLColor.white)
+                                .foregroundStyle(items[index].destructive ? theme.danger : theme.ink)
                                 .frame(width: 20)
                             Text(items[index].title)
                                 .font(.system(size: 13))
-                                .foregroundStyle(items[index].destructive ? VLColor.danger : VLColor.white)
+                                .foregroundStyle(items[index].destructive ? theme.danger : theme.ink)
                             Spacer(minLength: VLSpace.s2)
                         }
                         .padding(.horizontal, 14)

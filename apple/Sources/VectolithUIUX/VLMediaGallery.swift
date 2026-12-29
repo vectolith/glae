@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Media picker strip: square thumbnails with a remove control on each, an add tile and a count label.
 public struct VLMediaGallery: View {
+    @Environment(\.vlTheme) private var theme
     private let items: [String]
     private let editable: Bool
     private let onRemove: (Int) -> Void
@@ -16,21 +17,21 @@ public struct VLMediaGallery: View {
 
     private var tile: some View {
         RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-            .fill(VLColor.surface2)
+            .fill(theme.surfaceRaised)
             .frame(width: 88, height: 88)
-            .overlay(RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+            .overlay(RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline))
     }
 
     private var addTile: some View {
         Button(action: onAdd) {
             Image(systemName: "plus")
                 .font(.system(size: VLIcon.medium, weight: .semibold))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .frame(width: 88, height: 88)
-                .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
+                .background(theme.ink.opacity(0.06), in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                        .strokeBorder(VLColor.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [4, 4]))
+                        .strokeBorder(theme.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [4, 4]))
                 )
         }
         .buttonStyle(.plain)
@@ -44,7 +45,7 @@ public struct VLMediaGallery: View {
                     addTile
                     Text("No media yet")
                         .font(.system(size: VLTypography.caption))
-                        .foregroundStyle(VLColor.mute)
+                        .foregroundStyle(theme.inkMuted)
                 }
                 .frame(maxWidth: .infinity)
             } else {
@@ -55,16 +56,16 @@ public struct VLMediaGallery: View {
                                 tile.overlay(
                                     Text(String(item.prefix(1)).uppercased())
                                         .font(.system(size: VLTypography.title, weight: .semibold))
-                                        .foregroundStyle(VLColor.mute)
+                                        .foregroundStyle(theme.inkMuted)
                                 )
                                 if editable {
                                     Button { onRemove(index) } label: {
                                         Image(systemName: "xmark")
                                             .font(.system(size: VLIcon.small, weight: .bold))
-                                            .foregroundStyle(VLColor.white)
+                                            .foregroundStyle(theme.ink)
                                             .frame(width: 28, height: 28)
-                                            .background(VLColor.black.opacity(0.75), in: Circle())
-                                            .overlay(Circle().strokeBorder(VLColor.line, lineWidth: 1))
+                                            .background(theme.canvas.opacity(0.75), in: Circle())
+                                            .overlay(Circle().strokeBorder(theme.line, lineWidth: 1))
                                     }
                                     .buttonStyle(.plain)
                                     .padding(VLSpace.s1)
@@ -81,7 +82,7 @@ public struct VLMediaGallery: View {
             if !items.isEmpty {
                 Text("\(items.count) \(items.count == 1 ? "item" : "items")")
                     .font(.system(size: VLTypography.numeric, design: .monospaced))
-                    .foregroundStyle(VLColor.mute)
+                    .foregroundStyle(theme.inkMuted)
             }
         }
     }

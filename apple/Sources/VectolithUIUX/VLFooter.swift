@@ -3,6 +3,7 @@ import SwiftUI
 /// Footer line centred under the content: a muted legal line, an optional note and an optional
 /// link action with a 44pt target, above a hairline.
 public struct VLFooter: View {
+    @Environment(\.vlTheme) private var theme
     private let text: String
     private let note: String?
     private let compact: Bool
@@ -33,13 +34,13 @@ public struct VLFooter: View {
         VStack(spacing: compact ? 2 : VLSpace.s1) {
             Text(text)
                 .font(.system(size: captionSize))
-                .foregroundStyle(VLColor.mute)
+                .foregroundStyle(theme.inkMuted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             if let note {
                 Text(note)
                     .font(.system(size: captionSize))
-                    .foregroundStyle(VLColor.faint)
+                    .foregroundStyle(theme.inkFaint)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -47,13 +48,13 @@ public struct VLFooter: View {
                 Button(action: onLink) {
                     Text(linkTitle)
                         .font(.system(size: captionSize, weight: .semibold))
-                        .foregroundStyle(linkEnabled ? VLColor.white : VLColor.mute)
+                        .foregroundStyle(linkEnabled ? theme.ink : theme.inkMuted)
                         .padding(.horizontal, VLSpace.s2)
                         .frame(minHeight: 44)
                         .frame(minWidth: 44)
                         .overlay {
                             if linkFocused {
-                                Capsule().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(4)
+                                Capsule().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
                             }
                         }
                 }
@@ -68,7 +69,7 @@ public struct VLFooter: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, compact ? VLSpace.s2 : VLSpace.s4)
         .overlay(alignment: .top) {
-            VLColor.line.frame(height: VLStroke.hairline)
+            theme.line.frame(height: VLStroke.hairline)
         }
         .accessibilityElement(children: .contain)
     }

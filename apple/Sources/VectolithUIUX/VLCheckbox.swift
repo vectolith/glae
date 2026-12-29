@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Square box that fills white with a check mark when on, with a 44pt row and accessibility state.
 public struct VLCheckbox: View {
+    @Environment(\.vlTheme) private var theme
     private let label: String?
     @Binding private var isOn: Bool
     @Environment(\.isEnabled) private var isEnabled
@@ -18,20 +19,20 @@ public struct VLCheckbox: View {
             HStack(spacing: VLSpace.s3) {
                 ZStack {
                     RoundedRectangle(cornerRadius: VLRadius.small, style: .continuous)
-                        .fill(isOn ? VLColor.white : Color.clear)
+                        .fill(isOn ? theme.accent : Color.clear)
                         .frame(width: 22, height: 22)
                         .overlay {
                             RoundedRectangle(cornerRadius: VLRadius.small, style: .continuous)
-                                .strokeBorder(isOn ? Color.clear : VLColor.lineStrong, lineWidth: 1)
+                                .strokeBorder(isOn ? Color.clear : theme.lineStrong, lineWidth: 1)
                         }
                     if isOn {
                         Image(systemName: "checkmark")
                             .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(VLColor.black)
+                            .foregroundStyle(theme.onAccent)
                     }
                 }
                 if let label {
-                    Text(label).font(.system(size: VLTypography.body)).foregroundStyle(VLColor.white)
+                    Text(label).font(.system(size: VLTypography.body)).foregroundStyle(theme.ink)
                 }
                 Spacer(minLength: 0)
             }

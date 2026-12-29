@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Month grid with one selected day, today outlined, and month stepping.
 public struct VLCalendar: View {
+    @Environment(\.vlTheme) private var theme
     @Binding private var selection: Date
     private let range: ClosedRange<Date>?
     @State private var month: Date
@@ -24,18 +25,18 @@ public struct VLCalendar: View {
                     Spacer()
                     Text(month, format: .dateTime.month(.wide).year())
                         .font(.system(size: VLTypography.title, weight: .semibold))
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button { step(1) } label: { Image(systemName: "chevron.right") }
                         .frame(minWidth: 44, minHeight: 44)
                         .accessibilityLabel("Next month")
                 }
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: VLSpace.s1) {
                     ForEach(days.indices, id: \.self) { i in
                         Text(days[i]).font(.system(size: VLTypography.caption, weight: .semibold))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                     }
                     ForEach(Array(cells().enumerated()), id: \.offset) { _, day in
                         if let day {
@@ -62,9 +63,9 @@ public struct VLCalendar: View {
                 .font(.system(size: VLTypography.caption, weight: .semibold))
                 .monospacedDigit()
                 .frame(minWidth: 36, minHeight: 36)
-                .foregroundStyle(selected ? VLColor.black : VLColor.white)
-                .background(selected ? VLColor.white : Color.clear, in: Capsule())
-                .overlay(Capsule().stroke(today && !selected ? VLColor.lineStrong : Color.clear, lineWidth: VLStroke.hairline))
+                .foregroundStyle(selected ? theme.onAccent : theme.ink)
+                .background(selected ? theme.accent : Color.clear, in: Capsule())
+                .overlay(Capsule().stroke(today && !selected ? theme.lineStrong : Color.clear, lineWidth: VLStroke.hairline))
         }
         .buttonStyle(.plain)
         .disabled(disabled)

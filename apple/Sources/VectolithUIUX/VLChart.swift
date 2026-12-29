@@ -3,6 +3,7 @@ import SwiftUI
 /// Compact line chart: the dotted grid is the rectangle (no outline), a white line with a soft fill,
 /// range pills below, and an empty state that keeps a faint flat line behind the message.
 public struct VLChart: View {
+    @Environment(\.vlTheme) private var theme
     public enum Range: String, CaseIterable { case day = "1D", week = "1W", month = "1M" }
     private let points: [Double]
     private let emptyText: String
@@ -23,7 +24,7 @@ public struct VLChart: View {
                     while y < size.height {
                         var x: CGFloat = step / 2
                         while x < size.width {
-                            context.fill(Path(ellipseIn: CGRect(x: x - 1, y: y - 1, width: 2, height: 2)), with: .color(Color.white.opacity(0.30)))
+                            context.fill(Path(ellipseIn: CGRect(x: x - 1, y: y - 1, width: 2, height: 2)), with: .color(theme.ink.opacity(0.30)))
                             x += step
                         }
                         y += step
@@ -32,7 +33,7 @@ public struct VLChart: View {
                         var flat = Path()
                         flat.move(to: CGPoint(x: 0, y: size.height / 2))
                         flat.addLine(to: CGPoint(x: size.width, y: size.height / 2))
-                        context.stroke(flat, with: .color(Color.white.opacity(0.18)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+                        context.stroke(flat, with: .color(theme.ink.opacity(0.18)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
                         return
                     }
                     let minV = points.min() ?? 0, maxV = points.max() ?? 1
@@ -47,11 +48,11 @@ public struct VLChart: View {
                     area.addLine(to: CGPoint(x: size.width, y: size.height))
                     area.addLine(to: CGPoint(x: 0, y: size.height))
                     area.closeSubpath()
-                    context.fill(area, with: .color(Color.white.opacity(0.08)))
-                    context.stroke(line, with: .color(VLColor.white), style: StrokeStyle(lineWidth: 1.5, lineJoin: .round))
+                    context.fill(area, with: .color(theme.ink.opacity(0.08)))
+                    context.stroke(line, with: .color(theme.accent), style: StrokeStyle(lineWidth: 1.5, lineJoin: .round))
                 }
                 if points.count < 2 {
-                    Text(emptyText).font(.system(size: 12)).foregroundStyle(VLColor.mute)
+                    Text(emptyText).font(.system(size: 12)).foregroundStyle(theme.inkMuted)
                 }
             }
             .frame(height: 120)
@@ -61,11 +62,11 @@ public struct VLChart: View {
                     Button { range = option } label: {
                         Text(option.rawValue)
                             .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(range == option ? VLColor.white : VLColor.mute)
+                            .foregroundStyle(range == option ? theme.ink : theme.inkMuted)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
                             .background(.thinMaterial, in: Capsule())
-                            .overlay { Capsule().strokeBorder(range == option ? VLColor.white.opacity(0.6) : VLColor.line, lineWidth: 1) }
+                            .overlay { Capsule().strokeBorder(range == option ? theme.accent.opacity(0.6) : theme.line, lineWidth: 1) }
                     }
                     .buttonStyle(.plain)
                 }

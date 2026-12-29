@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Glass date row and month grid: the chosen day is filled white, today keeps a hairline ring.
 public struct VLDatePicker: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     @Binding private var date: Date
     private let calendar: Calendar
@@ -56,18 +57,18 @@ public struct VLDatePicker: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: VLSpace.s3) {
             HStack {
-                Text(title).font(.system(size: VLTypography.body)).foregroundStyle(VLColor.body)
+                Text(title).font(.system(size: VLTypography.body)).foregroundStyle(theme.inkBody)
                 Spacer(minLength: VLSpace.s2)
                 Text(dateText)
                     .font(.system(size: VLTypography.body, weight: .semibold))
                     .monospacedDigit()
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
             }
             VStack(spacing: VLSpace.s2) {
                 HStack {
                     Text(monthText)
                         .font(.system(size: VLTypography.caption, weight: .semibold))
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                     Spacer()
                     monthButton("chevron.left", step: -1)
                     monthButton("chevron.right", step: 1)
@@ -76,7 +77,7 @@ public struct VLDatePicker: View {
                     ForEach(weekdaySymbols.indices, id: \.self) { index in
                         Text(weekdaySymbols[index])
                             .font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                             .frame(maxWidth: .infinity)
                     }
                     ForEach(days.indices, id: \.self) { index in
@@ -98,9 +99,9 @@ public struct VLDatePicker: View {
         } label: {
             Image(systemName: systemName)
                 .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .frame(width: 26, height: 26)
-                .overlay { Circle().strokeBorder(VLColor.line, lineWidth: 1) }
+                .overlay { Circle().strokeBorder(theme.line, lineWidth: 1) }
         }
         .buttonStyle(.plain)
     }
@@ -114,13 +115,13 @@ public struct VLDatePicker: View {
             Text("\(calendar.component(.day, from: day))")
                 .font(.system(size: 11, weight: selected ? .semibold : .regular))
                 .monospacedDigit()
-                .foregroundStyle(selected ? VLColor.black : (today ? VLColor.white : VLColor.body))
+                .foregroundStyle(selected ? theme.onAccent : (today ? theme.ink : theme.inkBody))
                 .frame(maxWidth: .infinity, minHeight: 30)
                 .background {
                     if selected {
-                        Capsule().fill(VLColor.white)
+                        Capsule().fill(theme.accent)
                     } else if today {
-                        Capsule().strokeBorder(VLColor.line, lineWidth: 1)
+                        Capsule().strokeBorder(theme.line, lineWidth: 1)
                     }
                 }
         }

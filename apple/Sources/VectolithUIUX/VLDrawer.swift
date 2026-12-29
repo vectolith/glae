@@ -3,6 +3,7 @@ import SwiftUI
 /// Side drawer over a scrim: glass panel sliding in from the leading or trailing edge with a
 /// title, a 44pt close control and modal accessibility.
 public struct VLDrawer<Content: View>: View {
+    @Environment(\.vlTheme) private var theme
     public enum Side { case left, right }
 
     private let title: String
@@ -34,7 +35,7 @@ public struct VLDrawer<Content: View>: View {
     public var body: some View {
         ZStack(alignment: alignment) {
             if open {
-                Color.black.opacity(VLOpacity.scrim)
+                theme.scrim.opacity(VLOpacity.scrim)
                     .ignoresSafeArea()
                     .contentShape(Rectangle())
                     .onTapGesture(perform: onClose)
@@ -48,17 +49,17 @@ public struct VLDrawer<Content: View>: View {
                     HStack {
                         Text(title)
                             .font(.system(size: titleSize, weight: .semibold))
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
                         Button(action: onClose) {
                             Image(systemName: "xmark")
                                 .font(.system(size: VLIcon.medium, weight: .semibold))
-                                .foregroundStyle(VLColor.mute)
+                                .foregroundStyle(theme.inkMuted)
                                 .frame(width: 44, height: 44)
                                 .overlay {
                                     if closeFocused {
-                                        Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(4)
+                                        Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
                                     }
                                 }
                         }
@@ -74,14 +75,14 @@ public struct VLDrawer<Content: View>: View {
                 .frame(maxWidth: 320, maxHeight: .infinity, alignment: .topLeading)
                 .background(.ultraThinMaterial)
                 .overlay(alignment: side == .left ? .trailing : .leading) {
-                    VLColor.line.frame(width: VLStroke.hairline)
+                    theme.line.frame(width: VLStroke.hairline)
                 }
                 .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
-                        .strokeBorder(VLColor.line, lineWidth: VLStroke.hairline)
+                        .strokeBorder(theme.line, lineWidth: VLStroke.hairline)
                 }
-                .shadow(color: Color.black.opacity(0.32), radius: 18, y: 10)
+                .shadow(color: theme.scrim.opacity(0.32), radius: 18, y: 10)
                 .transition(.move(edge: edge))
                 .zIndex(Double(VLZ.sheet))
                 .accessibilityElement(children: .contain)

@@ -13,6 +13,7 @@ public struct VLBreadcrumbItem: Identifiable, Hashable {
 
 /// Horizontal path trail ending in the current page.
 public struct VLBreadcrumb: View {
+    @Environment(\.vlTheme) private var theme
     private let items: [VLBreadcrumbItem]
     private let onSelect: (VLBreadcrumbItem) -> Void
 
@@ -29,7 +30,7 @@ public struct VLBreadcrumb: View {
                     if index > 0 {
                         Image(systemName: "chevron.right")
                             .font(.system(size: VLIcon.small, weight: .semibold))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                             .accessibilityHidden(true)
                     }
                     Button {
@@ -37,7 +38,7 @@ public struct VLBreadcrumb: View {
                     } label: {
                         Text(item.title)
                             .font(.system(size: VLTypography.caption, weight: current ? .semibold : .regular))
-                            .foregroundStyle(current ? VLColor.white : VLColor.body)
+                            .foregroundStyle(current ? theme.ink : theme.inkBody)
                             .lineLimit(1)
                             .padding(.horizontal, VLSpace.s2)
                             .frame(minHeight: 44)

@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Filter pill with a leading icon: filled white when selected, glass outline when not, 44pt tall.
 public struct VLChip: View {
+    @Environment(\.vlTheme) private var theme
     public enum Icon { case grid, image, music, tag }
     private let title: String
     private let icon: Icon
@@ -42,10 +43,10 @@ public struct VLChip: View {
             Image(systemName: symbol).font(.system(size: 11, weight: .semibold))
             Text(title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
         }
-        .foregroundStyle(selected ? VLColor.black : VLColor.white)
+        .foregroundStyle(selected ? theme.onAccent : theme.ink)
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
-        .background(selected ? VLColor.white : VLColor.surface2, in: Capsule())
-        .overlay { Capsule().strokeBorder(selected ? Color.clear : VLColor.line, lineWidth: 1) }
+        .background(selected ? theme.accent : theme.surfaceRaised, in: Capsule())
+        .overlay { Capsule().strokeBorder(selected ? Color.clear : theme.line, lineWidth: 1) }
     }
 }

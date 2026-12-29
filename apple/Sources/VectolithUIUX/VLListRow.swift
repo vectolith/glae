@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Row for a token, collection or setting: leading icon, name, subtitle, trailing value and a 44pt minimum height.
 public struct VLListRow<Leading: View, Trailing: View>: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let subtitle: String?
     private let leading: Leading
@@ -23,9 +24,9 @@ public struct VLListRow<Leading: View, Trailing: View>: View {
         HStack(spacing: 12) {
             leading
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(VLColor.white)
+                Text(title).font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(theme.ink)
                 if let subtitle {
-                    Text(subtitle).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+                    Text(subtitle).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
                 }
             }
             Spacer(minLength: 8)

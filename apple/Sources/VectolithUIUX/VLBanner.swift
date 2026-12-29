@@ -3,6 +3,7 @@ import SwiftUI
 /// Inline glass notice across the width: icon, title, one line of body text, an optional action
 /// with a loading state and a 44pt dismiss control.
 public struct VLBanner: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let message: String?
     private let systemImage: String
@@ -54,18 +55,18 @@ public struct VLBanner: View {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: symbol)
                     .font(.system(size: VLIcon.medium, weight: .medium))
-                    .foregroundStyle(warning ? VLColor.danger : VLColor.white)
+                    .foregroundStyle(warning ? theme.danger : theme.ink)
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(.system(size: bodySize, weight: .semibold))
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     if let message {
                         Text(message)
                             .font(.system(size: captionSize))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -82,20 +83,20 @@ public struct VLBanner: View {
                             if actionLoading {
                                 ProgressView()
                                     .scaleEffect(0.7)
-                                    .tint(VLColor.white)
+                                    .tint(theme.ink)
                                     .accessibilityHidden(true)
                             }
                             Text(actionTitle)
                                 .font(.system(size: captionSize, weight: .semibold))
                                 .lineLimit(1)
                         }
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .padding(.horizontal, 12)
                         .frame(minHeight: 44)
-                        .background(Color.white.opacity(0.10), in: Capsule())
+                        .background(theme.ink.opacity(0.10), in: Capsule())
                         .overlay {
                             Capsule().strokeBorder(
-                                actionFocused ? VLColor.white : VLColor.line,
+                                actionFocused ? theme.accent : theme.line,
                                 lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
                             )
                         }
@@ -113,11 +114,11 @@ public struct VLBanner: View {
                     Button(action: onDismiss) {
                         Image(systemName: "xmark")
                             .font(.system(size: VLIcon.small, weight: .semibold))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                             .frame(width: 44, height: 44)
                             .overlay {
                                 if dismissFocused {
-                                    Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(4)
+                                    Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
                                 }
                             }
                     }

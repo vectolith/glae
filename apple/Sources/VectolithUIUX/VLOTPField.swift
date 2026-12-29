@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Row of single-character boxes for one-time codes with auto-advancing focus.
 public struct VLOTPField: View {
+    @Environment(\.vlTheme) private var theme
     private let length: Int
     @Binding private var code: String
     private let error: Bool
@@ -36,14 +37,14 @@ public struct VLOTPField: View {
                 .multilineTextAlignment(.center)
                 .font(.system(size: VLTypography.title, weight: .semibold))
                 .monospacedDigit()
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .frame(width: 44, height: 52)
                 .background {
-                    RoundedRectangle(cornerRadius: VLRadius.medium).fill(Color.white.opacity(0.05))
+                    RoundedRectangle(cornerRadius: VLRadius.medium).fill(theme.ink.opacity(0.05))
                 }
                 .overlay {
                     RoundedRectangle(cornerRadius: VLRadius.medium)
-                        .stroke(error ? VLColor.danger : (focusedIndex == index ? VLColor.white : VLColor.line), lineWidth: focusedIndex == index ? 2 : 1)
+                        .stroke(error ? theme.danger : (focusedIndex == index ? theme.accent : theme.line), lineWidth: focusedIndex == index ? 2 : 1)
                 }
                 .focused($focusedIndex, equals: index)
                 .accessibilityLabel("Digit \(index + 1) of \(length)")

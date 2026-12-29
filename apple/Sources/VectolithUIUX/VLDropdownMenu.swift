@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Anchor that opens a floating Liquid Glass menu with selectable actions.
 public struct VLDropdownMenu<Item: Identifiable>: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let items: [Item]
     private let label: (Item) -> String
@@ -29,7 +30,7 @@ public struct VLDropdownMenu<Item: Identifiable>: View {
                     Image(systemName: "chevron.down").font(.system(size: VLIcon.small, weight: .semibold))
                         .rotationEffect(.degrees(open ? 180 : 0))
                 }
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .padding(.horizontal, VLSpace.s4)
                 .frame(minHeight: 44)
                 .background { VLGlassSurface(.pill) { Color.clear } }
@@ -51,13 +52,13 @@ public struct VLDropdownMenu<Item: Identifiable>: View {
                                 Spacer()
                                 if selection == item.id { Image(systemName: "checkmark").font(.system(size: VLIcon.small, weight: .semibold)) }
                             }
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .padding(.horizontal, VLSpace.s3)
                             .frame(minHeight: 44)
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(selection == item.id ? [.isSelected] : [])
-                        if item.id != items.last?.id { Divider().overlay(VLColor.line) }
+                        if item.id != items.last?.id { Divider().overlay(theme.line) }
                     }
                 }
                 .frame(minWidth: 200)

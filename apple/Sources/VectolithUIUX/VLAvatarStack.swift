@@ -3,6 +3,7 @@ import SwiftUI
 /// Overlapping circular avatars with a count badge for the people beyond the visible limit.
 /// Supports compact sizing, pressed and focused feedback, a disabled state and an empty state.
 public struct VLAvatarStack: View {
+    @Environment(\.vlTheme) private var theme
     private let initials: [String]
     private let maxVisible: Int
     private let compact: Bool
@@ -43,16 +44,16 @@ public struct VLAvatarStack: View {
             if initials.isEmpty {
                 HStack(spacing: VLSpace.s2) {
                     Circle()
-                        .strokeBorder(VLColor.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [3, 3]))
+                        .strokeBorder(theme.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [3, 3]))
                         .frame(width: diameter, height: diameter)
                         .overlay {
                             Image(systemName: "person")
                                 .font(.system(size: VLIcon.small, weight: .medium))
-                                .foregroundStyle(VLColor.mute)
+                                .foregroundStyle(theme.inkMuted)
                         }
                     Text("No people")
                         .font(.system(size: captionSize))
-                        .foregroundStyle(VLColor.mute)
+                        .foregroundStyle(theme.inkMuted)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("No people")
@@ -65,11 +66,11 @@ public struct VLAvatarStack: View {
                         Text("+\(overflow)")
                             .font(.system(size: numericSize, weight: .semibold))
                             .monospacedDigit()
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .lineLimit(1)
                             .frame(width: diameter, height: diameter)
-                            .background(VLColor.surface2, in: Circle())
-                            .overlay { Circle().strokeBorder(VLColor.line, lineWidth: VLStroke.hairline) }
+                            .background(theme.surfaceRaised, in: Circle())
+                            .overlay { Circle().strokeBorder(theme.line, lineWidth: VLStroke.hairline) }
                             .accessibilityLabel("\(overflow) more")
                     }
                 }
@@ -85,12 +86,12 @@ public struct VLAvatarStack: View {
     private func avatar(_ name: String, index: Int) -> some View {
         let circle = Text(name.prefix(1).uppercased())
             .font(.system(size: compact ? captionSize : numericSize, weight: .semibold))
-            .foregroundStyle(VLColor.white)
+            .foregroundStyle(theme.ink)
             .frame(width: diameter, height: diameter)
-            .background(VLColor.surface2, in: Circle())
+            .background(theme.surfaceRaised, in: Circle())
             .overlay {
                 Circle().strokeBorder(
-                    focusedIndex == index && interactive ? VLColor.white : VLColor.line,
+                    focusedIndex == index && interactive ? theme.accent : theme.line,
                     lineWidth: focusedIndex == index && interactive ? VLFocus.width : VLStroke.hairline
                 )
             }

@@ -15,6 +15,7 @@ public struct VLAlertAction {
 
 /// Centered Liquid Glass dialog over a scrim: title, message and stacked actions.
 public struct VLAlert: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let message: String?
     private let actions: [VLAlertAction]
@@ -30,17 +31,17 @@ public struct VLAlert: View {
     public var body: some View {
         if isPresented {
             ZStack {
-                Color.black.opacity(VLOpacity.scrim).ignoresSafeArea()
+                theme.scrim.opacity(VLOpacity.scrim).ignoresSafeArea()
                     .onTapGesture { isPresented = false }
                 VLGlassSurface(.surface) {
                     VStack(alignment: .leading, spacing: VLSpace.s3) {
                         Text(title)
                             .font(.system(size: VLTypography.body, weight: .semibold))
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                         if let message {
                             Text(message)
                                 .font(.system(size: VLTypography.caption))
-                                .foregroundStyle(VLColor.mute)
+                                .foregroundStyle(theme.inkMuted)
                         }
                         VStack(spacing: VLSpace.s2) {
                             ForEach(actions.indices, id: \.self) { index in
@@ -66,14 +67,14 @@ public struct VLAlert: View {
         } label: {
             Text(item.title)
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(primary ? VLColor.black : (item.destructive ? VLColor.danger : VLColor.white))
+                .foregroundStyle(primary ? theme.onAccent : (item.destructive ? theme.danger : theme.ink))
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background {
                     if primary {
-                        Capsule().fill(VLColor.white)
+                        Capsule().fill(theme.accent)
                     } else {
-                        Capsule().fill(Color.white.opacity(0.06))
-                            .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: 1) }
+                        Capsule().fill(theme.ink.opacity(0.06))
+                            .overlay { Capsule().strokeBorder(theme.line, lineWidth: 1) }
                     }
                 }
         }

@@ -3,6 +3,7 @@ import SwiftUI
 /// Data grid: a pinned header row over vertically scrollable rows on a shared column grid,
 /// numeric alignment for value columns, a selectable cell highlight and hairlines on every edge.
 public struct VLDataGrid: View {
+    @Environment(\.vlTheme) private var theme
     private let columns: [String]
     private let rows: [[String]]
     private let height: CGFloat
@@ -23,11 +24,11 @@ public struct VLDataGrid: View {
     private func headerCell(_ column: Int) -> some View {
         Text(columns[column])
             .font(.system(size: VLTypography.caption, weight: .semibold))
-            .foregroundStyle(VLColor.mute)
+            .foregroundStyle(theme.inkMuted)
             .lineLimit(1)
             .padding(.horizontal, VLSpace.s2)
             .frame(maxWidth: .infinity, minHeight: compact ? 36 : 44, alignment: column == 0 ? .leading : .trailing)
-            .background(VLColor.surface)
+            .background(theme.surface)
             .accessibilityAddTraits(.isHeader)
     }
 
@@ -39,11 +40,11 @@ public struct VLDataGrid: View {
         } label: {
             Text(value(row, column))
                 .font(.system(size: VLTypography.numeric, design: .monospaced))
-                .foregroundStyle(on ? VLColor.white : VLColor.body)
+                .foregroundStyle(on ? theme.ink : theme.inkBody)
                 .lineLimit(1)
                 .padding(.horizontal, VLSpace.s2)
                 .frame(maxWidth: .infinity, minHeight: compact ? 36 : 44, alignment: column == 0 ? .leading : .trailing)
-                .background(on ? VLColor.surface2 : Color.clear)
+                .background(on ? theme.surfaceRaised : Color.clear)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -56,21 +57,21 @@ public struct VLDataGrid: View {
             HStack(spacing: 0) {
                 ForEach(columns.indices, id: \.self) { column in headerCell(column) }
             }
-            Rectangle().fill(VLColor.lineStrong).frame(height: VLStroke.hairline)
+            Rectangle().fill(theme.lineStrong).frame(height: VLStroke.hairline)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 0) {
                     ForEach(rows.indices, id: \.self) { row in
                         HStack(spacing: 0) {
                             ForEach(columns.indices, id: \.self) { column in cell(row, column) }
                         }
-                        Rectangle().fill(VLColor.line).frame(height: VLStroke.hairline)
+                        Rectangle().fill(theme.line).frame(height: VLStroke.hairline)
                     }
                 }
             }
         }
         .frame(height: height)
-        .background(VLColor.surface)
+        .background(theme.surface)
         .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline))
     }
 }

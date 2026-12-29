@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Square artwork tile with rounded edges and a hairline border.
 public struct VLImageTile: View {
+    @Environment(\.vlTheme) private var theme
     private let url: URL?
 
     public init(url: URL?) {
@@ -16,11 +17,11 @@ public struct VLImageTile: View {
                     AsyncImage(url: url) { image in image.resizable().scaledToFill() } placeholder: { Color.clear }
                 }
             }
-            .background(VLColor.surface2)
+            .background(theme.surfaceRaised)
             .clipShape(RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                    .strokeBorder(VLColor.line, lineWidth: VLStroke.hairline)
+                    .strokeBorder(theme.line, lineWidth: VLStroke.hairline)
             }
             .clipped()
     }

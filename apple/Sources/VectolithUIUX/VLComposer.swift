@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Chat composer: glass pill input with a placeholder on the left and a round send button on the right.
 public struct VLComposer: View {
+    @Environment(\.vlTheme) private var theme
     @Binding private var text: String
     private let placeholder: String
     private let sending: Bool
@@ -18,16 +19,16 @@ public struct VLComposer: View {
 
     public var body: some View {
         HStack(spacing: VLSpace.s2) {
-            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(VLColor.mute))
+            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkMuted))
                 .font(.system(size: VLTypography.body))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .textFieldStyle(.plain)
             Button(action: onSend) {
                 Image(systemName: "arrow.up")
                     .font(.system(size: VLIcon.medium, weight: .bold))
-                    .foregroundStyle(VLColor.black)
+                    .foregroundStyle(theme.onAccent)
                     .frame(width: 34, height: 34)
-                    .background(VLColor.white, in: Circle())
+                    .background(theme.accent, in: Circle())
             }
             .buttonStyle(.plain)
             .disabled(!canSend)
@@ -38,6 +39,6 @@ public struct VLComposer: View {
         .padding(.trailing, VLSpace.s1)
         .frame(minHeight: 48)
         .background(.thinMaterial, in: Capsule())
-        .overlay { Capsule().strokeBorder(VLColor.line, lineWidth: VLStroke.hairline) }
+        .overlay { Capsule().strokeBorder(theme.line, lineWidth: VLStroke.hairline) }
     }
 }

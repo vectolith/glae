@@ -3,6 +3,7 @@ import SwiftUI
 /// Place card: a map tile panel with a pin marker, the place name, address and optional distance,
 /// and a directions button.
 public struct VLMapPinCard: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let address: String
     private let distance: String?
@@ -19,7 +20,7 @@ public struct VLMapPinCard: View {
 
     private var map: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous).fill(VLColor.surface2)
+            RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous).fill(theme.surfaceRaised)
             GeometryReader { geo in
                 Path { path in
                     let step = geo.size.width / 4
@@ -33,35 +34,35 @@ public struct VLMapPinCard: View {
                         path.addLine(to: CGPoint(x: geo.size.width, y: vstep * CGFloat(j)))
                     }
                 }
-                .stroke(VLColor.line, lineWidth: VLStroke.hairline)
+                .stroke(theme.line, lineWidth: VLStroke.hairline)
             }
             VStack(spacing: 0) {
                 Image(systemName: "mappin.circle.fill")
                     .font(.system(size: 26, weight: .semibold))
-                    .foregroundStyle(VLColor.white)
-                Circle().fill(VLColor.white).frame(width: 6, height: 6)
+                    .foregroundStyle(theme.ink)
+                Circle().fill(theme.accent).frame(width: 6, height: 6)
             }
             .accessibilityHidden(true)
         }
         .frame(height: compact ? 72 : 120)
         .clipShape(RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+        .overlay(RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline))
     }
 
     private var texts: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
                 .font(.system(size: VLTypography.body, weight: .semibold))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .lineLimit(1)
             Text(address)
                 .font(.system(size: VLTypography.caption))
-                .foregroundStyle(VLColor.body)
+                .foregroundStyle(theme.inkBody)
                 .lineLimit(compact ? 1 : 2)
             if let distance, !distance.isEmpty {
                 Text(distance)
                     .font(.system(size: VLTypography.numeric, design: .monospaced))
-                    .foregroundStyle(VLColor.mute)
+                    .foregroundStyle(theme.inkMuted)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -76,10 +77,10 @@ public struct VLMapPinCard: View {
                         .font(.system(size: VLIcon.medium, weight: .semibold))
                     Text("Directions").font(.system(size: VLTypography.caption, weight: .semibold))
                 }
-                .foregroundStyle(VLColor.black)
+                .foregroundStyle(theme.onAccent)
                 .padding(.horizontal, VLSpace.s3)
                 .frame(minHeight: 44)
-                .background(VLColor.white, in: Capsule())
+                .background(theme.accent, in: Capsule())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Directions to \(title)")
@@ -100,8 +101,8 @@ public struct VLMapPinCard: View {
             }
         }
         .padding(VLSpace.s3)
-        .background(VLColor.surface, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+        .background(theme.surface, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("\(title), \(address)")
     }

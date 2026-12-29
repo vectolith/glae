@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Page indicator dots with the active page elongated.
 public struct VLPageDots: View {
+    @Environment(\.vlTheme) private var theme
     @Binding private var page: Int
     private let count: Int
     private let onSelect: ((Int) -> Void)?
@@ -20,7 +21,7 @@ public struct VLPageDots: View {
                     onSelect?(index)
                 } label: {
                     Capsule()
-                        .fill(index == page ? VLColor.white : VLColor.mute.opacity(VLOpacity.thumb))
+                        .fill(index == page ? theme.accent : theme.inkMuted.opacity(VLOpacity.thumb))
                         .frame(width: index == page ? 22 : 8, height: 8)
                         .frame(minWidth: 44, minHeight: 44, alignment: .center)
                 }

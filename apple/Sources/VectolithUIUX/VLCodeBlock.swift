@@ -3,6 +3,7 @@ import SwiftUI
 /// Monospaced code panel with a language label, optional line numbers and a copy control.
 /// Syntax roles take the shared syntax colour tokens so both platforms render the same tones.
 public struct VLCodeBlock: View {
+    @Environment(\.vlTheme) private var theme
     private let code: String
     private let language: String
     private let numbered: Bool
@@ -21,9 +22,9 @@ public struct VLCodeBlock: View {
     private var lines: [String] { code.components(separatedBy: "\n") }
 
     private func wordTone(_ word: String) -> Color {
-        if Self.keywords.contains(word) { return VLColor.syntaxKeyword }
-        if let f = word.first, f.isUppercase { return VLColor.syntaxType }
-        return VLColor.syntaxPlain
+        if Self.keywords.contains(word) { return theme.syntaxKeyword }
+        if let f = word.first, f.isUppercase { return theme.syntaxType }
+        return theme.syntaxPlain
     }
 
     private func highlight(_ source: String) -> AttributedString {
@@ -41,17 +42,17 @@ public struct VLCodeBlock: View {
                 var j = i + 1
                 while j < chars.count && chars[j] != "\"" && chars[j] != "\n" { j += 1 }
                 if j < chars.count && chars[j] == "\"" { j += 1 }
-                append(String(chars[i..<j]), VLColor.syntaxString)
+                append(String(chars[i..<j]), theme.syntaxString)
                 i = j
             } else if ch == "/" && i + 1 < chars.count && chars[i + 1] == "/" {
                 var j = i
                 while j < chars.count && chars[j] != "\n" { j += 1 }
-                append(String(chars[i..<j]), VLColor.syntaxComment)
+                append(String(chars[i..<j]), theme.syntaxComment)
                 i = j
             } else if ch.isNumber {
                 var j = i
                 while j < chars.count && (chars[j].isNumber || chars[j] == ".") { j += 1 }
-                append(String(chars[i..<j]), VLColor.syntaxNumber)
+                append(String(chars[i..<j]), theme.syntaxNumber)
                 i = j
             } else if ch.isLetter || ch == "_" {
                 var j = i
@@ -59,10 +60,10 @@ public struct VLCodeBlock: View {
                 append(String(chars[i..<j]), wordTone(String(chars[i..<j])))
                 i = j
             } else if "(){}[],.:;".contains(ch) {
-                append(String(ch), VLColor.syntaxPunctuation)
+                append(String(ch), theme.syntaxPunctuation)
                 i += 1
             } else {
-                append(String(ch), VLColor.syntaxPlain)
+                append(String(ch), theme.syntaxPlain)
                 i += 1
             }
         }
@@ -75,7 +76,7 @@ public struct VLCodeBlock: View {
                 Text(language.uppercased())
                     .font(.system(size: VLTypography.caption, weight: .semibold))
                     .kerning(1.2)
-                    .foregroundStyle(VLColor.syntaxPrompt)
+                    .foregroundStyle(theme.syntaxPrompt)
                 Spacer(minLength: VLSpace.s2)
                 Button {
                     UIPasteboard.general.string = code
@@ -83,10 +84,10 @@ public struct VLCodeBlock: View {
                 } label: {
                     Image(systemName: copied ? "checkmark" : "doc.on.doc")
                         .font(.system(size: VLIcon.small, weight: .semibold))
-                        .foregroundStyle(copied ? VLColor.black : VLColor.white)
+                        .foregroundStyle(copied ? theme.onAccent : theme.ink)
                         .frame(width: 44, height: 44)
-                        .background(copied ? VLColor.white : Color.white.opacity(0.08), in: Circle())
-                        .overlay(Circle().strokeBorder(copied ? Color.clear : VLColor.line, lineWidth: 1))
+                        .background(copied ? theme.accent : theme.ink.opacity(0.08), in: Circle())
+                        .overlay(Circle().strokeBorder(copied ? Color.clear : theme.line, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
                 .disabled(disabled)
@@ -101,7 +102,7 @@ public struct VLCodeBlock: View {
                             ForEach(lines.indices, id: \.self) { index in
                                 Text("\(index + 1)")
                                     .font(.system(size: VLTypography.numeric, design: .monospaced))
-                                    .foregroundStyle(VLColor.syntaxComment)
+                                    .foregroundStyle(theme.syntaxComment)
                             }
                         }
                         .accessibilityHidden(true)
@@ -115,9 +116,9 @@ public struct VLCodeBlock: View {
                 .padding(.bottom, VLSpace.s3)
             }
         }
-        .background(VLColor.black)
+        .background(theme.canvas)
         .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: 1))
         .opacity(disabled ? VLOpacity.disabled : 1)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Code block, \(language)")

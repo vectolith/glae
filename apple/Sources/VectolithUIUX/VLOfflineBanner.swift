@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Inline banner shown while the device is offline, with the last sync time and a retry action.
 public struct VLOfflineBanner: View {
+    @Environment(\.vlTheme) private var theme
     public enum State { case hidden, offline, reconnecting }
     private let state: State
     private let lastSync: String?
@@ -19,11 +20,11 @@ public struct VLOfflineBanner: View {
                 HStack(spacing: VLSpace.s3) {
                     Group {
                         if state == .reconnecting {
-                            ProgressView().tint(VLColor.white).scaleEffect(0.8)
+                            ProgressView().tint(theme.ink).scaleEffect(0.8)
                         } else {
                             Image(systemName: "wifi.slash")
                                 .font(.system(size: VLIcon.medium, weight: .semibold))
-                                .foregroundStyle(VLColor.danger)
+                                .foregroundStyle(theme.danger)
                         }
                     }
                     .frame(width: 20)
@@ -31,21 +32,21 @@ public struct VLOfflineBanner: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(state == .reconnecting ? "Reconnecting\u{2026}" : "You're offline")
                             .font(.system(size: VLTypography.caption, weight: .semibold))
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                         if let lastSync {
                             Text("Last synced \(lastSync)")
                                 .font(.system(size: VLTypography.caption))
-                                .foregroundStyle(VLColor.mute)
+                                .foregroundStyle(theme.inkMuted)
                         }
                     }
                     Spacer(minLength: VLSpace.s2)
                     if state == .offline, let onRetry {
                         Button("Retry") { onRetry() }
                             .font(.system(size: VLTypography.caption, weight: .semibold))
-                            .foregroundStyle(VLColor.black)
+                            .foregroundStyle(theme.onAccent)
                             .padding(.horizontal, VLSpace.s3)
                             .frame(minHeight: 44)
-                            .background(VLColor.white, in: Capsule())
+                            .background(theme.accent, in: Capsule())
                             .buttonStyle(.plain)
                             .accessibilityLabel("Retry connection")
                     }

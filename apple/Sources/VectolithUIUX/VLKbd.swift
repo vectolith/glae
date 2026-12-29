@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Small keycap showing one keyboard key or shortcut.
 public struct VLKbd: View {
+    @Environment(\.vlTheme) private var theme
     private let keys: [String]
 
     public init(_ keys: String...) {
@@ -13,11 +14,11 @@ public struct VLKbd: View {
             ForEach(keys, id: \.self) { key in
                 Text(key)
                     .font(.system(size: VLTypography.caption, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(VLColor.body)
+                    .foregroundStyle(theme.inkBody)
                     .padding(.horizontal, VLSpace.s2)
                     .frame(minWidth: 24, minHeight: 24)
-                    .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: VLRadius.small))
-                    .overlay(RoundedRectangle(cornerRadius: VLRadius.small).stroke(VLColor.line, lineWidth: 1))
+                    .background(theme.ink.opacity(0.06), in: RoundedRectangle(cornerRadius: VLRadius.small))
+                    .overlay(RoundedRectangle(cornerRadius: VLRadius.small).stroke(theme.line, lineWidth: 1))
                     .accessibilityLabel(key)
             }
         }

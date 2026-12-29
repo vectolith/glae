@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Pill button on the Liquid Glass surface with pressed, disabled, focused and loading states.
 public struct VLButton: View {
+    @Environment(\.vlTheme) private var theme
     public enum Variant { case primary, secondary, ghost }
     private let title: String
     private let variant: Variant
@@ -22,29 +23,29 @@ public struct VLButton: View {
         Button(action: action) {
             HStack(spacing: VLSpace.s2) {
                 if loading {
-                    ProgressView().tint(variant == .primary ? VLColor.black : VLColor.white).scaleEffect(0.8)
+                    ProgressView().tint(variant == .primary ? theme.onAccent : theme.ink).scaleEffect(0.8)
                 }
                 Text(title)
                     .font(.system(size: 13, weight: .semibold))
                     .lineLimit(1)
             }
-            .foregroundStyle(variant == .primary ? VLColor.black : (variant == .ghost ? VLColor.mute : VLColor.white))
+            .foregroundStyle(variant == .primary ? theme.onAccent : (variant == .ghost ? theme.inkMuted : theme.ink))
             .padding(.horizontal, 18)
             .frame(minHeight: 44)
             .frame(minWidth: 44)
             .background {
                 switch variant {
                 case .primary:
-                    Capsule().fill(VLColor.white)
+                    Capsule().fill(theme.accent)
                 case .secondary:
-                    Capsule().fill(Color.white.opacity(0.08)).overlay(Capsule().strokeBorder(VLColor.line, lineWidth: 1))
+                    Capsule().fill(theme.ink.opacity(0.08)).overlay(Capsule().strokeBorder(theme.line, lineWidth: 1))
                 case .ghost:
                     Color.clear
                 }
             }
             .overlay {
                 if focused {
-                    Capsule().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(-VLFocus.offset)
+                    Capsule().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(-VLFocus.offset)
                 }
             }
             .scaleEffect(pressed ? 0.97 : 1)

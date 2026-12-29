@@ -3,6 +3,7 @@ import SwiftUI
 /// Content card on the black canvas: hairline border or the Liquid Glass surface.
 /// Interactive cards carry pressed, focused, selected and disabled states; loading shows a spinner.
 public struct VLCard<Content: View>: View {
+    @Environment(\.vlTheme) private var theme
     private let glass: Bool
     private let selected: Bool
     private let enabled: Bool
@@ -53,8 +54,8 @@ public struct VLCard<Content: View>: View {
             .overlay {
                 if loading {
                     ZStack {
-                        VLColor.surface.opacity(glass ? 0.55 : 0.7)
-                        ProgressView().tint(VLColor.white).accessibilityLabel("Loading")
+                        theme.surface.opacity(glass ? 0.55 : 0.7)
+                        ProgressView().tint(theme.ink).accessibilityLabel("Loading")
                     }
                     .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
                 }
@@ -68,18 +69,18 @@ public struct VLCard<Content: View>: View {
                 }
         } else {
             surfaceBody
-                .background(VLColor.surface)
+                .background(theme.surface)
                 .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
-                        .strokeBorder(focused ? VLColor.white : (selected ? VLColor.white : VLColor.line), lineWidth: focused ? VLFocus.width : (selected ? VLStroke.underline : VLStroke.hairline))
+                        .strokeBorder(focused ? theme.accent : (selected ? theme.accent : theme.line), lineWidth: focused ? VLFocus.width : (selected ? VLStroke.underline : VLStroke.hairline))
                 }
         }
     }
 
     private var borderColor: Color {
-        if focused { return VLColor.white }
-        return selected ? VLColor.lineStrong : VLColor.line
+        if focused { return theme.ink }
+        return selected ? theme.lineStrong : theme.line
     }
 }
 

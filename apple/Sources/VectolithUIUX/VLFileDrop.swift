@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Upload target: dashed rounded area with an upload glyph, a title and a muted hint.
 public struct VLFileDrop: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let hint: String
 
@@ -14,15 +15,15 @@ public struct VLFileDrop: View {
         VStack(spacing: VLSpace.s2) {
             Image(systemName: "arrow.up.circle")
                 .font(.system(size: VLIcon.large, weight: .regular))
-                .foregroundStyle(VLColor.mute)
-            Text(title).font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(VLColor.white)
-            Text(hint).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+                .foregroundStyle(theme.inkMuted)
+            Text(title).font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(theme.ink)
+            Text(hint).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
         }
         .frame(maxWidth: .infinity, minHeight: 140)
-        .background(VLColor.surface, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
+        .background(theme.surface, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
-                .strokeBorder(VLColor.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [6, 6]))
+                .strokeBorder(theme.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [6, 6]))
         }
     }
 }

@@ -3,6 +3,7 @@ import SwiftUI
 /// Read-only markdown renderer: headings, paragraphs, lists, quotes, code spans and links in the
 /// type scale, with hairline rules and selectable text.
 public struct VLMarkdownView: View {
+    @Environment(\.vlTheme) private var theme
     private let source: String
     private let compact: Bool
 
@@ -17,7 +18,7 @@ public struct VLMarkdownView: View {
     private func inline(_ text: String) -> AttributedString {
         var result = (try? AttributedString(markdown: text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(text)
         for run in result.runs where run.link != nil {
-            result[run.range].foregroundColor = VLColor.white
+            result[run.range].foregroundColor = theme.ink
             result[run.range].underlineStyle = .single
         }
         return result
@@ -29,33 +30,33 @@ public struct VLMarkdownView: View {
         if trimmed.hasPrefix("### ") {
             Text(inline(String(trimmed.dropFirst(4))))
                 .font(.system(size: bodySize, weight: .semibold))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
         } else if trimmed.hasPrefix("## ") {
             Text(inline(String(trimmed.dropFirst(3))))
                 .font(.system(size: VLTypography.title, weight: .semibold))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
         } else if trimmed.hasPrefix("# ") {
             Text(inline(String(trimmed.dropFirst(2))))
                 .font(.system(size: compact ? VLTypography.title : VLTypography.display, weight: .semibold))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
         } else if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") {
             HStack(alignment: .firstTextBaseline, spacing: VLSpace.s2) {
-                Text("\u{2022}").font(.system(size: bodySize)).foregroundStyle(VLColor.mute)
-                Text(inline(String(trimmed.dropFirst(2)))).font(.system(size: bodySize)).foregroundStyle(VLColor.body)
+                Text("\u{2022}").font(.system(size: bodySize)).foregroundStyle(theme.inkMuted)
+                Text(inline(String(trimmed.dropFirst(2)))).font(.system(size: bodySize)).foregroundStyle(theme.inkBody)
             }
         } else if trimmed.hasPrefix("> ") {
             HStack(spacing: VLSpace.s2) {
-                Rectangle().fill(VLColor.line).frame(width: 2)
-                Text(inline(String(trimmed.dropFirst(2)))).font(.system(size: bodySize)).foregroundStyle(VLColor.mute)
+                Rectangle().fill(theme.line).frame(width: 2)
+                Text(inline(String(trimmed.dropFirst(2)))).font(.system(size: bodySize)).foregroundStyle(theme.inkMuted)
             }
         } else if trimmed == "---" {
-            Rectangle().fill(VLColor.line).frame(height: VLStroke.hairline)
+            Rectangle().fill(theme.line).frame(height: VLStroke.hairline)
         } else if trimmed.isEmpty {
             Spacer(minLength: VLSpace.s1)
         } else {
             Text(inline(trimmed))
                 .font(.system(size: bodySize))
-                .foregroundStyle(VLColor.body)
+                .foregroundStyle(theme.inkBody)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -68,8 +69,8 @@ public struct VLMarkdownView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(compact ? VLSpace.s2 : VLSpace.s4)
-        .background(VLColor.black, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+        .background(theme.canvas, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline))
         .textSelection(.enabled)
         .accessibilityElement(children: .contain)
     }

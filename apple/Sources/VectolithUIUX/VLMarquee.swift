@@ -3,6 +3,7 @@ import SwiftUI
 /// Infinite scrolling strip: the content is duplicated and scrolls horizontally on a continuous
 /// loop, paused by a 44pt tap or when reduced motion is on.
 public struct VLMarquee<Content: View>: View {
+    @Environment(\.vlTheme) private var theme
     private let duration: Double
     private let content: Content
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -42,7 +43,7 @@ public struct VLMarquee<Content: View>: View {
         .overlay {
             if focused {
                 RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous)
-                    .strokeBorder(VLColor.white, lineWidth: VLFocus.width)
+                    .strokeBorder(theme.accent, lineWidth: VLFocus.width)
                     .padding(-VLFocus.offset)
             }
         }

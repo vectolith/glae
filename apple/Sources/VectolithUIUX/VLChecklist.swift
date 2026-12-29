@@ -3,6 +3,7 @@ import SwiftUI
 /// Tick list: a check circle beside each item, filled white when done and a hairline ring when
 /// not. Each row is a 44pt toggle with pressed, focused and disabled states.
 public struct VLChecklist: View {
+    @Environment(\.vlTheme) private var theme
     public struct Item: Identifiable {
         public let id = UUID()
         public let text: String
@@ -46,7 +47,7 @@ public struct VLChecklist: View {
             if items.isEmpty {
                 Text(emptyMessage)
                     .font(.system(size: captionSize))
-                    .foregroundStyle(VLColor.mute)
+                    .foregroundStyle(theme.inkMuted)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, VLSpace.s3)
                     .accessibilityLabel(emptyMessage)
@@ -66,25 +67,25 @@ public struct VLChecklist: View {
         let label = HStack(spacing: VLSpace.s2) {
             ZStack {
                 Circle()
-                    .fill(done ? VLColor.white : Color.clear)
+                    .fill(done ? theme.accent : Color.clear)
                 Circle()
-                    .strokeBorder(done ? Color.clear : VLColor.line, lineWidth: VLStroke.hairline)
+                    .strokeBorder(done ? Color.clear : theme.line, lineWidth: VLStroke.hairline)
                 if done {
                     Image(systemName: "checkmark")
                         .font(.system(size: circleSize * 0.5, weight: .bold))
-                        .foregroundStyle(VLColor.black)
+                        .foregroundStyle(theme.onAccent)
                 }
             }
             .frame(width: circleSize, height: circleSize)
             .overlay {
                 if focusedIndex == index {
-                    Circle().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(-VLFocus.offset)
+                    Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(-VLFocus.offset)
                 }
             }
             Text(item.text)
                 .font(.system(size: font))
-                .foregroundStyle(done ? VLColor.mute : VLColor.body)
-                .strikethrough(done, color: VLColor.mute)
+                .foregroundStyle(done ? theme.inkMuted : theme.inkBody)
+                .strikethrough(done, color: theme.inkMuted)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }

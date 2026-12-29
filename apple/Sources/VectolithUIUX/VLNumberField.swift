@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Numeric field with optional minus/plus steppers, clamped range and tabular digits.
 public struct VLNumberField: View {
+    @Environment(\.vlTheme) private var theme
     private let label: String
     @Binding private var value: Int
     private let range: ClosedRange<Int>
@@ -23,7 +24,7 @@ public struct VLNumberField: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: VLSpace.s1) {
-            Text(label).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+            Text(label).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
             HStack(spacing: VLSpace.s2) {
                 if showsStepper {
                     stepButton("minus", "Decrease \(label)") { commit(value - step) }
@@ -35,7 +36,7 @@ public struct VLNumberField: View {
                     .font(.system(size: VLTypography.body, weight: .semibold))
                     .monospacedDigit()
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
                     .frame(minWidth: 44, minHeight: 44)
                     .accessibilityLabel(label)
                     .accessibilityValue("\(value)")
@@ -50,7 +51,7 @@ public struct VLNumberField: View {
             }
             .padding(.horizontal, VLSpace.s2)
             .background { VLGlassSurface(.pill) { Color.clear } }
-            .overlay(Capsule().stroke(focused ? VLColor.lineStrong : Color.clear, lineWidth: 1))
+            .overlay(Capsule().stroke(focused ? theme.lineStrong : Color.clear, lineWidth: 1))
         }
         .opacity(isEnabled ? 1 : VLOpacity.disabled)
     }
@@ -58,7 +59,7 @@ public struct VLNumberField: View {
     private func stepButton(_ symbol: String, _ hint: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: VLIcon.medium, weight: .semibold))
-                .foregroundStyle(VLColor.white)
+                .foregroundStyle(theme.ink)
                 .frame(minWidth: 44, minHeight: 44)
         }
         .buttonStyle(.plain)

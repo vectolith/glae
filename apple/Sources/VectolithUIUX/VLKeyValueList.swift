@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Card of label/value rows with hairline dividers.
 public struct VLKeyValueList: View {
+    @Environment(\.vlTheme) private var theme
     public struct Item: Identifiable {
         public let id = UUID()
         public let key: String
@@ -20,12 +21,12 @@ public struct VLKeyValueList: View {
             VStack(spacing: 0) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                     HStack(alignment: .firstTextBaseline) {
-                        Text(item.key).font(.system(size: VLTypography.caption)).foregroundStyle(VLColor.mute)
+                        Text(item.key).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
                         Spacer(minLength: VLSpace.s3)
                         Text(item.value)
                             .font(.system(size: VLTypography.caption, weight: .semibold, design: item.mono ? .monospaced : .default))
                             .monospacedDigit()
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .multilineTextAlignment(.trailing)
                     }
                     .padding(.horizontal, VLSpace.s4)
@@ -33,7 +34,7 @@ public struct VLKeyValueList: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel("\(item.key): \(item.value)")
                     if index < items.count - 1 {
-                        Divider().overlay(VLColor.line).padding(.leading, VLSpace.s4)
+                        Divider().overlay(theme.line).padding(.leading, VLSpace.s4)
                     }
                 }
             }

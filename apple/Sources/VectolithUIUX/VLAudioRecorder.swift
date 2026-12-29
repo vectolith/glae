@@ -3,6 +3,7 @@ import SwiftUI
 /// Audio recorder: a 56pt record control that becomes stop while recording, a level meter driven by
 /// the supplied levels, an elapsed clock and pause and resume actions.
 public struct VLAudioRecorder: View {
+    @Environment(\.vlTheme) private var theme
     public enum Phase: String { case idle, recording, paused, finished }
     private let limit: Double
     private let levels: [Double]
@@ -55,7 +56,7 @@ public struct VLAudioRecorder: View {
             HStack(alignment: .center, spacing: 3) {
                 ForEach(meter.indices, id: \.self) { index in
                     Capsule()
-                        .fill(phase == .recording ? VLColor.white : VLColor.line)
+                        .fill(phase == .recording ? theme.accent : theme.line)
                         .frame(width: 3, height: 6 + CGFloat(meter[index]) * 26)
                         .animation(.easeOut(duration: VLMotion.fast), value: meter[index])
                 }
@@ -66,10 +67,10 @@ public struct VLAudioRecorder: View {
             VStack(spacing: 2) {
                 Text(clock(elapsed))
                     .font(.system(size: VLTypography.title, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(atLimit ? VLColor.danger : VLColor.white)
+                    .foregroundStyle(atLimit ? theme.danger : theme.ink)
                 Text(statusText)
                     .font(.system(size: VLTypography.caption))
-                    .foregroundStyle(phase == .recording ? VLColor.danger : VLColor.mute)
+                    .foregroundStyle(phase == .recording ? theme.danger : theme.inkMuted)
             }
             .accessibilityElement(children: .combine)
             .accessibilityLabel("\(statusText), \(clock(elapsed))")
@@ -81,10 +82,10 @@ public struct VLAudioRecorder: View {
                     } label: {
                         Image(systemName: phase == .recording ? "pause.fill" : "play.fill")
                             .font(.system(size: VLIcon.medium, weight: .semibold))
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .frame(width: 44, height: 44)
-                            .background(Color.white.opacity(0.08), in: Circle())
-                            .overlay(Circle().strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+                            .background(theme.ink.opacity(0.08), in: Circle())
+                            .overlay(Circle().strokeBorder(theme.line, lineWidth: VLStroke.hairline))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(phase == .recording ? "Pause recording" : "Resume recording")
@@ -92,11 +93,11 @@ public struct VLAudioRecorder: View {
                 Button(action: main) {
                     ZStack {
                         Circle()
-                            .fill(busy ? VLColor.danger : VLColor.white)
+                            .fill(busy ? theme.danger : theme.accent)
                             .frame(width: 56, height: 56)
                         Image(systemName: busy ? "stop.fill" : "mic.fill")
                             .font(.system(size: VLIcon.large, weight: .semibold))
-                            .foregroundStyle(busy ? VLColor.white : VLColor.black)
+                            .foregroundStyle(busy ? theme.onDanger : theme.onAccent)
                     }
                 }
                 .buttonStyle(.plain)
@@ -105,7 +106,7 @@ public struct VLAudioRecorder: View {
         }
         .padding(VLSpace.s4)
         .frame(maxWidth: .infinity)
-        .background(VLColor.surface2, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+        .background(theme.surfaceRaised, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline))
     }
 }

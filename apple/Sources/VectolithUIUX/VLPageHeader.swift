@@ -3,6 +3,7 @@ import SwiftUI
 /// Page header: an uppercase eyebrow, a large title, an optional one-paragraph lead and optional
 /// back and trailing actions with 44pt targets, plus a loading placeholder.
 public struct VLPageHeader: View {
+    @Environment(\.vlTheme) private var theme
     private let eyebrow: String
     private let title: String
     private let lead: String?
@@ -52,12 +53,12 @@ public struct VLPageHeader: View {
                             Text(backTitle)
                                 .font(.system(size: bodySize, weight: .medium))
                         }
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .padding(.horizontal, VLSpace.s2)
                         .frame(minHeight: 44)
                         .overlay {
                             if backFocused {
-                                Capsule().strokeBorder(VLColor.white, lineWidth: VLFocus.width).padding(2)
+                                Capsule().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(2)
                             }
                         }
                     }
@@ -71,13 +72,13 @@ public struct VLPageHeader: View {
                     Button(action: onAction) {
                         Text(actionTitle)
                             .font(.system(size: bodySize, weight: .semibold))
-                            .foregroundStyle(VLColor.white)
+                            .foregroundStyle(theme.ink)
                             .padding(.horizontal, VLSpace.s3)
                             .frame(minHeight: 44)
-                            .background(Color.white.opacity(0.08), in: Capsule())
+                            .background(theme.ink.opacity(0.08), in: Capsule())
                             .overlay {
                                 Capsule().strokeBorder(
-                                    actionFocused ? VLColor.white : VLColor.line,
+                                    actionFocused ? theme.accent : theme.line,
                                     lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
                                 )
                             }
@@ -90,9 +91,9 @@ public struct VLPageHeader: View {
             }
             if loading {
                 VStack(alignment: .leading, spacing: VLSpace.s2) {
-                    Capsule().fill(VLColor.line).frame(width: 72, height: 10)
-                    Capsule().fill(VLColor.line).frame(width: 190, height: 24)
-                    Capsule().fill(VLColor.line).frame(maxWidth: 280, minHeight: 12, maxHeight: 12)
+                    Capsule().fill(theme.line).frame(width: 72, height: 10)
+                    Capsule().fill(theme.line).frame(width: 190, height: 24)
+                    Capsule().fill(theme.line).frame(maxWidth: 280, minHeight: 12, maxHeight: 12)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Loading")
@@ -102,17 +103,17 @@ public struct VLPageHeader: View {
                         Text(eyebrow.uppercased())
                             .font(.system(size: captionSize, weight: .semibold))
                             .tracking(1.6)
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                     }
                     Text(title)
                         .font(.system(size: displaySize, weight: .semibold))
-                        .foregroundStyle(VLColor.white)
+                        .foregroundStyle(theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                     if let lead {
                         Text(lead)
                             .font(.system(size: bodySize))
-                            .foregroundStyle(VLColor.body)
+                            .foregroundStyle(theme.inkBody)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }

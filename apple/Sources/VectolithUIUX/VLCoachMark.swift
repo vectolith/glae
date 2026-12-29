@@ -3,6 +3,7 @@ import SwiftUI
 /// Onboarding callout pointing at a control: a glass bubble with a pointer, step counter, title,
 /// one line of body, step dots and skip and next actions.
 public struct VLCoachMark: View {
+    @Environment(\.vlTheme) private var theme
     public enum Pointer: String { case top, bottom }
     private let step: Int
     private let total: Int
@@ -28,9 +29,9 @@ public struct VLCoachMark: View {
 
     private var diamond: some View {
         Rectangle()
-            .fill(VLColor.surface2)
+            .fill(theme.surfaceRaised)
             .frame(width: 12, height: 12)
-            .overlay(Rectangle().strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
+            .overlay(Rectangle().strokeBorder(theme.line, lineWidth: VLStroke.hairline))
             .rotationEffect(.degrees(45))
             .accessibilityHidden(true)
     }
@@ -42,13 +43,13 @@ public struct VLCoachMark: View {
                 HStack(spacing: VLSpace.s2) {
                     Text("Step \(step) of \(total)")
                         .font(.system(size: VLTypography.caption, weight: .semibold))
-                        .foregroundStyle(VLColor.mute)
+                        .foregroundStyle(theme.inkMuted)
                         .monospacedDigit()
                     Spacer(minLength: 0)
                     HStack(spacing: 5) {
                         ForEach(0..<total, id: \.self) { index in
                             Circle()
-                                .fill(index < step ? VLColor.white : VLColor.line)
+                                .fill(index < step ? theme.accent : theme.line)
                                 .frame(width: 6, height: 6)
                         }
                     }
@@ -56,16 +57,16 @@ public struct VLCoachMark: View {
                 }
                 Text(title)
                     .font(.system(size: VLTypography.body, weight: .semibold))
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
                 Text(message)
                     .font(.system(size: VLTypography.caption))
-                    .foregroundStyle(VLColor.body)
+                    .foregroundStyle(theme.inkBody)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: VLSpace.s2) {
                     Button(action: onSkip) {
                         Text("Skip")
                             .font(.system(size: VLTypography.caption, weight: .semibold))
-                            .foregroundStyle(VLColor.mute)
+                            .foregroundStyle(theme.inkMuted)
                             .frame(minWidth: 44, minHeight: 44)
                     }
                     .buttonStyle(.plain)
@@ -74,19 +75,19 @@ public struct VLCoachMark: View {
                     Button(action: onNext) {
                         Text(isLast ? "Done" : nextTitle)
                             .font(.system(size: VLTypography.caption, weight: .semibold))
-                            .foregroundStyle(VLColor.black)
+                            .foregroundStyle(theme.onAccent)
                             .padding(.horizontal, VLSpace.s4)
                             .frame(minHeight: 44)
-                            .background(VLColor.white, in: Capsule())
+                            .background(theme.accent, in: Capsule())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(isLast ? "Done" : nextTitle)
                 }
             }
             .padding(VLSpace.s4)
-            .background(VLColor.surface2, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(VLColor.line, lineWidth: VLStroke.hairline))
-            .shadow(color: Color.black.opacity(0.35), radius: 14, x: 0, y: 6)
+            .background(theme.surfaceRaised, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline))
+            .shadow(color: theme.scrim.opacity(0.35), radius: 14, x: 0, y: 6)
             if pointer == .bottom { diamond.offset(y: -6) }
         }
         .accessibilityElement(children: .contain)

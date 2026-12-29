@@ -3,6 +3,7 @@ import SwiftUI
 /// Empty list state: a reason icon, one muted line and one 44pt glass button that carries its own
 /// icon, with pressed, focused, loading and disabled states.
 public struct VLEmptyState: View {
+    @Environment(\.vlTheme) private var theme
     public enum Reason { case noResults, noItems, noActivity, allClear }
     public enum Action { case explore, create }
 
@@ -51,11 +52,11 @@ public struct VLEmptyState: View {
         VStack(spacing: VLSpace.s3) {
             Image(systemName: symbol)
                 .font(.system(size: VLIcon.xlarge, weight: .regular))
-                .foregroundStyle(VLColor.mute)
+                .foregroundStyle(theme.inkMuted)
                 .accessibilityHidden(true)
             Text(message)
                 .font(.system(size: captionSize))
-                .foregroundStyle(VLColor.mute)
+                .foregroundStyle(theme.inkMuted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             if let action, let onAction {
@@ -66,7 +67,7 @@ public struct VLEmptyState: View {
                         if loading {
                             ProgressView()
                                 .scaleEffect(0.7)
-                                .tint(VLColor.white)
+                                .tint(theme.ink)
                                 .accessibilityHidden(true)
                         } else {
                             Image(systemName: actionSymbol)
@@ -75,14 +76,14 @@ public struct VLEmptyState: View {
                         Text(actionTitle)
                             .font(.system(size: bodySize, weight: .semibold))
                     }
-                    .foregroundStyle(VLColor.white)
+                    .foregroundStyle(theme.ink)
                     .padding(.horizontal, 18)
                     .frame(minHeight: 44)
                     .frame(minWidth: 44)
                     .background(.thinMaterial, in: Capsule())
                     .overlay {
                         Capsule().strokeBorder(
-                            actionFocused ? VLColor.white : VLColor.line,
+                            actionFocused ? theme.accent : theme.line,
                             lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
                         )
                     }
