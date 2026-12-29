@@ -1,6 +1,6 @@
 {
   "name": "Chart",
-  "description": "Compact rectangular price chart: the dotted grid itself forms the rectangle with no outline or card; a white line with a soft fill sits on it, range pills 1D/1W/1M below, and an empty state that keeps a faint flat line behind the message.",
+  "description": "Compact line chart: the dotted grid itself forms the rectangle with no outline or card; a white line with a soft fill sits on it, range pills 1D/1W/1M below, and an empty state that keeps a faint flat line behind the message.",
   "platforms": [
     "apple",
     "android"

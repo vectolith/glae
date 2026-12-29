@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Compact price chart: the dotted grid is the rectangle (no outline), a white line with a soft fill,
+/// Compact line chart: the dotted grid is the rectangle (no outline), a white line with a soft fill,
 /// range pills below, and an empty state that keeps a faint flat line behind the message.
 public struct VLChart: View {
     public enum Range: String, CaseIterable { case day = "1D", week = "1W", month = "1M" }
@@ -8,7 +8,7 @@ public struct VLChart: View {
     private let emptyText: String
     @State private var range: Range
 
-    public init(points: [Double], range: Range = .day, emptyText: String = "Value builds as you open the wallet") {
+    public init(points: [Double], range: Range = .day, emptyText: String = "No data for this range yet") {
         self.points = points
         self.emptyText = emptyText
         self._range = State(initialValue: range)

@@ -1,6 +1,6 @@
 {
   "name": "AccountChip",
-  "description": "Account chip: glass capsule with the wallet avatar, a short address and a chevron.",
+  "description": "Account chip: glass capsule with an avatar or icon, a short name or address and a chevron.",
   "platforms": [
     "apple",
     "android"
