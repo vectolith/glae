@@ -1,5 +1,11 @@
 # GLÆ
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-000000?style=flat-square)](LICENSE)
+[![Components](https://img.shields.io/badge/components-101-000000?style=flat-square)](#components)
+[![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2017%20%7C%20macOS%2014-262624?style=flat-square)](apple/)
+[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Android-262624?style=flat-square)](android/)
+[![Showcase](https://img.shields.io/badge/showcase-glae.pages.dev-000000?style=flat-square)](https://glae.pages.dev)
+
 GLÆ is a black and white component library in the Apple Liquid Glass style. Every component is defined once in a JSON spec and rendered twice: a SwiftUI view for Apple platforms and a Jetpack Compose composable for Android. Both sides are driven by the same design tokens, so the two platforms share one contract.
 
 101 components. Live showcase with an interactive sample of every one: [glae.pages.dev](https://glae.pages.dev)
