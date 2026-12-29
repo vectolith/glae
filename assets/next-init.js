@@ -1,59 +1,103 @@
-KGZ1bmN0aW9uIG5leHRJbml0KCkgewogIHZhciBtYWluID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoIm1haW4iKTsKICBpZiAo
-IW1haW4pIHJldHVybjsKICB2YXIgc3R5bGUgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJzdHlsZSIpOwogIHN0eWxlLnRleHRD
-b250ZW50ID0gTkVYVF9DU1M7CiAgZG9jdW1lbnQuaGVhZC5hcHBlbmRDaGlsZChzdHlsZSk7CgogIE5FWFRfR1JPVVBTLmZvckVh
-Y2goZnVuY3Rpb24gKGdyb3VwKSB7CiAgICB2YXIgc2VjID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic2VjdGlvbiIpOwogICAg
-c2VjLmNsYXNzTmFtZSA9ICJncm91cCI7CiAgICBzZWMuc2V0QXR0cmlidXRlKCJkYXRhLWdyb3VwIiwgIiIpOwogICAgdmFyIGh0
-bWwgPSAnPGgyPicgKyBncm91cFswXSArICcgPGVtPicgKyBncm91cFsxXS5sZW5ndGggKyAnPC9lbT48L2gyPjxkaXYgY2xhc3M9
-ImdyaWQiPic7CiAgICBncm91cFsxXS5mb3JFYWNoKGZ1bmN0aW9uIChjKSB7CiAgICAgIGh0bWwgKz0gJzxhcnRpY2xlIGNsYXNz
-PSJjb21wIiBkYXRhLXNlYXJjaD0iJyArIGNbMF0udG9Mb3dlckNhc2UoKSArICciIGRhdGEtZGVzYz0iJyArIGNbMl0udG9Mb3dl
-ckNhc2UoKS5yZXBsYWNlKC8iL2csICImcXVvdDsiKSArICciPicgKwogICAgICAgICc8ZGl2IGNsYXNzPSJjaGVhZCI+PGgzPicg
-KyBjWzBdICsgJzwvaDM+PGEgY2xhc3M9InNwZWNsaW5rIiBocmVmPSJodHRwczovL2dpdGh1Yi5jb20vdmVjdG9saXRoL2dsYWUv
-YmxvYi9tYWluL3NwZWNzL2NvbXBvbmVudHMvJyArIGNbMV0gKyAnIiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+U3Bl
-YzwvYT48L2Rpdj4nICsKICAgICAgICAnPHAgY2xhc3M9ImRlc2MiPicgKyBjKzJdICsgJzwvcD48ZGl2IGNsYXNzPSJkZW1vIj4n
-ICsgY1szXSArICc8L2Rpdj48L2FydGljbGU+JzsKICAgIH0pOwogICAgaHRtbCArPSAnPC9kaXY+JzsKICAgIHNlYy5pbm5lckhU
-TUwgPSBodG1sOwogICAgbWFpbi5hcHBlbmRDaGlsZChzZWMpOwogIH0pOwoKICB2YXIgbWV0YSA9IGRvY3VtZW50LnF1ZXJ5U2Vs
-ZWN0b3IoIi5zaXRlaGVhZCAubWV0YSBzcGFuIik7CiAgaWYgKG1ldGEpIG1ldGEudGV4dENvbnRlbnQgPSBtYWluLnF1ZXJ5U2Vs
-ZWN0b3JBbGwoIi5jb21wIikubGVuZ3RoICsgIiBjb21wb25lbnRzIjsKCiAgLy8gU25hY2tiYXIKICB2YXIgc25hY2sgPSBkb2N1
-bWVudC5nZXRFbGVtZW50QnlJZCgibnNuYWNrIiksIHNuYWNrV3JhcCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJuc25hY2t3
-cmFwIiksIHNuYWNrTXNnID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoIm5zbmFja21zZyIpLCBzbmFja0FjdCA9IGRvY3VtZW50
-LmdldEVsZW1lbnRCeUlkKCJuc25hY2thY3QiKSwgc25hY2tYID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoIm5zbmFja3giKTsK
-ICBpZiAoc25hY2sgJiYgc25hY2tXcmFwKSB7CiAgICBzbmFja0FjdC5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0aW9u
-ICgpIHsKICAgICAgc25hY2tNc2cudGV4dENvbnRlbnQgPSAiSXRlbSByZXN0b3JlZCB0byBjb2xsZWN0aW9uIjsKICAgICAgc25h
-Y2tBY3QucmVtb3ZlKCk7CiAgICB9KTsKICAgIHNuYWNrWC5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0aW9uICgpIHsK
-ICAgICAgc25hY2suY2xhc3NMaXN0LmFkZCgiZ29uZSIpOwogICAgICB2YXIgYWdhaW4gPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50
-KCJidXR0b24iKTsKICAgICAgYWdhaW4uY2xhc3NOYW1lID0gInNrcmVzaG93IjsKICAgICAgYWdhaW4udGV4dENvbnRlbnQgPSAi
-U2hvdyBzbmFja2JhciI7CiAgICAgIGFnYWluLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgZnVuY3Rpb24gKCkgeyBhZ2Fpbi5y
-ZW1vdmUoKTsgc25hY2suY2xhc3NMaXN0LnJlbW92ZSgiZ29uZSIpOyB9KTsKICAgICAgc25hY2tXcmFwLmFwcGVuZENoaWxkKGFn
-YWluKTsKICAgIH0pOwogIH0KCiAgLy8gQ29uZmlybURpYWxvZwogIHZhciBjZiA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJu
-Y2ZkIiksIGNmT2sgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgibmNmb2siKSwgY2ZDYW5jZWwgPSBkb2N1bWVudC5nZXRFbGVt
-ZW50QnlJZCgibmNmY2FuY2VsIiksIGNmTm90ZSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJuY2Zub3RlIik7CiAgaWYgKGNm
-ICYmIGNmT2sgJiYgY2ZDYW5jZWwpIHsKICAgIGNmT2suYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLCBmdW5jdGlvbiAoKSB7CiAg
-ICAgIGNmLmNsYXNzTGlzdC5hZGQoImdvbmUiKTsKICAgICAgY2ZOb3RlLnRleHRDb250ZW50ID0gIkNvbmZpcm1lZDogZHJhZnQg
-ZGVsZXRlZCI7CiAgICB9KTsKICAgIGNmQ2FuY2VsLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgZnVuY3Rpb24gKCkgewogICAg
-ICBjZi5jbGFzc0xpc3QuYWRkKCJnb25lIik7CiAgICAgIGNmTm90ZS50ZXh0Q29udGVudCA9ICJDYW5jZWxsZWQ6IGRyYWZ0IGtl
-cHQiOwogICAgfSk7CiAgfQoKICAvLyBPZmZsaW5lQmFubmVyCiAgdmFyIG9mZiA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJu
-b2ZmIiksIG9mZlJldHJ5ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoIm5vZmZyZXRyeSIpOwogIGlmIChvZmYgJiYgb2ZmUmV0
-cnkpIHsKICAgIHZhciBvZmZCdXN5ID0gZmFsc2U7CiAgICBvZmZSZXRyeS5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0
-b3BoKSB7CiAgICAgIGlmIChvZmZCdXN5KSByZXR1cm47CiAgICAgIG9mZkJ1c3kgPSB0cnVlOwogICAgICBvZmYuY2xhc3NMaXN0
-LmFkZCgiY29ubmVjdGluZyIpOwogICAgICBvZmYucXVlcnlTZWxlY3RvcigiLm9mZmljIikuaW5uZXJIVE1MID0gIiYjODYzNTsi
-OwogICAgICBvZmYucXVlcnlTZWxlY3RvcigiLm9mZnR4dCBiIikudGV4dENvbnRlbnQgPSAiUmVjb25uZWN0aW5nXHUyMDI2IjsK
-ICAgICAgb2ZmUmV0cnkuc3R5bGUuZGlzcGxheSA9ICJub25lIjsKICAgICAgc2V0VGltZW91dChmdW5jdGlvbiAoKSB7CiAgICAg
-ICAgb2ZmLmNsYXNzTGlzdC5yZW1vdmUoImNvbm5lY3RpbmciKTsKICAgICAgICBvZmYucXVlcnlTZWxlY3RvcigiLm9mZmljIiku
-aW5uZXJIVE1MID0gIiYjODc2MDsiOwogICAgICAgIG9mZi5xdWVyeVNlbGVjdG9yKCIub2ZmdHh0IGIiKS50ZXh0Q29udGVudCA9
-ICJZb3UncmUgb2ZmbGluZSI7CiAgICAgICAgb2ZmLnF1ZXJ5U2VsZWN0b3IoIi5vZmZ0eHQgc21hbGwiKS50ZXh0Q29udGVudCA9
-ICJMYXN0IHN5bmNlZCBqdXN0IG5vdyI7CiAgICAgICAgb2ZmUmV0cnkuc3R5bGUuZGlzcGxheSA9ICIiOwogICAgICAgIG9mZkJ1
-c3kgPSBmYWxzZTsKICAgICAgfSwgMTQwMCk7CiAgICB9KTsKICB9CgogIC8vIFByb2ZpbGVIZWFkZXIgZm9sbG93IHRvZ2dsZQog
-IHZhciBmb2xsb3cgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgibmZvbGxvdyIpOwogIGlmIChmb2xsb3cpIGZvbGxvdy5hZGRF
-dmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0aW9uICgpIHsKICAgIHZhciBvbiA9IGZvbGxvdy5jbGFzc0xpc3QudG9nZ2xlKCJm
-b2xsb3dpbmciKTsKICAgIGZvbGxvdy50ZXh0Q29udGVudCA9IG9uID8gIkZvbGxvd2luZyIgOiAiRm9sbG93IjsKICAgIGZvbGxv
-dy5zdHlsZS5iYWNrZ3JvdW5kID0gb24gPyAicmdiYSgyNTUsMjU1LDI1NSwuMDgpIiA6ICIiOwogICAgZm9sbG93LnN0eWxlLmNv
-bG9yID0gb24gPyAidmFyKC0taW5rKSIgOiAiIjsKICB9KTsKCiAgLy8gQ29kZUJsb2NrIGNvcHkKICB2YXIgY29kZSA9IGRvY3Vt
-ZW50LmdldEVsZW1lbnRCeUlkKCJuY29kZSIpLCBjb3B5QnRuID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoIm5jb2RlY29weSIp
-OwogIGlmIChjb2RlICYmIGNvcHlCdG4pIHsKICAgIGNvcHlCdG4uYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLCBmdW5jdGlvbiAo
-KSB7CiAgICAgIHZhciB0ZXh0ID0gY29kZS5xdWVyeVNlbGVjdG9yKCIuY2NvZGUiKS50ZXh0Q29udGVudDsKICAgICAgaWYgKG5h
-dmlnYXRvci5jbGlwYm9hcmQpIG5hdmlnYXRvci5jbGlwYm9hcmQud3JpdGVUZXh0KHRleHQpLmNhdGNoKGZ1bmN0aW9uICgpIHt9
-KTsKICAgICAgY29weUJ0bi5jbGFzc0xpc3QuYWRkKCJvbiIpOwogICAgICBjb3B5QnRuLmlubmVySFRNTCA9ICImIzEwMDAzOyI7
-CiAgICAgIGNvcHlCdG4uc2V0QXR0cmlidXRlKCJhcmlhLWxhYmVsIiwgIkNvcGllZCIpOwogICAgICBzZXRUaW1lb3V0KGZ1bmN0
-aW9uICgpIHsKICAgICAgICBjb3B5QnRuLmNsYXNzTGlzdC5yZW1vdmUoIm9uIik7CiAgICAgICAgY29weUJ0bi5pbm5lckhUTUwg
-PSAiJiMxMDY5NzsiOwogICAgICAgIGNvcHlCdG4uc2V0QXR0cmlidXRlKCJhcmlhLWxhYmVsIiwgIkNvcHkgY29kZSIpOwogICAg
-ICB9LCAxNjAwKTsKICAgIH0pOwogIH0KfSkoKTsK
+(function nextInit() {
+  var main = document.getElementById("main");
+  if (!main) return;
+  var style = document.createElement("style");
+  style.textContent = NEXT_CSS;
+  document.head.appendChild(style);
+
+  NEXT_GROUPS.forEach(function (group) {
+    var sec = document.createElement("section");
+    sec.className = "group";
+    sec.setAttribute("data-group", "");
+    var html = '<h2>' + group[0] + ' <em>' + group[1].length + '</em></h2><div class="grid">';
+    group[1].forEach(function (c) {
+      html += '<article class="comp" data-search="' + c[0].toLowerCase() + '" data-desc="' + c[2].toLowerCase().replace(/"/g, "&quot;") + '">' +
+        '<div class="chead"><h3>' + c[0] + '</h3><a class="speclink" href="https://github.com/vectolith/glae/blob/main/specs/components/' + c[1] + '" target="_blank" rel="noopener">Spec</a></div>' +
+        '<p class="desc">' + c[2] + '</p><div class="demo">' + c[3] + '</div></article>';
+    });
+    html += '</div>';
+    sec.innerHTML = html;
+    main.appendChild(sec);
+  });
+
+  var meta = document.querySelector(".sitehead .meta span");
+  if (meta) meta.textContent = main.querySelectorAll(".comp").length + " components";
+
+  // Snackbar
+  var snack = document.getElementById("nsnack"), snackWrap = document.getElementById("nsnackwrap"), snackMsg = document.getElementById("nsnackmsg"), snackAct = document.getElementById("nsnackact"), snackX = document.getElementById("nsnackx");
+  if (snack && snackWrap) {
+    snackAct.addEventListener("click", function () {
+      snackMsg.textContent = "Item restored to collection";
+      snackAct.remove();
+    });
+    snackX.addEventListener("click", function () {
+      snack.classList.add("gone");
+      var again = document.createElement("button");
+      again.className = "skreshow";
+      again.textContent = "Show snackbar";
+      again.addEventListener("click", function () { again.remove(); snack.classList.remove("gone"); });
+      snackWrap.appendChild(again);
+    });
+  }
+
+  // ConfirmDialog
+  var cf = document.getElementById("ncfd"), cfOk = document.getElementById("ncfok"), cfCancel = document.getElementById("ncfcancel"), cfNote = document.getElementById("ncfnote");
+  if (cf && cfOk && cfCancel) {
+    cfOk.addEventListener("click", function () {
+      cf.classList.add("gone");
+      cfNote.textContent = "Confirmed: draft deleted";
+    });
+    cfCancel.addEventListener("click", function () {
+      cf.classList.add("gone");
+      cfNote.textContent = "Cancelled: draft kept";
+    });
+  }
+
+  // OfflineBanner
+  var off = document.getElementById("noff"), offRetry = document.getElementById("noffretry");
+  if (off && offRetry) {
+    var offBusy = false;
+    offRetry.addEventListener("click", function () {
+      if (offBusy) return;
+      offBusy = true;
+      off.classList.add("connecting");
+      off.querySelector(".offic").innerHTML = "&#8635;";
+      off.querySelector(".offtxt b").textContent = "Reconnecting\u2026";
+      offRetry.style.display = "none";
+      setTimeout(function () {
+        off.classList.remove("connecting");
+        off.querySelector(".offic").innerHTML = "&#8760;";
+        off.querySelector(".offtxt b").textContent = "You're offline";
+        off.querySelector(".offtxt small").textContent = "Last synced just now";
+        offRetry.style.display = "";
+        offBusy = false;
+      }, 1400);
+    });
+  }
+
+  // ProfileHeader follow toggle
+  var follow = document.getElementById("nfollow");
+  if (follow) follow.addEventListener("click", function () {
+    var on = follow.classList.toggle("following");
+    follow.textContent = on ? "Following" : "Follow";
+    follow.style.background = on ? "rgba(255,255,255,.08)" : "";
+    follow.style.color = on ? "var(--ink)" : "";
+  });
+
+  // CodeBlock copy
+  var code = document.getElementById("ncode"), copyBtn = document.getElementById("ncodecopy");
+  if (code && copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = code.querySelector(".ccode").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+      copyBtn.classList.add("on");
+      copyBtn.innerHTML = "&#10003;";
+      copyBtn.setAttribute("aria-label", "Copied");
+      setTimeout(function () {
+        copyBtn.classList.remove("on");
+        copyBtn.innerHTML = "&#10697;";
+        copyBtn.setAttribute("aria-label", "Copy code");
+      }, 1600);
+    });
+  }
+})();
