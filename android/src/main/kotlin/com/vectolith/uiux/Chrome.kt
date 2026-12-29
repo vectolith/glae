@@ -27,6 +27,46 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.matchParentSize
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.toMutableStateList
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.Path
 
 /** Glass top bar: wordmark on the left, actions on the right, one hairline under it. */
 @Composable
@@ -57,12 +97,21 @@ fun VLTopBar(
     }
 }
 
-/** Footer line centred under the content: a muted legal line and an optional note. */
+/** Footer line centred under the content: a muted legal line, optional note and optional 44dp link action. */
 @Composable
-fun VLFooter(text: String, note: String? = null) {
+fun VLFooter(
+    text: String,
+    note: String? = null,
+    compact: Boolean = false,
+    linkTitle: String? = null,
+    linkEnabled: Boolean = true,
+    onLink: (() -> Unit)? = null,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else VLSpace.s1.dp),
         modifier = Modifier
             .fillMaxWidth()
             .drawBehind {
@@ -73,68 +122,270 @@ fun VLFooter(text: String, note: String? = null) {
                     strokeWidth = 1.dp.toPx(),
                 )
             }
-            .padding(vertical = VLSpace.s4.dp),
+            .padding(vertical = if (compact) VLSpace.s2.dp else VLSpace.s4.dp)
+            .semantics(mergeDescendants = true) { contentDescription = listOfNotNull(text, note).joinToString(". ") },
     ) {
         Text(text, color = VLColor.mute, fontSize = VLTypography.caption.sp)
         if (note != null) Text(note, color = VLColor.faint, fontSize = VLTypography.caption.sp)
+        if (linkTitle != null && onLink != null) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+                    .clip(CircleShape)
+                    .border(if (focused) VLFocus.width.dp else 0.dp, if (focused) VLColor.white else Color.Transparent, CircleShape)
+                    .clickable(
+                        interactionSource = interaction,
+                        indication = null,
+                        enabled = linkEnabled,
+                        role = Role.Button,
+                    ) { onLink() }
+                    .focusable(enabled = linkEnabled, interactionSource = interaction)
+                    .semantics { contentDescription = linkTitle }
+                    .padding(horizontal = VLSpace.s2.dp),
+            ) {
+                Text(
+                    linkTitle,
+                    color = if (linkEnabled) VLColor.white else VLColor.mute,
+                    fontSize = VLTypography.caption.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
     }
 }
 
-/** Product wordmark: an optional glyph beside the name in the heading face. */
+/** Product wordmark: an optional glyph beside the name in the heading face, with compact and interactive states. */
 @Composable
-fun VLWordmark(name: String, glyph: ImageVector? = null) {
+fun VLWordmark(
+    name: String,
+    glyph: ImageVector? = null,
+    compact: Boolean = false,
+    enabled: Boolean = true,
+    onTap: (() -> Unit)? = null,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val focused by interaction.collectIsFocusedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.97f else 1f,
+        animationSpec = tween(durationMillis = VLMotion.fast, easing = VLMotion.easing),
+        label = "wordmark-press",
+    )
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier
+            .alpha(if (enabled) 1f else VLOpacity.disabled)
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .then(
+                if (onTap != null) Modifier
+                    .heightIn(min = 44.dp)
+                    .clip(CircleShape)
+                    .border(
+                        if (focused) VLFocus.width.dp else 0.dp,
+                        if (focused) VLColor.white else Color.Transparent,
+                        CircleShape,
+                    )
+                    .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) { onTap() }
+                    .focusable(enabled = enabled, interactionSource = interaction)
+                else Modifier
+            )
+            .semantics(mergeDescendants = true) {
+                contentDescription = name
+                heading()
+            },
     ) {
-        if (glyph != null) Icon(glyph, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.medium.dp))
-        Text(name, color = VLColor.white, fontSize = VLTypography.title.sp, fontWeight = FontWeight.Bold)
+        if (glyph != null) {
+            Icon(
+                glyph,
+                contentDescription = null,
+                tint = VLColor.white,
+                modifier = Modifier.size(if (compact) VLIcon.small.dp else VLIcon.medium.dp),
+            )
+        }
+        Text(
+            name,
+            color = VLColor.white,
+            fontSize = if (compact) (VLTypography.title * 0.8f).sp else VLTypography.title.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
     }
 }
 
-/** Page header: an uppercase eyebrow, a large title and an optional one-paragraph lead. */
+/**
+ * Page header: an uppercase eyebrow, a large title, an optional lead and optional 44dp back and
+ * trailing actions, plus a loading placeholder.
+ */
 @Composable
-fun VLPageHeader(eyebrow: String, title: String, lead: String? = null) {
+fun VLPageHeader(
+    eyebrow: String,
+    title: String,
+    lead: String? = null,
+    backTitle: String = "Back",
+    onBack: (() -> Unit)? = null,
+    actionTitle: String? = null,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    onAction: (() -> Unit)? = null,
+) {
+    val backInteraction = remember { MutableInteractionSource() }
+    val backFocused by backInteraction.collectIsFocusedAsState()
+    val actionInteraction = remember { MutableInteractionSource() }
+    val actionFocused by actionInteraction.collectIsFocusedAsState()
     Column(
         verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().alpha(if (enabled) 1f else VLOpacity.disabled),
     ) {
-        Text(eyebrow.uppercase(), color = VLColor.mute, fontSize = VLTypography.caption.sp)
-        Text(title, color = VLColor.white, fontSize = VLTypography.display.sp, fontWeight = FontWeight.SemiBold)
-        if (lead != null) Text(lead, color = VLColor.body, fontSize = VLTypography.body.sp)
+        if (onBack != null || (actionTitle != null && onAction != null)) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                if (onBack != null) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+                            .clip(CircleShape)
+                            .border(if (backFocused) VLFocus.width.dp else 0.dp, if (backFocused) VLColor.white else Color.Transparent, CircleShape)
+                            .clickable(
+                                interactionSource = backInteraction,
+                                indication = null,
+                                enabled = enabled,
+                                role = Role.Button,
+                            ) { onBack() }
+                            .focusable(enabled = enabled, interactionSource = backInteraction)
+                            .semantics { contentDescription = backTitle }
+                            .padding(horizontal = VLSpace.s2.dp),
+                    ) {
+                        Icon(Icons.Filled.KeyboardArrowLeft, contentDescription = null, tint = VLColor.white, modifier = Modifier.size(VLIcon.medium.dp))
+                        Text(backTitle, color = VLColor.white, fontSize = VLTypography.body.sp)
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                if (actionTitle != null && onAction != null) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.08f))
+                            .border(
+                                if (actionFocused) VLFocus.width.dp else 1.dp,
+                                if (actionFocused) VLColor.white else VLColor.line,
+                                CircleShape,
+                            )
+                            .clickable(
+                                interactionSource = actionInteraction,
+                                indication = null,
+                                enabled = enabled && !loading,
+                                role = Role.Button,
+                            ) { onAction() }
+                            .focusable(enabled = enabled, interactionSource = actionInteraction)
+                            .semantics { contentDescription = actionTitle }
+                            .padding(horizontal = VLSpace.s3.dp),
+                    ) {
+                        Text(actionTitle, color = VLColor.white, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+        if (loading) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
+                modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "Loading" },
+            ) {
+                Box(Modifier.width(72.dp).height(10.dp).clip(CircleShape).background(VLColor.line))
+                Box(Modifier.width(190.dp).height(24.dp).clip(CircleShape).background(VLColor.line))
+                Box(Modifier.width(260.dp).height(12.dp).clip(CircleShape).background(VLColor.line))
+            }
+        } else {
+            if (eyebrow.isNotEmpty()) {
+                Text(
+                    eyebrow.uppercase(),
+                    color = VLColor.mute,
+                    fontSize = VLTypography.caption.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 1.6.sp,
+                )
+            }
+            Text(
+                title,
+                color = VLColor.white,
+                fontSize = VLTypography.display.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.semantics { heading() },
+            )
+            if (lead != null) Text(lead, color = VLColor.body, fontSize = VLTypography.body.sp)
+        }
     }
 }
 
-/** Side drawer over a scrim: glass panel with a title and a close control. */
+/** Side drawer over a scrim: glass panel sliding from the leading or trailing edge with a title and 44dp close control. */
 @Composable
-fun VLDrawer(title: String, open: Boolean, onClose: () -> Unit, content: @Composable () -> Unit) {
+fun VLDrawer(
+    title: String,
+    open: Boolean,
+    onClose: () -> Unit,
+    side: String = "left",
+    content: @Composable () -> Unit,
+) {
     if (!open) return
-    Box(modifier = Modifier.fillMaxWidth().background(Color.Black.copy(alpha = VLOpacity.scrim))) {
-        Box(Modifier.matchParentSize().clickable(onClick = onClose))
+    val closeInteraction = remember { MutableInteractionSource() }
+    val closeFocused by closeInteraction.collectIsFocusedAsState()
+    Box(
+        alignment = if (side == "right") Alignment.TopEnd else Alignment.TopStart,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.Black.copy(alpha = VLOpacity.scrim))
+            .semantics { contentDescription = "$title drawer" },
+    ) {
+        Box(
+            Modifier
+                .matchParentSize()
+                .clickable(role = Role.Button, onClickLabel = "Close drawer") { onClose() }
+                .semantics { contentDescription = "Close $title" },
+        )
         Column(
             verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
             modifier = Modifier
-                .width(320.dp)
+                .widthIn(max = 320.dp)
+                .fillMaxWidth()
+                .heightIn(min = 220.dp)
                 .clip(RoundedCornerShape(VLRadius.card.dp))
                 .background(VLGlass.fill.first())
-                .drawBehind {
-                    drawRoundRect(
-                        color = VLGlass.edge,
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(VLRadius.card.dp.toPx()),
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()),
-                    )
-                }
+                .border(1.dp, VLGlass.edge, RoundedCornerShape(VLRadius.card.dp))
                 .padding(VLSpace.s4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text(title, color = VLColor.white, fontSize = VLTypography.title.sp)
-                Spacer(Modifier.weight(1f))
                 Text(
-                    "Close",
-                    color = VLColor.mute,
-                    fontSize = VLTypography.caption.sp,
-                    modifier = Modifier.clickable(onClick = onClose).padding(4.dp),
+                    title,
+                    color = VLColor.white,
+                    fontSize = VLTypography.title.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.semantics { heading() },
                 )
+                Spacer(Modifier.weight(1f))
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .border(
+                            if (closeFocused) VLFocus.width.dp else 0.dp,
+                            if (closeFocused) VLColor.white else Color.Transparent,
+                            CircleShape,
+                        )
+                        .clickable(
+                            interactionSource = closeInteraction,
+                            indication = null,
+                            role = Role.Button,
+                        ) { onClose() }
+                        .focusable(interactionSource = closeInteraction)
+                        .semantics { contentDescription = "Close" },
+                ) {
+                    Icon(Icons.Filled.Close, contentDescription = null, tint = VLColor.mute, modifier = Modifier.size(VLIcon.medium.dp))
+                }
             }
             content()
         }
