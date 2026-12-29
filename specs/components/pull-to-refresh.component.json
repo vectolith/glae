@@ -1,0 +1,1 @@
+{"name":"PullToRefresh","description":"Scroll container that triggers a refresh when pulled past a threshold, with a rotating arrow and a refresh spinner.","platforms":["apple","android"],"variants":["default"],"tokens":["color.white","color.mute","motion.fast","motion.easing","typography.caption"],"states":["idle","pulling","refreshing","disabled"]}

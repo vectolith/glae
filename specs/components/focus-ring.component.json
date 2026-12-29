@@ -1,0 +1,1 @@
+{"name":"FocusRing","description":"High-contrast outline around a control to show keyboard focus, offset from the control by the focus token.","platforms":["apple","android"],"variants":["default"],"tokens":["color.white","focus.width","focus.offset","motion.fast"],"states":["default","focused"]}
