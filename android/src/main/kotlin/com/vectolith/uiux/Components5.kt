@@ -26,11 +26,11 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Inbox
+import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Sell
-import androidx.compose.material.icons.filled.Wallet
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -74,7 +74,7 @@ fun VLToast(text: String, kind: String = "success") {
 @Composable
 fun VLEmptyState(reason: String, message: String, actionTitle: String? = null, action: String = "explore", onAction: (() -> Unit)? = null) {
     val icon: ImageVector = when (reason) {
-        "no-holdings" -> Icons.Filled.Wallet
+        "no-items" -> Icons.Filled.Inventory2
         "no-activity" -> Icons.Filled.Schedule
         "all-clear" -> Icons.Filled.Inbox
         else -> Icons.Filled.Search
