@@ -45,7 +45,7 @@ fun VLPackageCard(
             .padding(VLSpace.s4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
-            VLIconView(VLIcons.package, tint = theme.ink, size = VLIcon.medium.dp)
+            VLIconView(VLIcons.`package`, tint = theme.ink, size = VLIcon.medium.dp)
             Column(modifier = Modifier.weight(1f)) {
                 Text(name, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace)
                 Text("v$version · $license", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
@@ -77,3 +77,4 @@ fun VLPackageCard(
         }
     }
 }
+
