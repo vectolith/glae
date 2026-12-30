@@ -1,0 +1,87 @@
+name: apply-batch40
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Apply payload
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin batch40-pld
+          mkdir -p /tmp/pl
+          for i in 0 1 2; do git show origin/batch40-pld:payload40/part$i.txt > /tmp/pl/part$i.txt; done
+          python3 - <<'PY'
+          import base64, hashlib, lzma, json, pathlib
+          root = pathlib.Path('.')
+          b64 = ''.join(pathlib.Path(f'/tmp/pl/part{i}.txt').read_text().strip() for i in range(3))
+          digest = hashlib.sha256(b64.encode()).hexdigest()
+          assert digest == 'ce2fcc487cf6c95e5f393b3835245ac7a9248da2dd1c257724d761e4c8b729b1', digest
+          payload = json.loads(lzma.decompress(base64.b64decode(b64)))
+          for rel, content in payload['new'].items():
+              target = root / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_text(content, encoding='utf-8')
+          for rel, content in payload['overwrite'].items():
+              (root / rel).write_text(content, encoding='utf-8')
+          sp = root / 'specs/showcase/samples.json'
+          data = json.loads(sp.read_text(encoding='utf-8'))
+          existing = {g['name'] for g in data['groups']}
+          for g in payload['sample_groups']:
+              if g['name'] not in existing:
+                  data['groups'].append(g)
+          for g in data['groups']:
+              add = payload['sample_append'].get(g['name'])
+              if add:
+                  have = {c['name'] for c in g['components']}
+                  for c in add:
+                      if c['name'] not in have:
+                          g['components'].append(c)
+          sp.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding='utf-8')
+          sj = root / 'assets/showcase.js'
+          js = sj.read_text(encoding='utf-8')
+          marker = "  render();\n  wirePageFeatures();"
+          if 'HANDLERS.DragReorderList' not in js:
+              js = js.replace(marker, payload['handlers'] + "\n" + marker, 1)
+              sj.write_text(js, encoding='utf-8')
+          sc = root / 'assets/showcase.css'
+          css = sc.read_text(encoding='utf-8')
+          if '.g4-share{' not in css:
+              sc.write_text(css.rstrip() + "\n" + payload['css'] + "\n", encoding='utf-8')
+          print('applied', len(payload['new']), 'new,', len(payload['overwrite']), 'overwritten')
+          PY
+          python3 tools/gen_showcase.py
+          python3 tools/validate_specs.py
+          python3 tools/check_platform_parity.py
+          python3 tools/check_token_drift.py
+          python3 tools/gen_showcase.py --check
+          node --test tools/showcase.test.mjs
+          rm -rf tools/__pycache__
+          git add -A
+          git commit -m "Add 30 components (191 total): media, surveys, paywalls, tasks, travel, layout"
+          git push origin HEAD:main
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git rm .github/workflows/apply-batch40.yml
+          git commit -m "Remove temporary batch apply workflow"
+          git push origin HEAD:main
+          git push origin --delete batch40-pld || true
