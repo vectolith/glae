@@ -19,38 +19,43 @@ public struct VLContextMenuItem {
 public struct VLContextMenu: View {
     @Environment(\.vlTheme) private var theme
     private let items: [VLContextMenuItem]
+    @Namespace private var glass
 
     public init(items: [VLContextMenuItem]) {
         self.items = items
     }
 
     public var body: some View {
-        VLGlassSurface(.surface) {
-            VStack(spacing: 0) {
-                ForEach(items.indices, id: \.self) { index in
-                    if index > 0 {
-                        Rectangle().fill(theme.line).frame(height: 1)
-                    }
-                    Button {
-                        items[index].action()
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: items[index].systemImage)
-                                .font(.system(size: 14))
-                                .foregroundStyle(items[index].destructive ? theme.danger : theme.ink)
-                                .frame(width: 20)
-                            Text(items[index].title)
-                                .font(.system(size: 13))
-                                .foregroundStyle(items[index].destructive ? theme.danger : theme.ink)
-                            Spacer(minLength: VLSpace.s2)
+        GlassEffectContainer(spacing: VLSpace.s2) {
+            VLGlassSurface(.surface) {
+                VStack(spacing: 0) {
+                    ForEach(items.indices, id: \.self) { index in
+                        if index > 0 {
+                            Rectangle().fill(theme.line).frame(height: 1)
                         }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 11)
-                        .contentShape(Rectangle())
+                        Button {
+                            items[index].action()
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: items[index].systemImage)
+                                    .font(.system(size: 14))
+                                    .foregroundStyle(items[index].destructive ? theme.danger : theme.ink)
+                                    .frame(width: 20)
+                                Text(items[index].title)
+                                    .font(.system(size: 13))
+                                    .foregroundStyle(items[index].destructive ? theme.danger : theme.ink)
+                                Spacer(minLength: VLSpace.s2)
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 11)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
+            .glassEffectID("menu", in: glass)
+            .glassEffectTransition(.materialize)
         }
         .frame(maxWidth: 240)
     }

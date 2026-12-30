@@ -11,6 +11,7 @@ public struct VLSheet<Content: View>: View {
 
     @FocusState private var closeFocused: Bool
     @ScaledMetric(relativeTo: .title) private var titleSize: CGFloat = VLTypography.title
+    @Namespace private var glass
 
     public init(title: String, isPresented: Binding<Bool>, showClose: Bool = true, @ViewBuilder content: () -> Content) {
         self.title = title
@@ -37,41 +38,45 @@ public struct VLSheet<Content: View>: View {
                     .transition(.opacity)
                     .zIndex(Double(VLZ.sheetScrim))
 
-                VLGlassSurface(.surface) {
-                    VStack(spacing: VLSpace.s3) {
-                        Capsule()
-                            .fill(theme.inkMuted)
-                            .frame(width: 36, height: 4)
-                            .padding(.top, VLSpace.s2)
-                            .accessibilityHidden(true)
-                        HStack(spacing: VLSpace.s2) {
-                            Text(title)
-                                .font(.system(size: titleSize, weight: .semibold))
-                                .foregroundStyle(theme.ink)
-                                .accessibilityAddTraits(.isHeader)
-                            Spacer()
-                            if showClose {
-                                Button(action: dismiss) {
-                                    Image(systemName: "xmark")
-                                        .font(.system(size: VLIcon.medium, weight: .semibold))
-                                        .foregroundStyle(theme.inkMuted)
-                                        .frame(width: 44, height: 44)
-                                        .overlay {
-                                            if closeFocused {
-                                                Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
+                GlassEffectContainer(spacing: VLSpace.s2) {
+                    VLGlassSurface(.surface) {
+                        VStack(spacing: VLSpace.s3) {
+                            Capsule()
+                                .fill(theme.inkMuted)
+                                .frame(width: 36, height: 4)
+                                .padding(.top, VLSpace.s2)
+                                .accessibilityHidden(true)
+                            HStack(spacing: VLSpace.s2) {
+                                Text(title)
+                                    .font(.system(size: titleSize, weight: .semibold))
+                                    .foregroundStyle(theme.ink)
+                                    .accessibilityAddTraits(.isHeader)
+                                Spacer()
+                                if showClose {
+                                    Button(action: dismiss) {
+                                        Image(systemName: "xmark")
+                                            .font(.system(size: VLIcon.medium, weight: .semibold))
+                                            .foregroundStyle(theme.inkMuted)
+                                            .frame(width: 44, height: 44)
+                                            .overlay {
+                                                if closeFocused {
+                                                    Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
+                                                }
                                             }
-                                        }
+                                    }
+                                    .buttonStyle(.plain)
+                                    .focused($closeFocused)
+                                    .accessibilityLabel("Close")
+                                    .accessibilityHint("Closes the sheet")
                                 }
-                                .buttonStyle(.plain)
-                                .focused($closeFocused)
-                                .accessibilityLabel("Close")
-                                .accessibilityHint("Closes the sheet")
                             }
+                            content
                         }
-                        content
+                        .padding(.horizontal, VLSpace.s4)
+                        .padding(.bottom, VLSpace.s6)
                     }
-                    .padding(.horizontal, VLSpace.s4)
-                    .padding(.bottom, VLSpace.s6)
+                    .glassEffectID("sheet", in: glass)
+                    .glassEffectTransition(.materialize)
                 }
                 .transition(.move(edge: .bottom))
                 .zIndex(Double(VLZ.sheet))

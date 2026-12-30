@@ -6,6 +6,7 @@ public struct VLTooltip<Content: View>: View {
     private let text: String
     private let content: Content
     @State private var showing = false
+    @Namespace private var glass
 
     public init(_ text: String, @ViewBuilder content: () -> Content) {
         self.text = text
@@ -19,22 +20,26 @@ public struct VLTooltip<Content: View>: View {
             }
             .overlay(alignment: .bottom) {
                 if showing {
-                    VStack(spacing: -1) {
-                        Text(text)
-                            .font(.system(size: VLTypography.caption))
-                            .foregroundStyle(theme.ink)
-                            .padding(.horizontal, VLSpace.s3)
-                            .padding(.vertical, VLSpace.s2)
-                            .background { VLGlassSurface(.surface) { Color.clear } }
-                            .overlay(RoundedRectangle(cornerRadius: VLRadius.medium).stroke(theme.line, lineWidth: 1))
+                    GlassEffectContainer(spacing: VLSpace.s1) {
+                        VStack(spacing: -1) {
+                            VLGlassSurface(.surface, radius: VLRadius.medium) {
+                                Text(text)
+                                    .font(.system(size: VLTypography.caption))
+                                    .foregroundStyle(theme.ink)
+                                    .padding(.horizontal, VLSpace.s3)
+                                    .padding(.vertical, VLSpace.s2)
+                            }
+                            .glassEffectID("tooltip", in: glass)
+                            .glassEffectTransition(.materialize)
                             .accessibilityLabel(text)
-                        Image(systemName: "arrowtriangle.down.fill")
-                            .font(.system(size: 8))
-                            .foregroundStyle(theme.surface)
+                            Image(systemName: "arrowtriangle.down.fill")
+                                .font(.system(size: 8))
+                                .foregroundStyle(theme.glassFillTop)
+                        }
+                        .offset(y: 44)
+                        .transition(.opacity)
+                        .onTapGesture { withAnimation(VLMotion.fast) { showing = false } }
                     }
-                    .offset(y: 44)
-                    .transition(.opacity)
-                    .onTapGesture { withAnimation(VLMotion.fast) { showing = false } }
                 }
             }
             .accessibilityHint("Long-press for \(text)")

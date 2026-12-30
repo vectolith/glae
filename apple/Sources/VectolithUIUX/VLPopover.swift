@@ -12,6 +12,7 @@ public struct VLPopover: View {
     private let enabled: Bool
 
     @FocusState private var actionFocused: Bool
+    @Namespace private var glass
     @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = VLTypography.body
 
@@ -35,39 +36,43 @@ public struct VLPopover: View {
         if isPresented {
             VStack(alignment: .leading, spacing: 0) {
                 if arrowUp { arrow }
-                VLGlassSurface(.surface) {
-                    VStack(alignment: .leading, spacing: VLSpace.s2) {
-                        Text(text)
-                            .font(.system(size: captionSize))
-                            .foregroundStyle(theme.ink)
-                            .fixedSize(horizontal: false, vertical: true)
-                        if let actionTitle, let action {
-                            Button {
-                                if enabled { action() }
-                            } label: {
-                                Text(actionTitle)
-                                    .font(.system(size: bodySize, weight: .semibold))
-                                    .foregroundStyle(theme.ink)
-                                    .padding(.horizontal, VLSpace.s3)
-                                    .frame(minHeight: 44)
-                                    .frame(minWidth: 44)
-                                    .background(theme.ink.opacity(0.08), in: Capsule())
-                                    .overlay {
-                                        Capsule().strokeBorder(
-                                            actionFocused ? theme.accent : theme.line,
-                                            lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
-                                        )
-                                    }
+                GlassEffectContainer(spacing: VLSpace.s2) {
+                    VLGlassSurface(.surface) {
+                        VStack(alignment: .leading, spacing: VLSpace.s2) {
+                            Text(text)
+                                .font(.system(size: captionSize))
+                                .foregroundStyle(theme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if let actionTitle, let action {
+                                Button {
+                                    if enabled { action() }
+                                } label: {
+                                    Text(actionTitle)
+                                        .font(.system(size: bodySize, weight: .semibold))
+                                        .foregroundStyle(theme.ink)
+                                        .padding(.horizontal, VLSpace.s3)
+                                        .frame(minHeight: 44)
+                                        .frame(minWidth: 44)
+                                        .background(theme.ink.opacity(0.08), in: Capsule())
+                                        .overlay {
+                                            Capsule().strokeBorder(
+                                                actionFocused ? theme.accent : theme.line,
+                                                lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
+                                            )
+                                        }
+                                }
+                                .buttonStyle(VLPopoverPressStyle())
+                                .focused($actionFocused)
+                                .disabled(!enabled)
+                                .opacity(enabled ? 1 : VLOpacity.disabled)
+                                .accessibilityLabel(actionTitle)
                             }
-                            .buttonStyle(VLPopoverPressStyle())
-                            .focused($actionFocused)
-                            .disabled(!enabled)
-                            .opacity(enabled ? 1 : VLOpacity.disabled)
-                            .accessibilityLabel(actionTitle)
                         }
+                        .padding(VLSpace.s3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .padding(VLSpace.s3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .glassEffectID("popover", in: glass)
+                    .glassEffectTransition(.materialize)
                 }
                 if !arrowUp { arrow }
             }
@@ -80,7 +85,7 @@ public struct VLPopover: View {
 
     private var arrow: some View {
         VLTriangle()
-            .fill(theme.ink.opacity(0.07))
+            .fill(theme.glassFillTop)
             .frame(width: 14, height: 7)
             .padding(.leading, VLSpace.s6)
             .rotationEffect(arrowUp ? .degrees(0) : .degrees(180))

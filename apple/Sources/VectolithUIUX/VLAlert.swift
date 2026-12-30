@@ -20,6 +20,7 @@ public struct VLAlert: View {
     private let message: String?
     private let actions: [VLAlertAction]
     @Binding private var isPresented: Bool
+    @Namespace private var glass
 
     public init(title: String, message: String? = nil, isPresented: Binding<Bool>, actions: [VLAlertAction]) {
         self.title = title
@@ -33,25 +34,29 @@ public struct VLAlert: View {
             ZStack {
                 theme.scrim.opacity(VLOpacity.scrim).ignoresSafeArea()
                     .onTapGesture { isPresented = false }
-                VLGlassSurface(.surface) {
-                    VStack(alignment: .leading, spacing: VLSpace.s3) {
-                        Text(title)
-                            .font(.system(size: VLTypography.body, weight: .semibold))
-                            .foregroundStyle(theme.ink)
-                        if let message {
-                            Text(message)
-                                .font(.system(size: VLTypography.caption))
-                                .foregroundStyle(theme.inkMuted)
-                        }
-                        VStack(spacing: VLSpace.s2) {
-                            ForEach(actions.indices, id: \.self) { index in
-                                actionButton(actions[index], primary: index == 0 && !actions[index].destructive)
+                GlassEffectContainer(spacing: VLSpace.s2) {
+                    VLGlassSurface(.surface) {
+                        VStack(alignment: .leading, spacing: VLSpace.s3) {
+                            Text(title)
+                                .font(.system(size: VLTypography.body, weight: .semibold))
+                                .foregroundStyle(theme.ink)
+                            if let message {
+                                Text(message)
+                                    .font(.system(size: VLTypography.caption))
+                                    .foregroundStyle(theme.inkMuted)
                             }
+                            VStack(spacing: VLSpace.s2) {
+                                ForEach(actions.indices, id: \.self) { index in
+                                    actionButton(actions[index], primary: index == 0 && !actions[index].destructive)
+                                }
+                            }
+                            .padding(.top, VLSpace.s1)
                         }
-                        .padding(.top, VLSpace.s1)
+                        .padding(18)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .padding(18)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .glassEffectID("alert", in: glass)
+                    .glassEffectTransition(.materialize)
                 }
                 .frame(maxWidth: 300)
                 .padding(.horizontal, VLSpace.s6)
