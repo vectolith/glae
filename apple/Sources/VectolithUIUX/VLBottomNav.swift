@@ -53,24 +53,26 @@ public struct VLBottomNav: View {
     }
 
     public var body: some View {
-        VLGlassSurface(.pill) {
-            HStack(spacing: VLSpace.s1) {
-                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                    let selected = selection == index
-                    Button {
-                        withAnimation(.easeOut(duration: VLMotion.fast)) { selection = index }
-                    } label: {
-                        itemLabel(item, selected: selected)
+        GlassEffectContainer(spacing: VLSpace.s1) {
+            VLGlassSurface(.pill) {
+                HStack(spacing: VLSpace.s1) {
+                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                        let selected = selection == index
+                        Button {
+                            withAnimation(.easeOut(duration: VLMotion.fast)) { selection = index }
+                        } label: {
+                            itemLabel(item, selected: selected)
+                        }
+                        .buttonStyle(VLBottomNavPressStyle())
+                        .disabled(!item.isEnabled || !isEnabled)
+                        .opacity(item.isEnabled && isEnabled ? 1 : VLOpacity.disabled)
+                        .accessibilityLabel(item.title)
+                        .accessibilityValue(accessibilityValue(for: item))
+                        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                     }
-                    .buttonStyle(VLBottomNavPressStyle())
-                    .disabled(!item.isEnabled || !isEnabled)
-                    .opacity(item.isEnabled && isEnabled ? 1 : VLOpacity.disabled)
-                    .accessibilityLabel(item.title)
-                    .accessibilityValue(accessibilityValue(for: item))
-                    .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 }
+                .padding(6)
             }
-            .padding(6)
         }
     }
 
@@ -112,9 +114,9 @@ public struct VLBottomNav: View {
         .frame(minWidth: 44, minHeight: 44)
         .background {
             if selected {
-                Capsule()
-                    .fill(theme.ink.opacity(0.12))
-                    .matchedGeometryEffect(id: "nav-pill", in: pill)
+                Color.clear
+                    .glassEffect(Glass.regular.tint(theme.glassFillHoverTop).interactive(), in: Capsule())
+                    .glassEffectID("nav-pill", in: pill)
             }
         }
         .contentShape(Capsule())

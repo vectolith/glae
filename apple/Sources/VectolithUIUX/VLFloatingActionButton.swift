@@ -25,8 +25,7 @@ public struct VLFloatingActionButton: View {
             .foregroundStyle(theme.ink)
             .padding(.horizontal, title == nil ? 0 : VLSpace.s4)
             .frame(minWidth: 56, minHeight: 56)
-            .background { VLGlassSurface(.pill) { Color.clear } }
-            .shadow(color: theme.scrim.opacity(0.42), radius: 15, y: 10)
+            .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }
         }
         .buttonStyle(FABStyle())
         .disabled(!isEnabled)

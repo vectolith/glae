@@ -84,8 +84,7 @@ public struct VLAudioRecorder: View {
                             .font(.system(size: VLIcon.medium, weight: .semibold))
                             .foregroundStyle(theme.ink)
                             .frame(width: 44, height: 44)
-                            .background(theme.ink.opacity(0.08), in: Circle())
-                            .overlay(Circle().strokeBorder(theme.line, lineWidth: VLStroke.hairline))
+                            .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(phase == .recording ? "Pause recording" : "Resume recording")

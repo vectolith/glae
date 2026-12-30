@@ -50,7 +50,7 @@ public struct VLNumberField: View {
                 }
             }
             .padding(.horizontal, VLSpace.s2)
-            .background { VLGlassSurface(.pill) { Color.clear } }
+            .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }
             .overlay(Capsule().stroke(focused ? theme.lineStrong : Color.clear, lineWidth: 1))
         }
         .opacity(isEnabled ? 1 : VLOpacity.disabled)

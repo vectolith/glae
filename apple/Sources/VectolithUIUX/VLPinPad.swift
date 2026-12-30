@@ -44,7 +44,7 @@ public struct VLPinPad: View {
                         Button { tap(key) } label: {
                             Text(key).font(.system(size: VLTypography.title, weight: .semibold))
                                 .frame(maxWidth: .infinity, minHeight: 52)
-                                .background { VLGlassSurface(.pill) { Color.clear } }
+                                .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Digit \(key)")

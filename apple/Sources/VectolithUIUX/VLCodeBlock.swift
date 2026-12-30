@@ -86,8 +86,14 @@ public struct VLCodeBlock: View {
                         .font(.system(size: VLIcon.small, weight: .semibold))
                         .foregroundStyle(copied ? theme.onAccent : theme.ink)
                         .frame(width: 44, height: 44)
-                        .background(copied ? theme.accent : theme.ink.opacity(0.08), in: Circle())
-                        .overlay(Circle().strokeBorder(copied ? Color.clear : theme.line, lineWidth: 1))
+                        .background {
+                            if copied {
+                                Circle().fill(theme.accent)
+                            } else {
+                                Color.clear.glassEffect(VLGlass.regular(theme, interactive: true), in: Circle())
+                            }
+                        }
+                        .overlay(Circle().strokeBorder(copied ? Color.clear : theme.glassEdge, lineWidth: VLStroke.hairline))
                 }
                 .buttonStyle(.plain)
                 .disabled(disabled)

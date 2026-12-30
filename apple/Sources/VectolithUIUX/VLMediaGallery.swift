@@ -24,15 +24,16 @@ public struct VLMediaGallery: View {
 
     private var addTile: some View {
         Button(action: onAdd) {
-            Image(systemName: "plus")
-                .font(.system(size: VLIcon.medium, weight: .semibold))
-                .foregroundStyle(theme.ink)
-                .frame(width: 88, height: 88)
-                .background(theme.ink.opacity(0.06), in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                        .strokeBorder(theme.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [4, 4]))
-                )
+            VLGlassSurface(.surface, radius: VLRadius.large, interactive: true) {
+                Image(systemName: "plus")
+                    .font(.system(size: VLIcon.medium, weight: .semibold))
+                    .foregroundStyle(theme.ink)
+                    .frame(width: 88, height: 88)
+            }
+            .overlay(
+                RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
+                    .strokeBorder(theme.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [4, 4]))
+            )
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Add media")
@@ -64,8 +65,8 @@ public struct VLMediaGallery: View {
                                             .font(.system(size: VLIcon.small, weight: .bold))
                                             .foregroundStyle(theme.ink)
                                             .frame(width: 28, height: 28)
-                                            .background(theme.canvas.opacity(0.75), in: Circle())
-                                            .overlay(Circle().strokeBorder(theme.line, lineWidth: 1))
+                                            .background { Color.clear.glassEffect(VLGlass.clear(theme, interactive: true), in: Circle()) }
+                                            .overlay(Circle().strokeBorder(theme.glassEdge, lineWidth: VLStroke.hairline))
                                     }
                                     .buttonStyle(.plain)
                                     .padding(VLSpace.s1)

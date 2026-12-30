@@ -23,7 +23,7 @@ public struct VLSearchBar: View {
 
     public var body: some View {
         HStack(spacing: VLSpace.s2) {
-            VLGlassSurface(.pill) {
+            VLGlassSurface(.pill, interactive: true) {
                 HStack(spacing: VLSpace.s2) {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 14, weight: .medium))

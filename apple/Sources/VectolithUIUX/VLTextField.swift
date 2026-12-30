@@ -21,7 +21,7 @@ public struct VLTextField: View {
     }
 
     public var body: some View {
-        VLGlassSurface(.pill) {
+        VLGlassSurface(.pill, interactive: true) {
             HStack(spacing: 10) {
                 Button { onAttach?() } label: {
                     Image(systemName: "plus")
