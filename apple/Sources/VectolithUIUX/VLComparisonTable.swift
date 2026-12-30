@@ -46,7 +46,7 @@ public struct VLComparisonTable: View {
                             Text(plan)
                                 .font(.system(size: captionSize, weight: highlight == i ? .bold : .semibold))
                                 .foregroundStyle(highlight == i ? theme.ink : theme.inkMuted)
-                                .frame(width: 64, minHeight: 44)
+                                .frame(width: 64).frame(minHeight: 44)
                                 .background(highlight == i ? theme.surfaceRaised : Color.clear, in: RoundedRectangle(cornerRadius: VLRadius.small, style: .continuous))
                         }
                         .buttonStyle(VLPressableStyle())
@@ -64,7 +64,7 @@ public struct VLComparisonTable: View {
                             Text(mark(row, col))
                                 .font(.system(size: captionSize, weight: .semibold))
                                 .foregroundStyle(included.indices.contains(row) && included[row].indices.contains(col) && included[row][col] ? theme.ink : theme.inkMuted)
-                                .frame(width: 64, minHeight: 44)
+                                .frame(width: 64).frame(minHeight: 44)
                                 .background(highlight == col ? theme.surfaceRaised : Color.clear)
                                 .accessibilityLabel("\(feature), \(plans[col]): \(included.indices.contains(row) && included[row].indices.contains(col) && included[row][col] ? "included" : "not included")")
                         }

@@ -29,7 +29,7 @@ public struct VLIconGrid: View {
                     onSelect?(icon.rawValue)
                 } label: {
                     VStack(spacing: VLSpace.s1) {
-                        VLIconView(icon, size: VLIcon.large, tint = active ? theme.onAccent : theme.ink)
+                        VLIconView(icon, size: VLIcon.large, tint: active ? theme.onAccent : theme.ink)
                         Text(icon.rawValue)
                             .font(.system(size: captionSize - 1))
                             .foregroundStyle(active ? theme.onAccent : theme.inkMuted)

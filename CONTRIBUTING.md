@@ -17,14 +17,14 @@ Components by group, as they appear on the showcase page.
 | Chat | 4 | Composer, MessageBubble, TypingDots, Mascot |
 | Selection & input | 7 | Select, DropdownMenu, NumberField, OTPField, PinPad, TagsInput, Rating |
 | Actions & status | 4 | FloatingActionButton, Tooltip, StatusPill, Kbd |
-| Planning & data | 3 | Calendar, KeyValueList, PageDots |
+| Planning & data | 5 | Calendar, KeyValueList, PageDots, DateChip, CountdownDisplay |
 | Pickers & time | 4 | TimePicker, Timeline, PullToRefresh, ScrollShade |
 | Interaction & feedback | 4 | FocusRing, ResizablePanel, WebViewFrame, SyncIndicator |
 | Actions & messages | 3 | Snackbar, ConfirmDialog, OfflineBanner |
 | People & content | 3 | NotificationItem, ProfileHeader, CodeBlock |
 | Media, input & data | 12 | VideoPlayer, AudioRecorder, MapPinCard, CoachMark, MediaGallery, Table, DataGrid, TreeView, MarkdownView, SegmentedToggle, ScrollableTabs, SafeAreaInset |
 | Forms & input | 8 | PasswordField, PhoneInput, CurrencyField, UnitField, RangeSlider, Combobox, MultiSelectList, WeekStrip |
-| Chat & social | 7 | ReactionBar, MessageReactions, AttachmentTile, VoiceNoteBubble, LinkPreviewCard, ChatListItem, PhotoCarousel |
+| Chat & social | 10 | ReactionBar, MessageReactions, AttachmentTile, VoiceNoteBubble, LinkPreviewCard, ChatListItem, PhotoCarousel, ChatDateDivider, SystemMessageRow, ReadReceipt |
 | Data display | 9 | BarChart, DonutChart, Sparkline, Heatmap, GoalRing, PriceRow, OrderStatusTracker, SettingsRow, PresenceDot |
 | Feedback & system | 6 | ErrorState, RetryBanner, ConnectivityPill, LiveDot, WizardHeader, TimerRing |
 | Pickers & filters | 5 | DateRangePicker, FilterBar, SortMenu, SortableChipRow, SearchSuggestionRow |
@@ -36,15 +36,16 @@ Components by group, as they appear on the showcase page.
 | Learning & surveys | 7 | Flashcard, PollCard, QuizCard, RatingPrompt, SurveyScale, FeedbackForm, FormErrorSummary |
 | Prompts & paywalls | 4 | UpdatePrompt, PaywallSheet, PaywallBanner, ComparisonTable |
 | Travel & tracking | 3 | MapPreviewCard, TrackingCard, TripCard |
-| Tasks & files | 7 | NoteEditor, TaskRow, ReminderRow, FolderRow, FileCard, UploadProgress, StopwatchDisplay |
-| Money & assets | 5 | BalanceCard, TransactionRow, CurrencyPicker, ExchangeRateRow, AssetRow |
-| Shop & checkout | 5 | StoreCard, DealBadge, WishlistButton, SizeSelector, OrderItemRow |
+| Tasks & files | 10 | NoteEditor, TaskRow, ReminderRow, FolderRow, FileCard, UploadProgress, StopwatchDisplay, StorageMeter, SubtaskList, DueDateChip |
+| Money & assets | 9 | BalanceCard, TransactionRow, CurrencyPicker, ExchangeRateRow, AssetRow, AmountKeypad, InvoiceCard, BudgetMeter, TipSelector |
+| Shop & checkout | 9 | StoreCard, DealBadge, WishlistButton, SizeSelector, OrderItemRow, RefundStatus, AddressCard, ShippingOptionRow, PriceBreakdown |
 | Comments & activity | 5 | FollowButton, CommentItem, MentionChip, HashtagChip, ThreadLine |
 | Calls & voice | 5 | CallControls, CallParticipantTile, RecordingIndicator, VoiceWaveform, MissedCallRow |
 | Meetings & booking | 5 | AgendaRow, MeetingLinkRow, AttendeeRow, TimeSlotGrid, BookingCard |
 | Device & security | 5 | PermissionRow, SecurityKeyRow, TwoFactorRow, SessionRow, DeviceRow |
-| Developer | 8 | DiffView, LogViewer, StackTraceBlock, JSONViewer, ApiEndpointRow, EnvVarRow, ApiKeyRow, IconGrid |
-| Git & CI | 5 | BranchSelector, CommitRow, PullRequestCard, PipelineSteps, TestResultRow |
+| Developer | 18 | DiffView, LogViewer, StackTraceBlock, JSONViewer, ApiEndpointRow, EnvVarRow, ApiKeyRow, IconGrid, CommandPalette, IssueRow, WebhookRow, RepoCard, InstallCommand, DependencyRow, OutlinePanel, TraceSpan, ReviewComment, PackageCard |
+| Git & CI | 7 | BranchSelector, CommitRow, PullRequestCard, PipelineSteps, TestResultRow, CoverageBar, BuildStatusBadge |
+| Health & habits | 5 | WorkoutRow, StreakCalendar, WaterTracker, MedicationRow, HeartRateChart |
 
 ## Adding a component
 
@@ -61,7 +62,10 @@ Components by group, as they appear on the showcase page.
 python3 tools/validate_specs.py
 python3 tools/check_platform_parity.py
 python3 tools/check_token_drift.py
+python3 tools/gen_icons.py --check
+python3 tools/gen_showcase.py --check
 node --test tools/showcase.test.mjs
+swiftc -parse apple/Sources/VectolithUIUX/*.swift   # Linux syntax check in ci.yml
 swift test --package-path apple   # manual workflow: .github/workflows/apple.yml
 ```
 

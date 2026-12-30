@@ -347,6 +347,14 @@
     {
      "name": "PageDots",
      "html": "<div aria-label=\"Page navigation\" id=\"xdots\" style=\"display:flex;gap:4px;align-items:center\">\n<button aria-label=\"Page 1 of 4\" class=\"pdot\"></button>\n<button aria-label=\"Page 2 of 4\" class=\"pdot on\"></button>\n<button aria-label=\"Page 3 of 4\" class=\"pdot\"></button>\n<button aria-label=\"Page 4 of 4\" class=\"pdot\"></button>\n</div>"
+    },
+    {
+     "name": "DateChip",
+     "html": "<div class=\"glass g3-card hw-dates\" data-hw=\"datechip\">\n  <button type=\"button\" class=\"hw-date on\" id=\"hw-date-0\" aria-pressed=\"true\"><small>FRI</small><b>3</b><small>Jan</small></button>\n  <button type=\"button\" class=\"hw-date\" id=\"hw-date-1\" aria-pressed=\"false\"><small>SAT</small><b>4</b><small>Jan</small></button>\n  <button type=\"button\" class=\"hw-date\" id=\"hw-date-2\" aria-pressed=\"false\"><small>SUN</small><b>5</b><small>Jan</small></button>\n</div>"
+    },
+    {
+     "name": "CountdownDisplay",
+     "html": "<div class=\"glass g3-card hw-count\" data-hw=\"countdowndisplay\">\n  <b class=\"hw-count-time\" id=\"hw-count-time\">2:05</b>\n  <small>Focus session</small>\n  <div class=\"hw-count-bar\"><i id=\"hw-count-fill\" style=\"width:42%\"></i></div>\n  <div class=\"hw-count-ctl\">\n    <button type=\"button\" class=\"hw-count-play\" id=\"hw-count-toggle\" aria-label=\"Start countdown\">{{icon:play}}</button>\n    <button type=\"button\" class=\"hw-count-reset\" id=\"hw-count-reset\" aria-label=\"Reset countdown\">{{icon:refresh}}</button>\n  </div>\n</div>"
     }
    ]
   },
@@ -546,6 +554,18 @@
     {
      "name": "PhotoCarousel",
      "html": "<div class=\"nx-carousel\" data-nx=\"carousel\" data-i=\"0\">\n  <div class=\"nx-slide\" data-nx=\"slide\">{{icon:image}}<span class=\"nx-counter\" data-nx=\"counter\">1 / 3</span></div>\n  <button type=\"button\" class=\"nx-carnav prev\" data-nx=\"carprev\" aria-label=\"Previous image\">{{icon:chevronLeft}}</button>\n  <button type=\"button\" class=\"nx-carnav next\" data-nx=\"carnext\" aria-label=\"Next image\">{{icon:chevronRight}}</button>\n  <span class=\"nx-dots\" data-nx=\"dots\" aria-hidden=\"true\"><i class=\"on\"></i><i></i><i></i></span>\n</div>"
+    },
+    {
+     "name": "ChatDateDivider",
+     "html": "<div class=\"glass g3-card hw-chatdiv\" data-hw=\"chatdatedivider\">\n  <div class=\"hw-chatdiv-row\"><i></i><small>Today</small><i></i></div>\n</div>"
+    },
+    {
+     "name": "SystemMessageRow",
+     "html": "<div class=\"glass g3-card hw-sysmsg\" data-hw=\"systemmessagerow\">\n  <span class=\"hw-sysmsg-ico\" aria-hidden=\"true\">{{icon:info}}</span>\n  <small class=\"hw-sysmsg-text\">You joined the group</small>\n  <button type=\"button\" class=\"g3-btn g3-small ghost\" id=\"hw-sysmsg-view\">View</button>\n</div>"
+    },
+    {
+     "name": "ReadReceipt",
+     "html": "<div class=\"glass g3-card hw-receipt\" data-hw=\"readreceipt\">\n  <button type=\"button\" class=\"hw-receipt-btn\" id=\"hw-receipt-cycle\" aria-label=\"Read at 09:41\">\n    <small>09:41</small>\n    <span id=\"hw-receipt-ico\" aria-hidden=\"true\">{{icon:verified}}</span>\n    <b id=\"hw-receipt-state\">Read</b>\n  </button>\n</div>"
     }
    ]
   },
@@ -910,6 +930,18 @@
     {
      "name": "StopwatchDisplay",
      "html": "<div class=\"glass g3-card g4-watch\" data-g3=\"stopwatchdisplay\">\n  <div class=\"g4-watch-time\" data-g3=\"sw-time\">00:00.0</div>\n  <div class=\"g3-row g4-watch-row\">\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"sw-toggle\">Start</button>\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"sw-lap\" disabled>Lap</button>\n    <button type=\"button\" class=\"g3-btn g3-small ghost\" data-g3=\"sw-reset\" disabled>Reset</button>\n  </div>\n  <ol class=\"g4-watch-laps\" data-g3=\"sw-laps\" hidden></ol>\n</div>"
+    },
+    {
+     "name": "StorageMeter",
+     "html": "<div class=\"glass g3-card hw-storage\" data-hw=\"storagemeter\">\n  <div class=\"g3-row g3-between\">\n    <b>Storage</b><small id=\"hw-storage-used\">128 GB of 256 GB</small>\n  </div>\n  <div class=\"hw-storage-bar\">\n    <i style=\"width:21%\"></i><i style=\"width:15%\"></i><i style=\"width:5%\"></i><i class=\"cache\" id=\"hw-storage-cache-bar\" style=\"width:9%\"></i>\n  </div>\n  <div class=\"hw-storage-legend\">\n    <span>{{icon:image}}<small>Photos</small><em>54 GB</em></span>\n    <span>{{icon:package}}<small>Apps</small><em>38 GB</em></span>\n    <span>{{icon:file}}<small>Documents</small><em>12 GB</em></span>\n    <span id=\"hw-storage-cache-row\">{{icon:delete}}<small>Cache</small><em>24 GB</em></span>\n  </div>\n  <button type=\"button\" class=\"g3-btn g3-small hw-storage-clear\" id=\"hw-storage-clear\">Clear cache</button>\n</div>"
+    },
+    {
+     "name": "SubtaskList",
+     "html": "<div class=\"glass g3-card hw-subtasks\" data-hw=\"subtasklist\">\n  <small class=\"hw-subtasks-count\" id=\"hw-subtasks-count\">1 of 3 done</small>\n  <button type=\"button\" class=\"hw-subtask on\" data-hw=\"st-item\" aria-pressed=\"true\"><span class=\"hw-subtask-box\">{{icon:check}}</span><span class=\"hw-subtask-text\">Draft outline</span></button>\n  <button type=\"button\" class=\"hw-subtask\" data-hw=\"st-item\" aria-pressed=\"false\"><span class=\"hw-subtask-box\"></span><span class=\"hw-subtask-text\">Write copy</span></button>\n  <button type=\"button\" class=\"hw-subtask\" data-hw=\"st-item\" aria-pressed=\"false\"><span class=\"hw-subtask-box\"></span><span class=\"hw-subtask-text\">Review with team</span></button>\n</div>"
+    },
+    {
+     "name": "DueDateChip",
+     "html": "<div class=\"glass g3-card hw-due\" data-hw=\"duedatechip\">\n  <button type=\"button\" class=\"hw-due-chip urgent\" id=\"hw-due-chip\" aria-pressed=\"false\"><span id=\"hw-due-ico\" aria-hidden=\"true\">{{icon:calendar}}</span><b>Jan 4</b><small id=\"hw-due-label\">Due soon</small></button>\n</div>"
     }
    ]
   },
@@ -935,6 +967,22 @@
     {
      "name": "AssetRow",
      "html": "<div class=\"glass g3-card g5-asset\" data-g3=\"assetrow\">\n  <button type=\"button\" class=\"g5-asset-row\" data-g3=\"ar-row\" aria-pressed=\"false\">\n    <span class=\"g5-coin\" aria-hidden=\"true\">GL</span>\n    <span class=\"g5-asset-main\"><b>GLÆ Token</b><small>12.50 GL</small></span>\n    <span class=\"g5-asset-val\"><b>$1,240.00</b><small class=\"up\">{{icon:trendingUp}}+3.1%</small></span>\n  </button>\n  <button type=\"button\" class=\"g5-asset-row\" data-g3=\"ar-row\" aria-pressed=\"false\">\n    <span class=\"g5-coin\" aria-hidden=\"true\">ST</span>\n    <span class=\"g5-asset-main\"><b>Studio Shares</b><small>4.00 ST</small></span>\n    <span class=\"g5-asset-val\"><b>$860.00</b><small class=\"down\">{{icon:arrowDownRight}}-0.8%</small></span>\n  </button>\n</div>"
+    },
+    {
+     "name": "AmountKeypad",
+     "html": "<div class=\"glass g3-card hw-pad\" data-hw=\"amountkeypad\">\n  <div class=\"hw-pad-display\" id=\"hw-pad-display\">$24.00</div>\n  <div class=\"hw-pad-grid\" id=\"hw-pad-grid\">\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"1\">1</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"2\">2</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"3\">3</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"4\">4</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"5\">5</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"6\">6</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"7\">7</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"8\">8</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"9\">9</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\".\" aria-label=\"Decimal point\">.</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"0\">0</button>\n    <button type=\"button\" class=\"hw-pad-key\" data-key=\"del\" aria-label=\"Delete digit\">{{icon:backspace}}</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "InvoiceCard",
+     "html": "<div class=\"glass g3-card hw-inv\" data-hw=\"invoicecard\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-inv-head\">{{icon:receipt}}<span><code>INV-2041</code><small>GLÆ Studio</small></span></span>\n    <span class=\"g3-pill\" id=\"hw-inv-pill\">Due</span>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <b class=\"hw-inv-amount\">$1,280.00</b>\n    <small id=\"hw-inv-due\">Due Jan 4</small>\n  </div>\n  <button type=\"button\" class=\"g3-btn g3-small primary hw-inv-pay\" id=\"hw-inv-pay\">Mark as paid</button>\n</div>"
+    },
+    {
+     "name": "BudgetMeter",
+     "html": "<div class=\"glass g3-card hw-budget\" data-hw=\"budgetmeter\">\n  <div class=\"hw-budget-tabs\">\n    <button type=\"button\" class=\"g3-chip on\" data-hw=\"bm-cat\" data-spent=\"420\" data-limit=\"600\" aria-pressed=\"true\">Groceries</button>\n    <button type=\"button\" class=\"g3-chip\" data-hw=\"bm-cat\" data-spent=\"180\" data-limit=\"300\" aria-pressed=\"false\">Dining</button>\n    <button type=\"button\" class=\"g3-chip\" data-hw=\"bm-cat\" data-spent=\"60\" data-limit=\"120\" aria-pressed=\"false\">Transport</button>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <span><b id=\"hw-budget-spent\">$420</b><small id=\"hw-budget-limit\"> of $600</small></span>\n    <small id=\"hw-budget-left\">$180 left</small>\n  </div>\n  <div class=\"hw-budget-track\"><i id=\"hw-budget-fill\" style=\"width:70%\"></i></div>\n</div>"
+    },
+    {
+     "name": "TipSelector",
+     "html": "<div class=\"glass g3-card hw-tip\" data-hw=\"tipselector\">\n  <b class=\"hw-tip-bill\">Bill $48.50</b>\n  <div class=\"hw-tip-row\">\n    <button type=\"button\" class=\"g3-chip\" data-tip=\"10\" aria-pressed=\"false\">10%</button>\n    <button type=\"button\" class=\"g3-chip\" data-tip=\"15\" aria-pressed=\"false\">15%</button>\n    <button type=\"button\" class=\"g3-chip on\" data-tip=\"18\" aria-pressed=\"true\">18%</button>\n    <button type=\"button\" class=\"g3-chip\" data-tip=\"20\" aria-pressed=\"false\">20%</button>\n  </div>\n  <div class=\"hw-tip-sum\">\n    <span><small>Tip</small><b id=\"hw-tip-amount\">$8.73</b></span>\n    <span><small>Total</small><b id=\"hw-tip-total\">$57.23</b></span>\n  </div>\n</div>"
     }
    ]
   },
@@ -960,6 +1008,22 @@
     {
      "name": "OrderItemRow",
      "html": "<div class=\"glass g3-card g5-order\" data-g3=\"orderitemrow\">\n  <button type=\"button\" class=\"g5-order-row\" data-g3=\"oi-row\" aria-pressed=\"false\">\n    <span class=\"g5-tile\" aria-hidden=\"true\">{{icon:image}}</span>\n    <span class=\"g5-order-main\"><b>GLÆ Tee</b><small>Black · M</small></span>\n    <span class=\"g5-order-val\"><b>$32.00</b><small>Qty 1</small></span>\n  </button>\n  <button type=\"button\" class=\"g5-order-row\" data-g3=\"oi-row\" aria-pressed=\"false\">\n    <span class=\"g5-tile\" aria-hidden=\"true\">{{icon:image}}</span>\n    <span class=\"g5-order-main\"><b>Sticker pack</b><small>10 pieces</small></span>\n    <span class=\"g5-order-val\"><b>$8.00</b><small>Qty 2</small></span>\n  </button>\n</div>"
+    },
+    {
+     "name": "RefundStatus",
+     "html": "<div class=\"glass g3-card hw-refund\" data-hw=\"refundstatus\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-refund-head\">{{icon:receipt}}<span><b>Refund $64.00</b><small>Visa •••• 4242</small></span></span>\n    <span class=\"g3-pill\" id=\"hw-refund-pill\">Approved</span>\n  </div>\n  <div class=\"hw-refund-steps\">\n    <span class=\"hw-refund-step done\">{{icon:check}}<small>Requested</small></span>\n    <span class=\"hw-refund-step done\">{{icon:check}}<small>Approved</small></span>\n    <span class=\"hw-refund-step\">{{icon:clock}}<small>Refunded</small></span>\n  </div>\n  <button type=\"button\" class=\"g3-btn g3-small ghost hw-refund-more\" id=\"hw-refund-more\">View details</button>\n  <p class=\"hw-refund-detail\" id=\"hw-refund-detail\" hidden>Refund ID rf_2041 · 3–5 business days</p>\n</div>"
+    },
+    {
+     "name": "AddressCard",
+     "html": "<div class=\"glass g3-card hw-address\" data-hw=\"addresscard\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-address-head\">{{icon:home}}<b>Home</b></span>\n    <span class=\"g3-pill accent hw-address-badge\" id=\"hw-address-badge\" hidden>Default</span>\n  </div>\n  <b class=\"hw-address-name\">Ganiyu Shittu</b>\n  <p class=\"hw-address-lines\">128 King Street<br/>Jacksonville, FL 32202</p>\n  <button type=\"button\" class=\"g3-btn g3-small hw-address-btn\" id=\"hw-address-set\">Set as default</button>\n</div>"
+    },
+    {
+     "name": "ShippingOptionRow",
+     "html": "<div class=\"glass g3-card hw-ship\" data-hw=\"shippingoptionrow\">\n  <button type=\"button\" class=\"hw-ship-row on\" data-hw=\"ship-row\" aria-pressed=\"true\">\n    <span class=\"hw-ship-radio\"></span><span class=\"hw-ship-main\"><b>Standard</b><small>3–5 days</small></span><span class=\"hw-ship-price\">Free</span>\n  </button>\n  <button type=\"button\" class=\"hw-ship-row\" data-hw=\"ship-row\" aria-pressed=\"false\">\n    <span class=\"hw-ship-radio\"></span><span class=\"hw-ship-main\"><b>Express</b><small>1–2 days</small></span><span class=\"hw-ship-price\">$12.00</span>\n  </button>\n  <button type=\"button\" class=\"hw-ship-row\" data-hw=\"ship-row\" aria-pressed=\"false\">\n    <span class=\"hw-ship-radio\"></span><span class=\"hw-ship-main\"><b>Pickup</b><small>Today</small></span><span class=\"hw-ship-price\">$4.00</span>\n  </button>\n</div>"
+    },
+    {
+     "name": "PriceBreakdown",
+     "html": "<div class=\"glass g3-card hw-price\" data-hw=\"pricebreakdown\">\n  <button type=\"button\" class=\"hw-price-head\" id=\"hw-price-toggle\" aria-expanded=\"true\">\n    <b>Total</b><b id=\"hw-price-total\">$89.20</b><span class=\"hw-price-chev\" id=\"hw-price-chev\" aria-hidden=\"true\">{{icon:chevronUp}}</span>\n  </button>\n  <div class=\"hw-price-rows\" id=\"hw-price-rows\">\n    <div class=\"hw-price-row\"><small>Subtotal</small><span>$86.00</span></div>\n    <div class=\"hw-price-row\"><small>Shipping</small><span>$6.00</span></div>\n    <div class=\"hw-price-row\"><small>Tax</small><span>$7.20</span></div>\n    <div class=\"hw-price-row\"><small>Discount</small><span class=\"ink\">-$10.00</span></div>\n  </div>\n</div>"
     }
    ]
   },
@@ -1097,6 +1161,46 @@
     {
      "name": "IconGrid",
      "html": "<div class=\"glass g3-card g5-icons\" data-g3=\"icongrid\">\n  <div class=\"g5-icons-grid\">\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"terminal\">{{icon:terminal}}<small>terminal</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"code\">{{icon:code}}<small>code</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"gitBranch\">{{icon:gitBranch}}<small>gitBranch</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"gitCommit\">{{icon:gitCommit}}<small>gitCommit</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"gitMerge\">{{icon:gitMerge}}<small>gitMerge</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"gitDiff\">{{icon:gitDiff}}<small>gitDiff</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"bug\">{{icon:bug}}<small>bug</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"build\">{{icon:build}}<small>build</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"science\">{{icon:science}}<small>science</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"package\">{{icon:package}}<small>package</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"rocket\">{{icon:rocket}}<small>rocket</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"container\">{{icon:container}}<small>container</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"database\">{{icon:database}}<small>database</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"server\">{{icon:server}}<small>server</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"cloud\">{{icon:cloud}}<small>cloud</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"webhook\">{{icon:webhook}}<small>webhook</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"api\">{{icon:api}}<small>api</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"lockOpen\">{{icon:lockOpen}}<small>lockOpen</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"memory\">{{icon:memory}}<small>memory</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"wifi\">{{icon:wifi}}<small>wifi</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"network\">{{icon:network}}<small>network</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"pipeline\">{{icon:pipeline}}<small>pipeline</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"checklist\">{{icon:checklist}}<small>checklist</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"key\">{{icon:key}}<small>key</small></button>\n  </div>\n  <small class=\"g5-icons-sel\" data-g3=\"ig-sel\">Tap an icon</small>\n</div>"
+    },
+    {
+     "name": "CommandPalette",
+     "html": "<div class=\"glass g3-card hw-cmd\" data-hw=\"commandpalette\">\n  <label class=\"hw-cmd-search\">{{icon:search}}<input type=\"text\" id=\"hw-cmd-input\" placeholder=\"Type a command\" aria-label=\"Command search\" /></label>\n  <div class=\"hw-cmd-list\" id=\"hw-cmd-list\">\n    <button type=\"button\" class=\"hw-cmd-item on\" data-hw=\"cmd-item\" data-cmd=\"New file\" aria-pressed=\"true\">{{icon:terminal}}<span>New file</span><kbd>⌘N</kbd></button>\n    <button type=\"button\" class=\"hw-cmd-item\" data-hw=\"cmd-item\" data-cmd=\"Search components\" aria-pressed=\"false\">{{icon:terminal}}<span>Search components</span><kbd>⌘F</kbd></button>\n    <button type=\"button\" class=\"hw-cmd-item\" data-hw=\"cmd-item\" data-cmd=\"Toggle theme\" aria-pressed=\"false\">{{icon:terminal}}<span>Toggle theme</span><kbd>⌘T</kbd></button>\n    <button type=\"button\" class=\"hw-cmd-item\" data-hw=\"cmd-item\" data-cmd=\"Open settings\" aria-pressed=\"false\">{{icon:terminal}}<span>Open settings</span><kbd>⌘,</kbd></button>\n    <button type=\"button\" class=\"hw-cmd-item\" data-hw=\"cmd-item\" data-cmd=\"Copy link\" aria-pressed=\"false\">{{icon:terminal}}<span>Copy link</span><kbd>⌘C</kbd></button>\n  </div>\n  <p class=\"hw-cmd-empty\" id=\"hw-cmd-empty\" hidden>No matching commands</p>\n</div>"
+    },
+    {
+     "name": "IssueRow",
+     "html": "<div class=\"glass g3-card hw-issue\" data-hw=\"issuerow\">\n  <button type=\"button\" class=\"hw-issue-row\" id=\"hw-issue-toggle\" aria-pressed=\"false\">\n    <span class=\"hw-issue-ico\" id=\"hw-issue-ico\" aria-hidden=\"true\">{{icon:bug}}</span>\n    <span class=\"hw-issue-main\">\n      <span class=\"hw-issue-title\"><code>#128</code><b>Number field clamps typed values</b></span>\n      <span class=\"hw-issue-meta\"><span class=\"hw-issue-tag\">bug</span><span class=\"hw-issue-tag\">forms</span><span class=\"hw-issue-count\">{{icon:chat}}4</span></span>\n      <small id=\"hw-issue-state\">maya · Open</small>\n    </span>\n  </button>\n</div>"
+    },
+    {
+     "name": "WebhookRow",
+     "html": "<div class=\"glass g3-card hw-hook\" data-hw=\"webhookrow\">\n  <span class=\"hw-hook-ico\" aria-hidden=\"true\">{{icon:webhook}}</span>\n  <span class=\"hw-hook-main\"><code>https://api.glae.dev/hooks</code><small>push · pull_request</small></span>\n  <span class=\"hw-hook-pill\" id=\"hw-hook-pill\">Active</span>\n  <button type=\"button\" class=\"hw-hook-switch on\" id=\"hw-hook-toggle\" role=\"switch\" aria-checked=\"true\" aria-label=\"Pause deliveries\"><i></i></button>\n</div>"
+    },
+    {
+     "name": "RepoCard",
+     "html": "<div class=\"glass g3-card hw-repo\" data-hw=\"repocard\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-repo-name\">{{icon:code}}<b>vectolith/glae</b></span>\n    <button type=\"button\" class=\"hw-repo-star\" id=\"hw-repo-star\" aria-pressed=\"false\">{{icon:starOutline}}<span id=\"hw-repo-count\">1240</span></button>\n  </div>\n  <p class=\"hw-repo-desc\">Black and white Liquid Glass components for Apple and Android</p>\n  <div class=\"g3-row hw-repo-meta\"><span class=\"hw-repo-dot\"></span><small>Kotlin</small><span class=\"hw-repo-fork\">{{icon:fork}}84</span></div>\n</div>"
+    },
+    {
+     "name": "InstallCommand",
+     "html": "<div class=\"glass g3-card hw-install\" data-hw=\"installcommand\">\n  <div class=\"hw-install-tabs\">\n    <button type=\"button\" class=\"g3-chip on\" id=\"hw-install-npm\" aria-pressed=\"true\">npm</button>\n    <button type=\"button\" class=\"g3-chip\" id=\"hw-install-pnpm\" aria-pressed=\"false\">pnpm</button>\n    <button type=\"button\" class=\"g3-chip\" id=\"hw-install-yarn\" aria-pressed=\"false\">yarn</button>\n  </div>\n  <div class=\"hw-install-cmd\">\n    {{icon:terminal}}<code id=\"hw-install-code\">npm install glae</code>\n    <button type=\"button\" class=\"g3-ico\" id=\"hw-install-copy\" aria-label=\"Copy command\">{{icon:copy}}</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "DependencyRow",
+     "html": "<div class=\"glass g3-card hw-dep\" data-hw=\"dependencyrow\">\n  <span class=\"hw-dep-ico\" aria-hidden=\"true\">{{icon:package}}</span>\n  <span class=\"hw-dep-main\"><code>gradle</code><small id=\"hw-dep-ver\">8.7 → 8.9 · build tool</small></span>\n  <button type=\"button\" class=\"g3-btn g3-small primary\" id=\"hw-dep-update\">Update</button>\n</div>"
+    },
+    {
+     "name": "OutlinePanel",
+     "html": "<div class=\"glass g3-card hw-outline\" data-hw=\"outlinepanel\">\n  <div class=\"hw-outline-head\">{{icon:viewList}}<small>OUTLINE</small></div>\n  <div class=\"hw-outline-list\">\n    <button type=\"button\" class=\"hw-outline-row on\" data-hw=\"ol-row\" aria-pressed=\"true\">{{icon:code}}<code>VLSymbol</code><span class=\"hw-outline-mark\">{{icon:check}}</span></button>\n    <button type=\"button\" class=\"hw-outline-row\" data-hw=\"ol-row\" aria-pressed=\"false\">{{icon:code}}<code>VLIconView</code><span class=\"hw-outline-mark\"></span></button>\n    <button type=\"button\" class=\"hw-outline-row\" data-hw=\"ol-row\" aria-pressed=\"false\">{{icon:code}}<code>VLBrandMark</code><span class=\"hw-outline-mark\"></span></button>\n    <button type=\"button\" class=\"hw-outline-row\" data-hw=\"ol-row\" aria-pressed=\"false\">{{icon:code}}<code>VLButton</code><span class=\"hw-outline-mark\"></span></button>\n    <button type=\"button\" class=\"hw-outline-row\" data-hw=\"ol-row\" aria-pressed=\"false\">{{icon:code}}<code>VLCard</code><span class=\"hw-outline-mark\"></span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "TraceSpan",
+     "html": "<div class=\"glass g3-card hw-trace\" data-hw=\"tracespan\">\n  <button type=\"button\" class=\"hw-span\" data-hw=\"ts-span\" data-op=\"GET /v1/items\" data-ms=\"128 ms\" aria-pressed=\"false\">\n    <span class=\"hw-span-top\"><b>api-gateway</b><code>GET /v1/items</code><small>128 ms</small></span>\n    <span class=\"hw-span-track\"><i style=\"margin-left:8%;width:42%\"></i></span>\n  </button>\n  <button type=\"button\" class=\"hw-span\" data-hw=\"ts-span\" data-op=\"SELECT items\" data-ms=\"96 ms\" aria-pressed=\"false\">\n    <span class=\"hw-span-top\"><b>database</b><code>SELECT items</code><small>96 ms</small></span>\n    <span class=\"hw-span-track\"><i style=\"margin-left:34%;width:30%\"></i></span>\n  </button>\n  <button type=\"button\" class=\"hw-span err\" data-hw=\"ts-span\" data-op=\"GET /cache\" data-ms=\"44 ms\" aria-pressed=\"false\">\n    <span class=\"hw-span-top\"><b>cache</b><code>GET /cache</code><small>44 ms</small></span>\n    <span class=\"hw-span-track\"><i style=\"margin-left:52%;width:18%\"></i></span>\n  </button>\n</div>"
+    },
+    {
+     "name": "ReviewComment",
+     "html": "<div class=\"glass g3-card hw-review\" data-hw=\"reviewcomment\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-review-head\">{{icon:chat}}<b>maya</b><code>Sources/App.swift:42</code></span>\n    <button type=\"button\" class=\"hw-review-resolve\" id=\"hw-review-resolve\" aria-pressed=\"false\">Resolve</button>\n  </div>\n  <p class=\"hw-review-body\" id=\"hw-review-body\">Clamp the typed value before updating the binding.</p>\n</div>"
+    },
+    {
+     "name": "PackageCard",
+     "html": "<div class=\"glass g3-card hw-pkg\" data-hw=\"packagecard\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-pkg-head\">{{icon:package}}<span><code>glae</code><small>v1.0.0 · MIT</small></span></span>\n    <button type=\"button\" class=\"hw-pkg-btn\" id=\"hw-pkg-install\" aria-pressed=\"false\">Install</button>\n  </div>\n  <div class=\"g3-row hw-pkg-meta\">{{icon:download}}<small>12.4k downloads</small></div>\n</div>"
     }
    ]
   },
@@ -1122,6 +1226,39 @@
     {
      "name": "TestResultRow",
      "html": "<div class=\"glass g3-card g5-tests\" data-g3=\"testresultrow\">\n  <button type=\"button\" class=\"g5-test-row\" data-g3=\"tr-row\" aria-expanded=\"false\">\n    <span class=\"g5-test-ico ok\" aria-hidden=\"true\">{{icon:checkCircle}}</span>\n    <span class=\"g5-test-main\"><b>testSpecsValid</b><small>specs</small></span>\n    <small>8 ms</small>\n  </button>\n  <button type=\"button\" class=\"g5-test-row\" data-g3=\"tr-row\" aria-expanded=\"false\">\n    <span class=\"g5-test-ico err\" aria-hidden=\"true\">{{icon:closeCircle}}</span>\n    <span class=\"g5-test-main\"><b>testIconMap</b><small>icons</small></span>\n    <small>12 ms</small>\n  </button>\n  <div class=\"g5-test-msg\" data-g3=\"tr-msg\" hidden><code>Expected 104 icons, found 105</code></div>\n</div>"
+    },
+    {
+     "name": "CoverageBar",
+     "html": "<div class=\"glass g3-card hw-cov\" data-hw=\"coveragebar\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-cov-label\"><b id=\"hw-cov-label\">Lines</b><span class=\"hw-cov-pct\" id=\"hw-cov-pct\">86%</span></span>\n    <small>target 80%</small>\n  </div>\n  <div class=\"hw-cov-track\"><i id=\"hw-cov-fill\" style=\"width:86%\"></i><span class=\"hw-cov-mark\" style=\"left:80%\"></span></div>\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-cov-tabs\">\n      <button type=\"button\" class=\"g3-chip on\" id=\"hw-cov-lines\" aria-pressed=\"true\">Lines</button>\n      <button type=\"button\" class=\"g3-chip\" id=\"hw-cov-branches\" aria-pressed=\"false\">Branches</button>\n    </span>\n    <small id=\"hw-cov-state\">On target</small>\n  </div>\n</div>"
+    },
+    {
+     "name": "BuildStatusBadge",
+     "html": "<div class=\"glass g3-card hw-build\" data-hw=\"buildstatusbadge\">\n  <span class=\"hw-build-ico\" id=\"hw-build-ico\" aria-hidden=\"true\">{{icon:checkCircle}}</span>\n  <span class=\"hw-build-main\"><b id=\"hw-build-status\">Passed</b><small>main · dfe1f52 · 1m 42s</small></span>\n  <button type=\"button\" class=\"g3-btn g3-small primary\" id=\"hw-build-rerun\">Rerun</button>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Health & habits",
+   "components": [
+    {
+     "name": "WorkoutRow",
+     "html": "<div class=\"glass g3-card hw-workout\" data-hw=\"workoutrow\">\n  <button type=\"button\" class=\"hw-workout-head\" id=\"hw-workout-toggle\" aria-expanded=\"false\">\n    <span class=\"hw-workout-ico\" aria-hidden=\"true\">{{icon:run}}</span>\n    <span class=\"hw-workout-main\"><b>Morning run</b><small>32:10 · 284 kcal · 5.2 km</small></span>\n    <span class=\"hw-workout-chev\" id=\"hw-workout-chev\" aria-hidden=\"true\">{{icon:chevronDown}}</span>\n  </button>\n  <p class=\"hw-workout-detail\" id=\"hw-workout-detail\" hidden>Avg pace 6:11 /km · Zone 3</p>\n</div>"
+    },
+    {
+     "name": "StreakCalendar",
+     "html": "<div class=\"glass g3-card hw-streak\" data-hw=\"streakcalendar\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-streak-title\">{{icon:fire}}<b>5 day streak</b></span>\n    <small>This week</small>\n  </div>\n  <div class=\"hw-streak-days\">\n    <button type=\"button\" class=\"hw-streak-day on\" id=\"hw-streak-0\" aria-pressed=\"true\"><small>M</small><span class=\"hw-streak-dot\">{{icon:check}}</span></button>\n    <button type=\"button\" class=\"hw-streak-day on\" id=\"hw-streak-1\" aria-pressed=\"false\"><small>T</small><span class=\"hw-streak-dot\">{{icon:check}}</span></button>\n    <button type=\"button\" class=\"hw-streak-day on\" id=\"hw-streak-2\" aria-pressed=\"false\"><small>W</small><span class=\"hw-streak-dot\">{{icon:check}}</span></button>\n    <button type=\"button\" class=\"hw-streak-day on\" id=\"hw-streak-3\" aria-pressed=\"false\"><small>T</small><span class=\"hw-streak-dot\">{{icon:check}}</span></button>\n    <button type=\"button\" class=\"hw-streak-day on today\" id=\"hw-streak-4\" aria-pressed=\"false\"><small>F</small><span class=\"hw-streak-dot\">{{icon:check}}</span></button>\n    <button type=\"button\" class=\"hw-streak-day\" id=\"hw-streak-5\" aria-pressed=\"false\"><small>S</small><span class=\"hw-streak-dot\"></span></button>\n    <button type=\"button\" class=\"hw-streak-day\" id=\"hw-streak-6\" aria-pressed=\"false\"><small>S</small><span class=\"hw-streak-dot\"></span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "WaterTracker",
+     "html": "<div class=\"glass g3-card hw-water\" data-hw=\"watertracker\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-water-title\">{{icon:waterDrop}}<span><b>Water</b><small id=\"hw-water-count\">4 of 8 glasses</small></span></span>\n    <span class=\"hw-water-ctl\">\n      <button type=\"button\" class=\"g3-ico\" id=\"hw-water-minus\" aria-label=\"Remove a glass\">{{icon:remove}}</button>\n      <button type=\"button\" class=\"g3-ico hw-solid\" id=\"hw-water-plus\" aria-label=\"Add a glass\">{{icon:add}}</button>\n    </span>\n  </div>\n  <div class=\"hw-water-bar\" id=\"hw-water-bar\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i><i></i></div>\n</div>"
+    },
+    {
+     "name": "MedicationRow",
+     "html": "<div class=\"glass g3-card hw-med\" data-hw=\"medicationrow\">\n  <span class=\"hw-med-ico\" aria-hidden=\"true\">{{icon:monitorHeart}}</span>\n  <span class=\"hw-med-main\"><b>Vitamin D</b><small>1000 IU · Daily · 08:00</small></span>\n  <button type=\"button\" class=\"hw-med-take\" id=\"hw-med-take\" aria-pressed=\"false\">Take</button>\n</div>"
+    },
+    {
+     "name": "HeartRateChart",
+     "html": "<div class=\"glass g3-card hw-hr\" data-hw=\"heartratechart\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-hr-title\">{{icon:monitorHeart}}<b>Heart rate</b></span>\n    <span class=\"hw-hr-tabs\">\n      <button type=\"button\" class=\"g3-chip on\" id=\"hw-hr-day\" aria-pressed=\"true\">Day</button>\n      <button type=\"button\" class=\"g3-chip\" id=\"hw-hr-week\" aria-pressed=\"false\">Week</button>\n      <button type=\"button\" class=\"g3-chip\" id=\"hw-hr-month\" aria-pressed=\"false\">Month</button>\n    </span>\n  </div>\n  <div class=\"hw-hr-bars\" id=\"hw-hr-bars\">\n    <i style=\"height:38px\"></i><i style=\"height:46px\"></i><i style=\"height:42px\"></i><i style=\"height:55px\"></i><i class=\"hot\" style=\"height:76px\"></i><i style=\"height:60px\"></i><i style=\"height:44px\"></i><i style=\"height:41px\"></i>\n  </div>\n  <div class=\"g3-row g3-between\"><small id=\"hw-hr-avg\">Avg 68 bpm</small><small id=\"hw-hr-peak\">Peak 128 bpm</small></div>\n</div>"
     }
    ]
   }

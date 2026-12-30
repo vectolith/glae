@@ -4031,6 +4031,537 @@ HANDLERS.TestResultRow = function (card, demo) {
       });
     };
 
+HANDLERS.WorkoutRow = function (card, demo) {
+      var btn = demo.querySelector("#hw-workout-toggle");
+      var detail = demo.querySelector("#hw-workout-detail");
+      var chev = demo.querySelector("#hw-workout-chev");
+      if (!btn || !detail) return;
+      btn.addEventListener("click", function () {
+        var open = detail.hidden;
+        detail.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+        if (chev) chev.innerHTML = open ? I("chevronUp") : I("chevronDown");
+      });
+    };
+
+HANDLERS.StreakCalendar = function (card, demo) {
+      var ids = ["hw-streak-0", "hw-streak-1", "hw-streak-2", "hw-streak-3", "hw-streak-4", "hw-streak-5", "hw-streak-6"];
+      ids.forEach(function (id) {
+        var b = demo.querySelector("#" + id);
+        if (!b) return;
+        b.addEventListener("click", function () {
+          ids.forEach(function (other) {
+            var el = demo.querySelector("#" + other);
+            if (el) { el.classList.remove("picked"); el.setAttribute("aria-pressed", "false"); }
+          });
+          b.classList.add("picked");
+          b.setAttribute("aria-pressed", "true");
+        });
+      });
+    };
+
+HANDLERS.WaterTracker = function (card, demo) {
+      var count = 4, goal = 8;
+      var minus = demo.querySelector("#hw-water-minus");
+      var plus = demo.querySelector("#hw-water-plus");
+      var label = demo.querySelector("#hw-water-count");
+      var bars = Array.prototype.slice.call(demo.querySelectorAll("#hw-water-bar i"));
+      function draw() {
+        if (label) label.textContent = count + " of " + goal + " glasses";
+        bars.forEach(function (b, i) { b.classList.toggle("on", i < count); });
+        if (minus) minus.disabled = count <= 0;
+        if (plus) plus.disabled = count >= goal;
+      }
+      if (minus) minus.addEventListener("click", function () { count = Math.max(0, count - 1); draw(); });
+      if (plus) plus.addEventListener("click", function () { count = Math.min(goal, count + 1); draw(); });
+      draw();
+    };
+
+HANDLERS.MedicationRow = function (card, demo) {
+      var btn = demo.querySelector("#hw-med-take");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var on = btn.classList.toggle("on");
+        btn.setAttribute("aria-pressed", String(on));
+        btn.innerHTML = (on ? I("check") : "") + "<span>" + (on ? "Taken" : "Take") + "</span>";
+      });
+    };
+
+HANDLERS.HeartRateChart = function (card, demo) {
+      var data = {
+        "hw-hr-day": { bars: [38, 46, 42, 55, 76, 60, 44, 41], avg: "Avg 68 bpm", peak: "Peak 128 bpm" },
+        "hw-hr-week": { bars: [40, 45, 44, 49, 56, 52, 46, 42], avg: "Avg 71 bpm", peak: "Peak 142 bpm" },
+        "hw-hr-month": { bars: [40, 43, 44, 47, 50, 49, 45, 42], avg: "Avg 70 bpm", peak: "Peak 139 bpm" }
+      };
+      var bars = Array.prototype.slice.call(demo.querySelectorAll("#hw-hr-bars i"));
+      var avg = demo.querySelector("#hw-hr-avg");
+      var peak = demo.querySelector("#hw-hr-peak");
+      Object.keys(data).forEach(function (id) {
+        var b = demo.querySelector("#" + id);
+        if (!b) return;
+        b.addEventListener("click", function () {
+          Object.keys(data).forEach(function (other) {
+            var el = demo.querySelector("#" + other);
+            if (el) { el.classList.toggle("on", other === id); el.setAttribute("aria-pressed", String(other === id)); }
+          });
+          data[id].bars.forEach(function (h, i) {
+            if (bars[i]) {
+              bars[i].style.height = h + "px";
+              bars[i].classList.toggle("hot", h >= 60);
+            }
+          });
+          if (avg) avg.textContent = data[id].avg;
+          if (peak) peak.textContent = data[id].peak;
+        });
+      });
+    };
+
+HANDLERS.CommandPalette = function (card, demo) {
+      var input = demo.querySelector("#hw-cmd-input");
+      var list = demo.querySelector("#hw-cmd-list");
+      var empty = demo.querySelector("#hw-cmd-empty");
+      if (!input || !list) return;
+      var items = Array.prototype.slice.call(list.querySelectorAll("[data-hw='cmd-item']"));
+      function filter() {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        items.forEach(function (item) {
+          var text = item.getAttribute("data-cmd").toLowerCase();
+          var hit = !q || text.indexOf(q) >= 0;
+          item.hidden = !hit;
+          if (hit) shown += 1;
+        });
+        if (empty) empty.hidden = shown > 0;
+        list.hidden = shown === 0;
+      }
+      input.addEventListener("input", filter);
+      items.forEach(function (item) {
+        item.addEventListener("click", function () {
+          items.forEach(function (o) { o.classList.remove("on"); o.setAttribute("aria-pressed", "false"); });
+          item.classList.add("on");
+          item.setAttribute("aria-pressed", "true");
+          toast(item.getAttribute("data-cmd"));
+        });
+      });
+    };
+
+HANDLERS.IssueRow = function (card, demo) {
+      var btn = demo.querySelector("#hw-issue-toggle");
+      var ico = demo.querySelector("#hw-issue-ico");
+      var state = demo.querySelector("#hw-issue-state");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var closed = btn.classList.toggle("closed");
+        btn.setAttribute("aria-pressed", String(closed));
+        if (ico) ico.innerHTML = closed ? I("checkCircle") : I("bug");
+        if (state) state.textContent = "maya · " + (closed ? "Closed" : "Open");
+      });
+    };
+
+HANDLERS.WebhookRow = function (card, demo) {
+      var btn = demo.querySelector("#hw-hook-toggle");
+      var pill = demo.querySelector("#hw-hook-pill");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var on = btn.classList.toggle("on");
+        btn.setAttribute("aria-checked", String(on));
+        btn.setAttribute("aria-label", on ? "Pause deliveries" : "Enable deliveries");
+        if (pill) pill.textContent = on ? "Active" : "Paused";
+      });
+    };
+
+HANDLERS.RepoCard = function (card, demo) {
+      var btn = demo.querySelector("#hw-repo-star");
+      if (!btn) return;
+      var base = 1240;
+      btn.addEventListener("click", function () {
+        var on = btn.classList.toggle("on");
+        btn.setAttribute("aria-pressed", String(on));
+        btn.innerHTML = I(on ? "star" : "starOutline") + '<span id="hw-repo-count">' + (base + (on ? 1 : 0)) + "</span>";
+      });
+    };
+
+HANDLERS.InstallCommand = function (card, demo) {
+      var map = { "hw-install-npm": "npm install glae", "hw-install-pnpm": "pnpm add glae", "hw-install-yarn": "yarn add glae" };
+      var code = demo.querySelector("#hw-install-code");
+      var copy = demo.querySelector("#hw-install-copy");
+      Object.keys(map).forEach(function (id) {
+        var b = demo.querySelector("#" + id);
+        if (!b) return;
+        b.addEventListener("click", function () {
+          Object.keys(map).forEach(function (other) {
+            var el = demo.querySelector("#" + other);
+            if (el) { el.classList.toggle("on", other === id); el.setAttribute("aria-pressed", String(other === id)); }
+          });
+          if (code) code.textContent = map[id];
+        });
+      });
+      if (copy) copy.addEventListener("click", function () {
+        copy.innerHTML = I("check");
+        toast("Command copied");
+      });
+    };
+
+HANDLERS.DependencyRow = function (card, demo) {
+      var btn = demo.querySelector("#hw-dep-update");
+      var ver = demo.querySelector("#hw-dep-ver");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        if (ver) ver.textContent = "8.9 · build tool";
+        btn.disabled = true;
+        btn.classList.remove("primary");
+        btn.innerHTML = I("checkCircle") + "<span>Up to date</span>";
+      });
+    };
+
+HANDLERS.OutlinePanel = function (card, demo) {
+      var rows = Array.prototype.slice.call(demo.querySelectorAll("[data-hw='ol-row']"));
+      rows.forEach(function (row) {
+        row.addEventListener("click", function () {
+          rows.forEach(function (o) {
+            o.classList.remove("on");
+            o.setAttribute("aria-pressed", "false");
+            var mark = o.querySelector(".hw-outline-mark");
+            if (mark) mark.innerHTML = "";
+          });
+          row.classList.add("on");
+          row.setAttribute("aria-pressed", "true");
+          var mark = row.querySelector(".hw-outline-mark");
+          if (mark) mark.innerHTML = I("check");
+        });
+      });
+    };
+
+HANDLERS.TraceSpan = function (card, demo) {
+      var spans = Array.prototype.slice.call(demo.querySelectorAll("[data-hw='ts-span']"));
+      spans.forEach(function (s) {
+        s.addEventListener("click", function () {
+          spans.forEach(function (o) { o.classList.remove("on"); o.setAttribute("aria-pressed", "false"); });
+          s.classList.add("on");
+          s.setAttribute("aria-pressed", "true");
+          toast(s.getAttribute("data-op") + " · " + s.getAttribute("data-ms"));
+        });
+      });
+    };
+
+HANDLERS.ReviewComment = function (card, demo) {
+      var btn = demo.querySelector("#hw-review-resolve");
+      var body = demo.querySelector("#hw-review-body");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var on = btn.classList.toggle("on");
+        btn.setAttribute("aria-pressed", String(on));
+        btn.textContent = on ? "Resolved" : "Resolve";
+        if (body) body.classList.toggle("done", on);
+      });
+    };
+
+HANDLERS.PackageCard = function (card, demo) {
+      var btn = demo.querySelector("#hw-pkg-install");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var on = btn.classList.toggle("on");
+        btn.setAttribute("aria-pressed", String(on));
+        btn.innerHTML = (on ? I("check") : "") + "<span>" + (on ? "Installed" : "Install") + "</span>";
+      });
+    };
+
+HANDLERS.CoverageBar = function (card, demo) {
+      var label = demo.querySelector("#hw-cov-label");
+      var pct = demo.querySelector("#hw-cov-pct");
+      var fill = demo.querySelector("#hw-cov-fill");
+      var state = demo.querySelector("#hw-cov-state");
+      var lines = demo.querySelector("#hw-cov-lines");
+      var branches = demo.querySelector("#hw-cov-branches");
+      if (!lines || !branches) return;
+      function set(isBranches) {
+        var value = isBranches ? 74 : 86;
+        if (label) label.textContent = isBranches ? "Branches" : "Lines";
+        if (pct) pct.textContent = value + "%";
+        if (fill) fill.style.width = value + "%";
+        if (state) {
+          state.textContent = value >= 80 ? "On target" : "Below target";
+          state.classList.toggle("bad", value < 80);
+        }
+        lines.classList.toggle("on", !isBranches);
+        branches.classList.toggle("on", isBranches);
+        lines.setAttribute("aria-pressed", String(!isBranches));
+        branches.setAttribute("aria-pressed", String(isBranches));
+      }
+      lines.addEventListener("click", function () { set(false); });
+      branches.addEventListener("click", function () { set(true); });
+    };
+
+HANDLERS.BuildStatusBadge = function (card, demo) {
+      var btn = demo.querySelector("#hw-build-rerun");
+      var status = demo.querySelector("#hw-build-status");
+      var ico = demo.querySelector("#hw-build-ico");
+      if (!btn || !status) return;
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = "Running";
+        status.textContent = "Running";
+        if (ico) ico.innerHTML = I("sync");
+        setTimeout(function () {
+          status.textContent = "Passed";
+          if (ico) ico.innerHTML = I("checkCircle");
+          btn.disabled = false;
+          btn.textContent = "Rerun";
+        }, 900);
+      });
+    };
+
+HANDLERS.AmountKeypad = function (card, demo) {
+      var display = demo.querySelector("#hw-pad-display");
+      var grid = demo.querySelector("#hw-pad-grid");
+      if (!display || !grid) return;
+      var text = "24.00";
+      function draw() { display.textContent = "$" + (text === "" ? "0" : text); }
+      grid.addEventListener("click", function (e) {
+        var key = e.target.closest ? e.target.closest("[data-key]") : null;
+        if (!key) return;
+        var k = key.getAttribute("data-key");
+        if (k === "del") { if (text.length) text = text.slice(0, -1); }
+        else if (k === ".") { if (text.indexOf(".") < 0) text = text === "" ? "0." : text + "."; }
+        else {
+          var parts = text.split(".");
+          if (parts.length > 1) { if (parts[1].length < 2) text += k; }
+          else if (text === "0") text = k;
+          else if (text.length < 8) text += k;
+        }
+        draw();
+      });
+      draw();
+    };
+
+HANDLERS.InvoiceCard = function (card, demo) {
+      var pay = demo.querySelector("#hw-inv-pay");
+      var pill = demo.querySelector("#hw-inv-pill");
+      var due = demo.querySelector("#hw-inv-due");
+      if (!pay) return;
+      pay.addEventListener("click", function () {
+        pay.hidden = true;
+        if (pill) { pill.textContent = "Paid"; pill.classList.add("accent"); }
+        if (due) due.textContent = "Settled";
+        toast("Invoice marked as paid");
+      });
+    };
+
+HANDLERS.BudgetMeter = function (card, demo) {
+      var cats = Array.prototype.slice.call(demo.querySelectorAll("[data-hw='bm-cat']"));
+      var spentEl = demo.querySelector("#hw-budget-spent");
+      var limitEl = demo.querySelector("#hw-budget-limit");
+      var leftEl = demo.querySelector("#hw-budget-left");
+      var fill = demo.querySelector("#hw-budget-fill");
+      function draw(cat) {
+        var spent = Number(cat.getAttribute("data-spent"));
+        var limit = Number(cat.getAttribute("data-limit"));
+        var pct = Math.min(100, Math.round(spent / limit * 100));
+        if (spentEl) spentEl.textContent = "$" + spent;
+        if (limitEl) limitEl.textContent = " of $" + limit;
+        if (leftEl) leftEl.textContent = spent > limit ? "Over by $" + (spent - limit) : "$" + (limit - spent) + " left";
+        if (fill) {
+          fill.style.width = pct + "%";
+          fill.classList.toggle("over", spent > limit);
+        }
+      }
+      cats.forEach(function (cat) {
+        cat.addEventListener("click", function () {
+          cats.forEach(function (o) { o.classList.remove("on"); o.setAttribute("aria-pressed", "false"); });
+          cat.classList.add("on");
+          cat.setAttribute("aria-pressed", "true");
+          draw(cat);
+        });
+      });
+      if (cats[0]) draw(cats[0]);
+    };
+
+HANDLERS.TipSelector = function (card, demo) {
+      var chips = Array.prototype.slice.call(demo.querySelectorAll("[data-tip]"));
+      var amount = demo.querySelector("#hw-tip-amount");
+      var total = demo.querySelector("#hw-tip-total");
+      function draw(pct) {
+        var tip = 48.5 * pct / 100;
+        if (amount) amount.textContent = "$" + tip.toFixed(2);
+        if (total) total.textContent = "$" + (48.5 + tip).toFixed(2);
+      }
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (o) { o.classList.remove("on"); o.setAttribute("aria-pressed", "false"); });
+          chip.classList.add("on");
+          chip.setAttribute("aria-pressed", "true");
+          draw(Number(chip.getAttribute("data-tip")));
+        });
+      });
+    };
+
+HANDLERS.RefundStatus = function (card, demo) {
+      var more = demo.querySelector("#hw-refund-more");
+      var detail = demo.querySelector("#hw-refund-detail");
+      if (!more || !detail) return;
+      more.addEventListener("click", function () {
+        var open = detail.hidden;
+        detail.hidden = !open;
+        more.textContent = open ? "Hide details" : "View details";
+      });
+    };
+
+HANDLERS.AddressCard = function (card, demo) {
+      var btn = demo.querySelector("#hw-address-set");
+      var badge = demo.querySelector("#hw-address-badge");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        if (badge) badge.hidden = false;
+        btn.hidden = true;
+      });
+    };
+
+HANDLERS.ShippingOptionRow = function (card, demo) {
+      var rows = Array.prototype.slice.call(demo.querySelectorAll("[data-hw='ship-row']"));
+      rows.forEach(function (row) {
+        row.addEventListener("click", function () {
+          rows.forEach(function (o) { o.classList.remove("on"); o.setAttribute("aria-pressed", "false"); });
+          row.classList.add("on");
+          row.setAttribute("aria-pressed", "true");
+        });
+      });
+    };
+
+HANDLERS.PriceBreakdown = function (card, demo) {
+      var btn = demo.querySelector("#hw-price-toggle");
+      var rows = demo.querySelector("#hw-price-rows");
+      var chev = demo.querySelector("#hw-price-chev");
+      if (!btn || !rows) return;
+      btn.addEventListener("click", function () {
+        var open = rows.hidden;
+        rows.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+        if (chev) chev.innerHTML = open ? I("chevronUp") : I("chevronDown");
+      });
+    };
+
+HANDLERS.StorageMeter = function (card, demo) {
+      var clear = demo.querySelector("#hw-storage-clear");
+      var used = demo.querySelector("#hw-storage-used");
+      var cacheBar = demo.querySelector("#hw-storage-cache-bar");
+      var cacheRow = demo.querySelector("#hw-storage-cache-row");
+      if (!clear) return;
+      clear.addEventListener("click", function () {
+        if (cacheBar) cacheBar.style.width = "0%";
+        if (cacheRow) cacheRow.classList.add("off");
+        if (used) used.textContent = "104 GB of 256 GB";
+        clear.disabled = true;
+        clear.textContent = "Cache cleared";
+      });
+    };
+
+HANDLERS.SubtaskList = function (card, demo) {
+      var items = Array.prototype.slice.call(demo.querySelectorAll("[data-hw='st-item']"));
+      var count = demo.querySelector("#hw-subtasks-count");
+      function draw() {
+        var done = 0;
+        items.forEach(function (item) {
+          var on = item.classList.contains("on");
+          if (on) done += 1;
+          item.setAttribute("aria-pressed", String(on));
+          var box = item.querySelector(".hw-subtask-box");
+          if (box) box.innerHTML = on ? I("check") : "";
+        });
+        if (count) count.textContent = done + " of " + items.length + " done";
+      }
+      items.forEach(function (item) {
+        item.addEventListener("click", function () { item.classList.toggle("on"); draw(); });
+      });
+      draw();
+    };
+
+HANDLERS.DueDateChip = function (card, demo) {
+      var chip = demo.querySelector("#hw-due-chip");
+      var label = demo.querySelector("#hw-due-label");
+      var ico = demo.querySelector("#hw-due-ico");
+      if (!chip) return;
+      chip.addEventListener("click", function () {
+        var done = chip.classList.toggle("done");
+        chip.setAttribute("aria-pressed", String(done));
+        if (label) label.textContent = done ? "Done" : "Due soon";
+        if (ico) ico.innerHTML = I(done ? "checkCircle" : "calendar");
+      });
+    };
+
+HANDLERS.SystemMessageRow = function (card, demo) {
+      var btn = demo.querySelector("#hw-sysmsg-view");
+      if (btn) btn.addEventListener("click", function () { toast("Group details opened"); });
+    };
+
+HANDLERS.ReadReceipt = function (card, demo) {
+      var btn = demo.querySelector("#hw-receipt-cycle");
+      var ico = demo.querySelector("#hw-receipt-ico");
+      var state = demo.querySelector("#hw-receipt-state");
+      if (!btn) return;
+      var states = [["Sent", "check"], ["Delivered", "checkCircle"], ["Read", "verified"]];
+      var i = 2;
+      btn.addEventListener("click", function () {
+        i = (i + 1) % states.length;
+        if (state) state.textContent = states[i][0];
+        if (ico) ico.innerHTML = I(states[i][1]);
+        btn.setAttribute("aria-label", states[i][0] + " at 09:41");
+      });
+    };
+
+HANDLERS.DateChip = function (card, demo) {
+      var ids = ["hw-date-0", "hw-date-1", "hw-date-2"];
+      ids.forEach(function (id) {
+        var b = demo.querySelector("#" + id);
+        if (!b) return;
+        b.addEventListener("click", function () {
+          ids.forEach(function (other) {
+            var el = demo.querySelector("#" + other);
+            if (el) { el.classList.remove("on"); el.setAttribute("aria-pressed", "false"); }
+          });
+          b.classList.add("on");
+          b.setAttribute("aria-pressed", "true");
+        });
+      });
+    };
+
+HANDLERS.CountdownDisplay = function (card, demo) {
+      var time = demo.querySelector("#hw-count-time");
+      var fill = demo.querySelector("#hw-count-fill");
+      var toggle = demo.querySelector("#hw-count-toggle");
+      var reset = demo.querySelector("#hw-count-reset");
+      if (!time || !toggle) return;
+      var total = 300, left = 125, running = false, timer = null;
+      function draw() {
+        var m = Math.floor(left / 60), s = left % 60;
+        time.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+        if (fill) fill.style.width = Math.round(left / total * 100) + "%";
+        toggle.innerHTML = I(running ? "pause" : "play");
+        toggle.setAttribute("aria-label", running ? "Pause countdown" : "Start countdown");
+      }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      toggle.addEventListener("click", function () {
+        running = !running;
+        stop();
+        if (running) {
+          timer = setInterval(function () {
+            if (left > 0) left -= 1;
+            if (left <= 0) { left = 0; running = false; stop(); }
+            draw();
+          }, 1000);
+        }
+        draw();
+      });
+      if (reset) reset.addEventListener("click", function () {
+        running = false;
+        stop();
+        left = total;
+        draw();
+      });
+      draw();
+    };
+
+
   render();
   wirePageFeatures();
   syncChips();

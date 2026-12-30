@@ -40,7 +40,7 @@ public struct VLPullRequestCard: View {
         VLGlassSurface(.surface) {
             VStack(alignment: .leading, spacing: VLSpace.s2) {
                 HStack(spacing: VLSpace.s2) {
-                    VLIconView(.gitMerge, size: VLIcon.medium, tint = merged ? theme.inkMuted : theme.ink)
+                    VLIconView(.gitMerge, size: VLIcon.medium, tint: merged ? theme.inkMuted : theme.ink)
                     Text(number)
                         .font(.system(size: bodySize, weight: .semibold, design: .monospaced))
                         .foregroundStyle(theme.inkMuted)
@@ -71,7 +71,7 @@ public struct VLPullRequestCard: View {
                 }
                 HStack(spacing: VLSpace.s2) {
                     HStack(spacing: 4) {
-                        VLIconView(.checkCircle, size: VLIcon.small, tint = theme.ink)
+                        VLIconView(.checkCircle, size: VLIcon.small, tint: theme.ink)
                         Text(checks)
                             .font(.system(size: captionSize))
                             .foregroundStyle(theme.inkBody)

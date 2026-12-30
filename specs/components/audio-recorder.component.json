@@ -1,1 +1,37 @@
-{"name":"AudioRecorder","description":"Audio recorder: a 56pt record control that becomes stop while recording, a level meter driven by input levels, an elapsed clock and pause and resume actions.","platforms":["apple","android"],"variants":["default","limited"],"tokens":["color.black","color.surface2","color.white","color.mute","color.line","color.danger","radius.pill","typography.title","typography.caption","typography.numeric","motion.fast","motion.normal","icon.medium","icon.large","opacity.disabled","stroke.hairline"],"states":["idle","recording","paused","finished","disabled"]}
+{
+  "name": "AudioRecorder",
+  "description": "Audio recorder: a 56pt record control that becomes stop while recording, a level meter driven by the levels you supply, an elapsed clock and pause and resume actions.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "limited"
+  ],
+  "tokens": [
+    "color.black",
+    "color.surface2",
+    "color.white",
+    "color.mute",
+    "color.line",
+    "color.danger",
+    "radius.pill",
+    "typography.title",
+    "typography.caption",
+    "typography.numeric",
+    "motion.fast",
+    "motion.normal",
+    "icon.medium",
+    "icon.large",
+    "opacity.disabled",
+    "stroke.hairline"
+  ],
+  "states": [
+    "idle",
+    "recording",
+    "paused",
+    "finished",
+    "disabled"
+  ]
+}

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Numeric field with optional minus/plus steppers, clamped range and tabular digits.
+/// Numeric field with optional minus and plus step buttons, tabular digits and a clamped range.
+/// Typed text is clamped to the range as you type, so the field always shows a valid value.
 public struct VLNumberField: View {
     @Environment(\.vlTheme) private var theme
     private let label: String
@@ -19,7 +20,7 @@ public struct VLNumberField: View {
         self.range = range
         self.step = step
         self.showsStepper = showsStepper
-        self._text = State(initialValue: String(value.wrappedValue))
+        self._text = State(initialValue: String(min(range.upperBound, max(range.lowerBound, value.wrappedValue))))
     }
 
     public var body: some View {
@@ -30,8 +31,8 @@ public struct VLNumberField: View {
                     stepButton("minus", "Decrease \(label)") { commit(value - step) }
                         .disabled(!isEnabled || value <= range.lowerBound)
                 }
-                TextField("0", text: $text)
-                    .keyboardType(.numberPad)
+                TextField(String(range.lowerBound), text: $text)
+                    .keyboardType(range.lowerBound < 0 ? .numbersAndPunctuation : .numberPad)
                     .focused($focused)
                     .font(.system(size: VLTypography.body, weight: .semibold))
                     .monospacedDigit()
@@ -41,7 +42,19 @@ public struct VLNumberField: View {
                     .accessibilityLabel(label)
                     .accessibilityValue("\(value)")
                     .onChange(of: text) { _, next in
-                        if let n = Int(next) { value = min(range.upperBound, max(range.lowerBound, n)) }
+                        let clean = sanitized(next)
+                        if clean != next { text = clean; return }
+                        if clean.isEmpty || clean == "-" { return }
+                        guard let n = Int(clean) else {
+                            text = String(value)
+                            return
+                        }
+                        let clamped = min(range.upperBound, max(range.lowerBound, n))
+                        if clamped != n { text = String(clamped) }
+                        if value != clamped { value = clamped }
+                    }
+                    .onChange(of: focused) { _, isFocused in
+                        if !isFocused { text = String(value) }
                     }
                     .onSubmit { commit(Int(text) ?? value) }
                 if showsStepper {
@@ -56,6 +69,15 @@ public struct VLNumberField: View {
         .opacity(isEnabled ? 1 : VLOpacity.disabled)
     }
 
+    private func sanitized(_ raw: String) -> String {
+        var out = ""
+        for (index, ch) in raw.enumerated() {
+            if ch.isNumber { out.append(ch) }
+            else if ch == "-" && index == 0 && range.lowerBound < 0 { out.append(ch) }
+        }
+        return String(out.prefix(9))
+    }
+
     private func stepButton(_ symbol: String, _ hint: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: VLIcon.medium, weight: .semibold))
@@ -67,7 +89,8 @@ public struct VLNumberField: View {
     }
 
     private func commit(_ next: Int) {
-        value = min(range.upperBound, max(range.lowerBound, next))
-        text = String(value)
+        let clamped = min(range.upperBound, max(range.lowerBound, next))
+        value = clamped
+        text = String(clamped)
     }
 }

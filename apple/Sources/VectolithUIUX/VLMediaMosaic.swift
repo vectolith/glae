@@ -46,7 +46,7 @@ public struct VLMediaMosaic: View {
                 if overflow > 0 {
                     RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous)
                         .fill(theme.surfaceRaised)
-                        .frame(width: 56, minHeight: 76)
+                        .frame(width: 56).frame(minHeight: 76)
                         .overlay(Text("+\(overflow)").font(.system(size: captionSize, weight: .semibold)).foregroundStyle(theme.ink))
                         .accessibilityLabel("\(overflow) more media items")
                 }

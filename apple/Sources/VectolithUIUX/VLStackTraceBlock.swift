@@ -42,7 +42,7 @@ public struct VLStackTraceBlock: View {
                     withAnimation(reduceMotion ? nil : VLMotion.easing) { copied = true }
                     onCopy?()
                 } label: {
-                    VLIconView(copied ? .check : .copy, size: VLIcon.medium, tint = copied ? theme.ink : theme.inkMuted)
+                    VLIconView(copied ? .check : .copy, size: VLIcon.medium, tint: copied ? theme.ink : theme.inkMuted)
                         .frame(width: 44, height: 44)
                 }
                 .buttonStyle(VLPressableStyle())

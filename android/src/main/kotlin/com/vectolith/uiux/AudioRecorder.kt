@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.sp
 
 /**
  * Audio recorder: a 56dp record control that becomes stop while recording, a level meter driven
- * by the supplied levels, an elapsed clock and pause and resume actions.
+ * by the levels you supply, an elapsed clock and pause and resume actions.
  */
 @Composable
 fun VLAudioRecorder(

@@ -50,7 +50,7 @@ public struct VLApiEndpointRow: View {
                 Text(latency)
                     .font(.system(size: captionSize, design: .monospaced))
                     .foregroundStyle(theme.inkMuted)
-                VLIconView(copied ? .check : .copy, size: VLIcon.small, tint = theme.inkMuted)
+                VLIconView(copied ? .check : .copy, size: VLIcon.small, tint: theme.inkMuted)
             }
             .padding(.horizontal, VLSpace.s3)
             .frame(minHeight: 44)

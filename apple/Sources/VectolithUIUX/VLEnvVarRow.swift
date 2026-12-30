@@ -33,7 +33,7 @@ public struct VLEnvVarRow: View {
             Button {
                 withAnimation(reduceMotion ? nil : VLMotion.easing) { revealed.toggle() }
             } label: {
-                VLIconView(revealed ? .visibilityOff : .visibility, size = VLIcon.medium, tint = theme.inkMuted)
+                VLIconView(revealed ? .visibilityOff : .visibility, size: VLIcon.medium, tint: theme.inkMuted)
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(VLPressableStyle())
@@ -43,7 +43,7 @@ public struct VLEnvVarRow: View {
                 withAnimation(reduceMotion ? nil : VLMotion.easing) { copied = true }
                 onCopy?()
             } label: {
-                VLIconView(copied ? .check : .copy, size: VLIcon.medium, tint = theme.inkMuted)
+                VLIconView(copied ? .check : .copy, size: VLIcon.medium, tint: theme.inkMuted)
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(VLPressableStyle())

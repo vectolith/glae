@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Audio recorder: a 56pt record control that becomes stop while recording, a level meter driven by
-/// the supplied levels, an elapsed clock and pause and resume actions.
+/// the levels you supply, an elapsed clock and pause and resume actions.
 public struct VLAudioRecorder: View {
     @Environment(\.vlTheme) private var theme
     public enum Phase: String { case idle, recording, paused, finished }
