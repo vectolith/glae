@@ -28,8 +28,8 @@ public struct VLStatusPill: View {
         }
         .padding(.horizontal, VLSpace.s3)
         .frame(minHeight: 26)
-        .background(theme.ink.opacity(status == .error ? 0.04 : 0.06), in: Capsule())
-        .overlay(Capsule().stroke(status == .error ? theme.danger.opacity(0.5) : theme.line, lineWidth: 1))
+        .background { Color.clear.glassEffect(VLGlass.regular(theme), in: Capsule()) }
+        .overlay(Capsule().stroke(status == .error ? theme.danger.opacity(0.5) : theme.glassEdge, lineWidth: VLStroke.hairline))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(label), \(statusLabel)")
     }

@@ -46,7 +46,14 @@ public struct VLChip: View {
         .foregroundStyle(selected ? theme.onAccent : theme.ink)
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
-        .background(selected ? theme.accent : theme.surfaceRaised, in: Capsule())
-        .overlay { Capsule().strokeBorder(selected ? Color.clear : theme.line, lineWidth: 1) }
+        .background {
+            if selected {
+                Capsule().fill(theme.accent)
+            } else {
+                Color.clear
+                    .glassEffect(VLGlass.regular(theme, interactive: action != nil), in: Capsule())
+                    .overlay { Capsule().strokeBorder(theme.glassEdge, lineWidth: VLStroke.hairline) }
+            }
+        }
     }
 }

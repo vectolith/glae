@@ -15,40 +15,40 @@ public struct VLOTPField: View {
     }
 
     public var body: some View {
-        HStack(spacing: VLSpace.s2) {
-            ForEach(0..<length, id: \.self) { index in
-                let chars = Array(code)
-                let value = index < chars.count ? String(chars[index]) : ""
-                TextField("", text: Binding(
-                    get: { value },
-                    set: { next in
-                        let digit = String(next.last(where: \.isNumber) ?? Character(""))
-                        var current = Array(code)
-                        while current.count < index { current.append(" ") }
-                        if current.count == index { current.append(Character(digit)) }
-                        else if digit.isEmpty { current.remove(at: index) }
-                        else { current[index] = Character(digit) }
-                        code = String(current).replacingOccurrences(of: " ", with: "")
-                        focusedIndex = digit.isEmpty ? max(0, index - 1) : min(length - 1, index + 1)
+        GlassEffectContainer(spacing: VLSpace.s2) {
+            HStack(spacing: VLSpace.s2) {
+                ForEach(0..<length, id: \.self) { index in
+                    let chars = Array(code)
+                    let value = index < chars.count ? String(chars[index]) : ""
+                    TextField("", text: Binding(
+                        get: { value },
+                        set: { next in
+                            let digit = String(next.last(where: \.isNumber) ?? Character(""))
+                            var current = Array(code)
+                            while current.count < index { current.append(" ") }
+                            if current.count == index { current.append(Character(digit)) }
+                            else if digit.isEmpty { current.remove(at: index) }
+                            else { current[index] = Character(digit) }
+                            code = String(current).replacingOccurrences(of: " ", with: "")
+                            focusedIndex = digit.isEmpty ? max(0, index - 1) : min(length - 1, index + 1)
+                        }
+                    ))
+                    .keyboardType(.numberPad)
+                    .textContentType(.oneTimeCode)
+                    .multilineTextAlignment(.center)
+                    .font(.system(size: VLTypography.title, weight: .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(theme.ink)
+                    .frame(width: 44, height: 52)
+                    .background { VLGlassSurface(.surface, radius: VLRadius.medium) { Color.clear } }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: VLRadius.medium)
+                            .strokeBorder(error ? theme.danger : (focusedIndex == index ? theme.accent : Color.clear), lineWidth: focusedIndex == index ? 2 : 1)
                     }
-                ))
-                .keyboardType(.numberPad)
-                .textContentType(.oneTimeCode)
-                .multilineTextAlignment(.center)
-                .font(.system(size: VLTypography.title, weight: .semibold))
-                .monospacedDigit()
-                .foregroundStyle(theme.ink)
-                .frame(width: 44, height: 52)
-                .background {
-                    RoundedRectangle(cornerRadius: VLRadius.medium).fill(theme.ink.opacity(0.05))
+                    .focused($focusedIndex, equals: index)
+                    .accessibilityLabel("Digit \(index + 1) of \(length)")
+                    .accessibilityValue(value.isEmpty ? "Empty" : value)
                 }
-                .overlay {
-                    RoundedRectangle(cornerRadius: VLRadius.medium)
-                        .stroke(error ? theme.danger : (focusedIndex == index ? theme.accent : theme.line), lineWidth: focusedIndex == index ? 2 : 1)
-                }
-                .focused($focusedIndex, equals: index)
-                .accessibilityLabel("Digit \(index + 1) of \(length)")
-                .accessibilityValue(value.isEmpty ? "Empty" : value)
             }
         }
         .onAppear { focusedIndex = 0 }

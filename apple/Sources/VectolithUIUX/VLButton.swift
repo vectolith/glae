@@ -38,7 +38,9 @@ public struct VLButton: View {
                 case .primary:
                     Capsule().fill(theme.accent)
                 case .secondary:
-                    Capsule().fill(theme.ink.opacity(0.08)).overlay(Capsule().strokeBorder(theme.line, lineWidth: 1))
+                    Color.clear
+                        .glassEffect(VLGlass.regular(theme, interactive: true), in: Capsule())
+                        .overlay { Capsule().strokeBorder(theme.glassEdge, lineWidth: VLStroke.hairline) }
                 case .ghost:
                     Color.clear
                 }

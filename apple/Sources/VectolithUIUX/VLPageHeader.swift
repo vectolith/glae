@@ -70,18 +70,18 @@ public struct VLPageHeader: View {
                 Spacer(minLength: 0)
                 if let actionTitle, let onAction {
                     Button(action: onAction) {
-                        Text(actionTitle)
-                            .font(.system(size: bodySize, weight: .semibold))
-                            .foregroundStyle(theme.ink)
-                            .padding(.horizontal, VLSpace.s3)
-                            .frame(minHeight: 44)
-                            .background(theme.ink.opacity(0.08), in: Capsule())
-                            .overlay {
-                                Capsule().strokeBorder(
-                                    actionFocused ? theme.accent : theme.line,
-                                    lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
-                                )
+                        VLGlassSurface(.pill, interactive: true) {
+                            Text(actionTitle)
+                                .font(.system(size: bodySize, weight: .semibold))
+                                .foregroundStyle(theme.ink)
+                                .padding(.horizontal, VLSpace.s3)
+                                .frame(minHeight: 44)
+                        }
+                        .overlay {
+                            if actionFocused {
+                                Capsule().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(-VLFocus.offset)
                             }
+                        }
                     }
                     .buttonStyle(VLPageHeaderPressStyle())
                     .focused($actionFocused)

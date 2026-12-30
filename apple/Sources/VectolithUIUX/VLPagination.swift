@@ -19,29 +19,31 @@ public struct VLPagination: View {
     }
 
     public var body: some View {
-        HStack(spacing: VLSpace.s1) {
-            arrow("chevron.left", label: "Previous page", enabled: page > 1) { page -= 1 }
-            if !compact {
-                ForEach(visiblePages, id: \.self) { value in
-                    Button { withAnimation(VLMotion.easing) { page = value } } label: {
-                        Text("\(value)")
-                            .font(.system(size: VLTypography.caption, weight: .semibold))
-                            .monospacedDigit()
-                            .frame(minWidth: 44, minHeight: 44)
-                            .foregroundStyle(value == page ? theme.onAccent : theme.ink)
-                            .background(value == page ? theme.accent : Color.clear, in: Capsule())
+        GlassEffectContainer(spacing: VLSpace.s1) {
+            HStack(spacing: VLSpace.s1) {
+                arrow("chevron.left", label: "Previous page", enabled: page > 1) { page -= 1 }
+                if !compact {
+                    ForEach(visiblePages, id: \.self) { value in
+                        Button { withAnimation(VLMotion.easing) { page = value } } label: {
+                            Text("\(value)")
+                                .font(.system(size: VLTypography.caption, weight: .semibold))
+                                .monospacedDigit()
+                                .frame(minWidth: 44, minHeight: 44)
+                                .foregroundStyle(value == page ? theme.onAccent : theme.ink)
+                                .background(value == page ? theme.accent : Color.clear, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Page \(value)")
+                        .accessibilityAddTraits(value == page ? [.isSelected] : [])
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Page \(value)")
-                    .accessibilityAddTraits(value == page ? [.isSelected] : [])
+                } else {
+                    Text("Page \(page) of \(totalPages)")
+                        .font(.system(size: VLTypography.caption, weight: .semibold)).monospacedDigit()
+                        .foregroundStyle(theme.ink).frame(minHeight: 44)
+                        .accessibilityLabel("Page \(page) of \(totalPages)")
                 }
-            } else {
-                Text("Page \(page) of \(totalPages)")
-                    .font(.system(size: VLTypography.caption, weight: .semibold)).monospacedDigit()
-                    .foregroundStyle(theme.ink).frame(minHeight: 44)
-                    .accessibilityLabel("Page \(page) of \(totalPages)")
+                arrow("chevron.right", label: "Next page", enabled: page < totalPages) { page += 1 }
             }
-            arrow("chevron.right", label: "Next page", enabled: page < totalPages) { page += 1 }
         }
     }
 
@@ -51,8 +53,7 @@ public struct VLPagination: View {
                 .font(.system(size: VLIcon.small, weight: .semibold))
                 .foregroundStyle(theme.ink)
                 .frame(minWidth: 44, minHeight: 44)
-                .background(theme.ink.opacity(0.06), in: Circle())
-                .overlay(Circle().strokeBorder(theme.line, lineWidth: 1))
+                .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }
         }
         .buttonStyle(.plain)
         .disabled(!enabled)

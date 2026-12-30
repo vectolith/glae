@@ -65,15 +65,17 @@ public struct VLNotificationItem: View {
                     .foregroundStyle(theme.inkBody)
                     .lineLimit(2)
                 if let actionTitle, let onAction {
-                    Button(actionTitle) { onAction() }
-                        .font(.system(size: VLTypography.caption, weight: .semibold))
-                        .foregroundStyle(theme.ink)
-                        .padding(.horizontal, VLSpace.s3)
-                        .frame(minHeight: 44)
-                        .background(theme.ink.opacity(0.08), in: Capsule())
-                        .overlay(Capsule().strokeBorder(theme.line, lineWidth: 1))
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(actionTitle)
+                    Button { onAction() } label: {
+                        VLGlassSurface(.pill, interactive: true) {
+                            Text(actionTitle)
+                                .font(.system(size: VLTypography.caption, weight: .semibold))
+                                .foregroundStyle(theme.ink)
+                                .padding(.horizontal, VLSpace.s3)
+                                .frame(minHeight: 44)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(actionTitle)
                 }
             }
         }

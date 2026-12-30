@@ -113,16 +113,18 @@ public struct VLProfileHeader: View {
                 .accessibilityLabel(primaryTitle)
                 .accessibilityValue(loading ? "Loading" : "")
                 if let secondaryTitle, let onSecondary {
-                    Button(secondaryTitle) { onSecondary() }
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(theme.ink)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(theme.ink.opacity(0.08), in: Capsule())
-                        .overlay(Capsule().strokeBorder(theme.line, lineWidth: 1))
-                        .buttonStyle(.plain)
-                        .disabled(loading)
-                        .opacity(loading ? VLOpacity.disabled : 1)
-                        .accessibilityLabel(secondaryTitle)
+                    Button { onSecondary() } label: {
+                        VLGlassSurface(.pill, interactive: true) {
+                            Text(secondaryTitle)
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(theme.ink)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(loading)
+                    .opacity(loading ? VLOpacity.disabled : 1)
+                    .accessibilityLabel(secondaryTitle)
                 }
             }
         }

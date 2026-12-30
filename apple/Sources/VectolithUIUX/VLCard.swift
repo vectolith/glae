@@ -61,7 +61,7 @@ public struct VLCard<Content: View>: View {
                 }
             }
         if glass {
-            VLGlassSurface(.surface) { surfaceBody }
+            VLGlassSurface(.surface, interactive: onTap != nil) { surfaceBody }
                 .overlay {
                     RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
                         .strokeBorder(borderColor, lineWidth: focused ? VLFocus.width : (selected ? VLStroke.underline : 0))

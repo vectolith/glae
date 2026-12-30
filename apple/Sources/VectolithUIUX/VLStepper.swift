@@ -14,22 +14,24 @@ public struct VLStepper: View {
     }
 
     public var body: some View {
-        HStack(spacing: VLSpace.s3) {
-            if let title {
-                Text(title).font(.system(size: VLTypography.body)).foregroundStyle(theme.ink)
-                Spacer(minLength: VLSpace.s2)
-            }
-            stepButton("minus", label: "Decrease \(title ?? "value")", enabled: value > range.lowerBound) {
-                value = max(range.lowerBound, value - 1)
-            }
-            Text("\(value)")
-                .font(.system(size: VLTypography.body, weight: .semibold))
-                .monospacedDigit()
-                .foregroundStyle(theme.ink)
-                .frame(minWidth: 28)
-                .accessibilityLabel("Value \(value)")
-            stepButton("plus", label: "Increase \(title ?? "value")", enabled: value < range.upperBound) {
-                value = min(range.upperBound, value + 1)
+        GlassEffectContainer(spacing: VLSpace.s1) {
+            HStack(spacing: VLSpace.s3) {
+                if let title {
+                    Text(title).font(.system(size: VLTypography.body)).foregroundStyle(theme.ink)
+                    Spacer(minLength: VLSpace.s2)
+                }
+                stepButton("minus", label: "Decrease \(title ?? "value")", enabled: value > range.lowerBound) {
+                    value = max(range.lowerBound, value - 1)
+                }
+                Text("\(value)")
+                    .font(.system(size: VLTypography.body, weight: .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(theme.ink)
+                    .frame(minWidth: 28)
+                    .accessibilityLabel("Value \(value)")
+                stepButton("plus", label: "Increase \(title ?? "value")", enabled: value < range.upperBound) {
+                    value = min(range.upperBound, value + 1)
+                }
             }
         }
         .animation(.easeOut(duration: VLMotion.fast), value: value)
@@ -41,9 +43,7 @@ public struct VLStepper: View {
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(theme.ink)
                 .frame(width: 44, height: 44)
-                .background(theme.ink.opacity(0.08))
-                .clipShape(Circle())
-                .overlay { Circle().strokeBorder(theme.line, lineWidth: 1) }
+                .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }
         }
         .buttonStyle(.plain)
         .disabled(!enabled)

@@ -8,6 +8,7 @@ public struct VLWebViewFrame: View {
     @State private var isLoading = true
     @State private var failed = false
     @State private var reloadToken = 0
+    @Namespace private var glass
 
     public init(url: URL) {
         self.url = url
@@ -23,23 +24,30 @@ public struct VLWebViewFrame: View {
                     .accessibilityLabel("Loading page")
             }
             if failed {
-                VStack(spacing: VLSpace.s2) {
-                    Text("Could not load page").font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(theme.ink)
-                    Text(url.host ?? "").font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
-                    Button {
-                        failed = false
-                        isLoading = true
-                        reloadToken += 1
-                    } label: {
-                        Text("Retry").font(.system(size: VLTypography.caption, weight: .semibold))
-                            .foregroundStyle(theme.onAccent).padding(.horizontal, 14).frame(minHeight: 44)
-                            .background(theme.accent, in: Capsule())
+                GlassEffectContainer(spacing: VLSpace.s2) {
+                    VLGlassSurface(.surface) {
+                        VStack(spacing: VLSpace.s2) {
+                            Text("Could not load page").font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(theme.ink)
+                            Text(url.host ?? "").font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+                            Button {
+                                failed = false
+                                isLoading = true
+                                reloadToken += 1
+                            } label: {
+                                Text("Retry").font(.system(size: VLTypography.caption, weight: .semibold))
+                                    .foregroundStyle(theme.onAccent).padding(.horizontal, 14).frame(minHeight: 44)
+                                    .background(theme.accent, in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Retry loading page")
+                        }
+                        .padding(VLSpace.s4)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Retry loading page")
+                    .padding(VLSpace.s2)
+                    .glassEffectID("error", in: glass)
+                    .glassEffectTransition(.materialize)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(theme.surface.opacity(0.9))
             }
         }
         .frame(minHeight: 180)
