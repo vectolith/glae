@@ -26,7 +26,7 @@ Every component, by group, is listed in [CONTRIBUTING.md](CONTRIBUTING.md#compon
 
 ## SwiftUI
 
-`apple/` is a local Swift package (`Package.swift` is inside it), exposing the module `VectolithUIUX`. Add it from Xcode (File > Add Package Dependencies > Add Local) or in your `Package.swift`:
+`apple/` is a local Swift package (`Package.swift` is inside it), exposing the module `VectolithUIUX`. On iOS 26 and macOS 26 every glass surface uses SwiftUI's native Liquid Glass (`glassEffect(_:in:)`) tinted by the active theme, with `VLGlassSurface` as the shared wrapper and `GlassEffectContainer` grouping related glass elements. Add it from Xcode (File > Add Package Dependencies > Add Local) or in your `Package.swift`:
 
 ```swift
 .package(path: "../glae/apple")

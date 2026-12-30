@@ -60,7 +60,7 @@ Or build it standalone from the `android/` folder with Gradle 8.9+ and an Androi
 ## Style
 
 - Default palette is black and white: black canvas, white ink, greys for body text, one danger tone, syntax tones for code. Components paint with the `VLTheme` roles through `theme.*` / `LocalVLTheme.current` / `.vlTheme(_:)`, never with literal colours, so a consumer theme can override them. The showcase uses the matching `--vl-theme-*` variables from `assets/tokens.css`.
-- Liquid Glass surfaces come from the `glass` tokens.
+- Liquid Glass surfaces come from the `glass` tokens; on Apple they render through SwiftUI's native `glassEffect(_:in:)` (see `VLGlass.swift`), tinted by the theme's `glassFillTop` role.
 - Interactive controls are at least 44pt, carry accessibility labels and honour disabled, focused and pressed states.
 - UI on the showcase page follows `assets/tokens.css`; no other brand names, GLÆ only.
 - Keep the component contract shared: no platform-only variants that the spec does not describe.
