@@ -16,6 +16,7 @@ public struct VLQRPanel: View {
     @FocusState private var shareFocused: Bool
     @FocusState private var copyFocused: Bool
     @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
+    @Namespace private var glass
 
     public init(
         address: String,
@@ -46,62 +47,66 @@ public struct VLQRPanel: View {
     }
 
     public var body: some View {
-        VStack(spacing: VLSpace.s3) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 12, style: .continuous).fill(theme.qrBackground)
-                if loading {
-                    ProgressView().tint(theme.qrForeground).accessibilityLabel("Loading QR code")
-                } else if hasError {
-                    Image(systemName: "exclamationmark.triangle")
-                        .font(.system(size: VLIcon.large, weight: .medium))
-                        .foregroundStyle(theme.qrForeground)
-                } else if let qr {
-                    Image(uiImage: qr)
-                        .interpolation(.none)
-                        .resizable()
-                        .scaledToFit()
-                        .padding(10)
-                        .colorMultiply(theme.qrForeground)
-                }
-            }
-            .frame(width: 148, height: 148)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(hasError ? "No address to show" : "QR code for \(address)")
-
-            Text(hasError ? "No address to show" : short)
-                .font(.system(size: captionSize, design: .monospaced))
-                .foregroundStyle(hasError ? theme.danger : theme.inkMuted)
-                .accessibilityLabel(hasError ? "Error, no address to show" : "Address \(address)")
-
-            HStack(spacing: VLSpace.s2) {
-                pill("Share", symbol: "square.and.arrow.up", focused: shareFocused, action: onShare)
-                    .focused($shareFocused)
-                    .disabled(!enabled || hasError || loading)
-                pill(
-                    copied ? "Copied" : "Copy",
-                    symbol: copied ? "checkmark" : "doc.on.doc",
-                    focused: copyFocused,
-                    action: {
-                        UIPasteboard.general.string = address
-                        onCopy?()
-                        copied = true
-                        copyTask?.cancel()
-                        copyTask = Task {
-                            try? await Task.sleep(nanoseconds: 1_500_000_000)
-                            if !Task.isCancelled { copied = false }
+        GlassEffectContainer(spacing: VLSpace.s2) {
+            VLGlassSurface(.surface) {
+                VStack(spacing: VLSpace.s3) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 12, style: .continuous).fill(theme.qrBackground)
+                        if loading {
+                            ProgressView().tint(theme.qrForeground).accessibilityLabel("Loading QR code")
+                        } else if hasError {
+                            Image(systemName: "exclamationmark.triangle")
+                                .font(.system(size: VLIcon.large, weight: .medium))
+                                .foregroundStyle(theme.qrForeground)
+                        } else if let qr {
+                            Image(uiImage: qr)
+                                .interpolation(.none)
+                                .resizable()
+                                .scaledToFit()
+                                .padding(10)
+                                .colorMultiply(theme.qrForeground)
                         }
                     }
-                )
-                .focused($copyFocused)
-                .disabled(!enabled || hasError || loading)
+                    .frame(width: 148, height: 148)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(hasError ? "No address to show" : "QR code for \(address)")
+
+                    Text(hasError ? "No address to show" : short)
+                        .font(.system(size: captionSize, design: .monospaced))
+                        .foregroundStyle(hasError ? theme.danger : theme.inkMuted)
+                        .accessibilityLabel(hasError ? "Error, no address to show" : "Address \(address)")
+
+                    HStack(spacing: VLSpace.s2) {
+                        pill("Share", symbol: "square.and.arrow.up", focused: shareFocused, action: onShare)
+                            .focused($shareFocused)
+                            .disabled(!enabled || hasError || loading)
+                        pill(
+                            copied ? "Copied" : "Copy",
+                            symbol: copied ? "checkmark" : "doc.on.doc",
+                            focused: copyFocused,
+                            action: {
+                                UIPasteboard.general.string = address
+                                onCopy?()
+                                copied = true
+                                copyTask?.cancel()
+                                copyTask = Task {
+                                    try? await Task.sleep(nanoseconds: 1_500_000_000)
+                                    if !Task.isCancelled { copied = false }
+                                }
+                            }
+                        )
+                        .focused($copyFocused)
+                        .disabled(!enabled || hasError || loading)
+                    }
+                }
+                .padding(VLSpace.s4)
+                .frame(maxWidth: .infinity)
             }
-        }
-        .padding(VLSpace.s4)
-        .frame(maxWidth: .infinity)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
-                .strokeBorder(hasError ? theme.danger : theme.line, lineWidth: VLStroke.hairline)
+            .overlay {
+                RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
+                    .strokeBorder(hasError ? theme.danger : Color.clear, lineWidth: VLStroke.hairline)
+            }
+            .glassEffectID("qr-panel", in: glass)
         }
         .opacity(enabled ? 1 : VLOpacity.disabled)
         .animation(.easeOut(duration: VLMotion.fast), value: copied)
@@ -110,20 +115,21 @@ public struct VLQRPanel: View {
 
     private func pill(_ title: String, symbol: String, focused: Bool, action: (() -> Void)?) -> some View {
         Button { action?() } label: {
-            HStack(spacing: 6) {
-                Image(systemName: symbol).font(.system(size: VLIcon.small, weight: .semibold))
-                Text(title).font(.system(size: captionSize, weight: .semibold))
+            VLGlassSurface(.pill, interactive: true) {
+                HStack(spacing: 6) {
+                    Image(systemName: symbol).font(.system(size: VLIcon.small, weight: .semibold))
+                    Text(title).font(.system(size: captionSize, weight: .semibold))
+                }
+                .foregroundStyle(theme.ink)
+                .padding(.horizontal, VLSpace.s4)
+                .frame(minHeight: 44)
+                .frame(minWidth: 44)
             }
-            .foregroundStyle(theme.ink)
-            .padding(.horizontal, VLSpace.s4)
-            .frame(minHeight: 44)
-            .frame(minWidth: 44)
-            .background(.thinMaterial, in: Capsule())
+            .glassEffectID(title, in: glass)
             .overlay {
-                Capsule().strokeBorder(
-                    focused ? theme.accent : theme.line,
-                    lineWidth: focused ? VLFocus.width : VLStroke.hairline
-                )
+                if focused {
+                    Capsule().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(-VLFocus.offset)
+                }
             }
         }
         .buttonStyle(VLQRPanelPressStyle())

@@ -14,24 +14,25 @@ public struct VLMessageBubble: View {
     public var body: some View {
         HStack {
             if sent { Spacer(minLength: 40) }
-            Text(text)
-                .font(.system(size: VLTypography.body))
-                .foregroundStyle(sent ? theme.onAccent : theme.ink)
-                .padding(.horizontal, VLSpace.s4)
-                .padding(.vertical, VLSpace.s3)
-                .background {
-                    if sent {
+            if sent {
+                bubbleText
+                    .foregroundStyle(theme.onAccent)
+                    .background {
                         RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).fill(theme.accent)
-                    } else {
-                        RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).fill(.thinMaterial)
                     }
+            } else {
+                VLGlassSurface(.surface) {
+                    bubbleText.foregroundStyle(theme.ink)
                 }
-                .overlay {
-                    if !sent {
-                        RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: VLStroke.hairline)
-                    }
-                }
+            }
             if !sent { Spacer(minLength: 40) }
         }
+    }
+
+    private var bubbleText: some View {
+        Text(text)
+            .font(.system(size: VLTypography.body))
+            .padding(.horizontal, VLSpace.s4)
+            .padding(.vertical, VLSpace.s3)
     }
 }

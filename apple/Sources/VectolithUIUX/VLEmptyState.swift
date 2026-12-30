@@ -63,29 +63,29 @@ public struct VLEmptyState: View {
                 Button {
                     if !loading { onAction() }
                 } label: {
-                    HStack(spacing: 6) {
-                        if loading {
-                            ProgressView()
-                                .scaleEffect(0.7)
-                                .tint(theme.ink)
-                                .accessibilityHidden(true)
-                        } else {
-                            Image(systemName: actionSymbol)
-                                .font(.system(size: VLIcon.small, weight: .semibold))
+                    VLGlassSurface(.pill, interactive: true) {
+                        HStack(spacing: 6) {
+                            if loading {
+                                ProgressView()
+                                    .scaleEffect(0.7)
+                                    .tint(theme.ink)
+                                    .accessibilityHidden(true)
+                            } else {
+                                Image(systemName: actionSymbol)
+                                    .font(.system(size: VLIcon.small, weight: .semibold))
+                            }
+                            Text(actionTitle)
+                                .font(.system(size: bodySize, weight: .semibold))
                         }
-                        Text(actionTitle)
-                            .font(.system(size: bodySize, weight: .semibold))
+                        .foregroundStyle(theme.ink)
+                        .padding(.horizontal, 18)
+                        .frame(minHeight: 44)
+                        .frame(minWidth: 44)
                     }
-                    .foregroundStyle(theme.ink)
-                    .padding(.horizontal, 18)
-                    .frame(minHeight: 44)
-                    .frame(minWidth: 44)
-                    .background(.thinMaterial, in: Capsule())
                     .overlay {
-                        Capsule().strokeBorder(
-                            actionFocused ? theme.accent : theme.line,
-                            lineWidth: actionFocused ? VLFocus.width : VLStroke.hairline
-                        )
+                        if actionFocused {
+                            Capsule().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(-VLFocus.offset)
+                        }
                     }
                 }
                 .buttonStyle(VLEmptyStatePressStyle())

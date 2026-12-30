@@ -28,19 +28,8 @@ public struct VLTopBar<Leading: View, Trailing: View>: View {
         }
         .padding(.horizontal, VLSpace.s4)
         .frame(minHeight: compact ? 44 : 52)
-        .background {
-            ZStack {
-                Rectangle().fill(.ultraThinMaterial)
-                LinearGradient(
-                    colors: [
-                        theme.ink.opacity(scrolled ? 0.09 : 0.05),
-                        theme.ink.opacity(0.02)
-                    ],
-                    startPoint: .top, endPoint: .bottom
-                )
-            }
-        }
-        .overlay(alignment: .top) { theme.ink.opacity(0.12).frame(height: VLStroke.hairline) }
+        .glassEffect(Glass.regular.tint(scrolled ? theme.glassFillHoverTop : theme.glassFillTop), in: Rectangle())
+        .overlay(alignment: .top) { theme.glassEdge.frame(height: VLStroke.hairline) }
         .overlay(alignment: .bottom) { theme.line.frame(height: VLStroke.hairline) }
         .zIndex(Double(VLZ.header))
         .animation(.easeOut(duration: VLMotion.fast), value: scrolled)

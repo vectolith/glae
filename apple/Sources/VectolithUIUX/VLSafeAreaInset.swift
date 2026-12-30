@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Safe area inset container: pins a glass bar to the leading, trailing, top or bottom safe edge
-/// with a hairline separator and blurred material, keeping scrolling content clear of it.
+/// Safe area inset container: pins a native Liquid Glass bar to the leading, trailing, top or
+/// bottom safe edge with a hairline separator, keeping scrolling content clear of it.
 public struct VLSafeAreaInset<Content: View, Bar: View>: View {
     @Environment(\.vlTheme) private var theme
     public enum Edge: String { case top, bottom, leading, trailing }
@@ -22,7 +22,7 @@ public struct VLSafeAreaInset<Content: View, Bar: View>: View {
             .padding(.horizontal, edge == .top || edge == .bottom ? VLSpace.s3 : VLSpace.s2)
             .padding(.vertical, edge == .top || edge == .bottom ? VLSpace.s2 : VLSpace.s3)
             .frame(maxWidth: edge == .top || edge == .bottom ? .infinity : nil)
-            .background(.ultraThinMaterial)
+            .glassEffect(VLGlass.regular(theme), in: Rectangle())
             .overlay(
                 Rectangle()
                     .fill(theme.line)

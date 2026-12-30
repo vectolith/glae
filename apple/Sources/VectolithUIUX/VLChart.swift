@@ -57,18 +57,22 @@ public struct VLChart: View {
             }
             .frame(height: 120)
 
-            HStack(spacing: 8) {
-                ForEach(Range.allCases, id: \.self) { option in
-                    Button { range = option } label: {
-                        Text(option.rawValue)
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(range == option ? theme.ink : theme.inkMuted)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(.thinMaterial, in: Capsule())
-                            .overlay { Capsule().strokeBorder(range == option ? theme.accent.opacity(0.6) : theme.line, lineWidth: 1) }
+            GlassEffectContainer(spacing: 8) {
+                HStack(spacing: 8) {
+                    ForEach(Range.allCases, id: \.self) { option in
+                        Button { range = option } label: {
+                            Text(option.rawValue)
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(range == option ? theme.ink : theme.inkMuted)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background {
+                                    Color.clear.glassEffect(VLGlass.regular(theme, interactive: true), in: Capsule())
+                                }
+                                .overlay { Capsule().strokeBorder(range == option ? theme.accent.opacity(0.6) : theme.glassEdge, lineWidth: VLStroke.hairline) }
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }

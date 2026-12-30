@@ -14,6 +14,7 @@ public struct VLDrawer<Content: View>: View {
 
     @FocusState private var closeFocused: Bool
     @ScaledMetric(relativeTo: .title) private var titleSize: CGFloat = VLTypography.title
+    @Namespace private var glass
 
     public init(
         title: String,
@@ -45,44 +46,42 @@ public struct VLDrawer<Content: View>: View {
                     .transition(.opacity)
                     .zIndex(Double(VLZ.sheetScrim))
 
-                VStack(alignment: .leading, spacing: VLSpace.s3) {
-                    HStack {
-                        Text(title)
-                            .font(.system(size: titleSize, weight: .semibold))
-                            .foregroundStyle(theme.ink)
-                            .accessibilityAddTraits(.isHeader)
-                        Spacer()
-                        Button(action: onClose) {
-                            Image(systemName: "xmark")
-                                .font(.system(size: VLIcon.medium, weight: .semibold))
-                                .foregroundStyle(theme.inkMuted)
-                                .frame(width: 44, height: 44)
-                                .overlay {
-                                    if closeFocused {
-                                        Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
-                                    }
+                GlassEffectContainer(spacing: VLSpace.s2) {
+                    VLGlassSurface(.surface) {
+                        VStack(alignment: .leading, spacing: VLSpace.s3) {
+                            HStack {
+                                Text(title)
+                                    .font(.system(size: titleSize, weight: .semibold))
+                                    .foregroundStyle(theme.ink)
+                                    .accessibilityAddTraits(.isHeader)
+                                Spacer()
+                                Button(action: onClose) {
+                                    Image(systemName: "xmark")
+                                        .font(.system(size: VLIcon.medium, weight: .semibold))
+                                        .foregroundStyle(theme.inkMuted)
+                                        .frame(width: 44, height: 44)
+                                        .overlay {
+                                            if closeFocused {
+                                                Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
+                                            }
+                                        }
                                 }
+                                .buttonStyle(.plain)
+                                .focused($closeFocused)
+                                .accessibilityLabel("Close")
+                                .accessibilityHint("Closes the drawer")
+                            }
+                            content
+                            Spacer(minLength: 0)
                         }
-                        .buttonStyle(.plain)
-                        .focused($closeFocused)
-                        .accessibilityLabel("Close")
-                        .accessibilityHint("Closes the drawer")
+                        .padding(VLSpace.s4)
+                        .frame(maxWidth: 320, maxHeight: .infinity, alignment: .topLeading)
                     }
-                    content
-                    Spacer(minLength: 0)
+                    .overlay(alignment: side == .left ? .trailing : .leading) {
+                        theme.line.frame(width: VLStroke.hairline)
+                    }
+                    .glassEffectID("drawer", in: glass)
                 }
-                .padding(VLSpace.s4)
-                .frame(maxWidth: 320, maxHeight: .infinity, alignment: .topLeading)
-                .background(.ultraThinMaterial)
-                .overlay(alignment: side == .left ? .trailing : .leading) {
-                    theme.line.frame(width: VLStroke.hairline)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
-                        .strokeBorder(theme.line, lineWidth: VLStroke.hairline)
-                }
-                .shadow(color: theme.scrim.opacity(0.32), radius: 18, y: 10)
                 .transition(.move(edge: edge))
                 .zIndex(Double(VLZ.sheet))
                 .accessibilityElement(children: .contain)

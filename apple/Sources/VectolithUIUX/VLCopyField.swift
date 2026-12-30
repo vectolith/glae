@@ -51,29 +51,30 @@ public struct VLCopyField: View {
                     copyButton
                 }
             } else {
-                HStack(spacing: 10) {
-                    if let label {
-                        Text(label)
-                            .font(.system(size: captionSize))
-                            .foregroundStyle(theme.inkMuted)
+                VLGlassSurface(.pill) {
+                    HStack(spacing: 10) {
+                        if let label {
+                            Text(label)
+                                .font(.system(size: captionSize))
+                                .foregroundStyle(theme.inkMuted)
+                                .lineLimit(1)
+                        }
+                        Text(value)
+                            .font(.system(size: captionSize, design: .monospaced))
+                            .foregroundStyle(error ? theme.danger : theme.ink)
                             .lineLimit(1)
+                            .truncationMode(.middle)
+                            .textSelection(.enabled)
+                        Spacer(minLength: 0)
+                        copyButton
                     }
-                    Text(value)
-                        .font(.system(size: captionSize, design: .monospaced))
-                        .foregroundStyle(error ? theme.danger : theme.ink)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                        .textSelection(.enabled)
-                    Spacer(minLength: 0)
-                    copyButton
+                    .padding(.leading, VLSpace.s4)
+                    .padding(.trailing, 2)
+                    .padding(.vertical, 2)
                 }
-                .padding(.leading, VLSpace.s4)
-                .padding(.trailing, 2)
-                .padding(.vertical, 2)
-                .background(.thinMaterial, in: Capsule())
                 .overlay {
                     Capsule().strokeBorder(
-                        focused ? theme.accent : (error ? theme.danger : theme.line),
+                        focused ? theme.accent : (error ? theme.danger : Color.clear),
                         lineWidth: focused ? VLFocus.width : VLStroke.hairline
                     )
                 }

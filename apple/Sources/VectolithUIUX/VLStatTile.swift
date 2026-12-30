@@ -44,8 +44,8 @@ public struct VLStatTile: View {
         return parts.joined(separator: ", ")
     }
 
-    public var body: some View {
-        let tile = VStack(alignment: .leading, spacing: VLSpace.s1) {
+    private var content: some View {
+        VStack(alignment: .leading, spacing: VLSpace.s1) {
             Text(label)
                 .font(.system(size: captionSize))
                 .foregroundStyle(theme.inkMuted)
@@ -73,27 +73,33 @@ public struct VLStatTile: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(VLSpace.s3)
-        .background {
+    }
+
+    private var focusRing: some View {
+        RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
+            .strokeBorder(
+                focused ? theme.accent : Color.clear,
+                lineWidth: focused ? VLFocus.width : VLStroke.hairline
+            )
+            .padding(focused ? -VLFocus.offset : 0)
+    }
+
+    public var body: some View {
+        let tile = Group {
             if accent {
-                RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous).fill(theme.accent)
-            } else {
-                RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                    .fill(.thinMaterial)
-                    .overlay {
-                        RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                            .fill(LinearGradient(colors: [theme.ink.opacity(0.07), theme.ink.opacity(0.03)], startPoint: .top, endPoint: .bottom))
+                content
+                    .background {
+                        RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous).fill(theme.accent)
                     }
+                    .overlay { focusRing }
+                    .clipShape(RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
+            } else {
+                VLGlassSurface(.surface, radius: VLRadius.large, interactive: onTap != nil) {
+                    content
+                }
+                .overlay { focusRing }
             }
         }
-        .overlay {
-            RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                .strokeBorder(
-                    focused ? theme.accent : (accent ? Color.clear : theme.line),
-                    lineWidth: focused ? VLFocus.width : VLStroke.hairline
-                )
-                .padding(focused ? -VLFocus.offset : 0)
-        }
-        .clipShape(RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
 
         Group {

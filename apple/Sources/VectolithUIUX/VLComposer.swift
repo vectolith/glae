@@ -18,27 +18,27 @@ public struct VLComposer: View {
     private var canSend: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !sending }
 
     public var body: some View {
-        HStack(spacing: VLSpace.s2) {
-            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkMuted))
-                .font(.system(size: VLTypography.body))
-                .foregroundStyle(theme.ink)
-                .textFieldStyle(.plain)
-            Button(action: onSend) {
-                Image(systemName: "arrow.up")
-                    .font(.system(size: VLIcon.medium, weight: .bold))
-                    .foregroundStyle(theme.onAccent)
-                    .frame(width: 34, height: 34)
-                    .background(theme.accent, in: Circle())
+        VLGlassSurface(.pill, interactive: true) {
+            HStack(spacing: VLSpace.s2) {
+                TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkMuted))
+                    .font(.system(size: VLTypography.body))
+                    .foregroundStyle(theme.ink)
+                    .textFieldStyle(.plain)
+                Button(action: onSend) {
+                    Image(systemName: "arrow.up")
+                        .font(.system(size: VLIcon.medium, weight: .bold))
+                        .foregroundStyle(theme.onAccent)
+                        .frame(width: 34, height: 34)
+                        .background(theme.accent, in: Circle())
+                }
+                .buttonStyle(.plain)
+                .disabled(!canSend)
+                .opacity(canSend ? 1 : VLOpacity.disabled)
+                .accessibilityLabel("Send")
             }
-            .buttonStyle(.plain)
-            .disabled(!canSend)
-            .opacity(canSend ? 1 : VLOpacity.disabled)
-            .accessibilityLabel("Send")
+            .padding(.leading, VLSpace.s4)
+            .padding(.trailing, VLSpace.s1)
+            .frame(minHeight: 48)
         }
-        .padding(.leading, VLSpace.s4)
-        .padding(.trailing, VLSpace.s1)
-        .frame(minHeight: 48)
-        .background(.thinMaterial, in: Capsule())
-        .overlay { Capsule().strokeBorder(theme.line, lineWidth: VLStroke.hairline) }
     }
 }

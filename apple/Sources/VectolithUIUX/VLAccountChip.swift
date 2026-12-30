@@ -20,19 +20,19 @@ public struct VLAccountChip: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: 6) {
-                Circle().fill(theme.surfaceRaised).frame(width: 18, height: 18)
-                    .overlay { Circle().strokeBorder(theme.line, lineWidth: 1) }
-                Text(short).font(.system(size: VLTypography.caption, weight: .semibold)).monospaced().foregroundStyle(theme.ink)
-                Image(systemName: "chevron.down")
-                    .font(.system(size: 9, weight: .semibold))
-                    .foregroundStyle(theme.inkMuted)
-                    .rotationEffect(.degrees(open ? 180 : 0))
+            VLGlassSurface(.pill, interactive: true) {
+                HStack(spacing: 6) {
+                    Circle().fill(theme.surfaceRaised).frame(width: 18, height: 18)
+                        .overlay { Circle().strokeBorder(theme.line, lineWidth: 1) }
+                    Text(short).font(.system(size: VLTypography.caption, weight: .semibold)).monospaced().foregroundStyle(theme.ink)
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundStyle(theme.inkMuted)
+                        .rotationEffect(.degrees(open ? 180 : 0))
+                }
+                .padding(.horizontal, VLSpace.s3)
+                .frame(minHeight: 34)
             }
-            .padding(.horizontal, VLSpace.s3)
-            .frame(minHeight: 34)
-            .background(.thinMaterial, in: Capsule())
-            .overlay { Capsule().strokeBorder(theme.line, lineWidth: VLStroke.hairline) }
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Account \(short)")

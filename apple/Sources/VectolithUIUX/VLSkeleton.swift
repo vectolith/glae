@@ -41,35 +41,29 @@ public struct VLSkeleton: View {
     }
 
     private var rowPlaceholder: some View {
-        HStack(spacing: 10) {
-            RoundedRectangle(cornerRadius: 8).fill(theme.line).frame(width: 34, height: 34)
-            VStack(alignment: .leading, spacing: 6) {
-                Capsule().fill(theme.line).frame(width: 110, height: 8)
-                Capsule().fill(theme.line).frame(width: 64, height: 8)
+        VLGlassSurface(.surface, radius: VLRadius.large) {
+            HStack(spacing: 10) {
+                RoundedRectangle(cornerRadius: 8).fill(theme.line).frame(width: 34, height: 34)
+                VStack(alignment: .leading, spacing: 6) {
+                    Capsule().fill(theme.line).frame(width: 110, height: 8)
+                    Capsule().fill(theme.line).frame(width: 64, height: 8)
+                }
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 0)
-        }
-        .padding(VLSpace.s2)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                .strokeBorder(theme.line, lineWidth: VLStroke.hairline)
+            .padding(VLSpace.s2)
         }
     }
 
     private var cardPlaceholder: some View {
-        VStack(alignment: .leading, spacing: VLSpace.s3) {
-            RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous)
-                .fill(theme.line)
-                .frame(maxWidth: .infinity, minHeight: 112, maxHeight: 112)
-            Capsule().fill(theme.line).frame(width: 150, height: 10)
-            Capsule().fill(theme.line).frame(width: 96, height: 10)
-        }
-        .padding(VLSpace.s3)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous)
-                .strokeBorder(theme.line, lineWidth: VLStroke.hairline)
+        VLGlassSurface(.surface, radius: VLRadius.large) {
+            VStack(alignment: .leading, spacing: VLSpace.s3) {
+                RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous)
+                    .fill(theme.line)
+                    .frame(maxWidth: .infinity, minHeight: 112, maxHeight: 112)
+                Capsule().fill(theme.line).frame(width: 150, height: 10)
+                Capsule().fill(theme.line).frame(width: 96, height: 10)
+            }
+            .padding(VLSpace.s3)
         }
     }
 }

@@ -15,6 +15,7 @@ public struct VLToast: View {
     @FocusState private var actionFocused: Bool
     @FocusState private var dismissFocused: Bool
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = VLTypography.body
+    @Namespace private var glass
 
     public init(
         _ text: String,
@@ -44,52 +45,56 @@ public struct VLToast: View {
 
     public var body: some View {
         if visible {
-            HStack(spacing: VLSpace.s2) {
-                Image(systemName: symbol)
-                    .font(.system(size: VLIcon.medium, weight: .semibold))
-                    .foregroundStyle(tint)
-                    .accessibilityHidden(true)
-                Text(text)
-                    .font(.system(size: bodySize, weight: .semibold))
-                    .foregroundStyle(tint)
-                    .lineLimit(2)
-                if let actionTitle, let onAction {
-                    Button(action: onAction) {
-                        Text(actionTitle)
+            GlassEffectContainer(spacing: VLSpace.s2) {
+                VLGlassSurface(.pill, interactive: actionTitle != nil) {
+                    HStack(spacing: VLSpace.s2) {
+                        Image(systemName: symbol)
+                            .font(.system(size: VLIcon.medium, weight: .semibold))
+                            .foregroundStyle(tint)
+                            .accessibilityHidden(true)
+                        Text(text)
                             .font(.system(size: bodySize, weight: .semibold))
                             .foregroundStyle(tint)
-                            .underline()
-                            .padding(.horizontal, VLSpace.s2)
-                            .frame(minHeight: 44)
-                            .epsilonOverlay(focused: actionFocused)
-                    }
-                    .buttonStyle(VLToastPressStyle())
-                    .focused($actionFocused)
-                    .accessibilityLabel(actionTitle)
-                }
-                if let onDismiss {
-                    Button(action: onDismiss) {
-                        Image(systemName: "xmark")
-                            .font(.system(size: VLIcon.small, weight: .semibold))
-                            .foregroundStyle(theme.inkMuted)
-                            .frame(width: 44, height: 44)
-                            .overlay {
-                                if dismissFocused {
-                                    Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
-                                }
+                            .lineLimit(2)
+                        if let actionTitle, let onAction {
+                            Button(action: onAction) {
+                                Text(actionTitle)
+                                    .font(.system(size: bodySize, weight: .semibold))
+                                    .foregroundStyle(tint)
+                                    .underline()
+                                    .padding(.horizontal, VLSpace.s2)
+                                    .frame(minHeight: 44)
+                                    .epsilonOverlay(focused: actionFocused, theme: theme)
                             }
+                            .buttonStyle(VLToastPressStyle())
+                            .focused($actionFocused)
+                            .accessibilityLabel(actionTitle)
+                        }
+                        if let onDismiss {
+                            Button(action: onDismiss) {
+                                Image(systemName: "xmark")
+                                    .font(.system(size: VLIcon.small, weight: .semibold))
+                                    .foregroundStyle(theme.inkMuted)
+                                    .frame(width: 44, height: 44)
+                                    .overlay {
+                                        if dismissFocused {
+                                            Circle().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(4)
+                                        }
+                                    }
+                            }
+                            .buttonStyle(.plain)
+                            .focused($dismissFocused)
+                            .accessibilityLabel("Dismiss")
+                        }
                     }
-                    .buttonStyle(.plain)
-                    .focused($dismissFocused)
-                    .accessibilityLabel("Dismiss")
+                    .padding(.leading, VLSpace.s4)
+                    .padding(.trailing, onDismiss != nil || actionTitle != nil ? 2 : VLSpace.s4)
+                    .frame(minHeight: 44)
                 }
+                .overlay { Capsule().strokeBorder(kind == .error ? theme.danger.opacity(0.5) : Color.clear, lineWidth: VLStroke.hairline) }
+                .glassEffectID("toast", in: glass)
+                .glassEffectTransition(.materialize)
             }
-            .padding(.leading, VLSpace.s4)
-            .padding(.trailing, onDismiss != nil || actionTitle != nil ? 2 : VLSpace.s4)
-            .frame(minHeight: 44)
-            .background(.thinMaterial, in: Capsule())
-            .overlay { Capsule().strokeBorder(kind == .error ? theme.danger.opacity(0.5) : theme.line, lineWidth: VLStroke.hairline) }
-            .shadow(color: theme.scrim.opacity(0.32), radius: 9, y: 6)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(text)
             .transition(.opacity.combined(with: .scale(scale: 0.96)))
@@ -99,7 +104,7 @@ public struct VLToast: View {
 
 private extension View {
     @ViewBuilder
-    func epsilonOverlay(focused: Bool) -> some View {
+    func epsilonOverlay(focused: Bool, theme: VLTheme) -> some View {
         if focused {
             self.overlay { Capsule().strokeBorder(theme.accent, lineWidth: VLFocus.width).padding(2) }
         } else {
