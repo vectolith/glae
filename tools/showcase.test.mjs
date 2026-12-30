@@ -1,172 +1,180 @@
-// Contract tests for the showcase data: run the page's render scripts with a
-// minimal DOM shim and check every card against its spec.
+// Contract tests for the GLÆ showcase: generated data in sync with specs,
+// one working interactive sample per component, no duplicate ids, clean page shell.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assets = path.join(root, "assets");
 const specsDir = path.join(root, "specs", "components");
 
-const scriptOrder = [
-  "showcase.js",
-  "components-extra.js",
-  "components-more.js",
-  "next-groups.js",
-  "next-css.js",
-  "next-init.js",
-  "next-polish1.js",
-  "next-polish2.js",
-  "last-tone.js",
-  "generalise.js",
-  "next-candidates.js",
-  "quality-pass.js",
-  "snippets.js",
-  "descriptions.js",
-];
-
-function makeDom() {
-  const captured = [];
-  function makeEl() {
-    let html = "";
-    const style = new Proxy({}, {
-      get: (t, k) => (k === "setProperty" ? () => {} : (k in t ? t[k] : "")),
-      set: (t, k, v) => { t[k] = v; return true; },
-    });
-    return {
-      get innerHTML() { return html; },
-      set innerHTML(v) { html = String(v); captured.push(html); },
-      textContent: "", className: "", hidden: false, disabled: false, value: "",
-      dataset: {}, children: [], style,
-      classList: { add() {}, remove() {}, toggle() { return true; }, contains() { return false; } },
-      setAttribute() {}, getAttribute() { return null; }, removeAttribute() {},
-      appendChild() {}, remove() {}, addEventListener() {}, removeEventListener() {},
-      querySelector() { return makeEl(); }, querySelectorAll() { return []; }, closest() { return null; },
-      focus() {}, click() {}, insertBefore() {}, contains() { return false; },
-      scrollIntoView() {}, getBoundingClientRect() { return { left: 0, top: 0, width: 100, height: 100 }; },
-    };
-  }
-  const main = makeEl();
-  const document = {
-    getElementById: (id) => (id === "main" ? main : makeEl()),
-    createElement: () => makeEl(),
-    head: makeEl(), body: makeEl(), documentElement: makeEl(),
-    querySelector: () => makeEl(), querySelectorAll: () => [],
-    addEventListener() {}, write() {}, readyState: "complete",
-  };
-  const ctx = {
-    document,
-    navigator: { clipboard: { writeText: () => Promise.resolve() } },
-    console,
-    setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0,
-    getComputedStyle: () => ({ getPropertyValue: () => "" }),
-    requestAnimationFrame: () => 0,
-    localStorage: { getItem: () => null, setItem() {} },
-    IntersectionObserver: function () { return { observe() {}, disconnect() {} }; },
-    ResizeObserver: function () { return { observe() {}, disconnect() {} }; },
-  };
-  ctx.window = ctx;
-  ctx.globalThis = ctx;
-  const context = vm.createContext(ctx);
-  for (const f of scriptOrder) {
-    vm.runInContext(fs.readFileSync(path.join(assets, f), "utf8"), context, { filename: f, timeout: 8000 });
-  }
-  return { html: captured.join("\n"), context, captured };
-}
+function read(p) { return fs.readFileSync(p, "utf8"); }
 
 const specs = {};
-for (const f of fs.readdirSync(specsDir)) {
+for (const f of fs.readdirSync(specsDir).sort()) {
   if (!f.endsWith(".json")) continue;
-  const spec = JSON.parse(fs.readFileSync(path.join(specsDir, f), "utf8"));
-  specs[spec.name] = spec;
+  const spec = JSON.parse(read(path.join(specsDir, f)));
+  specs[spec.name] = { ...spec, file: f };
 }
 
-const { html, context } = makeDom();
-const cardRe = /<article class="comp"[^>]*><div class="chead"><h3>([^<]+)<\/h3>[\s\S]*?<p class="desc">([\s\S]*?)<\/p><div class="demo">([\s\S]*?)<\/article>/g;
-const cards = [...html.matchAll(cardRe)].map((m) => ({ name: m[1], desc: m[2], demo: m[3] }));
+// Load the generated page data exactly as the browser does.
+const dataSource = read(path.join(assets, "showcase-data.js"));
+const sandbox = {};
+vm.createContext(sandbox);
+vm.runInContext(dataSource, sandbox, { filename: "showcase-data.js" });
+const data = sandbox.GL_SHOWCASE;
+const showcaseJs = read(path.join(assets, "showcase.js"));
+const previewHtml = read(path.join(assets, "preview.html"));
+const tokensSpec = JSON.parse(read(path.join(root, "specs", "tokens", "core.tokens.json")));
 
-test("showcase renders one card per component spec", () => {
-  assert.equal(cards.length, Object.keys(specs).length, "card count matches spec count");
-  const names = cards.map((c) => c.name);
+const allCards = [];
+for (const group of data.groups) {
+  for (const card of group.components) allCards.push({ ...card, group: group.name, groupId: group.id });
+}
+const byName = Object.fromEntries(allCards.map((c) => [c.name, c]));
+
+test("generated showcase data is in sync with its sources", () => {
+  assert.match(dataSource, /Generated by tools\/gen_showcase\.py/);
+  const result = spawnSync("python3", [path.join("tools", "gen_showcase.py"), "--check"], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, `generated data is stale:\n${result.stderr || result.stdout}`);
+});
+
+test("every component spec has exactly one card with its exact description", () => {
+  assert.equal(data.componentCount, Object.keys(specs).length);
+  assert.equal(allCards.length, Object.keys(specs).length);
+  const names = allCards.map((c) => c.name);
   assert.equal(new Set(names).size, names.length, "no duplicate cards");
   for (const name of Object.keys(specs)) {
-    assert.ok(names.includes(name), `missing showcase card for ${name}`);
-  }
-  for (const name of names) {
-    assert.ok(specs[name], `card ${name} has no spec`);
-  }
-});
-
-test("every card description matches its spec", () => {
-  for (const card of cards) {
-    const expected = specs[card.name].description.replace(/\s+/g, " ").trim();
-    const applied = (context.GL_DESCRIPTIONS && context.GL_DESCRIPTIONS[card.name]) || card.desc;
-    const actual = applied.replace(/\s+/g, " ").trim();
-    assert.equal(actual, expected, `description mismatch for ${card.name}`);
-  }
-});
-
-test("every card has a live sample", () => {
-  for (const card of cards) {
-    assert.ok(card.demo.replace(/\s+/g, "").length > 20, `empty sample for ${card.name}`);
-  }
-});
-
-test("every interactive control in a sample has a handler", () => {
-  const allJs = scriptOrder
-    .concat(["enhance.js"])
-    .map((f) => fs.readFileSync(path.join(assets, f), "utf8"))
-    .join("\n");
-  const unhandled = [];
-  for (const card of cards) {
-    const ids = [...card.demo.matchAll(/<(?:button|input|textarea|select)[^>]*\bid="([^"]+)"/g)].map((m) => m[1]);
-    for (const id of new Set(ids)) {
-      const escaped = id.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
-      const re = new RegExp(`["'#]${escaped}["']`);
-      if (!re.test(allJs)) unhandled.push(`${card.name} #${id}`);
+    const card = byName[name];
+    assert.ok(card, `missing showcase card for ${name}`);
+    assert.equal(card.description.replace(/\s+/g, " ").trim(), specs[name].description.replace(/\s+/g, " ").trim(), `description mismatch for ${name}`);
+    assert.equal(card.spec, `specs/components/${specs[name].file}`);
+    assert.equal(card.specUrl, `https://github.com/vectolith/glae/blob/main/specs/components/${specs[name].file}`);
+    assert.deepEqual(JSON.parse(JSON.stringify(card.tokens)), specs[name].tokens, `tokens mismatch for ${name}`);
+    assert.deepEqual(JSON.parse(JSON.stringify(card.states)), specs[name].states, `states mismatch for ${name}`);
+    for (const token of card.tokens) {
+      const parts = token.split(".");
+      const group = parts[0];
+      const leaf = parts[parts.length - 1];
+      assert.ok(tokensSpec[group] && leaf in tokensSpec[group], `${name}: unknown token ${token}`);
     }
   }
-  assert.deepEqual(unhandled, [], `interactive controls without handlers: ${unhandled.join(", ")}`);
+  for (const card of allCards) assert.ok(specs[card.name], `card ${card.name} has no spec`);
+});
+
+test("every group and card has a unique, stable anchor id", () => {
+  const ids = new Set();
+  for (const group of data.groups) {
+    assert.match(group.id, /^[a-z0-9-]+$/);
+    assert.ok(!ids.has(group.id), `duplicate group id ${group.id}`);
+    ids.add(group.id);
+    assert.ok(group.components.length > 0, `empty group ${group.name}`);
+  }
+  const cardIds = new Set();
+  for (const card of allCards) {
+    assert.match(card.id, /^[a-z0-9-]+$/);
+    assert.ok(!cardIds.has(card.id), `duplicate card id ${card.id}`);
+    cardIds.add(card.id);
+    for (const groupId of ids) assert.notEqual(card.id, groupId, `card id ${card.id} collides with a group id`);
+  }
+});
+
+test("every sample has non-empty markup and no duplicate ids anywhere on the page", () => {
+  const seen = new Map();
+  function collect(html, scope) {
+    for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
+      const id = m[1];
+      assert.ok(!seen.has(id), `duplicate id #${id} in ${scope} and ${seen.get(id)}`);
+      seen.set(id, scope);
+    }
+  }
+  collect(previewHtml, "preview.html");
+  for (const card of allCards) {
+    assert.ok(card.sample.replace(/\s+/g, "").length > 20, `empty sample for ${card.name}`);
+    collect(card.sample, card.name);
+  }
+});
+
+test("every sample is well-formed markup without inline handlers", () => {
+  const voids = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+  for (const card of allCards) {
+    const html = card.sample;
+    assert.ok(!/\son[a-z]+\s*=/i.test(html), `${card.name}: inline event handler in sample`);
+    const stack = [];
+    const re = /<(\/)?([a-zA-Z][\w:-]*)([^>]*)>/g;
+    let m;
+    while ((m = re.exec(html))) {
+      const closing = !!m[1];
+      const tag = m[2].toLowerCase();
+      const attrs = m[3];
+      if (voids.has(tag) || /\/\s*$/.test(attrs)) continue;
+      if (!closing) stack.push(tag);
+      else {
+        const top = stack.pop();
+        assert.equal(top, tag, `${card.name}: mismatched </${tag}> (open was <${top}>)`);
+      }
+    }
+    assert.deepEqual(stack, [], `${card.name}: unclosed tags ${stack.join(", ")}`);
+  }
+});
+
+test("every interactive sample has a handler and every interactive id is wired", () => {
+  const handlers = new Set();
+  for (const m of showcaseJs.matchAll(/\b([A-Z][A-Za-z0-9]*)\s*:\s*function\s*\(card,\s*demo\)/g)) handlers.add(m[1]);
+  for (const m of showcaseJs.matchAll(/HANDLERS\.([A-Za-z0-9]+)\s*=\s*function\s*\(card,\s*demo\)/g)) handlers.add(m[1]);
+  for (const card of allCards) {
+    const tags = [...card.sample.matchAll(/<(button|input|textarea|select)\b([^>]*)>/g)];
+    if (!tags.length) continue;
+    assert.ok(handlers.has(card.name), `no handler entry for interactive sample ${card.name}`);
+    for (const t of tags) {
+      const attrs = t[2];
+      if (/\bdisabled\b/.test(attrs)) continue;
+      const id = attrs.match(/\bid="([^"]+)"/);
+      if (id) assert.ok(showcaseJs.includes(id[1]), `${card.name}: interactive #${id[1]} is not referenced by showcase.js`);
+    }
+  }
+  // Scroll/click surfaces that are not native controls still need behaviour.
+  for (const name of ["Avatar", "Toggle", "LineScroller", "ScrollShade", "Breadcrumb", "ActionSheet", "ContextMenu", "MarkdownView"]) {
+    assert.ok(handlers.has(name), `missing handler for ${name}`);
+  }
 });
 
 test("every component has SwiftUI and Compose usage snippets", () => {
-  const snippets = context.GL_SNIPPETS;
-  assert.ok(snippets, "GL_SNIPPETS is defined in snippets.js");
-  for (const name of Object.keys(specs)) {
-    const s = snippets[name];
-    assert.ok(s, `missing snippet for ${name}`);
-    assert.ok(s.swift.includes(`VL${name}(`), `Swift snippet for ${name} calls VL${name}`);
-    assert.ok(s.kotlin.includes(`VL${name}(`), `Compose snippet for ${name} calls VL${name}`);
-    assert.ok(s.swift.split("(").length === s.swift.split(")").length, `Swift snippet for ${name} has balanced parens`);
-    assert.ok(s.kotlin.split("(").length === s.kotlin.split(")").length, `Compose snippet for ${name} has balanced parens`);
+  for (const card of allCards) {
+    assert.ok(card.swift.includes(`VL${card.name}(`), `Swift snippet for ${card.name} calls VL${card.name}`);
+    assert.ok(card.kotlin.includes(`VL${card.name}(`), `Compose snippet for ${card.name} calls VL${card.name}`);
+    assert.equal(card.swift.split("(").length, card.swift.split(")").length, `Swift snippet for ${card.name} has balanced parens`);
+    assert.equal(card.kotlin.split("(").length, card.kotlin.split(")").length, `Compose snippet for ${card.name} has balanced parens`);
   }
 });
 
-test("descriptions file covers every spec and matches it", () => {
-  assert.ok(context.GL_DESCRIPTIONS, "GL_DESCRIPTIONS is defined in descriptions.js");
-  assert.equal(Object.keys(context.GL_DESCRIPTIONS).length, Object.keys(specs).length);
-  for (const name of Object.keys(specs)) {
-    assert.equal(context.GL_DESCRIPTIONS[name], specs[name].description, `description file mismatch for ${name}`);
+test("showcase page is one clean system with the expected shell and features", () => {
+  const files = fs.readdirSync(assets).sort();
+  assert.deepEqual(files, ["README.md", "logo.svg", "preview.html", "showcase-data.js", "showcase.css", "showcase.js", "tokens.css"]);
+  assert.equal([...previewHtml.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map((m) => m[1]).join(","), "showcase-data.js,showcase.js");
+  assert.ok(previewHtml.indexOf('src="showcase-data.js"') < previewHtml.indexOf('src="showcase.js"'), "data loads before behaviour");
+  assert.match(previewHtml, /<link rel="stylesheet" href="tokens\.css"/);
+  assert.match(previewHtml, /<link rel="stylesheet" href="showcase\.css"/);
+  for (const id of ["main", "finder", "glindex", "glcount"]) assert.ok(previewHtml.includes(`id="${id}"`), `page shell has #${id}`);
+  for (const old of ["components-extra.js", "components-more.js", "components-next.js", "quality-pass", "enhance.js", "themes.js", "snippets.js", "descriptions.js", "next-"]) {
+    assert.ok(!previewHtml.includes(old), `preview.html still references ${old}`);
   }
-});
-
-test("page loads snippets and enhancements after the component passes", () => {
-  const page = fs.readFileSync(path.join(assets, "preview.html"), "utf8");
-  assert.ok(page.includes('<script src="components-next.js"></script>'), "preview.html loads components-next.js");
-  const next = fs.readFileSync(path.join(assets, "components-next.js"), "utf8");
-  const order = ["quality-pass.js", "snippets.js", "descriptions.js", "enhance.js"];
-  let last = -1;
-  for (const src of order) {
-    const at = next.indexOf(`src="${src}"`);
-    assert.ok(at >= 0, `components-next.js loads ${src}`);
-    assert.ok(at > last, `${src} loads in order`);
-    last = at;
-  }
-  const enhance = fs.readFileSync(path.join(assets, "enhance.js"), "utf8");
-  for (const feature of ["glindex", "totop", "hashchange", "copyText", "IntersectionObserver", "GL_DESCRIPTIONS"]) {
-    assert.ok(enhance.includes(feature), `enhance.js wires ${feature}`);
-  }
+  for (const theme of ["bw", "ocean", "sunset"]) assert.ok(previewHtml.includes(`data-theme="${theme}"`), `theme control has ${theme}`);
+  assert.match(showcaseJs, /aria-pressed/);
+  assert.match(showcaseJs, /aria-live/);
+  assert.match(showcaseJs, /keydown/);
+  assert.match(showcaseJs, /IntersectionObserver/);
+  assert.ok(!fs.existsSync(path.join(assets, "components-extra.js")), "old pass scripts are removed");
+  const css = read(path.join(assets, "showcase.css"));
+  assert.ok(!/\.nav\{position:fixed/.test(css), "the old fixed .nav demo rule is gone");
+  assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /@media \(max-width:700px\)/);
 });

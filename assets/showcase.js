@@ -1,18 +1,1960 @@
-var GL_GROUPS=[["Surfaces & controls",[["GlassSurface","glass-surface.component.json","Liquid Glass panel: translucent fill, blurred backdrop, specular hairline edge, inner highlight.","\n<div class=\"glass\" style=\"height:76px;border-radius:16px;display:grid;place-items:center;font-size:12px;color:var(--mute)\">Liquid Glass panel</div>\n"],["Button","button.component.json","Pill button on the Liquid Glass surface, black and white palette.","\n<div style=\"display:flex;gap:8px;flex-wrap:wrap;align-items:center\">\n  <button class=\"btn num\">Continue</button>\n  <button class=\"btn\" style=\"background:var(--surface-2)\">Secondary</button>\n  <button class=\"btn\" style=\"background:none;border-color:transparent;color:var(--mute)\">Ghost</button>\n  <button class=\"btn\" disabled style=\"opacity:.45\">Disabled</button>\n</div>\n"],["Card","card.component.json","Content card on the black canvas with the hairline border.","\n<div class=\"glass card\">\n  <div class=\"thumb\"></div>\n  <p>Night Harbor print, 24 × 36 in. Added to the collection on 12 Jan.</p>\n</div>\n"],["Toggle","toggle.component.json","On/off switch in the black and white palette.","\n<div class=\"toggle-wrap\"><span>Live updates</span><div class=\"track\" id=\"toggle\"><span class=\"knob\"></span></div></div>\n"],["Chip","chip.component.json","Filter pill with a small leading icon and a short label: filled white when selected, glass outline when not.","\n<div class=\"filters\" id=\"filters\">\n  <button class=\"fchip on\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>All</button>\n  <button class=\"fchip\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><path d=\"M4 18l5-5 4 4 3-3 4 4\"/></svg>Art</button>\n  <button class=\"fchip\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\"/></svg>Music</button>\n  <button class=\"fchip\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 12l-8 8-8-8 8-8z\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/></svg>Tags</button>\n</div>\n"],["Slider","slider.component.json","Horizontal range track with a white fill and a round thumb.","\n<div class=\"control\">\n  <span class=\"ct\">Daily limit</span>\n  <input class=\"slider\" id=\"slider\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"40\" aria-label=\"Daily limit\" />\n  <span class=\"valnum\" id=\"sliderval\">$40</span>\n</div>\n"],["Stepper","stepper.component.json","Minus and plus glass buttons around a numeric value for small step changes.","\n<div class=\"control\">\n  <span class=\"ct\">Items per page</span>\n  <span class=\"stepper\">\n    <button id=\"minus\" aria-label=\"Decrease\">&minus;</button>\n    <span class=\"num\" id=\"count\">2</span>\n    <button id=\"plus\" aria-label=\"Increase\">+</button>\n  </span>\n</div>\n"],["SegmentedControl","segmented-control.component.json","Pill track of options with one active segment filled white.","\n<div class=\"seg\" id=\"seg\"><button class=\"on\">Overview</button><button>Activity</button><button>Insights</button></div>\n"]]],["Inputs & forms",[["TextField","text-field.component.json","Floating composer capsule the size of a search bar: glass surface, attachment button, input and send button.","\n<div class=\"glass composer\">\n  <span class=\"clip\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.5l-8.5 8.5a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8\"/></svg></span>\n  <input id=\"field\" placeholder=\"Write a message...\" />\n  <button class=\"send\" id=\"send\" aria-label=\"Send\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h13M12 5l7 7-7 7\"/></svg></button>\n</div>\n"],["TextArea","text-area.component.json","Multiline glass text box with a placeholder and an optional character counter.","\n<div class=\"glass note\">\n  <textarea id=\"note\" placeholder=\"Add a note to this collection...\"></textarea>\n  <small id=\"notecount\">0/140</small>\n</div>\n"],["SearchBar","search-bar.component.json","Glass search field with a magnifier, a clear control and a cancel action while editing.","\n<div class=\"glass searchbar\" id=\"searchbar\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/></svg>\n  <input id=\"search\" placeholder=\"Search collection\" />\n  <button class=\"clr\" id=\"clear\" aria-label=\"Clear\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M8 8l8 8M16 8l-8 8\"/></svg></button>\n</div>\n"],["Checkbox","checkbox.component.json","Square glass box that fills white with a check mark when on, with a label beside it.","\n<div class=\"checks\">\n  <label class=\"checkrow on\"><span class=\"box\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span>Include sold</label>\n  <label class=\"checkrow\"><span class=\"box\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span>Show prices</label>\n</div>\n"],["Radio","radio.component.json","Radio option: a ring that fills white with a centered dot when selected.","\n<div class=\"checks\" id=\"sorting\">\n  <label class=\"checkrow on\"><span class=\"box radio\"></span>Recent first</label>\n  <label class=\"checkrow\"><span class=\"box radio\"></span>Price</label>\n  <label class=\"checkrow\"><span class=\"box radio\"></span>Name</label>\n</div>\n"],["DatePicker","date-picker.component.json","Glass row showing the chosen date above a month grid with the selected day filled white.","\n<div class=\"glass cal\">\n  <div class=\"chead\"><span>Reminder</span><b id=\"dateday\">Fri, Jan 1</b></div>\n  <div class=\"cmonth\"><span id=\"calmonth\">January 2027</span><span class=\"nav\"><button id=\"prevmonth\" aria-label=\"Previous month\">&#8249;</button><button id=\"nextmonth\" aria-label=\"Next month\">&#8250;</button></span></div>\n  <div class=\"grid\" id=\"calgrid\"></div>\n</div>\n"],["CopyField","copy-field.component.json","Glass capsule holding a monospaced value with a circular copy button; copying shows the Copied toast with its check icon.","\n<div class=\"glass copyfield\">\n  <code id=\"copyval\">GLÆ-7F4A-1C2E-9B08-D3F5</code>\n  <button id=\"copybtn\" aria-label=\"Copy\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 012-2h9\"/></svg></button>\n</div>\n"],["QRPanel","qr-panel.component.json","Receive panel: a QR block in a rounded light square, the short address in monospace below, and two glass buttons with share and copy icons.","\n<div class=\"glass qrpanel\" style=\"max-width:260px\">\n  <div class=\"qr\" id=\"qr\" aria-label=\"Receive address QR code\"></div>\n  <code>GLÆ-7F4A…3A2C</code>\n  <div class=\"qacts\">\n    <button class=\"glass\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\"/><path d=\"M7.5 7.5L12 3l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg>Share</button>\n    <button class=\"glass\" id=\"qrcopy\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 012-2h9\"/></svg>Copy</button>\n  </div>\n</div>\n"],["FileDrop","file-drop.component.json","Upload target: dashed rounded area with an upload glyph, a title and a muted hint.","\n<div class=\"filedrop\" style=\"min-height:120px\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 16V4\"/><path d=\"M7 9l5-5 5 5\"/><path d=\"M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3\"/></svg>\n  <b>Drop a file</b>\n  <small>PNG, JPG, GIF, SVG or MP4</small>\n</div>\n"],["SwipeAction","swipe-action.component.json","List row that slides to reveal one trailing action, destructive or neutral.","\n<div class=\"swipe\" id=\"swipe\">\n  <button class=\"later\" id=\"swipeact\">Remove</button>\n  <div class=\"glass row\" id=\"swiperow\"><span class=\"sq\"></span><span class=\"meta\"><b>Dune Print</b><small class=\"num\">&#8593; 3%</small></span><span class=\"val num\">$54</span></div>\n</div>\n"]]],["Navigation",[["TopBar","top-bar.component.json","Glass top bar: wordmark on the left, actions on the right, one hairline under it.","\n<div class=\"glass\" style=\"display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px\">\n  <span class=\"mark\">GLÆ<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z\"/></svg></span>\n  <div class=\"chips\"><span class=\"chip-new\">NEW</span><span class=\"chip-num\">12</span></div>\n</div>\n"],["BottomNav","bottom-nav.component.json","Floating Liquid Glass pill of destinations with one active item.","\n<div class=\"glass nav\" id=\"nav\" style=\"position:static;transform:none;align-self:center\">\n  <button class=\"on\" aria-label=\"Home\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5.5 9.5V20h13V9.5\"/></svg></button>\n  <button aria-label=\"Feed\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 19c0-3 2.7-5 6-5s6 2 6 5\"/><path d=\"M16 6.5a2.8 2.8 0 010 5\"/><path d=\"M18.5 19c0-2-1-3.5-3-4\"/></svg></button>\n  <button aria-label=\"Explore\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/></svg></button>\n  <button aria-label=\"Wallet\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"3\"/><path d=\"M3 10h18\"/><circle cx=\"16.5\" cy=\"14.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/></svg></button>\n</div>\n"],["PageHeader","page-header.component.json","Page header: an uppercase eyebrow, a large title and an optional one-paragraph lead.","\n<div class=\"pagehead\">\n  <span class=\"eyebrow\">Overview</span>\n  <h1>Good evening</h1>\n  <p>Your collection, activity and payouts in one place.</p>\n</div>\n"],["SectionHeader","section-header.component.json","Uppercase caption above a group of rows, with an optional trailing action and a hairline under it.","\n<div class=\"sechead\"><span>Collection</span><button>See all</button></div>\n"],["SegmentedTabs","segmented-tabs.component.json","Row of tabs with an underline marking the active one.","\n<div class=\"tabs\" id=\"tabs\"><button class=\"on\">TABS</button><button>LISTS</button><button>SETS</button></div>\n"],["Drawer","drawer.component.json","Side drawer over a scrim: glass panel sliding in from the leading edge with a title and a close control.","\n<div class=\"drawer-stage\" id=\"drawerstage\">\n  <div class=\"scrim\"></div>\n  <div class=\"glass panel\">\n    <div class=\"dhead\"><b>Menu</b><button id=\"drawerclose\" aria-label=\"Close menu\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M8 8l8 8M16 8l-8 8\"/></svg></button></div>\n    <a class=\"on\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5.5 9.5V20h13V9.5\"/></svg>Home</a>\n    <a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>Collection</a>\n    <a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7.5V12l3 2\"/></svg>Activity</a>\n    <a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5h.1a1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9v.1a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z\"/></svg>Settings</a>\n  </div>\n  <button class=\"glass reopen\" id=\"draweropen\">Open menu</button>\n</div>\n"],["AccountChip","account-chip.component.json","Account chip: glass capsule with the wallet avatar, a short address and a chevron.","\n<div class=\"accountrow\">\n  <button class=\"glass accountchip\" id=\"accountchip\"><span class=\"dot\"></span>0x7F4A…3A2C<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg></button>\n</div>\n"],["Footer","footer.component.json","Footer line centred under the content: a muted legal line and an optional note, with a hairline on top.","\n<div class=\"footer\">\n  <p>© 2027 GLÆ</p>\n  <small>Prices in USD · Updated just now</small>\n</div>\n"],["LineScroller","line-scroller.component.json","Immersive thin equal-width scroll line: appears while scrolling and fades after it stops, like the Apple scroll indicator.","\n<div class=\"scroller\" style=\"max-width:340px\">\n  <div class=\"scrollbox\" id=\"scrollbox\" style=\"max-height:130px\">\n    <div class=\"glass row\"><span class=\"sq\"></span><span class=\"meta\"><b>Item Title</b><small class=\"num\">&#8593; 12%</small></span><span class=\"val num\">$142</span></div>\n    <div class=\"glass row\"><span class=\"sq\"></span><span class=\"meta\"><b>Night Harbor</b><small class=\"num\">&#8595; 4%</small></span><span class=\"val num\">$86</span></div>\n    <div class=\"glass row\"><span class=\"sq\"></span><span class=\"meta\"><b>Dune Print</b><small class=\"num\">&#8593; 3%</small></span><span class=\"val num\">$54</span></div>\n    <div class=\"glass row\"><span class=\"sq\"></span><span class=\"meta\"><b>Field Study</b><small class=\"num\">&#8593; 1%</small></span><span class=\"val num\">$38</span></div>\n  </div>\n  <div class=\"lineticks\" id=\"lineticks\" aria-hidden=\"true\"></div>\n</div>\n"]]],["Overlays",[["Sheet","sheet.component.json","Liquid Glass bottom sheet over a scrim, with a grabber and a title row.","\n<div class=\"glass sheet\" style=\"height:110px\"><i></i><div style=\"position:absolute;left:16px;bottom:14px;font-family:var(--font-heading);font-size:13px;font-weight:600\">Share this item</div></div>\n"],["Alert","alert.component.json","Centered Liquid Glass dialog over a scrim: title, message and stacked actions with a destructive style.","\n<div class=\"glass alert\" id=\"alert\" style=\"max-width:280px;align-self:stretch\">\n  <b>Remove Dune Print?</b>\n  <p>It will be taken out of your collection. This can't be undone.</p>\n  <div class=\"acts\"><button class=\"primary\" id=\"alertkeep\">Keep</button><button class=\"danger\" id=\"alertremove\">Remove</button></div>\n</div>\n"],["ActionSheet","action-sheet.component.json","Glass sheet of stacked actions anchored to the bottom edge, with a destructive action and a separate cancel button.","\n<div class=\"sheetgroup\" id=\"sheetgroup\">\n  <div class=\"glass actionsheet\">\n    <div class=\"ahead\"><b>Dune Print</b><small>Choose an action</small></div>\n    <button>Share</button>\n    <button>Duplicate</button>\n    <button class=\"danger\">Remove from collection</button>\n  </div>\n  <button class=\"glass cancelbtn\" id=\"sheetcancel\">Cancel</button>\n</div>\n"],["Popover","popover.component.json","Small Liquid Glass bubble with an arrow, one line of text and an optional action.","\n<div class=\"pop\" id=\"pop\">\n  <svg class=\"parrow\" viewBox=\"0 0 14 7\"><path d=\"M0 7L7 0l7 7z\" fill=\"var(--vl-theme-glass-fill-top)\"/></svg>\n  <div class=\"glass pbody\">\n    <b>Price alerts are on</b>\n    <small>We'll tell you when this item moves.</small>\n    <button class=\"pact\" id=\"popact\">Turn off</button>\n  </div>\n</div>\n"],["ContextMenu","context-menu.component.json","Floating Liquid Glass menu of long-press actions with leading icons and a hairline between rows.","\n<div class=\"glass ctxmenu\" style=\"align-self:flex-start\">\n  <button><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\"/><path d=\"M7.5 7.5L12 3l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg>Share</button>\n  <button><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"8\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 012-2h9\"/></svg>Duplicate</button>\n  <button class=\"danger\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/></svg>Remove</button>\n</div>\n"],["Banner","banner.component.json","Inline glass notice across the width: leading icon, title, one line of body text, an optional action and dismiss.","\n<div class=\"glass banner\" id=\"banner\">\n  <svg class=\"bic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7.5v5.8\"/><circle cx=\"12\" cy=\"16.4\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/></svg>\n  <div class=\"btxt\"><b>Backup paused</b><small>Storage is full. New items stay on this device.</small></div>\n  <button class=\"bact\" id=\"resume\">Resume</button>\n</div>\n"],["Toast","toast.component.json","Small floating glass capsule confirming an action, a leading icon plus one short line: check-in-circle for copied, x-in-circle for failure, arrow-up for sent.","\n<div class=\"toasts\">\n  <span class=\"toast\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16 9.5\"/></svg>Copied</span>\n  <span class=\"toast err\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>Failed</span>\n</div>\n"]]],["Feedback & status",[["Badge","badge.component.json","Small count or status pill over a dark edge.","\n<div style=\"display:flex;gap:8px;align-items:center;flex-wrap:wrap\">\n  <span class=\"chip-new\">NEW</span>\n  <span class=\"chip-num\">12</span>\n  <span class=\"chip-num\" style=\"width:22px;min-width:22px;border-radius:999px;padding:0\">Æ</span>\n</div>\n"],["VerifiedMark","verified-mark.component.json","Seal with a check marking a verified account or asset.","\n<div style=\"display:flex;gap:12px;align-items:center\">\n  <span class=\"seal\" style=\"width:22px;height:22px;display:block\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z\"/></svg></span>\n  <span class=\"seal\" style=\"width:22px;height:22px;display:block;opacity:.55\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z\"/></svg></span>\n</div>\n"],["ProgressLine","progress-line.component.json","Thin determinate progress line with a white fill on a hairline track.","\n<div class=\"progress\" style=\"max-width:320px\"><b style=\"animation:none;left:0;width:64%\"></b></div>\n"],["ProgressRing","progress-ring.component.json","Circular progress: a white arc on a hairline track with a centered numeric label.","\n<div class=\"ring\">\n  <svg viewBox=\"0 0 68 68\"><circle cx=\"34\" cy=\"34\" r=\"29\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"6\"/><circle cx=\"34\" cy=\"34\" r=\"29\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-dasharray=\"182.2\" stroke-dashoffset=\"51\"/></svg>\n  <span>72%</span>\n</div>\n"],["LineLoader","line-loader.component.json","Immersive lined loading: a row of vertical lines breathing in sequence.","\n<div class=\"loader\" id=\"loader\"></div>\n"],["Skeleton","skeleton.component.json","Loading placeholder rows: outlined glass cards holding a square block and two bars of uneven length, gently pulsing.","\n<div class=\"skeleton\">\n  <div class=\"skrow\"><span class=\"block\"></span><span class=\"bars\"><span style=\"width:110px\"></span><span style=\"width:64px\"></span></span></div>\n  <div class=\"skrow\"><span class=\"block\"></span><span class=\"bars\"><span style=\"width:92px\"></span><span style=\"width:52px\"></span></span></div>\n</div>\n"],["EmptyState","empty-state.component.json","Empty list state: an icon that matches the reason (magnifier-slash no results, wallet no holdings, clock no activity, inbox nothing new), one muted line, one glass button with its own icon (compass for explore, plus for create).","\n<div class=\"empty\">\n  <svg class=\"reason\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/><path d=\"M4 4l16 16\"/></svg>\n  <p>No results</p>\n  <button class=\"cta\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/></svg>Explore</button>\n</div>\n"]]],["Content & data",[["Chart","chart.component.json","Compact rectangular price chart: the dotted grid itself forms the rectangle with no outline or card; a white line with a soft fill sits on it, range pills 1D/1W/1M below, and an empty state that keeps a faint flat line behind the message.","\n<div class=\"chart\" id=\"chart\"></div>\n<div class=\"ranges\" id=\"ranges\"><button class=\"on\">1D</button><button>1W</button><button>1M</button></div>\n"],["ListRow","list-row.component.json","Row for a token, collection or setting: leading icon, name, subtitle and trailing value.","\n<div class=\"list\">\n  <div class=\"glass row\"><span class=\"sq\"></span><span class=\"meta\"><b>Item Title</b><small class=\"num\">&#8593; 12%</small></span><span class=\"val num\">$142</span></div>\n  <div class=\"glass row\"><span class=\"sq\"></span><span class=\"meta\"><b>Night Harbor</b><small class=\"num\">&#8595; 4%</small></span><span class=\"val num\">$86</span></div>\n</div>\n"],["ImageTile","image-tile.component.json","Square artwork tile with rounded edges and a hairline border.","\n<div style=\"display:flex;gap:10px;align-items:center\">\n  <div class=\"thumb\" style=\"width:72px;height:72px\"></div>\n  <div class=\"thumb\" style=\"width:72px;height:72px\"></div>\n</div>\n"],["StatTile","stat-tile.component.json","Stat tile: a small label over a tabular value on the glass surface.","\n<div class=\"stats\">\n  <div class=\"glass stat\"><small>Total value</small><b>$1,284.30</b></div>\n  <div class=\"glass stat\"><small>Items</small><b>24</b></div>\n</div>\n"],["TokenIcon","token-icon.component.json","Round token icon with the ticker initial and an optional chain badge at the bottom corner.","\n<div style=\"display:flex;gap:14px;align-items:center\">\n  <span class=\"ticon\"><span class=\"main\">G</span><span class=\"badge\">Æ</span></span>\n  <span class=\"ticon\"><span class=\"main\">L</span></span>\n</div>\n"],["Marquee","marquee.component.json","Infinite ticker strip: the content is duplicated and scrolls horizontally on a continuous loop, paused when reduced motion is on.","\n<div class=\"marquee\" aria-hidden=\"true\"><div class=\"track\" id=\"marquee\"></div></div>\n"],["StepList","step-list.component.json","Numbered steps: a circled index beside a title and a short body, one per row.","\n<div class=\"glass card\" style=\"display:flex;flex-direction:column;align-items:stretch\">\n  <div class=\"steps\">\n    <div class=\"step\"><span class=\"n\">1</span><div><b>Connect a wallet</b><small>Link the account holding your collection.</small></div></div>\n    <div class=\"step\"><span class=\"n\">2</span><div><b>Add a passkey</b><small>Confirm payouts with Face ID instead of a seed phrase.</small></div></div>\n    <div class=\"step\"><span class=\"n\">3</span><div><b>Fund your account</b><small>Move funds in to start listing.</small></div></div>\n  </div>\n</div>\n"],["Checklist","checklist.component.json","Tick list: a check circle beside each item, filled white when done and a hairline ring when not.","\n<div class=\"glass card\" style=\"display:flex;flex-direction:column;align-items:stretch\">\n  <div class=\"checklist\">\n    <div class=\"ck done\"><span class=\"circ\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span>Connect a wallet</div>\n    <div class=\"ck done\"><span class=\"circ\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span>Add a passkey</div>\n    <div class=\"ck\"><span class=\"circ\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span>Fund your account</div>\n    <div class=\"ck\"><span class=\"circ\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span>Publish your first listing</div>\n  </div>\n</div>\n"],["Terminal","terminal.component.json","Terminal panel: monospaced log lines on the dark surface inside a hairline rounded box.","\n<div class=\"terminal\" style=\"background:var(--paper)\">\n  <div class=\"t\">Terminal</div>\n  <div class=\"line\">$ sync collection</div>\n  <div class=\"ok\">24 items synced · 1.2s</div>\n</div>\n"],["Avatar","avatar.component.json","Round image or initial badge for a person or account.","\n<div class=\"stack\">\n  <div class=\"avatar\" id=\"avatar\" style=\"width:46px;height:46px\"></div>\n  <span class=\"faces\" style=\"display:grid;place-items:center;width:46px;height:46px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--font-heading);font-size:15px;font-weight:700\">G</span>\n</div>\n"],["AvatarStack","avatar-stack.component.json","Overlapping circular avatars with a count badge for the people beyond the first three.","\n<div class=\"stack\">\n  <div class=\"faces\"><span>G</span><span>L</span><span>Æ</span><span>+3</span></div>\n  <small>GLÆ, Studio, Desk and 3 others</small>\n</div>\n"],["Wordmark","wordmark.component.json","Product wordmark: an optional glyph beside the name in the heading face.","\n<div style=\"display:flex;gap:18px;align-items:baseline\">\n  <span class=\"mark\">GLÆ<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z\"/></svg></span>\n  <span class=\"mark\">GLÆ</span>\n</div>\n"]]],["Chat",[["Composer","composer.component.json","Chat composer: glass pill input with a placeholder on the left and a round send button on the right.","\n<div class=\"glass composer\">\n  <span class=\"clip\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.5l-8.5 8.5a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8\"/></svg></span>\n  <input placeholder=\"Write a message...\" aria-label=\"Message\" />\n  <button class=\"send\" aria-label=\"Send\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h13M12 5l7 7-7 7\"/></svg></button>\n</div>\n"],["MessageBubble","message-bubble.component.json","Chat bubble: a glass pill on the leading side for received messages, filled white on the trailing side for sent ones.","\n<div class=\"bubbles\">\n  <div class=\"bubble in\">Your Dune Print listing is live. Want me to share it?</div>\n  <div class=\"bubble out\">Yes, share it.</div>\n</div>\n"],["TypingDots","typing-dots.component.json","Three dots that fade in sequence while the assistant is replying; static under reduced motion.","\n<div class=\"typing\" aria-label=\"Typing\"><i></i><i></i><i></i></div>\n"],["Mascot","mascot.component.json","Assistant identity: round avatar with an idle float, the name and a short status line.","\n<div class=\"mascot\">\n  <div class=\"orb\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/></svg></div>\n  <div><b>GLÆ</b><small>Thinking…</small></div>\n</div>\n"]]]];
-(function(){var host=document.getElementById("main");if(!host)return;var html="";GL_GROUPS.forEach(function(group){html+='<section class="group" data-group><h2>'+group[0]+' <em>'+group[1].length+'</em></h2><div class="grid">';group[1].forEach(function(c){html+='<article class="comp" data-search="'+c[0].toLowerCase()+'" data-desc="'+c[2].toLowerCase().replace(/"/g,"&quot;")+'"><div class="chead"><h3>'+c[0]+'</h3><a class="speclink" href="https://github.com/vectolith/glae/blob/main/specs/components/'+c[1]+'" target="_blank" rel="noopener">Spec</a></div><p class="desc">'+c[2]+'</p><div class="demo">'+c[3]+'</div></article>';});html+='</div></section>';});host.innerHTML=html;})();
-const q=(s)=>document.querySelector(s);const qa=(s)=>Array.from(document.querySelectorAll(s));function on(sel,ev,fn){const el=q(sel);if(el)el.addEventListener(ev,fn);}
-on("#toggle","click",(e)=>e.currentTarget.classList.toggle("off"));qa("#filters .fchip").forEach((b)=>b.addEventListener("click",()=>{qa("#filters .fchip").forEach((x)=>x.classList.remove("on"));b.classList.add("on");}));qa("#ranges button").forEach((b)=>b.addEventListener("click",()=>{qa("#ranges button").forEach((x)=>x.classList.remove("on"));b.classList.add("on");}));qa("#tabs button").forEach((b)=>b.addEventListener("click",()=>{qa("#tabs button").forEach((x)=>x.classList.remove("on"));b.classList.add("on");}));qa("#nav button").forEach((b)=>b.addEventListener("click",()=>{qa("#nav button").forEach((x)=>x.classList.remove("on"));b.classList.add("on");}));qa("#seg button").forEach((b)=>b.addEventListener("click",()=>{qa("#seg button").forEach((x)=>x.classList.remove("on"));b.classList.add("on");}));
-const search=q("#search");if(search){search.addEventListener("input",()=>q("#searchbar").classList.toggle("has-text",search.value.length>0));}on("#clear","click",()=>{if(search){search.value="";q("#searchbar").classList.remove("has-text");search.focus();}});on("#resume","click",()=>{const b=q("#banner");if(b)b.remove();});on("#swiperow","click",()=>{const s=q("#swipe");if(s)s.classList.toggle("open");});on("#swipeact","click",()=>{const s=q("#swipe");if(s)s.classList.remove("open");});
-const slider=q("#slider");function drawSlider(){if(!slider)return;slider.style.setProperty("--p",slider.value+"%");q("#sliderval").textContent="$"+slider.value;}if(slider){slider.addEventListener("input",drawSlider);drawSlider();}
-let count=2;function drawCount(){if(!q("#count"))return;q("#count").textContent=count;q("#minus").disabled=count<=1;q("#plus").disabled=count>=9;}on("#minus","click",()=>{count=Math.max(1,count-1);drawCount();});on("#plus","click",()=>{count=Math.min(9,count+1);drawCount();});drawCount();
-(function calendar(){const grid=q("#calgrid");if(!grid)return;const months=["January","February","March","April","May","June","July","August","September","October","November","December"];const weekdays=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];let year=2027,month=0,selected=new Date(2027,0,1);const label=q("#calmonth"),dayLabel=q("#dateday");function draw(){const first=new Date(year,month,1);const days=new Date(year,month+1,0).getDate();label.textContent=months[month]+" "+year;dayLabel.textContent=weekdays[selected.getDay()]+", "+months[selected.getMonth()].slice(0,3)+" "+selected.getDate();let html=["S","M","T","W","T","F","S"].map((d)=>'<span class="wd">'+d+"</span>").join("");for(let i=0;i<first.getDay();i++)html+='<span class="blank"></span>';for(let d=1;d<=days;d++){const on=selected.getFullYear()===year&&selected.getMonth()===month&&selected.getDate()===d;html+='<button class="'+(on?"on":"")+'" data-day="'+d+'">'+d+"</button>";}grid.innerHTML=html;grid.querySelectorAll("button").forEach((b)=>b.addEventListener("click",()=>{selected=new Date(year,month,Number(b.dataset.day));draw();}));}q("#prevmonth").addEventListener("click",()=>{month-=1;if(month<0){month=11;year-=1;}draw();});q("#nextmonth").addEventListener("click",()=>{month+=1;if(month>11){month=0;year+=1;}draw();});draw();})();
-qa(".checkrow .box:not(.radio)").forEach((box)=>box.parentElement.addEventListener("click",()=>box.parentElement.classList.toggle("on")));qa("#sorting .checkrow").forEach((row)=>row.addEventListener("click",()=>{qa("#sorting .checkrow").forEach((x)=>x.classList.remove("on"));row.classList.add("on");}));
-const note=q("#note");if(note)note.addEventListener("input",()=>{q("#notecount").textContent=note.value.length+"/140";});on("#popact","click",()=>{const p=q("#pop");if(p)p.remove();});on("#alertkeep","click",()=>{const a=q("#alert");if(a)a.remove();});on("#alertremove","click",()=>{const a=q("#alert");if(a)a.remove();});on("#sheetcancel","click",()=>{const s=q("#sheetgroup");if(s)s.remove();});
-(function drawChart(){const host=q("#chart");if(!host)return;const series=[0.22,0.30,0.26,0.38,0.34,0.46,0.42,0.55,0.50,0.64,0.60,0.72,0.68,0.82];const w=100,h=100;const pts=series.map((v,i)=>[i/(series.length-1)*w,h-v*82-9]);const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");const area=line+" L"+w+","+h+" L0,"+h+" Z";const last=pts[pts.length-1];host.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+area+'" fill="var(--ink)" fill-opacity="0.08"/><path d="'+line+'" fill="none" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><span style="position:absolute;left:'+(last[0]-1.4)+'%;top:'+(last[1]-1.4)+'%;width:7px;height:7px;border-radius:999px;background:var(--ink)"></span>';})();
-(function drawMarquee(){const host=q("#marquee");if(!host)return;const items=["<span>Alpha <b>+2.4%</b></span>","<span>Beta <b>+1.8%</b></span>","<span>Gamma <b>&#8595; 0.9%</b></span>","<span>Delta <b>0.0%</b></span>","<span>Epsilon <b>+2.2%</b></span>","<span>Zeta <b>&#8595; 1.4%</b></span>"].join("");host.innerHTML=items+items+items+items;})();
-(function lineScroller(){const box=q("#scrollbox"),strip=q("#lineticks");if(!box||!strip)return;const count=21;for(let i=0;i<count;i++)strip.appendChild(document.createElement("i"));const lines=strip.querySelectorAll("i");let timer;function update(){const max=Math.max(box.scrollHeight-box.clientHeight,1);const p=Math.min(1,Math.max(0,box.scrollTop/max));const active=Math.round(p*(count-1));lines.forEach((el,i)=>el.classList.toggle("on",i===active));}box.addEventListener("scroll",()=>{strip.classList.add("on");update();clearTimeout(timer);timer=setTimeout(()=>strip.classList.remove("on"),900);});update();})();
-(function drawQR(){const host=q("#qr");if(!host)return;const value=(q("#copyval")?q("#copyval").textContent:"GLAE").trim();const n=25;let seed=2166136261;for(let i=0;i<value.length;i++){seed^=value.charCodeAt(i);seed=Math.imul(seed,16777619);}function finder(r,c){const inTL=r<7&&c<7,inTR=r<7&&c>=n-7,inBL=r>=n-7&&c<7;if(!inTL&&!inTR&&!inBL)return null;const rr=r>=n-7?r-(n-7):r;const cc=c>=n-7?c-(n-7):c;const border=rr===0||rr===6||cc===0||cc===6;const core=rr>=2&&rr<=4&&cc>=2&&cc<=4;return border||core;}let rects="";for(let r=0;r<n;r++){for(let c=0;c<n;c++){const f=finder(r,c);let on;if(f!==null)on=f;else{let x=(seed^Math.imul(r+1,73856093)^Math.imul(c+1,19349663))>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;x^=x>>>16;on=(x&1)===1;}if(on)rects+='<rect x="'+c+'" y="'+r+'" width="1.05" height="1.05" fill="var(--paper)"/>';}}host.innerHTML='<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges">'+rects+'</svg>';})();
-function copyAddress(){const cv=q("#copyval");if(cv&&navigator.clipboard)navigator.clipboard.writeText(cv.textContent.trim()).catch(()=>{});const host=q(".toasts");if(!host)return;const t=document.createElement("span");t.className="toast";t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>Copied';host.appendChild(t);setTimeout(()=>t.remove(),1600);}on("#copybtn","click",copyAddress);on("#qrcopy","click",copyAddress);on("#drawerclose","click",()=>q("#drawerstage").classList.add("closed"));on("#draweropen","click",()=>q("#drawerstage").classList.remove("closed"));
-const avatar=q("#avatar");if(avatar){function hash(n){let x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x);}let seed=1;function drawAvatar(){avatar.innerHTML="";for(let i=0;i<25;i++){const r=hash(i+seed*31);const cell=document.createElement("i");if(r>0.62){cell.style.background="color-mix(in srgb,var(--ink) "+((0.55+r*0.45)*100).toFixed(0)+"%,transparent)";if(r>0.85)cell.className="r";}avatar.appendChild(cell);}}drawAvatar();avatar.addEventListener("click",()=>{seed+=1;drawAvatar();});}
-const loader=q("#loader");if(loader){for(let i=0;i<12;i++){const d=document.createElement("i");d.style.animationDelay=(i*70)+"ms";loader.appendChild(d);}}
-const finder=q("#finder");if(finder){finder.addEventListener("input",()=>{const term=finder.value.trim().toLowerCase();qa("[data-group]").forEach((group)=>{let shown=0;group.querySelectorAll(".comp").forEach((card)=>{const hay=card.dataset.search+" "+card.dataset.desc;const ok=!term||hay.includes(term);card.classList.toggle("hide",!ok);if(ok)shown+=1;});group.classList.toggle("hide",shown===0);});});}
+/* GLÆ showcase: renders every card from assets/showcase-data.js, wires the page
+   features and every interactive sample. No other page scripts are needed. */
+(function () {
+  "use strict";
+  var DATA = window.GL_SHOWCASE;
+  if (!DATA) return;
+
+  var IC = {
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.8"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>',
+    seal: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>',
+    sealOutline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>',
+    glyph: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>',
+    tray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2-7h12l2 7v5H4z"/><path d="M4 13h5l1 3h4l1-3h5"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
+    inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l2.5-7h11L20 12v6H4z"/><path d="M4 12h5l1 2.5h4l1-2.5h5"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'
+  };
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {});
+    }
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    } catch (e) {}
+    return Promise.resolve();
+  }
+  var toastTimer;
+  function toast(msg) {
+    var t = document.getElementById("gtoast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "gtoast";
+      t.className = "gtoast";
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 1800);
+  }
+  function fmtTime(s) {
+    s = Math.max(0, Math.floor(s));
+    return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  }
+  function qr(value) {
+    var n = 25, seed = 2166136261, i;
+    for (i = 0; i < value.length; i++) { seed ^= value.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+    function finder(r, c) {
+      var inTL = r < 7 && c < 7, inTR = r < 7 && c >= n - 7, inBL = r >= n - 7 && c < 7;
+      if (!inTL && !inTR && !inBL) return null;
+      var rr = r >= n - 7 ? r - (n - 7) : r, cc = c >= n - 7 ? c - (n - 7) : c;
+      return rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4);
+    }
+    var rects = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      var f = finder(r, c), on;
+      if (f !== null) on = f;
+      else {
+        var x = (seed ^ Math.imul(r + 1, 73856093) ^ Math.imul(c + 1, 19349663)) >>> 0;
+        x ^= x >>> 13; x = Math.imul(x, 1274126177) >>> 0; x ^= x >>> 16;
+        on = (x & 1) === 1;
+      }
+      if (on) rects += '<rect x="' + c + '" y="' + r + '" width="1.05" height="1.05" fill="var(--paper)"/>';
+    }
+    return '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" aria-hidden="true">' + rects + "</svg>";
+  }
+
+  var main = document.getElementById("main");
+  var cards = Object.create(null);
+  var groups = [];
+
+  function buildCard(comp, group) {
+    var article = document.createElement("article");
+    article.className = "comp";
+    article.id = comp.id;
+    article.dataset.name = comp.name;
+    article.dataset.group = group.id;
+
+    var tokens = (comp.tokens || []).map(function (t) { return '<span class="mchip">' + esc(t) + "</span>"; }).join("");
+    var states = (comp.states || []).map(function (s) { return '<span class="mchip state">' + esc(s) + "</span>"; }).join("");
+    article.innerHTML =
+      '<div class="chead"><h3>' + esc(comp.name) + "</h3>" +
+      '<button type="button" class="anchor" aria-label="Copy link to ' + esc(comp.name) + '" title="Copy link to ' + esc(comp.name) + '">#</button>' +
+      '<a class="speclink" href="' + esc(comp.specUrl) + '" target="_blank" rel="noopener">Spec</a></div>' +
+      '<p class="desc">' + esc(comp.description) + "</p>" +
+      '<div class="meta-chips" aria-label="Design tokens and states">' +
+      (tokens ? '<span class="mlabel">Tokens</span>' + tokens : "") +
+      (states ? '<span class="mlabel">States</span>' + states : "") +
+      "</div>" +
+      '<div class="demo"></div>' +
+      '<details class="usage"><summary>SwiftUI &amp; Compose usage</summary>' +
+      '<div class="usage-grid">' +
+      '<div class="usage-col" data-lang="swift"><div class="usage-head"><span>SwiftUI</span><button type="button" class="copybtn" aria-label="Copy SwiftUI usage for ' + esc(comp.name) + '">Copy</button></div><pre><code></code></pre></div>' +
+      '<div class="usage-col" data-lang="kotlin"><div class="usage-head"><span>Compose</span><button type="button" class="copybtn" aria-label="Copy Compose usage for ' + esc(comp.name) + '">Copy</button></div><pre><code></code></pre></div>' +
+      "</div></details>";
+
+    article.querySelector(".demo").innerHTML = comp.sample;
+    article.querySelectorAll(".usage-col").forEach(function (col) {
+      var code = col.getAttribute("data-lang") === "swift" ? comp.swift : comp.kotlin;
+      col.querySelector("code").textContent = code;
+      var btn = col.querySelector(".copybtn");
+      btn.addEventListener("click", function () {
+        copyText(code).then(function () {
+          btn.textContent = "Copied";
+          btn.classList.add("done");
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1500);
+        });
+      });
+    });
+
+    var anchor = article.querySelector(".anchor");
+    anchor.addEventListener("click", function () {
+      var url = location.href.split("#")[0] + "#" + comp.id;
+      try { history.replaceState(null, "", "#" + comp.id); } catch (e) {}
+      copyText(url);
+      anchor.textContent = "Copied";
+      clearTimeout(anchor._t);
+      anchor._t = setTimeout(function () { anchor.textContent = "#"; }, 1400);
+      article.classList.add("flash");
+      setTimeout(function () { article.classList.remove("flash"); }, 1400);
+      toast("Link copied");
+    });
+
+    article.dataset.search = [
+      comp.name, comp.description, group.name, comp.spec,
+      (comp.tokens || []).join(" "), (comp.states || []).join(" "), (comp.variants || []).join(" ")
+    ].join(" ").toLowerCase();
+
+    cards[comp.name] = article;
+    return article;
+  }
+
+  function render() {
+    var countBadge = document.getElementById("badge-count");
+    if (countBadge) countBadge.textContent = DATA.componentCount + " components";
+    var footCount = document.getElementById("foot-count");
+    if (footCount) footCount.textContent = DATA.componentCount + " components";
+    var ver = document.getElementById("version");
+    if (ver) ver.textContent = DATA.version;
+
+    DATA.groups.forEach(function (group) {
+      var section = document.createElement("section");
+      section.className = "group";
+      section.id = group.id;
+      section.dataset.group = group.id;
+      var h2 = document.createElement("h2");
+      h2.innerHTML = esc(group.name) + " <em>" + group.components.length + "</em>";
+      section.appendChild(h2);
+      var grid = document.createElement("div");
+      grid.className = "grid";
+      group.components.forEach(function (comp) {
+        grid.appendChild(buildCard(comp, group));
+      });
+      section.appendChild(grid);
+      main.appendChild(section);
+      groups.push({ id: group.id, name: group.name, el: section });
+    });
+
+    var index = document.getElementById("glindex");
+    var allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.textContent = "All";
+    allBtn.dataset.target = "";
+    allBtn.setAttribute("aria-pressed", "true");
+    index.appendChild(allBtn);
+    groups.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = g.name;
+      b.dataset.target = g.id;
+      b.setAttribute("aria-pressed", "false");
+      index.appendChild(b);
+    });
+  }
+
+  var activeGroup = null;
+  var indexEl, countEl, finder;
+
+  function syncChips() {
+    indexEl.querySelectorAll("button").forEach(function (b) {
+      var on = (!b.dataset.target && activeGroup === null) || (b.dataset.target && b.dataset.target === activeGroup);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function applyFilter() {
+    var term = finder ? finder.value.trim().toLowerCase() : "";
+    var shown = 0;
+    groups.forEach(function (g) {
+      var visible = 0;
+      var inGroup = !activeGroup || activeGroup === g.id;
+      g.el.querySelectorAll("article.comp").forEach(function (card) {
+        var match = !term || card.dataset.search.indexOf(term) !== -1;
+        var ok = match && inGroup;
+        card.classList.toggle("hide", !ok);
+        if (ok) visible += 1;
+      });
+      g.el.classList.toggle("hide", visible === 0);
+      shown += visible;
+    });
+    var total = DATA.componentCount;
+    countEl.textContent = shown === total ? total + " components" : shown + " of " + total + " components";
+  }
+
+  function wirePageFeatures() {
+    indexEl = document.getElementById("glindex");
+    countEl = document.getElementById("glcount");
+    finder = document.getElementById("finder");
+
+    indexEl.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button");
+      if (!btn) return;
+      var t = btn.dataset.target;
+      if (!t) activeGroup = null;
+      else activeGroup = (activeGroup === t ? null : t);
+      syncChips();
+      applyFilter();
+      if (activeGroup) {
+        var g = groups.filter(function (x) { return x.id === activeGroup; })[0];
+        if (g && g.el.scrollIntoView) g.el.scrollIntoView({ block: "start" });
+      }
+    });
+    if (finder) {
+      finder.addEventListener("input", applyFilter);
+      finder.setAttribute("aria-controls", "main");
+    }
+    document.addEventListener("keydown", function (ev) {
+      var tag = (ev.target && ev.target.tagName) || "";
+      var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ev.target && ev.target.isContentEditable);
+      if (ev.key === "/" && !typing && finder) {
+        ev.preventDefault();
+        finder.focus();
+        finder.select();
+      } else if (ev.key === "Escape" && document.activeElement === finder) {
+        finder.value = "";
+        applyFilter();
+        finder.blur();
+      }
+    });
+
+    // Theme switcher: Black & white default, Ocean and Sunset examples.
+    var root = document.documentElement;
+    var themeBtns = Array.prototype.slice.call(document.querySelectorAll(".themeswitch button"));
+    function applyTheme(name) {
+      var known = themeBtns.some(function (b) { return b.dataset.theme === name; });
+      if (!known) name = "bw";
+      if (name === "bw") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", name);
+      themeBtns.forEach(function (b) {
+        var on = b.dataset.theme === name;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        applyTheme(b.dataset.theme);
+        try { localStorage.setItem("glae-theme", b.dataset.theme); } catch (e) {}
+      });
+    });
+    var saved = "bw";
+    try { saved = localStorage.getItem("glae-theme") || "bw"; } catch (e) {}
+    applyTheme(saved);
+
+    // Scroll spy on the sticky index when no group filter is active.
+    if ("IntersectionObserver" in window) {
+      var chips = Array.prototype.slice.call(indexEl.querySelectorAll("button[data-target]")).filter(function (b) { return b.dataset.target; });
+      var io = new IntersectionObserver(function (entries) {
+        if (activeGroup) return;
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          chips.forEach(function (c) { c.classList.toggle("here", c.dataset.target === en.target.id); });
+        });
+      }, { rootMargin: "-70px 0px -70% 0px", threshold: 0 });
+      groups.forEach(function (g) { io.observe(g.el); });
+    }
+
+    function openHash() {
+      var raw = location.hash ? location.hash.slice(1) : "";
+      if (!raw) return;
+      var id;
+      try { id = decodeURIComponent(raw); } catch (e) { id = raw; }
+      var target = document.getElementById(id);
+      if (!target || !target.classList.contains("comp")) return;
+      if (activeGroup) {
+        activeGroup = null;
+        syncChips();
+      }
+      if (finder && finder.value) finder.value = "";
+      applyFilter();
+      var details = target.querySelector("details.usage");
+      if (details) details.open = true;
+      target.classList.add("flash");
+      setTimeout(function () { target.classList.remove("flash"); }, 1800);
+      if (target.scrollIntoView) target.scrollIntoView({ block: "start" });
+    }
+    window.addEventListener("hashchange", openHash);
+    openHash();
+  }
+
+  // ---------------------------------------------------------------- samples
+  var HANDLERS = {
+    Button: function (card, demo) {
+      demo.querySelectorAll("button.btn:not([disabled])").forEach(function (b) {
+        b.addEventListener("click", function () { toast(b.textContent.trim()); });
+      });
+    },
+    Card: function (card, demo) {
+      var sel = demo.querySelector("#qpcardsel");
+      if (sel) sel.addEventListener("click", function () {
+        var on = sel.getAttribute("aria-pressed") !== "true";
+        sel.setAttribute("aria-pressed", String(on));
+        sel.querySelector("span").textContent = on ? "Selected" : "Tap to select";
+      });
+      var ld = demo.querySelector("#qpcardload");
+      if (ld) ld.addEventListener("click", function () {
+        ld.classList.remove("loading");
+        ld.innerHTML = "<b>Loaded</b><span>Content ready</span>";
+        ld.removeAttribute("aria-label");
+        toast("Card loaded");
+      });
+    },
+    Toggle: function (card, demo) {
+      var t = demo.querySelector("#toggle-switch");
+      if (!t) return;
+      t.setAttribute("role", "switch");
+      t.setAttribute("tabindex", "0");
+      t.setAttribute("aria-checked", String(!t.classList.contains("off")));
+      function flip() {
+        var off = t.classList.toggle("off");
+        t.setAttribute("aria-checked", String(!off));
+      }
+      t.addEventListener("click", flip);
+      t.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } });
+    },
+    Chip: function (card, demo) {
+      var chips = Array.prototype.slice.call(demo.querySelectorAll("#filters .fchip"));
+      function sync() { chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.classList.contains("on"))); }); }
+      chips.forEach(function (b) {
+        b.addEventListener("click", function () {
+          chips.forEach(function (x) { x.classList.remove("on"); });
+          b.classList.add("on");
+          sync();
+        });
+      });
+      sync();
+    },
+    Slider: function (card, demo) {
+      var slider = demo.querySelector("#slider-input");
+      var out = demo.querySelector("#sliderval");
+      if (!slider || !out) return;
+      function draw() {
+        slider.style.setProperty("--p", slider.value + "%");
+        out.textContent = "$" + slider.value;
+      }
+      slider.addEventListener("input", draw);
+      draw();
+    },
+    Stepper: function (card, demo) {
+      var countEl = demo.querySelector("#count");
+      var minus = demo.querySelector("#minus");
+      var plus = demo.querySelector("#plus");
+      if (!countEl || !minus || !plus) return;
+      var n = Number(countEl.textContent) || 2;
+      function draw() {
+        countEl.textContent = String(n);
+        minus.disabled = n <= 1;
+        plus.disabled = n >= 9;
+      }
+      minus.addEventListener("click", function () { n = Math.max(1, n - 1); draw(); });
+      plus.addEventListener("click", function () { n = Math.min(9, n + 1); draw(); });
+      draw();
+    },
+    SegmentedControl: function (card, demo) {
+      var buttons = Array.prototype.slice.call(demo.querySelectorAll("#seg button"));
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.classList.contains("on")));
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+          b.classList.add("on");
+          b.setAttribute("aria-pressed", "true");
+        });
+      });
+    },
+    TextField: function (card, demo) {
+      var input = demo.querySelector("#field");
+      var send = demo.querySelector("#send");
+      if (!input || !send) return;
+      send.addEventListener("click", function () {
+        if (!input.value.trim()) { input.focus(); return; }
+        toast("Sent: " + input.value.trim().slice(0, 24));
+        input.value = "";
+        input.focus();
+      });
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") send.click(); });
+    },
+    TextArea: function (card, demo) {
+      var note = demo.querySelector("#note");
+      var countEl = demo.querySelector("#notecount");
+      if (!note || !countEl) return;
+      note.setAttribute("maxlength", "140");
+      function draw() { countEl.textContent = note.value.length + "/140"; }
+      note.addEventListener("input", draw);
+      draw();
+    },
+    SearchBar: function (card, demo) {
+      var bar = demo.querySelector("#searchbar-demo");
+      var input = demo.querySelector("#search");
+      var clear = demo.querySelector("#clear");
+      if (!bar || !input || !clear) return;
+      input.addEventListener("input", function () { bar.classList.toggle("has-text", input.value.length > 0); });
+      clear.addEventListener("click", function () {
+        input.value = "";
+        bar.classList.remove("has-text");
+        input.focus();
+      });
+    },
+    Checkbox: function (card, demo) {
+      demo.querySelectorAll(".checkrow").forEach(function (row) {
+        row.setAttribute("role", "checkbox");
+        row.setAttribute("tabindex", "0");
+        row.setAttribute("aria-checked", String(row.classList.contains("on")));
+        function flip() {
+          row.classList.toggle("on");
+          row.setAttribute("aria-checked", String(row.classList.contains("on")));
+        }
+        row.addEventListener("click", flip);
+        row.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } });
+      });
+    },
+    Radio: function (card, demo) {
+      var rows = Array.prototype.slice.call(demo.querySelectorAll("#sorting .checkrow"));
+      rows.forEach(function (row) {
+        row.setAttribute("role", "radio");
+        row.setAttribute("tabindex", "0");
+        row.setAttribute("aria-checked", String(row.classList.contains("on")));
+        function pick() {
+          rows.forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); });
+          row.classList.add("on");
+          row.setAttribute("aria-checked", "true");
+        }
+        row.addEventListener("click", pick);
+        row.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); pick(); } });
+      });
+    },
+    DatePicker: function (card, demo) {
+      var grid = demo.querySelector("#calgrid");
+      var monthEl = demo.querySelector("#calmonth");
+      var dayEl = demo.querySelector("#dateday");
+      if (!grid || !monthEl || !dayEl) return;
+      var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      var weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      var year = 2027, month = 0, selected = new Date(2027, 0, 1);
+      function draw() {
+        var first = new Date(year, month, 1);
+        var days = new Date(year, month + 1, 0).getDate();
+        monthEl.textContent = months[month] + " " + year;
+        dayEl.textContent = weekdays[selected.getDay()] + ", " + months[selected.getMonth()].slice(0, 3) + " " + selected.getDate();
+        var html = ["S", "M", "T", "W", "T", "F", "S"].map(function (d) { return '<span class="wd">' + d + "</span>"; }).join("");
+        for (var i = 0; i < first.getDay(); i++) html += '<span class="blank"></span>';
+        for (var d = 1; d <= days; d++) {
+          var on = selected.getFullYear() === year && selected.getMonth() === month && selected.getDate() === d;
+          html += '<button type="button" class="' + (on ? "on" : "") + '" data-day="' + d + '">' + d + "</button>";
+        }
+        grid.innerHTML = html;
+        grid.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () { selected = new Date(year, month, Number(b.dataset.day)); draw(); });
+        });
+      }
+      demo.querySelector("#prevmonth").addEventListener("click", function () { month -= 1; if (month < 0) { month = 11; year -= 1; } draw(); });
+      demo.querySelector("#nextmonth").addEventListener("click", function () { month += 1; if (month > 11) { month = 0; year += 1; } draw(); });
+      draw();
+    },
+    CopyField: function (card, demo) {
+      var val = "GLÆ-7F4A-1C2E-9B08-D3F5";
+      var box = demo.querySelector("#qpcopy");
+      var errBtn = demo.querySelector("#qpcopyerr");
+      var offBtn = demo.querySelector("#qpcopyoff");
+      var mainBtn = demo.querySelector("#qpcopybtn");
+      var off = false;
+      function wire(btn, inline) {
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          if (btn.disabled) return;
+          copyText(val);
+          btn.innerHTML = inline ? IC.check : "<span>" + IC.check + "</span>";
+          btn.setAttribute("aria-label", "Copied");
+          if (box) box.setAttribute("data-copied", "true");
+          toast("Copied");
+          setTimeout(function () {
+            btn.innerHTML = inline ? IC.copy : "<span>" + IC.copy + "</span>";
+            btn.setAttribute("aria-label", "Copy");
+            if (box) box.removeAttribute("data-copied");
+          }, 1600);
+        });
+      }
+      wire(mainBtn, false);
+      wire(demo.querySelector("#qpinlinebtn"), true);
+      function syncMain() {
+        if (mainBtn) mainBtn.disabled = off || (errBtn && errBtn.getAttribute("aria-pressed") === "true");
+      }
+      if (errBtn && box) errBtn.addEventListener("click", function () {
+        var on = errBtn.getAttribute("aria-pressed") !== "true";
+        errBtn.setAttribute("aria-pressed", String(on));
+        errBtn.classList.toggle("on", on);
+        box.classList.toggle("err", on);
+        syncMain();
+      });
+      if (offBtn) offBtn.addEventListener("click", function () {
+        var on = offBtn.getAttribute("aria-pressed") !== "true";
+        offBtn.setAttribute("aria-pressed", String(on));
+        offBtn.classList.toggle("on", on);
+        off = on;
+        if (box) box.style.opacity = on ? ".45" : "";
+        syncMain();
+      });
+    },
+    QRPanel: function (card, demo) {
+      var addr = "GLÆ-7F4A-1C2E-9B08-D3F5";
+      var panel = demo.querySelector("#qpqrpanel");
+      var qrEl = demo.querySelector("#qpqr");
+      var shortEl = demo.querySelector("#qpqrshort");
+      var cp = demo.querySelector("#qpqrcopy");
+      var shr = demo.querySelector("#qpqrshare");
+      var errBtn = demo.querySelector("#qpqrerr");
+      var loadBtn = demo.querySelector("#qpqrload");
+      if (!panel || !qrEl) return;
+      function state(kind) {
+        if (kind === "err") {
+          panel.classList.add("err");
+          qrEl.innerHTML = IC.warn;
+          qrEl.style.color = "var(--paper)";
+          qrEl.setAttribute("aria-label", "No address to show");
+          shortEl.textContent = "No address to show";
+          shortEl.style.color = "var(--vl-theme-danger)";
+          cp.disabled = true; shr.disabled = true;
+        } else if (kind === "loading") {
+          panel.classList.remove("err");
+          qrEl.innerHTML = '<i class="qp-spin"></i>';
+          qrEl.style.color = "var(--paper)";
+          qrEl.setAttribute("aria-label", "Loading QR code");
+          shortEl.textContent = "Loading…";
+          shortEl.style.color = "";
+          cp.disabled = true; shr.disabled = true;
+        } else {
+          panel.classList.remove("err");
+          qrEl.innerHTML = qr(addr);
+          qrEl.style.color = "";
+          qrEl.setAttribute("aria-label", "QR code for " + addr);
+          shortEl.textContent = "GLÆ-7F4A…D3F5";
+          shortEl.style.color = "";
+          cp.disabled = false; shr.disabled = false;
+        }
+      }
+      cp.addEventListener("click", function () {
+        copyText(addr);
+        cp.innerHTML = IC.check + "<span>Copied</span>";
+        setTimeout(function () { cp.innerHTML = IC.copy + "<span>Copy</span>"; }, 1600);
+      });
+      shr.addEventListener("click", function () { toast("Share opened"); });
+      if (errBtn) errBtn.addEventListener("click", function () {
+        var on = errBtn.getAttribute("aria-pressed") !== "true";
+        errBtn.setAttribute("aria-pressed", String(on));
+        errBtn.classList.toggle("on", on);
+        if (loadBtn) { loadBtn.setAttribute("aria-pressed", "false"); loadBtn.classList.remove("on"); }
+        state(on ? "err" : "default");
+      });
+      if (loadBtn) loadBtn.addEventListener("click", function () {
+        var on = loadBtn.getAttribute("aria-pressed") !== "true";
+        loadBtn.setAttribute("aria-pressed", String(on));
+        loadBtn.classList.toggle("on", on);
+        if (errBtn) { errBtn.setAttribute("aria-pressed", "false"); errBtn.classList.remove("on"); }
+        state(on ? "loading" : "default");
+      });
+    },
+    SwipeAction: function (card, demo) {
+      var swipe = demo.querySelector("#swipe");
+      var row = demo.querySelector("#swiperow");
+      var act = demo.querySelector("#swipeact");
+      if (!swipe || !row || !act) return;
+      row.addEventListener("click", function () { swipe.classList.toggle("open"); });
+      act.addEventListener("click", function () { swipe.classList.remove("open"); toast("Removed"); });
+    },
+    BottomNav: function (card, demo) {
+      var g = demo.querySelector("#gnav");
+      var gm = demo.querySelector("#gnavmini");
+      var cap = demo.querySelector("#gnavcap");
+      if (g) g.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          g.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-selected", "false"); });
+          b.classList.add("on");
+          b.setAttribute("aria-selected", "true");
+          if (cap) cap.textContent = "Selected: " + b.dataset.l;
+        });
+      });
+      if (gm) gm.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.disabled) return;
+          gm.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-selected", "false"); });
+          b.classList.add("on");
+          b.setAttribute("aria-selected", "true");
+        });
+      });
+    },
+    PageHeader: function (card, demo) {
+      var hdr = demo.querySelector("#qphdr");
+      if (!hdr) return;
+      var loading = false, disabled = false, saved = hdr.innerHTML;
+      function draw() {
+        if (loading) {
+          hdr.innerHTML = '<div class="qp-hrow"><button type="button" class="qp-back" disabled>‹ Back</button><button type="button" class="qp-act" disabled>Edit</button></div>' +
+            '<div class="qp-col" aria-label="Loading"><div class="qp-sk-line" style="width:72px"></div><div class="qp-sk-line" style="width:190px;height:24px"></div><div class="qp-sk-line" style="width:240px;height:12px"></div></div>';
+        } else {
+          hdr.innerHTML = saved;
+          hdr.querySelector("#qpback").addEventListener("click", function () { toast("Back"); });
+          hdr.querySelector("#qpact").addEventListener("click", function () { toast("Edit"); });
+          if (disabled) hdr.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+        }
+        hdr.style.opacity = disabled ? ".45" : "";
+      }
+      var loadBtn = demo.querySelector("#qphload");
+      var offBtn = demo.querySelector("#qphoff");
+      if (loadBtn) loadBtn.addEventListener("click", function (e) {
+        loading = !loading;
+        e.currentTarget.classList.toggle("on", loading);
+        e.currentTarget.setAttribute("aria-pressed", String(loading));
+        draw();
+      });
+      if (offBtn) offBtn.addEventListener("click", function (e) {
+        disabled = !disabled;
+        e.currentTarget.classList.toggle("on", disabled);
+        e.currentTarget.setAttribute("aria-pressed", String(disabled));
+        draw();
+      });
+      draw();
+    },
+    SectionHeader: function (card, demo) {
+      var act = demo.querySelector("#qpshact");
+      var off = demo.querySelector("#qpshoff");
+      var no = demo.querySelector("#qpshno");
+      if (act) act.addEventListener("click", function () { toast("Showing all"); });
+      if (off) off.addEventListener("click", function (e) {
+        var on = off.getAttribute("aria-pressed") !== "true";
+        off.setAttribute("aria-pressed", String(on));
+        off.classList.toggle("on", on);
+        if (act) act.disabled = on;
+      });
+      if (no) no.addEventListener("click", function (e) {
+        var on = no.getAttribute("aria-pressed") !== "true";
+        no.setAttribute("aria-pressed", String(on));
+        no.classList.toggle("on", on);
+        if (act) act.hidden = on;
+      });
+    },
+    SegmentedTabs: function (card, demo) {
+      var buttons = Array.prototype.slice.call(demo.querySelectorAll("#tabs button"));
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.classList.contains("on")));
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+          b.classList.add("on");
+          b.setAttribute("aria-pressed", "true");
+        });
+      });
+    },
+    Drawer: function (card, demo) {
+      var st = demo.querySelector("#qpdstage");
+      var open = demo.querySelector("#qpdopen");
+      var close = demo.querySelector("#qpdclose");
+      var scrim = demo.querySelector("#qpdscrim");
+      var side = demo.querySelector("#qpdsidemode");
+      if (!st || !open || !close) return;
+      function set(v) {
+        st.classList.toggle("closed", !v);
+        if (v) close.focus(); else open.focus();
+      }
+      open.addEventListener("click", function () { set(true); });
+      close.addEventListener("click", function () { set(false); });
+      if (scrim) scrim.addEventListener("click", function () { set(false); });
+      st.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+      if (side) side.addEventListener("click", function (e) {
+        var right = st.classList.toggle("right");
+        e.currentTarget.textContent = right ? "Left side" : "Right side";
+      });
+      var links = Array.prototype.slice.call(st.querySelectorAll(".qp-panel a"));
+      links.forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          links.forEach(function (x) { x.classList.remove("on"); });
+          a.classList.add("on");
+        });
+      });
+    },
+    AccountChip: function (card, demo) {
+      var chip = demo.querySelector("#accountchip-btn");
+      var menu = demo.querySelector(".ctxmenu");
+      if (!chip || !menu) return;
+      chip.addEventListener("click", function () {
+        menu.hidden = !menu.hidden;
+        chip.setAttribute("aria-expanded", String(!menu.hidden));
+      });
+      menu.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          menu.hidden = true;
+          chip.setAttribute("aria-expanded", "false");
+          toast(b.textContent.trim());
+        });
+      });
+    },
+    Footer: function (card, demo) {
+      var link = demo.querySelector("#qpfootlink");
+      var off = demo.querySelector("#qpfootoff");
+      if (link) link.addEventListener("click", function () { toast("Privacy"); });
+      if (off) off.addEventListener("click", function (e) {
+        var on = off.getAttribute("aria-pressed") !== "true";
+        off.setAttribute("aria-pressed", String(on));
+        off.classList.toggle("on", on);
+        if (link) link.disabled = on;
+      });
+    },
+    Pagination: function (card, demo) {
+      var pager = demo.querySelector("#mpager");
+      if (!pager) return;
+      var page = 1, total = 3;
+      var prev = pager.querySelector('[data-dir="prev"]');
+      var next = pager.querySelector('[data-dir="next"]');
+      function draw() {
+        pager.querySelectorAll(".ppill").forEach(function (p) {
+          var on = Number(p.dataset.page) === page;
+          p.classList.toggle("on", on);
+          if (on) p.setAttribute("aria-current", "page"); else p.removeAttribute("aria-current");
+        });
+        prev.disabled = page <= 1;
+        next.disabled = page >= total;
+      }
+      prev.addEventListener("click", function () { page = Math.max(1, page - 1); draw(); });
+      next.addEventListener("click", function () { page = Math.min(total, page + 1); draw(); });
+      pager.querySelectorAll(".ppill").forEach(function (p) {
+        p.addEventListener("click", function () { page = Number(p.dataset.page); draw(); });
+      });
+      draw();
+    },
+    Sidebar: function (card, demo) {
+      var side = demo.querySelector("#mside");
+      if (!side) return;
+      side.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          side.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); x.removeAttribute("aria-current"); });
+          b.classList.add("on");
+          b.setAttribute("aria-current", "page");
+        });
+      });
+    },
+    Sheet: function (card, demo) {
+      var st = demo.querySelector("#qpsstage");
+      var open = demo.querySelector("#qpsopen");
+      var close = demo.querySelector("#qpsclose");
+      var scrim = demo.querySelector("#qpscrim");
+      if (!st || !open || !close) return;
+      function set(v) { st.classList.toggle("closed", !v); if (v) close.focus(); else open.focus(); }
+      open.addEventListener("click", function () { set(true); });
+      close.addEventListener("click", function () { set(false); });
+      if (scrim) scrim.addEventListener("click", function () { set(false); });
+      st.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+    },
+    Alert: function (card, demo) {
+      var alert = demo.querySelector("#alert-dialog");
+      if (!alert) return;
+      function close(msg) {
+        alert.hidden = true;
+        var re = document.createElement("button");
+        re.type = "button";
+        re.className = "gopen";
+        re.textContent = "Show alert";
+        re.addEventListener("click", function () { alert.hidden = false; re.remove(); });
+        demo.appendChild(re);
+        toast(msg);
+      }
+      var keep = demo.querySelector("#alertkeep");
+      var remove = demo.querySelector("#alertremove");
+      if (keep) keep.addEventListener("click", function () { close("Kept item"); });
+      if (remove) remove.addEventListener("click", function () { close("Removed item"); });
+    },
+    ActionSheet: function (card, demo) {
+      var group = demo.querySelector("#sheetgroup");
+      var cancel = demo.querySelector("#sheetcancel");
+      if (!group) return;
+      group.querySelectorAll(".actionsheet button").forEach(function (b) {
+        b.addEventListener("click", function () { toast(b.textContent.trim()); });
+      });
+      if (cancel) cancel.addEventListener("click", function () {
+        group.hidden = true;
+        var re = document.createElement("button");
+        re.type = "button";
+        re.className = "gopen";
+        re.textContent = "Show actions";
+        re.addEventListener("click", function () { group.hidden = false; re.remove(); });
+        demo.appendChild(re);
+      });
+    },
+    Popover: function (card, demo) {
+      var pop = demo.querySelector("#qppop");
+      var tog = demo.querySelector("#qppoptoggle");
+      var act = demo.querySelector("#qppopact");
+      if (!pop || !tog) return;
+      function show(v) { pop.hidden = !v; tog.setAttribute("aria-expanded", String(v)); }
+      tog.addEventListener("click", function () { show(pop.hidden); });
+      if (act) act.addEventListener("click", function () {
+        var b = pop.querySelector("b"); if (b) b.textContent = "Price alerts are off";
+        var s = pop.querySelector("small"); if (s) s.textContent = "You won't get notified about this item.";
+        act.hidden = true;
+        toast("Alerts turned off");
+      });
+    },
+    ContextMenu: function (card, demo) {
+      var cm = demo.querySelector(".ctxmenu");
+      if (!cm) return;
+      var cap = document.createElement("span");
+      cap.className = "gcap";
+      cap.textContent = "Choose an action";
+      demo.appendChild(cap);
+      cm.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          cm.querySelectorAll("button").forEach(function (x) { x.style.background = "none"; });
+          b.style.background = "color-mix(in srgb,var(--ink) 10%,transparent)";
+          cap.textContent = "Selected: " + b.textContent.trim();
+        });
+      });
+    },
+    Banner: function (card, demo) {
+      var banner = demo.querySelector("#qpbanner");
+      var act = demo.querySelector("#qpbact");
+      var back = demo.querySelector("#qpbback");
+      var bx = demo.querySelector("#qpbx");
+      if (!banner || !act) return;
+      var done = false;
+      act.addEventListener("click", function () {
+        if (done) { toast("Backup resumed"); return; }
+        act.disabled = true;
+        act.innerHTML = '<i class="qp-spin"></i>Resuming';
+        act.setAttribute("aria-busy", "true");
+        setTimeout(function () {
+          done = true;
+          act.removeAttribute("aria-busy");
+          var bic = banner.querySelector(".qp-bic"); if (bic) bic.innerHTML = IC.ok;
+          var b = banner.querySelector("b"); if (b) b.textContent = "Backup resumed";
+          var sm = banner.querySelector("small"); if (sm) sm.textContent = "Everything is syncing again.";
+          act.disabled = false;
+          act.textContent = "Done";
+        }, 900);
+      });
+      if (bx) bx.addEventListener("click", function () {
+        banner.classList.add("dismissed");
+        back.innerHTML = '<button type="button" class="qp-btn" id="qpbreshow">Show banner</button>';
+        back.querySelector("#qpbreshow").addEventListener("click", function () {
+          banner.classList.remove("dismissed");
+          back.innerHTML = "";
+        });
+      });
+    },
+    Toast: function (card, demo) {
+      var t = demo.querySelector("#qptoast");
+      if (!t) return;
+      var timer;
+      function show(kind, text) {
+        clearTimeout(timer);
+        t.className = "qp-toast" + (kind === "error" ? " err" : "");
+        var ic = kind === "error"
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>'
+          : kind === "sent" ? IC.up : IC.ok;
+        t.innerHTML = ic + "<span>" + esc(text) + "</span>" +
+          (kind === "error" ? '<button type="button" id="qptoastretry">Retry</button>' : "") +
+          '<button type="button" class="qx" id="qptoastx" aria-label="Dismiss">' + IC.x + "</button>";
+        t.hidden = false;
+        t.querySelector("#qptoastx").addEventListener("click", function () { t.hidden = true; });
+        var r = t.querySelector("#qptoastretry");
+        if (r) r.addEventListener("click", function () { show("success", "Copied"); });
+        timer = setTimeout(function () { t.hidden = true; }, 2600);
+      }
+      demo.querySelector("#qptoastok").addEventListener("click", function () { show("success", "Copied"); });
+      demo.querySelector("#qptoasterr").addEventListener("click", function () { show("error", "Failed"); });
+      demo.querySelector("#qptoastsent").addEventListener("click", function () { show("sent", "Sent"); });
+    },
+    Badge: function (card, demo) {
+      var host = demo.querySelector("#qpbadges");
+      var cap = demo.querySelector("#qpbadgecap");
+      var plus = demo.querySelector("#qpbadgeplus");
+      if (!host || !cap || !plus) return;
+      var n = 12;
+      function draw() {
+        var shown = n > 99 ? "99+" : String(n);
+        host.innerHTML =
+          '<span class="qp-badge" aria-label="' + n + ' new items">' + shown + "</span>" +
+          '<span class="qp-badge status">New</span>' +
+          '<span class="qp-badge danger" aria-label="' + n + ' errors">' + shown + "</span>" +
+          '<span class="qp-badge muted">Muted</span>' +
+          '<span class="qp-badge dot" aria-label="Active"></span>' +
+          '<span class="qp-badge off" aria-disabled="true">Off</span>';
+        cap.textContent = n > 99 ? "Count " + n + " (shown 99+)" : "Count " + n;
+      }
+      plus.addEventListener("click", function () { n += 13; if (n > 140) n = 104; draw(); });
+      draw();
+    },
+    VerifiedMark: function (card, demo) {
+      var seal1 = demo.querySelector("#qpseal1");
+      var off = demo.querySelector("#qpsealoff");
+      if (seal1) seal1.addEventListener("click", function () { toast("Verified"); });
+      if (off) off.addEventListener("click", function () {
+        var on = off.getAttribute("aria-pressed") !== "true";
+        off.setAttribute("aria-pressed", String(on));
+        off.classList.toggle("on", on);
+        if (seal1) seal1.disabled = on;
+      });
+    },
+    LineLoader: function (card, demo) {
+      var host = demo.querySelector("#qploader");
+      var pause = demo.querySelector("#qplpause");
+      var done = demo.querySelector("#qpldone");
+      if (!host) return;
+      if (pause) pause.addEventListener("click", function (e) {
+        var on = host.classList.toggle("paused");
+        pause.setAttribute("aria-pressed", String(on));
+        pause.classList.toggle("on", on);
+        host.setAttribute("aria-label", on ? "Paused" : "Loading");
+        host.classList.remove("done");
+        if (done) done.classList.remove("on");
+      });
+      if (done) done.addEventListener("click", function (e) {
+        var on = host.classList.toggle("done");
+        host.classList.remove("paused");
+        done.setAttribute("aria-pressed", String(on));
+        done.classList.toggle("on", on);
+        host.setAttribute("aria-label", on ? "Done" : "Loading");
+      });
+    },
+    Skeleton: function (card, demo) {
+      var host = demo.querySelector("#qpskel");
+      var btn = demo.querySelector("#qpskelpause");
+      if (!host || !btn) return;
+      btn.addEventListener("click", function () {
+        var on = host.classList.toggle("qp-paused");
+        host.setAttribute("aria-label", on ? "Paused" : "Loading");
+        btn.setAttribute("aria-pressed", String(on));
+        btn.classList.toggle("on", on);
+      });
+    },
+    EmptyState: function (card, demo) {
+      var host = demo.querySelector("#qpempty");
+      var cta = demo.querySelector("#qpemptcta");
+      var next = demo.querySelector("#qpemptynext");
+      if (!host || !cta || !next) return;
+      var reasons = [
+        { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M4 4l16 16"/></svg>', text: "No results", cta: "Explore", act: IC.compass },
+        { icon: IC.tray, text: "No items yet", cta: "Create", act: IC.plus },
+        { icon: IC.clock, text: "No activity", cta: "Refresh", act: IC.compass },
+        { icon: IC.inbox, text: "You're all caught up", cta: "Refresh", act: IC.compass }
+      ];
+      var i = 0;
+      function draw() {
+        var r = reasons[i];
+        var ic = host.querySelector(".ic"); if (ic) ic.innerHTML = r.icon;
+        var p = host.querySelector("p"); if (p) p.textContent = r.text;
+        cta.innerHTML = r.act + r.cta;
+        cta.disabled = false;
+      }
+      next.addEventListener("click", function () { i = (i + 1) % reasons.length; draw(); });
+      cta.addEventListener("click", function () {
+        var r = reasons[i];
+        cta.disabled = true;
+        cta.innerHTML = '<i class="qp-spin"></i>' + r.cta;
+        setTimeout(function () { cta.disabled = false; cta.innerHTML = r.act + r.cta; toast(r.cta + " tapped"); }, 800);
+      });
+      draw();
+    },
+    Chart: function (card, demo) {
+      var host = demo.querySelector("#chart-graph");
+      var ranges = demo.querySelectorAll("#ranges button");
+      if (!host || !ranges.length) return;
+      var series = {
+        "1D": [0.22, 0.30, 0.26, 0.38, 0.34, 0.46, 0.42, 0.55, 0.50, 0.64, 0.60, 0.72, 0.68, 0.82],
+        "1W": [0.30, 0.36, 0.32, 0.44, 0.52, 0.48, 0.58, 0.54, 0.66, 0.62, 0.70, 0.78, 0.74, 0.86],
+        "1M": [0.18, 0.26, 0.24, 0.34, 0.40, 0.36, 0.48, 0.44, 0.56, 0.52, 0.60, 0.58, 0.66, 0.72]
+      };
+      function draw(range) {
+        var data = series[range] || series["1D"];
+        var w = 100, h = 100;
+        var pts = data.map(function (v, i) { return [i / (data.length - 1) * w, h - v * 82 - 9]; });
+        var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+        var area = line + " L" + w + "," + h + " L0," + h + " Z";
+        var last = pts[pts.length - 1];
+        host.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + area + '" fill="var(--ink)" fill-opacity="0.08"/><path d="' + line + '" fill="none" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>' +
+          '<span style="position:absolute;left:' + (last[0] - 1.4) + "%;top:" + (last[1] - 1.4) + '%;width:7px;height:7px;border-radius:999px;background:var(--ink)"></span>';
+      }
+      ranges.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.classList.contains("on")));
+        b.addEventListener("click", function () {
+          ranges.forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+          b.classList.add("on");
+          b.setAttribute("aria-pressed", "true");
+          draw(b.textContent.trim());
+        });
+      });
+      draw("1D");
+    },
+    StatTile: function (card, demo) {
+      var s1 = demo.querySelector("#qpstat1");
+      var acc = demo.querySelector("#qpstatacc");
+      var down = demo.querySelector("#qpstatdown");
+      if (s1) s1.addEventListener("click", function () {
+        var on = s1.classList.toggle("accent");
+        s1.setAttribute("aria-pressed", String(on));
+        toast("Stat tapped");
+      });
+      if (acc) acc.addEventListener("click", function () {
+        var on = s1.classList.toggle("accent");
+        acc.setAttribute("aria-pressed", String(on));
+        acc.classList.toggle("on", on);
+      });
+      if (down) down.addEventListener("click", function () {
+        var on = down.getAttribute("aria-pressed") !== "true";
+        down.setAttribute("aria-pressed", String(on));
+        down.classList.toggle("on", on);
+        var d = s1.querySelector(".delta");
+        if (d) { d.textContent = on ? "↘ 1.8%" : "↗ 2.4%"; d.classList.toggle("down", on); }
+      });
+    },
+    TokenIcon: function (card, demo) {
+      var host = demo.querySelector("#qptokens");
+      var off = demo.querySelector("#qptokoff");
+      if (!host) return;
+      var spec = [["G", null, ""], ["L", "B", ""], ["A", null, "compact"], ["M", "Æ", "large"]];
+      var sel = [false, false, false, false];
+      var disabled = false;
+      function draw() {
+        host.innerHTML = spec.map(function (s, i) {
+          return '<button type="button" class="qp-token ' + s[2] + '" data-i="' + i + '" aria-pressed="' + sel[i] + '" aria-label="' + s[0] + (s[1] ? ", badge " + s[1] : "") + (sel[i] ? ", selected" : "") + '"' + (disabled ? " disabled" : "") + ">" +
+            '<span class="main">' + s[0] + "</span>" + (s[1] ? '<span class="badge">' + s[1] + "</span>" : "") + "</button>";
+        }).join("");
+        host.querySelectorAll(".qp-token").forEach(function (b) {
+          b.addEventListener("click", function () { var i = Number(b.dataset.i); sel[i] = !sel[i]; draw(); });
+        });
+      }
+      if (off) off.addEventListener("click", function () {
+        disabled = !disabled;
+        off.classList.toggle("on", disabled);
+        off.setAttribute("aria-pressed", String(disabled));
+        draw();
+      });
+      draw();
+    },
+    Marquee: function (card, demo) {
+      var box = demo.querySelector("#qpmq");
+      var cap = demo.querySelector("#qpmqcap");
+      var slow = demo.querySelector("#qpmqslow");
+      if (!box) return;
+      function toggle() {
+        var p = box.classList.toggle("paused");
+        box.setAttribute("aria-pressed", String(p));
+        box.setAttribute("aria-label", "Scrolling content, " + (p ? "paused" : "running"));
+        if (cap) cap.textContent = (p ? "Paused" : "Running") + " · tap to " + (p ? "resume" : "pause");
+      }
+      box.addEventListener("click", toggle);
+      box.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } });
+      if (slow) slow.addEventListener("click", function () {
+        var s = box.classList.toggle("slow");
+        slow.setAttribute("aria-pressed", String(s));
+        slow.classList.toggle("on", s);
+      });
+    },
+    StepList: function (card, demo) {
+      var host = demo.querySelector("#qpsteps");
+      var plainBtn = demo.querySelector("#qpstepplain");
+      var offBtn = demo.querySelector("#qpstepoff");
+      if (!host) return;
+      var steps = [["Create an account", "Sign up with an email address."], ["Verify your email", "Tap the link we send you."], ["Set a display name", "Choose how you appear in the app."], ["Finish setup", "You're ready to go."]];
+      var active = 1, done = [true, false, false, false], plain = false, disabled = false;
+      function draw() {
+        host.className = "qp-steps" + (plain ? " plain" : "");
+        host.innerHTML = steps.map(function (s, i) {
+          var state = done[i] ? "done" : (i === active ? "active" : "default");
+          var n = done[i] ? IC.check : (i + 1);
+          return '<button type="button" class="qp-step" data-i="' + i + '" data-state="' + state + '" aria-label="Step ' + (i + 1) + " of " + steps.length + ", " + s[0] + '" aria-current="' + (i === active ? "step" : "false") + '"' + (disabled ? " disabled" : "") + ">" +
+            '<span class="n">' + n + "</span><span><b>" + s[0] + "</b><small>" + s[1] + "</small></span></button>";
+        }).join("");
+        host.querySelectorAll(".qp-step").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var i = Number(b.dataset.i);
+            done[i] = true;
+            active = Math.min(i + 1, steps.length - 1);
+            if (i === steps.length - 1) active = null;
+            draw();
+          });
+        });
+      }
+      if (plainBtn) plainBtn.addEventListener("click", function () { plain = !plain; plainBtn.classList.toggle("on", plain); plainBtn.setAttribute("aria-pressed", String(plain)); draw(); });
+      if (offBtn) offBtn.addEventListener("click", function () { disabled = !disabled; offBtn.classList.toggle("on", disabled); offBtn.setAttribute("aria-pressed", String(disabled)); draw(); });
+      draw();
+    },
+    Checklist: function (card, demo) {
+      var host = demo.querySelector("#qpcheck");
+      var emptyBtn = demo.querySelector("#qpcheckemptybtn");
+      var offBtn = demo.querySelector("#qpcheckoff");
+      if (!host) return;
+      var items = [["Create an account", true], ["Verify your email", true], ["Set a display name", false], ["Finish setup", false]];
+      var empty = false, disabled = false;
+      function draw() {
+        if (empty) { host.innerHTML = '<span class="qp-checkempty">Nothing to do</span>'; return; }
+        host.innerHTML = items.map(function (it, i) {
+          return '<button type="button" role="checkbox" aria-checked="' + it[1] + '" data-i="' + i + '"' + (disabled ? " disabled" : "") + ">" +
+            '<span class="circ">' + IC.check + '</span><span class="txt">' + it[0] + "</span></button>";
+        }).join("");
+        host.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () { var i = Number(b.dataset.i); items[i][1] = !items[i][1]; draw(); });
+        });
+      }
+      if (emptyBtn) emptyBtn.addEventListener("click", function () { empty = !empty; emptyBtn.textContent = empty ? "Show items" : "Empty state"; draw(); });
+      if (offBtn) offBtn.addEventListener("click", function () { disabled = !disabled; offBtn.classList.toggle("on", disabled); offBtn.setAttribute("aria-pressed", String(disabled)); draw(); });
+      draw();
+    },
+    AvatarStack: function (card, demo) {
+      var host = demo.querySelector("#qpav");
+      var mode = demo.querySelector("#qpavmode");
+      var off = demo.querySelector("#qpavoff");
+      var emptyBtn = demo.querySelector("#qpavempty");
+      if (!host) return;
+      var names = ["Ava", "Liam", "Mia", "Noah", "Zoe", "Eli"];
+      var max = 3, disabled = false, sel = -1, empty = false;
+      function draw() {
+        host.className = "qp-avrow" + (max === 2 ? " compact" : "");
+        host.style.opacity = disabled ? ".45" : "";
+        if (empty) { host.innerHTML = '<span class="qp-cap" aria-label="No people">No people</span>'; return; }
+        var html = "";
+        names.slice(0, max).forEach(function (n, i) {
+          html += '<button type="button" class="qp-av" data-i="' + i + '" aria-pressed="' + (sel === i) + '" aria-label="' + n + ", person " + (i + 1) + " of " + names.length + '"' + (disabled ? " disabled" : "") + '><span class="in">' + n[0] + "</span></button>";
+        });
+        var over = names.length - max;
+        html += '<span class="qp-avmore"><b aria-label="' + over + ' more">+' + over + "</b></span>";
+        host.innerHTML = html;
+        host.querySelectorAll(".qp-av").forEach(function (b) {
+          b.addEventListener("click", function () { sel = Number(b.dataset.i); draw(); toast("Selected " + names[sel]); });
+        });
+      }
+      if (mode) mode.addEventListener("click", function () { max = max === 3 ? 2 : 3; mode.textContent = max === 3 ? "Compact" : "Default"; draw(); });
+      if (off) off.addEventListener("click", function () { disabled = !disabled; off.classList.toggle("on", disabled); off.setAttribute("aria-pressed", String(disabled)); draw(); });
+      if (emptyBtn) emptyBtn.addEventListener("click", function () { empty = !empty; emptyBtn.classList.toggle("on", empty); emptyBtn.setAttribute("aria-pressed", String(empty)); draw(); });
+      draw();
+    },
+    Avatar: function (card, demo) {
+      var avatar = demo.querySelector("#avatar-pattern");
+      if (!avatar) return;
+      function hash(n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
+      var seed = 1;
+      function draw() {
+        avatar.innerHTML = "";
+        for (var i = 0; i < 25; i++) {
+          var r = hash(i + seed * 31);
+          var cell = document.createElement("i");
+          if (r > 0.62) {
+            cell.style.background = "color-mix(in srgb,var(--ink) " + ((0.55 + r * 0.45) * 100).toFixed(0) + "%,transparent)";
+            if (r > 0.85) cell.className = "r";
+          }
+          avatar.appendChild(cell);
+        }
+      }
+      avatar.setAttribute("role", "button");
+      avatar.setAttribute("tabindex", "0");
+      avatar.setAttribute("aria-label", "Avatar pattern, press to change");
+      function next() { seed += 1; draw(); }
+      avatar.addEventListener("click", next);
+      avatar.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); next(); } });
+      draw();
+    },
+    Wordmark: function (card, demo) {
+      var m1 = demo.querySelector("#qpmk1");
+      var m2 = demo.querySelector("#qpmk2");
+      var off = demo.querySelector("#qpmkoff");
+      if (m1) m1.addEventListener("click", function () { toast("GLÆ"); });
+      if (m2) m2.addEventListener("click", function () { toast("GLÆ"); });
+      if (off) off.addEventListener("click", function () {
+        var on = off.getAttribute("aria-pressed") !== "true";
+        off.setAttribute("aria-pressed", String(on));
+        off.classList.toggle("on", on);
+        if (m1) m1.disabled = on;
+        if (m2) m2.disabled = on;
+      });
+    },
+    Composer: function (card, demo) {
+      var input = demo.querySelector("input");
+      var send = demo.querySelector(".send");
+      if (!input || !send) return;
+      send.addEventListener("click", function () {
+        if (!input.value.trim()) { input.focus(); return; }
+        toast("Sent: " + input.value.trim().slice(0, 24));
+        input.value = "";
+        input.focus();
+      });
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") send.click(); });
+    },
+    TypingDots: function (card, demo) {
+      var t = demo.querySelector("#qptyping");
+      var pause = demo.querySelector("#qptypause");
+      if (!t || !pause) return;
+      pause.addEventListener("click", function () {
+        var on = t.classList.toggle("paused");
+        t.setAttribute("aria-label", on ? "Typing paused" : "Typing");
+        pause.classList.toggle("on", on);
+        pause.setAttribute("aria-pressed", String(on));
+      });
+    },
+    DropdownMenu: function (card, demo) {
+      var btn = demo.querySelector("#xmenubtn");
+      var menu = demo.querySelector("#xmenu");
+      if (!btn || !menu) return;
+      btn.addEventListener("click", function () {
+        var open = menu.style.display !== "none" && menu.style.display !== "";
+        menu.style.display = open ? "none" : "block";
+        btn.setAttribute("aria-expanded", String(!open));
+      });
+      menu.querySelectorAll(".xmenu-item").forEach(function (item) {
+        item.addEventListener("click", function () {
+          menu.querySelectorAll(".xmenu-item").forEach(function (x) { x.classList.remove("on"); });
+          item.classList.add("on");
+          menu.style.display = "none";
+          btn.setAttribute("aria-expanded", "false");
+          toast("Sorted by " + item.textContent.trim());
+        });
+      });
+    },
+    NumberField: function (card, demo) {
+      var valEl = demo.querySelector("#xnumval");
+      var minus = demo.querySelector("#xnumminus");
+      var plus = demo.querySelector("#xnumplus");
+      if (!valEl || !minus || !plus) return;
+      var val = Number(valEl.textContent) || 1;
+      function draw() {
+        valEl.textContent = String(val);
+        minus.disabled = val <= 1;
+        plus.disabled = val >= 9;
+      }
+      minus.addEventListener("click", function () { val = Math.max(1, val - 1); draw(); });
+      plus.addEventListener("click", function () { val = Math.min(9, val + 1); draw(); });
+      draw();
+    },
+    OTPField: function (card, demo) {
+      var boxes = Array.prototype.slice.call(demo.querySelectorAll("#xotp .otpbox"));
+      boxes.forEach(function (box, i) {
+        box.addEventListener("input", function () {
+          box.value = box.value.replace(/\D/g, "").slice(0, 1);
+          if (box.value && boxes[i + 1]) boxes[i + 1].focus();
+        });
+        box.addEventListener("keydown", function (e) {
+          if (e.key === "Backspace" && !box.value && boxes[i - 1]) boxes[i - 1].focus();
+        });
+      });
+    },
+    PinPad: function (card, demo) {
+      var dots = Array.prototype.slice.call(demo.querySelectorAll("#xpindots .pindot"));
+      var pad = demo.querySelector("#xpinpad");
+      if (!pad) return;
+      var pin = "";
+      function drawPin() {
+        dots.forEach(function (d, i) { d.classList.toggle("on", i < pin.length); });
+        var host = demo.querySelector("#xpindots");
+        if (host) host.setAttribute("aria-label", "PIN, " + pin.length + " of 4 digits entered");
+      }
+      pad.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var t = b.textContent.trim();
+          if (t === "⌫") pin = pin.slice(0, -1);
+          else if (pin.length < 4) pin += t;
+          drawPin();
+        });
+      });
+      drawPin();
+    },
+    TagsInput: function (card, demo) {
+      var host = demo.querySelector("#xtags");
+      var input = demo.querySelector("#xtaginput");
+      if (!host || !input) return;
+      function bindRemove(btn) {
+        btn.addEventListener("click", function () { btn.parentElement.remove(); });
+      }
+      host.querySelectorAll(".tagchip button").forEach(bindRemove);
+      input.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        var t = input.value.trim();
+        if (!t) return;
+        var chip = document.createElement("span");
+        chip.className = "tagchip";
+        chip.textContent = t + " ";
+        var b = document.createElement("button");
+        b.setAttribute("aria-label", "Remove " + t);
+        b.innerHTML = "&times;";
+        bindRemove(b);
+        chip.appendChild(b);
+        host.insertBefore(chip, input);
+        input.value = "";
+      });
+    },
+    Rating: function (card, demo) {
+      var stars = Array.prototype.slice.call(demo.querySelectorAll("#xrating .starbtn"));
+      var rating = 3;
+      function draw() {
+        stars.forEach(function (s, i) {
+          s.classList.toggle("on", i < rating);
+          s.textContent = i < rating ? "★" : "☆";
+          s.setAttribute("aria-pressed", String(i < rating));
+        });
+      }
+      stars.forEach(function (s, i) {
+        s.addEventListener("click", function () { rating = i + 1; draw(); });
+      });
+      draw();
+    },
+    FloatingActionButton: function (card, demo) {
+      var fab = demo.querySelector(".fab");
+      var acts = null;
+      demo.querySelectorAll("div").forEach(function (d) { if (d.querySelector(".gopen") && !acts) acts = d; });
+      if (!fab || !acts) return;
+      fab.addEventListener("click", function () {
+        var open = acts.hidden;
+        acts.hidden = !open;
+        fab.setAttribute("aria-expanded", String(open));
+        fab.setAttribute("aria-label", open ? "Close actions" : "Add item");
+        fab.textContent = open ? "×" : "+";
+      });
+      acts.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () { toast(b.textContent.trim()); });
+      });
+    },
+    Calendar: function (card, demo) {
+      var grid = demo.querySelector("#xcalgrid");
+      var label = demo.querySelector("#xcalmonth");
+      if (!grid || !label) return;
+      var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      var y = 2027, m = 0, sel = 12;
+      function draw() {
+        label.textContent = months[m] + " " + y;
+        var first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
+        var html = ["S", "M", "T", "W", "T", "F", "S"].map(function (d) { return '<span class="wd">' + d + "</span>"; }).join("");
+        for (var i = 0; i < first.getDay(); i++) html += '<span class="blank"></span>';
+        for (var d = 1; d <= days; d++) html += '<button type="button" class="' + (d === sel ? "on" : "") + '" data-day="' + d + '">' + d + "</button>";
+        grid.innerHTML = html;
+        grid.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () { sel = Number(b.dataset.day); draw(); });
+        });
+      }
+      demo.querySelector("#xcalprev").addEventListener("click", function () { m -= 1; if (m < 0) { m = 11; y -= 1; } draw(); });
+      demo.querySelector("#xcalnext").addEventListener("click", function () { m += 1; if (m > 11) { m = 0; y += 1; } draw(); });
+      draw();
+    },
+    PageDots: function (card, demo) {
+      var dots = Array.prototype.slice.call(demo.querySelectorAll("#xdots .pdot"));
+      dots.forEach(function (d) {
+        d.addEventListener("click", function () {
+          dots.forEach(function (x) { x.classList.remove("on"); x.removeAttribute("aria-current"); });
+          d.classList.add("on");
+          d.setAttribute("aria-current", "true");
+        });
+      });
+    },
+    TimePicker: function (card, demo) {
+      ["#mtphour", "#mtpmin"].forEach(function (sel) {
+        var wheel = demo.querySelector(sel);
+        if (!wheel) return;
+        wheel.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            wheel.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); x.removeAttribute("aria-selected"); });
+            b.classList.add("on");
+            b.setAttribute("aria-selected", "true");
+          });
+        });
+      });
+      var ampm = demo.querySelector("#mtpampm");
+      if (ampm) ampm.addEventListener("click", function () {
+        var next = ampm.textContent.trim() === "AM" ? "PM" : "AM";
+        ampm.textContent = next;
+        ampm.setAttribute("aria-label", "AM or PM, currently " + next);
+      });
+    },
+    FocusRing: function (card, demo) {
+      demo.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () { toast(b.textContent.trim()); });
+      });
+    },
+    ResizablePanel: function (card, demo) {
+      var handle = demo.querySelector("#mrhandle");
+      var content = demo.querySelector("#mrcontent");
+      if (!handle || !content) return;
+      var dragging = false, startX = 0, startW = 150;
+      function setWidth(w) {
+        var clamped = Math.min(240, Math.max(90, Math.round(w)));
+        content.style.width = clamped + "px";
+        handle.setAttribute("aria-valuenow", String(clamped));
+      }
+      handle.addEventListener("pointerdown", function (e) {
+        dragging = true;
+        startX = e.clientX;
+        startW = content.getBoundingClientRect().width || 150;
+        handle.classList.add("drag");
+        if (handle.setPointerCapture) handle.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      handle.addEventListener("pointermove", function (e) { if (dragging) setWidth(startW + (e.clientX - startX)); });
+      function endDrag() { dragging = false; handle.classList.remove("drag"); }
+      handle.addEventListener("pointerup", endDrag);
+      handle.addEventListener("pointercancel", endDrag);
+      handle.addEventListener("keydown", function (e) {
+        var w = content.getBoundingClientRect().width || 150;
+        if (e.key === "ArrowLeft") { setWidth(w - 20); e.preventDefault(); }
+        if (e.key === "ArrowRight") { setWidth(w + 20); e.preventDefault(); }
+      });
+    },
+    WebViewFrame: function (card, demo) {
+      var wv = demo.querySelector("#mwv");
+      var bar = demo.querySelector("#mwvbar");
+      var err = demo.querySelector("#mwverr");
+      var retry = demo.querySelector("#mwvretry");
+      var page = demo.querySelector("#mwvpage");
+      if (!wv || !bar || !err || !retry || !page) return;
+      function load() {
+        err.hidden = true;
+        bar.style.transition = "none";
+        bar.style.width = "0";
+        void bar.offsetWidth;
+        bar.style.transition = "width .7s ease";
+        bar.style.width = "100%";
+        page.setAttribute("aria-label", "Loading page");
+        setTimeout(function () { bar.style.width = "0"; bar.style.transition = "none"; page.setAttribute("aria-label", "Page loaded"); }, 760);
+      }
+      page.addEventListener("click", function () { err.hidden = false; });
+      retry.addEventListener("click", function (e) { e.stopPropagation(); load(); });
+    },
+    PullToRefresh: function (card, demo) {
+      var ptr = demo.querySelector("#mptr");
+      var head = demo.querySelector("#mptrhead");
+      var label = demo.querySelector("#mptrlabel");
+      var arrow = demo.querySelector("#mptrarrow");
+      if (!ptr || !head) return;
+      var refreshing = false;
+      function run() {
+        if (refreshing) return;
+        refreshing = true;
+        ptr.classList.add("ready");
+        label.textContent = "Release to refresh";
+        var spin = document.createElement("span");
+        spin.className = "ptrspin";
+        spin.setAttribute("aria-label", "Refreshing");
+        setTimeout(function () {
+          arrow.style.display = "none";
+          head.insertBefore(spin, head.firstChild);
+          label.textContent = "Refreshing…";
+          setTimeout(function () {
+            spin.remove();
+            arrow.style.display = "";
+            ptr.classList.remove("ready");
+            label.textContent = "Pull down to refresh";
+            refreshing = false;
+          }, 1200);
+        }, 260);
+      }
+      head.addEventListener("click", run);
+      head.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); } });
+    },
+    ScrollShade: function (card, demo) {
+      var box = demo.querySelector("#qpshade");
+      var top = demo.querySelector("#qpshadetop");
+      var bot = demo.querySelector("#qpshadefoot");
+      if (!box || !top || !bot) return;
+      function update() {
+        var max = box.scrollHeight - box.clientHeight;
+        top.classList.toggle("on", box.scrollTop > 2);
+        bot.classList.toggle("on", box.scrollTop < max - 2);
+      }
+      box.addEventListener("scroll", update);
+      update();
+    },
+    LineScroller: function (card, demo) {
+      var box = demo.querySelector("#scrollbox");
+      var strip = demo.querySelector("#lineticks");
+      if (!box || !strip) return;
+      var lines = strip.querySelectorAll("i");
+      var timer;
+      function update() {
+        var max = Math.max(box.scrollHeight - box.clientHeight, 1);
+        var p = Math.min(1, Math.max(0, box.scrollTop / max));
+        var active = Math.round(p * (Math.max(lines.length, 1) - 1));
+        lines.forEach(function (el, i) { el.classList.toggle("on", i === active); });
+      }
+      box.addEventListener("scroll", function () {
+        strip.classList.add("on");
+        update();
+        clearTimeout(timer);
+        timer = setTimeout(function () { strip.classList.remove("on"); }, 900);
+      });
+      update();
+    },
+    Snackbar: function (card, demo) {
+      var wrap = demo.querySelector("#nsnackwrap");
+      var snack = demo.querySelector("#nsnack");
+      var msg = demo.querySelector("#nsnackmsg");
+      var act = demo.querySelector("#nsnackact");
+      var x = demo.querySelector("#nsnackx");
+      if (!snack || !wrap) return;
+      if (act) act.addEventListener("click", function () { msg.textContent = "Item restored"; act.remove(); });
+      if (x) x.addEventListener("click", function () {
+        snack.classList.add("gone");
+        var again = document.createElement("button");
+        again.type = "button";
+        again.className = "skreshow";
+        again.textContent = "Show snackbar";
+        again.addEventListener("click", function () { again.remove(); snack.classList.remove("gone"); });
+        wrap.appendChild(again);
+      });
+    },
+    ConfirmDialog: function (card, demo) {
+      var dlg = demo.querySelector("#ncfd");
+      var ok = demo.querySelector("#ncfok");
+      var cancel = demo.querySelector("#ncfcancel");
+      var note = demo.querySelector("#ncfnote");
+      if (!dlg || !ok || !cancel) return;
+      ok.addEventListener("click", function () { dlg.classList.add("gone"); if (note) note.textContent = "Confirmed: draft deleted"; });
+      cancel.addEventListener("click", function () { dlg.classList.add("gone"); if (note) note.textContent = "Cancelled: draft kept"; });
+    },
+    OfflineBanner: function (card, demo) {
+      var off = demo.querySelector("#noff");
+      var retry = demo.querySelector("#noffretry");
+      if (!off || !retry) return;
+      var busy = false;
+      retry.addEventListener("click", function () {
+        if (busy) return;
+        busy = true;
+        off.classList.add("connecting");
+        var ic = off.querySelector(".offic"); if (ic) ic.innerHTML = "&#8635;";
+        var b = off.querySelector(".offtxt b"); if (b) b.textContent = "Reconnecting…";
+        retry.style.display = "none";
+        setTimeout(function () {
+          off.classList.remove("connecting");
+          if (ic) ic.innerHTML = "&#8760;";
+          if (b) b.textContent = "You're offline";
+          var sm = off.querySelector(".offtxt small"); if (sm) sm.textContent = "Last synced just now";
+          retry.style.display = "";
+          busy = false;
+        }, 1400);
+      });
+    },
+    NotificationItem: function (card, demo) {
+      demo.querySelectorAll(".nrow").forEach(function (row) {
+        row.addEventListener("click", function () {
+          row.classList.toggle("unread");
+          var dot = row.querySelector(".ndot");
+          if (dot) dot.style.display = row.classList.contains("unread") ? "inline-block" : "none";
+        });
+      });
+      var act = demo.querySelector(".naction");
+      if (act) act.addEventListener("click", function (e) { e.stopPropagation(); toast("Receipt opened"); });
+    },
+    ProfileHeader: function (card, demo) {
+      var follow = demo.querySelector("#nfollow");
+      if (follow) follow.addEventListener("click", function () {
+        var on = follow.classList.toggle("following");
+        follow.textContent = on ? "Following" : "Follow";
+        follow.style.background = on ? "color-mix(in srgb,var(--ink) 8%,transparent)" : "";
+        follow.style.color = on ? "var(--ink)" : "";
+      });
+      var msg = demo.querySelector(".psec");
+      if (msg) msg.addEventListener("click", function () { toast("Message opened"); });
+    },
+    CodeBlock: function (card, demo) {
+      var code = demo.querySelector("#ncode");
+      var btn = demo.querySelector("#ncodecopy");
+      if (!code || !btn) return;
+      btn.addEventListener("click", function () {
+        var text = code.querySelector(".ccode").textContent;
+        copyText(text);
+        btn.classList.add("on");
+        btn.innerHTML = "&#10003;";
+        btn.setAttribute("aria-label", "Copied");
+        setTimeout(function () {
+          btn.classList.remove("on");
+          btn.innerHTML = "&#10697;";
+          btn.setAttribute("aria-label", "Copy code");
+        }, 1600);
+      });
+    },
+    VideoPlayer: function (card, demo) {
+      var root = demo.querySelector("#vpf");
+      if (!root) return;
+      var scrub = demo.querySelector("#vpscrub");
+      var timeEl = demo.querySelector("#vptime");
+      var toggle = demo.querySelector("#vptoggle");
+      var big = demo.querySelector("#vpbig");
+      var mute = demo.querySelector("#vpmute");
+      var playing = false, tick = null, total = 120;
+      function paint() {
+        timeEl.textContent = fmtTime(scrub.value);
+        var ended = Number(scrub.value) >= total;
+        toggle.innerHTML = playing ? "&#10074;&#10074;" : (ended ? "&#8635;" : "&#9654;");
+        toggle.setAttribute("aria-label", playing ? "Pause" : (ended ? "Replay" : "Play"));
+        big.innerHTML = playing ? "" : (ended ? "&#8635;" : "&#9654;");
+        big.style.visibility = playing ? "hidden" : "visible";
+      }
+      function stop() { playing = false; clearInterval(tick); tick = null; paint(); }
+      function play() {
+        if (Number(scrub.value) >= total) scrub.value = 0;
+        playing = true; paint();
+        tick = setInterval(function () {
+          scrub.value = Math.min(total, Number(scrub.value) + 0.5);
+          paint();
+          if (Number(scrub.value) >= total) stop();
+        }, 250);
+      }
+      toggle.addEventListener("click", function () { if (playing) stop(); else play(); });
+      big.addEventListener("click", function () { if (playing) stop(); else play(); });
+      scrub.addEventListener("input", paint);
+      mute.addEventListener("click", function () {
+        var on = mute.getAttribute("aria-pressed") === "true";
+        mute.setAttribute("aria-pressed", on ? "false" : "true");
+        mute.textContent = on ? "Sound" : "Muted";
+      });
+      paint();
+    },
+    AudioRecorder: function (card, demo) {
+      var root = demo.querySelector("#arf");
+      if (!root) return;
+      var meter = demo.querySelector("#armeter");
+      var clockEl = demo.querySelector("#arclock");
+      var status = demo.querySelector("#arstatus");
+      var mainBtn = demo.querySelector("#armain");
+      var pauseBtn = demo.querySelector("#arpause");
+      var bars = meter ? meter.querySelectorAll("i") : [];
+      var phase = "idle", secs = 0, tick = null;
+      function paint() {
+        clockEl.textContent = fmtTime(secs);
+        status.textContent = phase === "recording" ? "Recording" : phase === "paused" ? "Paused" : phase === "finished" ? "Recording saved" : "Tap to record";
+        status.style.color = phase === "recording" ? "var(--vl-theme-danger)" : "";
+        mainBtn.classList.toggle("on", phase === "recording" || phase === "paused");
+        mainBtn.innerHTML = phase === "recording" || phase === "paused" ? "&#9632;" : "&#9679;";
+        mainBtn.setAttribute("aria-label", phase === "recording" || phase === "paused" ? "Stop recording" : "Record");
+        pauseBtn.hidden = !(phase === "recording" || phase === "paused");
+        pauseBtn.innerHTML = phase === "paused" ? "&#9654;" : "&#10074;&#10074;";
+        pauseBtn.setAttribute("aria-label", phase === "paused" ? "Resume recording" : "Pause recording");
+        Array.prototype.forEach.call(bars, function (b, idx) {
+          b.style.height = (phase === "recording" ? 8 + Math.random() * 24 : 8 + (idx % 5) * 3) + "px";
+          b.style.background = phase === "recording" ? "var(--ink)" : "var(--line)";
+        });
+      }
+      function run() { if (tick) clearInterval(tick); tick = setInterval(function () { if (phase === "recording") secs += 1; paint(); }, 1000); }
+      mainBtn.addEventListener("click", function () {
+        if (phase === "idle" || phase === "finished") { secs = 0; phase = "recording"; run(); }
+        else { phase = "finished"; if (tick) { clearInterval(tick); tick = null; } }
+        paint();
+      });
+      pauseBtn.addEventListener("click", function () { phase = phase === "recording" ? "paused" : "recording"; paint(); });
+      paint();
+    },
+    MapPinCard: function (card, demo) {
+      var btn = demo.querySelector("#mpdir");
+      if (btn) btn.addEventListener("click", function () { toast("Opening directions to Riverside Park"); });
+    },
+    CoachMark: function (card, demo) {
+      var root = demo.querySelector("#cm");
+      if (!root) return;
+      var steps = [["Search everything", "Type a name or a word to filter the list."], ["Sort any table", "Tap a column header to toggle the order."], ["Star the ones you use", "Pinned components stay at the top."]];
+      var dots = demo.querySelector("#cmdots");
+      var stepEl = demo.querySelector("#cmstep");
+      var title = demo.querySelector("#cmtitle");
+      var msg = demo.querySelector("#cmmsg");
+      var next = demo.querySelector("#cmnext");
+      var skip = demo.querySelector("#cmskip");
+      var ptr = demo.querySelector("#cmptr");
+      var i = 0;
+      function paint() {
+        stepEl.textContent = "Step " + (i + 1) + " of " + steps.length;
+        title.textContent = steps[i][0];
+        msg.textContent = steps[i][1];
+        dots.innerHTML = steps.map(function (_, k) { return '<i class="' + (k <= i ? "on" : "") + '"></i>'; }).join("");
+        next.textContent = i === steps.length - 1 ? "Done" : "Next";
+        ptr.className = "cmp " + (i % 2 === 0 ? "top" : "bottom");
+      }
+      function showAgain() {
+        if (demo.querySelector("#cmshow")) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.id = "cmshow";
+        b.className = "gopen";
+        b.textContent = "Show tour again";
+        b.addEventListener("click", function () { b.remove(); root.classList.remove("shut"); i = 0; paint(); });
+        demo.appendChild(b);
+      }
+      next.addEventListener("click", function () {
+        if (i === steps.length - 1) { root.classList.add("shut"); toast("Tour complete"); showAgain(); }
+        else i += 1;
+        paint();
+      });
+      skip.addEventListener("click", function () { root.classList.add("shut"); showAgain(); });
+      paint();
+    },
+    MediaGallery: function (card, demo) {
+      var strip = demo.querySelector("#mgstrip");
+      var count = demo.querySelector("#mgcount");
+      if (!strip || !count) return;
+      var items = ["Beach photo", "Draft sketch", "Cover image"];
+      function paint() {
+        strip.innerHTML = "";
+        items.forEach(function (name, idx) {
+          var t = document.createElement("div");
+          t.className = "mgt";
+          t.textContent = name.charAt(0).toUpperCase();
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "mgx";
+          b.setAttribute("aria-label", "Remove " + name);
+          b.innerHTML = "&#10005;";
+          b.addEventListener("click", function (e) { e.stopPropagation(); items.splice(idx, 1); paint(); });
+          t.appendChild(b);
+          strip.appendChild(t);
+        });
+        var add = document.createElement("button");
+        add.type = "button";
+        add.className = "mgt mgadd";
+        add.setAttribute("aria-label", "Add media");
+        add.innerHTML = "+";
+        add.addEventListener("click", function () { items.push("Photo " + (items.length + 1)); paint(); });
+        strip.appendChild(add);
+        count.textContent = items.length + (items.length === 1 ? " item" : " items");
+      }
+      paint();
+    },
+    Table: function (card, demo) {
+      var root = demo.querySelector("#tbl");
+      if (!root) return;
+      var cols = ["Project", "Owner", "Score"];
+      var rows = [["Atlas", "Mina", "48"], ["Beacon", "Theo", "92"], ["Cinder", "Ada", "67"]];
+      var sortCol = -1, asc = true, sel = -1;
+      function paint() {
+        var order = rows.map(function (_, i) { return i; });
+        if (sortCol >= 0) {
+          order.sort(function (a, b) {
+            var l = rows[a][sortCol], r = rows[b][sortCol];
+            var ln = parseFloat(l), rn = parseFloat(r);
+            var c = !isNaN(ln) && !isNaN(rn) ? ln - rn : l.localeCompare(r, undefined, { sensitivity: "base" });
+            return asc ? c : -c;
+          });
+        }
+        var h = '<div class="tr head">';
+        cols.forEach(function (name, idx) {
+          var on = sortCol === idx;
+          h += '<button type="button" class="th' + (on ? " on" : "") + '" data-c="' + idx + '">' + name + (on ? (asc ? " &#9650;" : " &#9660;") : "") + "</button>";
+        });
+        h += "</div>";
+        order.forEach(function (ri) {
+          h += '<div class="tr' + (sel === ri ? " on" : "") + '" data-r="' + ri + '">';
+          rows[ri].forEach(function (v) { h += '<button type="button" class="td">' + v + "</button>"; });
+          h += "</div>";
+        });
+        root.innerHTML = h;
+        root.querySelectorAll(".th").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var c = Number(b.getAttribute("data-c"));
+            if (sortCol === c) { if (asc) asc = false; else sortCol = -1; } else { sortCol = c; asc = true; }
+            paint();
+          });
+        });
+        root.querySelectorAll(".tr[data-r]").forEach(function (row) {
+          row.addEventListener("click", function () { var r = Number(row.getAttribute("data-r")); sel = sel === r ? -1 : r; paint(); });
+        });
+      }
+      paint();
+    },
+    DataGrid: function (card, demo) {
+      var root = demo.querySelector("#dg");
+      if (!root) return;
+      var cols = ["Region", "Q1", "Q2", "Q3"];
+      var rows = [["North", "42", "51", "60"], ["South", "38", "44", "41"], ["East", "47", "49", "55"], ["West", "33", "39", "45"], ["Central", "40", "46", "52"]];
+      var sel = "";
+      function paint() {
+        var h = '<div class="tr head" style="border-top:0">';
+        cols.forEach(function (c, i) { h += '<span class="dh' + (i === 0 ? " first" : "") + '">' + c + "</span>"; });
+        h += '</div><div class="dgrows">';
+        rows.forEach(function (r, ri) {
+          h += '<div class="tr" style="border-top:1px solid var(--line)">';
+          r.forEach(function (v, ci) {
+            var key = ri + ":" + ci;
+            h += '<button type="button" class="dc' + (ci === 0 ? " first" : "") + (sel === key ? " on" : "") + '" data-k="' + key + '">' + v + "</button>";
+          });
+          h += "</div>";
+        });
+        h += "</div>";
+        root.innerHTML = h;
+        root.querySelectorAll(".dc").forEach(function (b) {
+          b.addEventListener("click", function () { var k = b.getAttribute("data-k"); sel = sel === k ? "" : k; paint(); });
+        });
+      }
+      paint();
+    },
+    TreeView: function (card, demo) {
+      var root = demo.querySelector("#tv");
+      if (!root) return;
+      var tree = [{ n: "src", c: [{ n: "components", c: [{ n: "button.ts" }, { n: "card.ts" }] }, { n: "styles", c: [{ n: "tokens.css" }] }] }, { n: "docs", c: [{ n: "readme.md" }] }];
+      var open = { src: true, components: true }, sel = "";
+      function paint() {
+        var h = "";
+        function walk(nodes, depth) {
+          nodes.forEach(function (node) {
+            var leaf = !node.c || !node.c.length;
+            var isOpen = !!open[node.n];
+            h += '<div class="tvr' + (sel === node.n ? " on" : "") + '" data-n="' + node.n + '" style="padding-left:' + (12 + depth * 16) + 'px">' +
+              (leaf ? '<span class="tvleaf">&#9671;</span>' : '<button type="button" class="tvc" data-t="' + node.n + '" aria-label="' + (isOpen ? "Collapse " : "Expand ") + node.n + '">' + (isOpen ? "&#9660;" : "&#9654;") + "</button>") +
+              node.n + "</div>";
+            if (!leaf && isOpen) walk(node.c, depth + 1);
+          });
+        }
+        walk(tree, 0);
+        root.innerHTML = h;
+        root.querySelectorAll(".tvc").forEach(function (b) {
+          b.addEventListener("click", function (e) { e.stopPropagation(); var n = b.getAttribute("data-t"); open[n] = !open[n]; paint(); });
+        });
+        root.querySelectorAll(".tvr").forEach(function (row) {
+          row.addEventListener("click", function () { sel = row.getAttribute("data-n"); paint(); });
+        });
+      }
+      paint();
+    },
+    MarkdownView: function (card, demo) {
+      var link = demo.querySelector("#mdlink");
+      if (link) link.addEventListener("click", function (e) { e.preventDefault(); toast("Link: full changelog"); });
+    },
+    SegmentedToggle: function (card, demo) {
+      var buttons = Array.prototype.slice.call(demo.querySelectorAll("#sgt button"));
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-selected", "false"); });
+          b.classList.add("on");
+          b.setAttribute("aria-selected", "true");
+        });
+      });
+    },
+    ScrollableTabs: function (card, demo) {
+      var root = demo.querySelector("#sct");
+      if (!root) return;
+      var tabs = [["All", ""], ["Surfaces", "14"], ["Controls", "18"], ["Navigation", "9"], ["Content", "16"], ["Media", "12"], ["Data", "11"], ["Charts", "4"], ["Overlays", "10"], ["Forms", "8"]];
+      var sel = 0;
+      function paint() {
+        root.innerHTML = tabs.map(function (t, i) {
+          return '<button type="button" class="' + (i === sel ? "on" : "") + '" data-i="' + i + '" aria-selected="' + (i === sel) + '"><span>' + t[0] + (t[1] ? " <b>" + t[1] + "</b>" : "") + '</span><span class="ul"></span></button>';
+        }).join("");
+        root.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            sel = Number(b.getAttribute("data-i"));
+            paint();
+            var active = root.querySelector('[data-i="' + sel + '"]');
+            if (active && active.scrollIntoView) active.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+          });
+        });
+      }
+      paint();
+    },
+    SafeAreaInset: function (card, demo) {
+      var btn = demo.querySelector("#saidel");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        toast("Deleted 3 items");
+        var span = demo.querySelector(".saibar span");
+        if (span) span.textContent = "0 items selected";
+      });
+    },
+    Select: function (card, demo) {
+      var trigger = demo.querySelector("#seltrigger");
+      var menu = demo.querySelector("#selmenu");
+      var value = demo.querySelector("#selvalue");
+      var err = demo.querySelector("#selerr");
+      if (!trigger || !menu || !value) return;
+      var opts = Array.prototype.slice.call(menu.querySelectorAll(".sel-opt"));
+      trigger.addEventListener("click", function () {
+        menu.hidden = !menu.hidden;
+        trigger.setAttribute("aria-expanded", String(!menu.hidden));
+      });
+      opts.forEach(function (b) {
+        b.addEventListener("click", function () {
+          opts.forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-selected", "false"); });
+          b.classList.add("on");
+          b.setAttribute("aria-selected", "true");
+          value.textContent = b.textContent.trim();
+          menu.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+          if (err) err.hidden = true;
+        });
+      });
+    }
+  };
+
+  // Breadcrumb re-wiring helper (declared after use is fine at call time).
+  function wireCrumbs(crumbs) {
+    crumbs.querySelectorAll("button").forEach(function (b) {
+      if (b._wired) return;
+      b._wired = true;
+      b.addEventListener("click", function () {
+        var cur = crumbs.querySelector(".cur");
+        if (!cur) return;
+        var span = document.createElement("span");
+        span.className = "cur";
+        span.setAttribute("aria-current", "page");
+        span.textContent = b.textContent.trim();
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cur.textContent.trim();
+        b.replaceWith(span);
+        cur.replaceWith(btn);
+        wireCrumbs(crumbs);
+      });
+    });
+  }
+
+  // Override Breadcrumb entry to use the shared re-wiring helper.
+  HANDLERS.Breadcrumb = function (card, demo) {
+    var crumbs = demo.querySelector(".crumbs");
+    if (crumbs) wireCrumbs(crumbs);
+  };
+
+  render();
+  wirePageFeatures();
+  syncChips();
+  applyFilter();
+
+  // Wire every sample that has controls or live behaviour.
+  Object.keys(HANDLERS).forEach(function (name) {
+    var card = cards[name];
+    if (!card) return;
+    try {
+      HANDLERS[name](card, card.querySelector(".demo"));
+    } catch (e) {
+      if (window.console && console.error) console.error("GLÆ sample " + name, e);
+    }
+  });
+})();

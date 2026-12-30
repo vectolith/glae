@@ -29,8 +29,8 @@ Components by group, as they appear on the showcase page.
 1. Add `specs/components/<name>.component.json` with `name`, `description`, `platforms` (`["apple", "android"]`), `variants`, `tokens` and `states`. The schema is `specs/schemas/component.schema.json`; every token must exist in `specs/tokens/core.tokens.json`.
 2. Add `VL<Name>` in `apple/Sources/VectolithUIUX/VL<Name>.swift` (a `public struct VL<Name>: View`) and register it in `apple/adapter.json`. Add `VL<Name>.self` to `apple/Tests/VectolithUIUXTests/VLContractTests.swift`.
 3. Add `VL<Name>` in `android/src/main/kotlin/com/vectolith/uiux/` (a `@Composable fun VL<Name>(…)`) and register it in `android/adapter.json` using the path under `src/main/kotlin/`.
-4. Add the showcase sample and description in `assets/` (base groups in `showcase.js`, newer groups in `components-extra.js`, `components-more.js`, `next-groups.js`, `next-candidates.js` or `quality-pass.js`). The card description must equal the spec description, and every interactive control in the sample needs a handler.
-5. Run `python3 tools/gen_snippets.py` to refresh `assets/snippets.js`.
+4. Add the component to a group in `specs/showcase/samples.json` with its live sample markup. The card description comes from the spec automatically; every interactive control in the sample needs a handler in `assets/showcase.js`.
+5. Run `python3 tools/gen_showcase.py` to refresh `assets/showcase-data.js` (descriptions, tokens, states, SwiftUI and Compose usage snippets and samples). Commit the regenerated file.
 6. Update `CHANGELOG.md`.
 
 ## Checks
@@ -43,7 +43,7 @@ node --test tools/showcase.test.mjs
 swift test --package-path apple   # manual workflow: .github/workflows/apple.yml
 ```
 
-The three Python scripts need only the standard library. The Node test needs Node 20 or newer. The Swift tests need Xcode 26+ on macOS (iOS 26 / macOS 26).
+The three Python scripts and `tools/gen_showcase.py` need only the standard library. The Node test needs Node 20 or newer and fails if `assets/showcase-data.js` is stale. The Swift tests need Xcode 26+ on macOS (iOS 26 / macOS 26).
 
 ## Building the Android library
 

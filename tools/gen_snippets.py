@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Regenerate assets/snippets.js: a SwiftUI and Compose usage snippet for every component,
-derived from the public initialisers in apple/ and the composable signatures in android/."""
-import re,json,pathlib
+"""Build the SwiftUI and Compose usage snippets for every component from the public
+initialisers in apple/ and the composable signatures in android/. Used by tools/gen_showcase.py."""
+import re, json, pathlib
 
-ap=json.loads(pathlib.Path('apple/adapter.json').read_text())['components']
-an=json.loads(pathlib.Path('android/adapter.json').read_text())['components']
-specs=[json.loads(p.read_text())['name'] for p in sorted(pathlib.Path('specs/components').glob('*.json'))]
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ap=json.loads((ROOT/'apple/adapter.json').read_text())['components']
+an=json.loads((ROOT/'android/adapter.json').read_text())['components']
+specs=[json.loads(p.read_text())['name'] for p in sorted((ROOT/'specs/components').glob('*.json'))]
 
 def split_top(s, sep=','):
     out=[]; depth=0; cur=''; i=0; instr=False
@@ -22,7 +23,7 @@ def split_top(s, sep=','):
     return out
 
 def swift_params(n):
-    f='apple/'+ap[n]; s=open(f).read()
+    f=ROOT/'apple'/ap[n]; s=f.read_text()
     m=re.search(r'public struct VL'+re.escape(n)+r'\b[\s\S]*?public init\(([\s\S]*?)\)\s*(?:\{|where)', s)
     if not m: return None
     return split_top(' '.join(m.group(1).split()))
@@ -107,7 +108,7 @@ def swift_snippet(n):
     return f'VL{n}(' + ', '.join(args) + ')'
 
 def kotlin_params(n):
-    f='android/'+an[n]; s=open(f).read()
+    f=ROOT/'android'/an[n]; s=f.read_text()
     # find @Composable ... fun VLName(  (may have annotations/line breaks)
     m=re.search(r'fun\s+VL'+re.escape(n)+r'\s*\(', s)
     if not m: return None
@@ -184,17 +185,16 @@ def kotlin_snippet(n):
         args.append(f'{name} = {ph}')
     return f'VL{n}(' + ', '.join(args) + ')'
 
-out = {}
-for n in specs:
-    out[n] = {'swift': swift_snippet(n), 'kotlin': kotlin_snippet(n)}
+def build_snippets():
+    out = {}
+    for n in specs:
+        out[n] = {'swift': swift_snippet(n), 'kotlin': kotlin_snippet(n)}
+    return out
 
 
 def main():
-    js = ('/* Usage snippets for every GLÆ component, generated from the Swift and Compose signatures by tools/gen_snippets.py. */\n'
-          'var GL_SNIPPETS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
-    target = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'snippets.js'
-    target.write_text(js)
-    print(f'ok: {len(out)} usage snippets')
+    import gen_showcase
+    gen_showcase.main()
 
 
 if __name__ == '__main__':

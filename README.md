@@ -20,7 +20,8 @@ Every component, by group, is listed in [CONTRIBUTING.md](CONTRIBUTING.md#compon
 - `specs/tokens/core.tokens.json` — design tokens, including the theme colour roles
 - `apple/` — Swift package `VectolithUIUX` (iOS 26, macOS 26), one SwiftUI view per component
 - `android/` — Gradle library module `com.vectolith.uiux`, one Compose composable per component
-- `assets/` — the showcase page, sample scripts and `tokens.css`
+- `assets/` — the showcase page (`preview.html`, `showcase.css`, `showcase.js`, generated `showcase-data.js`) and `tokens.css`
+- `specs/showcase/samples.json` — the ordered showcase groups and the live sample markup per component
 - `tools/` — spec, parity, token-drift and showcase checks
 
 ## SwiftUI
@@ -95,7 +96,7 @@ node --test tools/showcase.test.mjs
 swift test --package-path apple   # manual: .github/workflows/apple.yml
 ```
 
-The first three validate the specs and tokens; the Node test checks the showcase data; the Swift tests check the contract and token constants. The Python scripts need only the standard library (Python 3.12) and the Node test needs Node 20 or newer. See [CONTRIBUTING.md](CONTRIBUTING.md#checks) for what each script checks.
+The first three validate the specs and tokens; the Node test checks the showcase data, interactive samples and that `assets/showcase-data.js` is in sync with its sources (`python3 tools/gen_showcase.py --check`); the Swift tests check the contract and token constants. The Python scripts need only the standard library (Python 3.12) and the Node test needs Node 20 or newer. See [CONTRIBUTING.md](CONTRIBUTING.md#checks) for what each script checks.
 
 ## Contributing
 
