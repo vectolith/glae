@@ -193,6 +193,7 @@
         "StopwatchDisplay": "Sources/VectolithUIUX/VLStopwatchDisplay.swift",
         "DragReorderList": "Sources/VectolithUIUX/VLDragReorderList.swift",
         "FloatingPanel": "Sources/VectolithUIUX/VLFloatingPanel.swift",
-        "KeyboardShortcutSheet": "Sources/VectolithUIUX/VLKeyboardShortcutSheet.swift"
+        "KeyboardShortcutSheet": "Sources/VectolithUIUX/VLKeyboardShortcutSheet.swift",
+        "BrandMark": "Sources/VectolithUIUX/VLBrandMark.swift"
     }
 }

@@ -5,22 +5,20 @@
   var DATA = window.GL_SHOWCASE;
   if (!DATA) return;
 
+  var ICONS = DATA.icons || {};
+  function I(name, cls) {
+    var svg = ICONS[name] || "";
+    if (!svg) return "";
+    return cls ? svg.replace('class="gl-ico"', 'class="gl-ico ' + cls + '"') : svg;
+  }
+  var SEAL_PATH = "M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z";
   var IC = {
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>',
-    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.8"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg>',
-    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>',
-    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg>',
-    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg>',
-    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>',
-    seal: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>',
-    sealOutline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>',
-    glyph: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>',
-    tray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2-7h12l2 7v5H4z"/><path d="M4 13h5l1 3h4l1-3h5"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
-    inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l2.5-7h11L20 12v6H4z"/><path d="M4 12h5l1 2.5h4l1-2.5h5"/></svg>',
-    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-    compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'
+    check: I("check"), copy: I("copy"), warn: I("warning"), ok: I("checkCircle"), x: I("close"),
+    share: I("share"), up: I("upload"),
+    seal: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + SEAL_PATH + '"/></svg>',
+    sealOutline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="' + SEAL_PATH + '"/></svg>',
+    glyph: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + SEAL_PATH + '"/></svg>',
+    tray: I("inbox"), clock: I("clock"), inbox: I("inbox"), plus: I("add"), compass: I("explore")
   };
 
   function esc(s) {
@@ -631,7 +629,7 @@
       var loading = false, disabled = false, saved = hdr.innerHTML;
       function draw() {
         if (loading) {
-          hdr.innerHTML = '<div class="qp-hrow"><button type="button" class="qp-back" disabled>‹ Back</button><button type="button" class="qp-act" disabled>Edit</button></div>' +
+          hdr.innerHTML = '<div class="qp-hrow"><button type="button" class="qp-back" disabled>' + I("chevronLeft") + ' Back</button><button type="button" class="qp-act" disabled>Edit</button></div>' +
             '<div class="qp-col" aria-label="Loading"><div class="qp-sk-line" style="width:72px"></div><div class="qp-sk-line" style="width:190px;height:24px"></div><div class="qp-sk-line" style="width:240px;height:12px"></div></div>';
         } else {
           hdr.innerHTML = saved;
@@ -1044,7 +1042,7 @@
         down.setAttribute("aria-pressed", String(on));
         down.classList.toggle("on", on);
         var d = s1.querySelector(".delta");
-        if (d) { d.textContent = on ? "↘ 1.8%" : "↗ 2.4%"; d.classList.toggle("down", on); }
+        if (d) { d.innerHTML = on ? I("arrowDownRight") + " 1.8%" : I("arrowUpRight") + " 2.4%"; d.classList.toggle("down", on); }
       });
     },
     TokenIcon: function (card, demo) {
@@ -1288,9 +1286,10 @@
       }
       pad.querySelectorAll("button").forEach(function (b) {
         b.addEventListener("click", function () {
+          var del = b.getAttribute("aria-label") === "Delete digit";
           var t = b.textContent.trim();
-          if (t === "⌫") pin = pin.slice(0, -1);
-          else if (pin.length < 4) pin += t;
+          if (del) pin = pin.slice(0, -1);
+          else if (/^[0-9]$/.test(t) && pin.length < 4) pin += t;
           drawPin();
         });
       });
@@ -1327,7 +1326,7 @@
       function draw() {
         stars.forEach(function (s, i) {
           s.classList.toggle("on", i < rating);
-          s.textContent = i < rating ? "★" : "☆";
+          s.innerHTML = i < rating ? I("star") : I("starOutline");
           s.setAttribute("aria-pressed", String(i < rating));
         });
       }
@@ -1346,7 +1345,7 @@
         acts.hidden = !open;
         fab.setAttribute("aria-expanded", String(open));
         fab.setAttribute("aria-label", open ? "Close actions" : "Add item");
-        fab.textContent = open ? "×" : "+";
+        fab.innerHTML = open ? I("close") : I("add");
       });
       acts.querySelectorAll("button").forEach(function (b) {
         b.addEventListener("click", function () { toast(b.textContent.trim()); });
@@ -1555,12 +1554,12 @@
         if (busy) return;
         busy = true;
         off.classList.add("connecting");
-        var ic = off.querySelector(".offic"); if (ic) ic.innerHTML = "&#8635;";
+        var ic = off.querySelector(".offic"); if (ic) ic.innerHTML = I("refresh");
         var b = off.querySelector(".offtxt b"); if (b) b.textContent = "Reconnecting…";
         retry.style.display = "none";
         setTimeout(function () {
           off.classList.remove("connecting");
-          if (ic) ic.innerHTML = "&#8760;";
+          if (ic) ic.innerHTML = I("wifiOff");
           if (b) b.textContent = "You're offline";
           var sm = off.querySelector(".offtxt small"); if (sm) sm.textContent = "Last synced just now";
           retry.style.display = "";
@@ -1598,11 +1597,11 @@
         var text = code.querySelector(".ccode").textContent;
         copyText(text);
         btn.classList.add("on");
-        btn.innerHTML = "&#10003;";
+        btn.innerHTML = I("check");
         btn.setAttribute("aria-label", "Copied");
         setTimeout(function () {
           btn.classList.remove("on");
-          btn.innerHTML = "&#10697;";
+          btn.innerHTML = I("copy");
           btn.setAttribute("aria-label", "Copy code");
         }, 1600);
       });
@@ -1619,9 +1618,9 @@
       function paint() {
         timeEl.textContent = fmtTime(scrub.value);
         var ended = Number(scrub.value) >= total;
-        toggle.innerHTML = playing ? "&#10074;&#10074;" : (ended ? "&#8635;" : "&#9654;");
+        toggle.innerHTML = playing ? I("pause") : (ended ? I("refresh") : I("play"));
         toggle.setAttribute("aria-label", playing ? "Pause" : (ended ? "Replay" : "Play"));
-        big.innerHTML = playing ? "" : (ended ? "&#8635;" : "&#9654;");
+        big.innerHTML = playing ? "" : (ended ? I("refresh") : I("play"));
         big.style.visibility = playing ? "hidden" : "visible";
       }
       function stop() { playing = false; clearInterval(tick); tick = null; paint(); }
@@ -1659,10 +1658,10 @@
         status.textContent = phase === "recording" ? "Recording" : phase === "paused" ? "Paused" : phase === "finished" ? "Recording saved" : "Tap to record";
         status.style.color = phase === "recording" ? "var(--vl-theme-danger)" : "";
         mainBtn.classList.toggle("on", phase === "recording" || phase === "paused");
-        mainBtn.innerHTML = phase === "recording" || phase === "paused" ? "&#9632;" : "&#9679;";
+        mainBtn.innerHTML = phase === "recording" || phase === "paused" ? I("stop") : I("record");
         mainBtn.setAttribute("aria-label", phase === "recording" || phase === "paused" ? "Stop recording" : "Record");
         pauseBtn.hidden = !(phase === "recording" || phase === "paused");
-        pauseBtn.innerHTML = phase === "paused" ? "&#9654;" : "&#10074;&#10074;";
+        pauseBtn.innerHTML = phase === "paused" ? I("play") : I("pause");
         pauseBtn.setAttribute("aria-label", phase === "paused" ? "Resume recording" : "Pause recording");
         Array.prototype.forEach.call(bars, function (b, idx) {
           b.style.height = (phase === "recording" ? 8 + Math.random() * 24 : 8 + (idx % 5) * 3) + "px";
@@ -1735,7 +1734,7 @@
           b.type = "button";
           b.className = "mgx";
           b.setAttribute("aria-label", "Remove " + name);
-          b.innerHTML = "&#10005;";
+          b.innerHTML = I("close");
           b.addEventListener("click", function (e) { e.stopPropagation(); items.splice(idx, 1); paint(); });
           t.appendChild(b);
           strip.appendChild(t);
@@ -1744,7 +1743,7 @@
         add.type = "button";
         add.className = "mgt mgadd";
         add.setAttribute("aria-label", "Add media");
-        add.innerHTML = "+";
+        add.innerHTML = I("add");
         add.addEventListener("click", function () { items.push("Photo " + (items.length + 1)); paint(); });
         strip.appendChild(add);
         count.textContent = items.length + (items.length === 1 ? " item" : " items");
@@ -1770,7 +1769,7 @@
         var h = '<div class="tr head">';
         cols.forEach(function (name, idx) {
           var on = sortCol === idx;
-          h += '<button type="button" class="th' + (on ? " on" : "") + '" data-c="' + idx + '">' + name + (on ? (asc ? " &#9650;" : " &#9660;") : "") + "</button>";
+          h += '<button type="button" class="th' + (on ? " on" : "") + '" data-c="' + idx + '">' + name + (on ? " " + (asc ? I("arrowUp") : I("arrowDown")) : "") + "</button>";
         });
         h += "</div>";
         order.forEach(function (ri) {
@@ -1830,7 +1829,7 @@
             var leaf = !node.c || !node.c.length;
             var isOpen = !!open[node.n];
             h += '<div class="tvr' + (sel === node.n ? " on" : "") + '" data-n="' + node.n + '" style="padding-left:' + (12 + depth * 16) + 'px">' +
-              (leaf ? '<span class="tvleaf">&#9671;</span>' : '<button type="button" class="tvc" data-t="' + node.n + '" aria-label="' + (isOpen ? "Collapse " : "Expand ") + node.n + '">' + (isOpen ? "&#9660;" : "&#9654;") + "</button>") +
+              (leaf ? '<span class="tvleaf">' + I("file") + '</span>' : '<button type="button" class="tvc" data-t="' + node.n + '" aria-label="' + (isOpen ? "Collapse " : "Expand ") + node.n + '">' + (isOpen ? I("chevronDown") : I("chevronRight")) + "</button>") +
               node.n + "</div>";
             if (!leaf && isOpen) walk(node.c, depth + 1);
           });
@@ -1921,7 +1920,7 @@
         input.type = show ? "text" : "password";
         eye.setAttribute("aria-pressed", String(show));
         eye.setAttribute("aria-label", show ? "Hide password" : "Show password");
-        eye.textContent = show ? "◌" : "◉";
+        eye.innerHTML = show ? I("visibilityOff") : I("visibility");
       });
     },
     PhoneInput: function (card, demo) {
@@ -1940,7 +1939,7 @@
       }
       code.addEventListener("click", function () {
         idx = (idx + 1) % codes.length;
-        code.textContent = codes[idx][0] + " ▾";
+        code.innerHTML = codes[idx][0] + " " + I("chevronDown");
         code.setAttribute("aria-label", "Country code " + codes[idx][0]);
         if (note) note.textContent = codes[idx][1] + " · tap the code to change";
       });
@@ -1966,7 +1965,7 @@
         var n = parseFloat(input.value) || 0;
         if (unit === "kg") { unit = "lb"; input.value = (n * 2.20462).toFixed(1); }
         else { unit = "kg"; input.value = (n / 2.20462).toFixed(1); }
-        btn.textContent = unit + " ▾";
+        btn.innerHTML = unit + " " + I("chevronDown");
         btn.setAttribute("aria-label", "Unit " + unit);
       });
     },
@@ -2010,7 +2009,7 @@
         menu.hidden = !v;
         toggle.setAttribute("aria-expanded", String(v));
         toggle.setAttribute("aria-label", v ? "Hide options" : "Show options");
-        toggle.textContent = v ? "▴" : "▾";
+        toggle.innerHTML = v ? I("chevronUp") : I("chevronDown");
       }
       input.addEventListener("input", function () { filter(); open(true); });
       input.addEventListener("focus", function () { filter(); open(true); });
@@ -2034,7 +2033,7 @@
         rows.forEach(function (r) {
           var on = r.getAttribute("aria-pressed") === "true";
           r.classList.toggle("on", on);
-          r.querySelector(".nx-box").textContent = on ? "✓" : "";
+          r.querySelector(".nx-box").innerHTML = on ? I("check") : "";
           if (on) n += 1;
         });
         if (count) count.textContent = n + " of " + rows.length + " selected";
@@ -2104,7 +2103,7 @@
         playing = false;
         clearInterval(timer);
         timer = null;
-        btn.textContent = "▶";
+        btn.innerHTML = I("play");
         btn.setAttribute("aria-pressed", "false");
         btn.setAttribute("aria-label", "Play voice message");
       }
@@ -2113,13 +2112,13 @@
           clearInterval(timer);
           timer = null;
           playing = false;
-          btn.textContent = "▶";
+          btn.innerHTML = I("play");
           btn.setAttribute("aria-pressed", "false");
           btn.setAttribute("aria-label", "Play voice message");
           return;
         }
         playing = true;
-        btn.textContent = "❚❚";
+        btn.innerHTML = I("pause");
         btn.setAttribute("aria-pressed", "true");
         btn.setAttribute("aria-label", "Pause voice message");
         timer = setInterval(function () {
@@ -2192,7 +2191,7 @@
       var p = 68;
       function draw() {
         ring.style.setProperty("--p", String(p));
-        val.textContent = p >= 100 ? "✓" : p + "%";
+        val.innerHTML = p >= 100 ? I("check") : p + "%";
       }
       if (up) up.addEventListener("click", function () { p = Math.min(100, p + 8); draw(); });
       if (dn) dn.addEventListener("click", function () { p = Math.max(0, p - 8); draw(); });
@@ -2210,7 +2209,7 @@
           s.classList.toggle("active", i === cur);
           s.classList.remove("failed");
           var mark = s.querySelector("i");
-          mark.textContent = i <= cur ? (i < cur ? "✓" : String(i + 1)) : String(i + 1);
+          mark.innerHTML = i <= cur ? (i < cur ? I("check") : String(i + 1)) : String(i + 1);
         });
         if (note) note.textContent = "Step " + (cur + 1) + " of " + steps.length + ": " + steps[cur].querySelector("small").textContent;
         btn.disabled = cur >= steps.length - 1;
@@ -2328,14 +2327,14 @@
         running = false;
         clearInterval(timer);
         timer = null;
-        btn.textContent = "▶";
+        btn.innerHTML = I("play");
         btn.setAttribute("aria-label", "Start timer");
       }
       btn.addEventListener("click", function () {
         if (running) { stop(); return; }
         if (left <= 0) left = total;
         running = true;
-        btn.textContent = "❚❚";
+        btn.innerHTML = I("pause");
         btn.setAttribute("aria-label", "Pause timer");
         timer = setInterval(function () {
           left -= 1;
@@ -2440,18 +2439,21 @@ HANDLERS.SortMenu = function (card, demo) {
       });
       opts.forEach(function (o) {
         o.addEventListener("click", function () {
-          opts.forEach(function (x) { x.classList.remove("on"); x.textContent = x.textContent.replace(" ✓", ""); });
+          opts.forEach(function (x) {
+            x.classList.remove("on");
+            x.textContent = x.textContent.replace(/\s+/g, " ").trim();
+          });
           o.classList.add("on");
           var label = o.textContent.trim();
-          o.textContent = label + " ✓";
-          toggle.textContent = "Sort · " + label + " ▾";
+          o.innerHTML = label + ' <span aria-hidden="true">' + I("check") + "</span>";
+          toggle.innerHTML = "Sort · " + label + " " + I("chevronDown");
           menu.hidden = true;
           toggle.setAttribute("aria-expanded", "false");
         });
       });
       dir.addEventListener("click", function () {
         asc = !asc;
-        dir.textContent = asc ? "↑ Ascending" : "↓ Descending";
+        dir.innerHTML = (asc ? I("arrowUp") : I("arrowDown")) + (asc ? " Ascending" : " Descending");
       });
     };
 HANDLERS.SortableChipRow = function (card, demo) {
@@ -2512,7 +2514,7 @@ HANDLERS.GroupedList = function (card, demo) {
             o.classList.toggle("on", on);
             o.setAttribute("aria-pressed", String(on));
             var mark = o.lastElementChild;
-            if (mark) mark.textContent = on ? "✓" : "›";
+            if (mark) mark.innerHTML = on ? I("check") : I("chevronRight");
           });
         });
       });
@@ -2566,7 +2568,7 @@ HANDLERS.ProductCard = function (card, demo) {
       var added = false;
       add.addEventListener("click", function () {
         added = !added;
-        add.textContent = added ? "Added ✓" : "Add to cart";
+        add.innerHTML = added ? "Added " + I("check") : "Add to cart";
         add.classList.toggle("primary", !added);
         toast(added ? "Added to cart" : "Removed from cart");
       });
@@ -2639,7 +2641,7 @@ HANDLERS.PlanCard = function (card, demo) {
       var on = false;
       btn.addEventListener("click", function () {
         on = !on;
-        btn.textContent = on ? "Selected ✓" : "Choose Pro";
+        btn.innerHTML = on ? "Selected " + I("check") : "Choose Pro";
         btn.classList.toggle("primary", !on);
         toast(on ? "Pro selected" : "Pro deselected");
       });
@@ -2699,7 +2701,7 @@ HANDLERS.NewsCard = function (card, demo) {
       var saved = false;
       btn.addEventListener("click", function () {
         saved = !saved;
-        btn.textContent = saved ? "★" : "☆";
+        btn.innerHTML = saved ? I("bookmark") : I("bookmarkBorder");
         btn.setAttribute("aria-pressed", String(saved));
         btn.setAttribute("aria-label", saved ? "Remove bookmark" : "Bookmark article");
         toast(saved ? "Bookmarked" : "Bookmark removed");
@@ -2712,7 +2714,7 @@ HANDLERS.EventCard = function (card, demo) {
       var on = false, base = 48;
       btn.addEventListener("click", function () {
         on = !on;
-        btn.textContent = on ? "Going ✓" : "RSVP";
+        btn.innerHTML = on ? "Going " + I("check") : "RSVP";
         btn.classList.toggle("primary", !on);
         count.textContent = String(base + (on ? 1 : 0));
         toast(on ? "You're going" : "RSVP cancelled");
@@ -2731,7 +2733,7 @@ HANDLERS.ContactCard = function (card, demo) {
         toggle.addEventListener("click", function () {
           open = !open;
           details.hidden = !open;
-          toggle.textContent = open ? "▴" : "▾";
+          toggle.innerHTML = open ? I("chevronUp") : I("chevronDown");
           toggle.setAttribute("aria-expanded", String(open));
           toggle.setAttribute("aria-label", open ? "Hide details" : "Show details");
         });
@@ -2806,7 +2808,7 @@ HANDLERS.ProgressSteps = function (card, demo) {
           var dot = s.querySelector(".g3-stepdot");
           s.classList.toggle("done", i < cur);
           s.classList.toggle("current", i === cur);
-          dot.textContent = i < cur ? "✓" : String(i + 1);
+          dot.innerHTML = i < cur ? I("check") : String(i + 1);
         });
         lines.forEach(function (l, i) { l.classList.toggle("on", i < cur); });
       }
@@ -2847,9 +2849,9 @@ HANDLERS.Lightbox = function (card, demo) {
       var next = demo.querySelector('[data-g3="lb-next"]');
       var close = demo.querySelector('[data-g3="lb-close"]');
       var reopen = demo.querySelector('[data-g3="lb-reopen"]');
-      var glyphs = ["▣", "◫", "◨"], i = 0;
+      var glyphs = ["image", "camera", "videocam"], i = 0;
       function draw() {
-        if (glyph) glyph.textContent = glyphs[i % glyphs.length];
+        if (glyph) glyph.innerHTML = I(glyphs[i % glyphs.length]);
         if (count) count.textContent = (i + 1) + " / 3";
       }
       if (prev) prev.addEventListener("click", function () { i = (i + 2) % 3; draw(); });
@@ -2945,7 +2947,7 @@ HANDLERS.Flashcard = function (card, demo) {
       }
       if (reveal) reveal.addEventListener("click", function () { show(true); });
       if (again) again.addEventListener("click", function () { show(false); });
-      if (know) know.addEventListener("click", function () { know.textContent = "Got it ✓"; });
+      if (know) know.addEventListener("click", function () { know.innerHTML = "Got it " + I("check"); });
     };
 HANDLERS.PollCard = function (card, demo) {
       var opts = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="pc-opt"]'));
@@ -3010,7 +3012,7 @@ HANDLERS.RatingPrompt = function (card, demo) {
       var later = demo.querySelector('[data-g3="rp-later"]');
       var rating = 0;
       function draw() {
-        stars.forEach(function (s, n) { s.textContent = n < rating ? "★" : "☆"; s.classList.toggle("on", n < rating); });
+        stars.forEach(function (s, n) { s.innerHTML = n < rating ? I("star") : I("starOutline"); s.classList.toggle("on", n < rating); });
         if (submit) submit.disabled = rating === 0;
       }
       stars.forEach(function (s, n) {
@@ -3074,7 +3076,7 @@ HANDLERS.FeedbackForm = function (card, demo) {
         if (!msg || !msg.value.trim()) { draw(); return; }
         toast("Feedback sent");
         if (msg) msg.disabled = true;
-        if (send) { send.textContent = "Sent ✓"; send.disabled = true; }
+        if (send) { send.innerHTML = "Sent " + I("check"); send.disabled = true; }
       });
       draw();
     };
@@ -3084,7 +3086,7 @@ HANDLERS.FormErrorSummary = function (card, demo) {
       var list = demo.querySelector('[data-g3="fe-list"]');
       var dismiss = demo.querySelector('[data-g3="fe-dismiss"]');
       function draw() {
-        var left = rows.filter(function (b) { return !b.disabled && b.textContent !== "✓"; }).length;
+        var left = rows.filter(function (b) { return !b.disabled; }).length;
         if (title && list && !list.hidden) title.textContent = left === 0 ? "All errors resolved" : left + " fields need attention";
       }
       rows.forEach(function (b) {
@@ -3093,7 +3095,7 @@ HANDLERS.FormErrorSummary = function (card, demo) {
           if (row) row.classList.add("done");
           var small = row ? row.querySelector("small") : null;
           if (small) small.style.textDecoration = "line-through";
-          b.textContent = "✓";
+          b.innerHTML = I("check");
           b.disabled = true;
           draw();
         });
@@ -3122,7 +3124,7 @@ HANDLERS.UpdatePrompt = function (card, demo) {
         if (bar) bar.hidden = false;
         btn.textContent = "Downloading…";
         btn.disabled = true;
-        setTimeout(function () { btn.textContent = "Update ready ✓"; toast("Update ready"); }, 700);
+        setTimeout(function () { btn.innerHTML = "Update ready " + I("check"); toast("Update ready"); }, 700);
       });
     };
 HANDLERS.PaywallSheet = function (card, demo) {
@@ -3233,7 +3235,7 @@ HANDLERS.TaskRow = function (card, demo) {
         b.addEventListener("click", function () {
           var on = !b.classList.contains("on");
           b.classList.toggle("on", on);
-          b.textContent = on ? "●" : "○";
+          b.innerHTML = on ? I("checkCircle") : I("radioOutline");
           var row = b.parentNode;
           var title = row ? row.querySelector("b") : null;
           if (title) title.classList.toggle("done", on);
@@ -3257,7 +3259,7 @@ HANDLERS.FolderRow = function (card, demo) {
       head.addEventListener("click", function () {
         kids.hidden = !kids.hidden;
         head.setAttribute("aria-expanded", String(!kids.hidden));
-        if (chev) chev.textContent = kids.hidden ? "▸" : "▾";
+        if (chev) chev.innerHTML = kids.hidden ? I("chevronRight") : I("chevronDown");
       });
     };
 HANDLERS.FileCard = function (card, demo) {
@@ -3268,7 +3270,7 @@ HANDLERS.FileCard = function (card, demo) {
           r.classList.toggle("on", on);
           r.setAttribute("aria-pressed", String(on));
           var radio = r.querySelector(".g4-file-radio");
-          if (radio) radio.textContent = on ? "●" : "○";
+          if (radio) radio.innerHTML = on ? I("record") : I("radioOutline");
         });
       });
     };
@@ -3357,7 +3359,7 @@ HANDLERS.FloatingPanel = function (card, demo) {
       if (!toggle || !body) return;
       toggle.addEventListener("click", function () {
         body.hidden = !body.hidden;
-        toggle.textContent = body.hidden ? "⌃" : "⌄";
+        toggle.innerHTML = body.hidden ? I("chevronUp") : I("chevronDown");
         toggle.setAttribute("aria-expanded", String(!body.hidden));
       });
     };

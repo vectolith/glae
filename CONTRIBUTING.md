@@ -29,7 +29,7 @@ Components by group, as they appear on the showcase page.
 | Feedback & system | 6 | ErrorState, RetryBanner, ConnectivityPill, LiveDot, WizardHeader, TimerRing |
 | Pickers & filters | 5 | DateRangePicker, FilterBar, SortMenu, SortableChipRow, SearchSuggestionRow |
 | Layout & lists | 9 | StickyHeader, GroupedList, SectionFooter, Footnote, ToolbarBar, BottomActionBar, DragReorderList, FloatingPanel, KeyboardShortcutSheet |
-| Commerce | 8 | ProductCard, CartLine, CouponField, PaymentMethodRow, ReceiptCard, PlanCard, SubscriptionRow, UsageCard |
+| Commerce | 9 | ProductCard, CartLine, CouponField, PaymentMethodRow, BrandMark, ReceiptCard, PlanCard, SubscriptionRow, UsageCard |
 | Content & people | 7 | ReviewCard, StarSummary, NewsCard, EventCard, LeaderboardRow, ContactCard, PersonRow |
 | Flows & feedback | 4 | QuoteBlock, InfoPanel, LoadingOverlay, ProgressSteps |
 | Media & capture | 6 | ShareSheet, Lightbox, StoryViewer, StickerPicker, ImageCropper, MediaMosaic |

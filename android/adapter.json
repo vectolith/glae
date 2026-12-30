@@ -193,6 +193,7 @@
         "StopwatchDisplay": "src/main/kotlin/com/vectolith/uiux/StopwatchDisplay.kt",
         "DragReorderList": "src/main/kotlin/com/vectolith/uiux/DragReorderList.kt",
         "FloatingPanel": "src/main/kotlin/com/vectolith/uiux/FloatingPanel.kt",
-        "KeyboardShortcutSheet": "src/main/kotlin/com/vectolith/uiux/KeyboardShortcutSheet.kt"
+        "KeyboardShortcutSheet": "src/main/kotlin/com/vectolith/uiux/KeyboardShortcutSheet.kt",
+        "BrandMark": "src/main/kotlin/com/vectolith/uiux/BrandMark.kt"
     }
 }

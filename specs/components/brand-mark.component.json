@@ -1,0 +1,33 @@
+{
+  "name": "BrandMark",
+  "description": "Monochrome brand mark for a payment card or sign-in provider — Visa, Mastercard, American Express, Discover, PayPal, Apple Pay, Google Pay, Apple, Google, GitHub or X — drawn in a single theme ink tone.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "visa",
+    "mastercard",
+    "amex",
+    "discover",
+    "paypal",
+    "applepay",
+    "googlepay",
+    "apple",
+    "google",
+    "github",
+    "x"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "opacity.disabled",
+    "icon.large",
+    "space.2"
+  ],
+  "states": [
+    "default",
+    "muted",
+    "disabled"
+  ]
+}

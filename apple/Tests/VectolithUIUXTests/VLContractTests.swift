@@ -101,9 +101,10 @@ final class VLContractTests: XCTestCase {
         VLStopwatchDisplay.self,
         VLDragReorderList.self,
         VLFloatingPanel.self,
-        VLKeyboardShortcutSheet.self
+        VLKeyboardShortcutSheet.self,
+        VLBrandMark.self
         ]
-        XCTAssertEqual(types.count, 191)
+        XCTAssertEqual(types.count, 192)
     }
 
     /// Smoke test: the shared building blocks construct without a host app.

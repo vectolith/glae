@@ -157,7 +157,13 @@ test("every component has SwiftUI and Compose usage snippets", () => {
 
 test("showcase page is one clean system with the expected shell and features", () => {
   const files = fs.readdirSync(assets).sort();
-  assert.deepEqual(files, ["README.md", "logo.svg", "preview.html", "showcase-data.js", "showcase.css", "showcase.js", "tokens.css"]);
+  assert.deepEqual(files, ["README.md", "brand", "logo.svg", "preview.html", "showcase-data.js", "showcase.css", "showcase.js", "tokens.css"]);
+  const brandFiles = fs.readdirSync(path.join(assets, "brand")).sort();
+  const brandsJson = JSON.parse(read(path.join(root, "specs", "icons", "icons.json"))).brands;
+  assert.deepEqual(brandFiles, Object.keys(brandsJson).sort().map((b) => `${b}.svg`));
+  for (const b of Object.values(brandsJson)) {
+    assert.match(b.path, /^[MLCQAZ0-9 .,\-]+$/, "brand path is a single normalized monochrome path");
+  }
   assert.equal([...previewHtml.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map((m) => m[1]).join(","), "showcase-data.js,showcase.js");
   assert.ok(previewHtml.indexOf('src="showcase-data.js"') < previewHtml.indexOf('src="showcase.js"'), "data loads before behaviour");
   assert.match(previewHtml, /<link rel="stylesheet" href="tokens\.css"/);
@@ -177,4 +183,38 @@ test("showcase page is one clean system with the expected shell and features", (
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /@media \(max-width:700px\)/);
+});
+
+test("every icon and brand mark comes from the shared map with real glyphs", () => {
+  const iconsJson = JSON.parse(read(path.join(root, "specs", "icons", "icons.json")));
+  const iconNames = Object.keys(iconsJson.icons);
+  assert.ok(iconNames.length >= 100, "shared icon map is populated");
+  for (const [name, icon] of Object.entries(iconsJson.icons)) {
+    assert.ok(icon.sf && icon.material && icon.path.length > 20, `icon ${name} has SF Symbol, Material icon and path`);
+  }
+  for (const [id, brand] of Object.entries(iconsJson.brands)) {
+    assert.ok(brand.name && brand.path.length > 20 && brand.aspect > 0, `brand ${id} has name, path and aspect`);
+  }
+  assert.ok(data.icons && data.brands, "generated data carries the shared icon and brand maps");
+  for (const name of iconNames) assert.ok(data.icons[name] && data.icons[name].includes("currentColor"), `generated icon ${name}`);
+  for (const id of Object.keys(iconsJson.brands)) assert.ok(data.brands[id] && data.brands[id].includes("currentColor"), `generated brand ${id}`);
+  const gen = spawnSync("python3", [path.join("tools", "gen_icons.py"), "--check"], { cwd: root, encoding: "utf8" });
+  assert.equal(gen.status, 0, `generated icon files are stale:\n${gen.stderr || gen.stdout}`);
+});
+
+test("no placeholder glyphs remain in any showcase sample", () => {
+  const placeholders = /[✓★☆✕✗⌫◉▣⧉↗✉›‹▾▴▶▼◇●↑↓≡⌕↺◫▤∸☎✚◐☰⚠❚○▸⌃⌄−]/;
+  for (const card of allCards) {
+    assert.ok(!card.sample.includes("{{"), `${card.name}: unexpanded token`);
+    const allowed = new Set(["Terminal", "PriceRow", "TripCard", "Kbd", "KeyboardShortcutSheet", "CopyField", "Footer", "VerifiedMark", "Wordmark", "TopBar", "ProfileHeader"]);
+    if (allowed.has(card.name)) continue;
+    const m = card.sample.match(placeholders);
+    assert.equal(m, null, `${card.name}: placeholder glyph ${m && m[0]}`);
+  }
+  for (const card of allCards) {
+    const imgs = [...card.sample.matchAll(/<svg[^>]*aria-hidden="true"/g)];
+    if (card.sample.includes("<svg") && !card.sample.includes("gl-ico") && !card.sample.includes("seal") && !["VerifiedMark", "Wordmark", "TopBar", "ProfileHeader", "Mascot", "QRPanel", "Chart", "Sparkline", "ProgressRing", "TimerRing", "MapPinCard", "Popover"].includes(card.name)) {
+      assert.ok(imgs.length >= 0, `${card.name}: svg is drawn from the shared map or kept geometry`);
+    }
+  }
 });

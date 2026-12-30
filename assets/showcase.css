@@ -1374,3 +1374,34 @@ a{color:inherit}
 .g4-keys-list small{font-size:11.5px;color:var(--body)}
 .g4-kbd{font-family:var(--font-heading);font-size:11px;font-weight:600;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:3px 8px}
 .g4-keys [hidden]{display:none}
+
+/* GLÆ shared icon and brand-mark system (specs/icons/icons.json) */
+.gl-ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;flex:none;line-height:0}
+.gl-brand{display:inline-block;height:18px;width:auto;vertical-align:middle;color:inherit}
+.nx-box .gl-ico{width:13px;height:13px;vertical-align:0}
+.nx-sicon .gl-ico{width:17px;height:17px;vertical-align:0}
+.nx-ico .gl-ico{width:15px;height:15px;vertical-align:0}
+.nx-iconbtn .gl-ico{width:18px;height:18px;vertical-align:0}
+.g3-stars .gl-ico{width:13px;height:13px;vertical-align:-2px}
+.g3-stars .off .gl-ico,.g3-stars .off{color:var(--faint)}
+.starbtn .gl-ico{width:22px;height:22px;vertical-align:middle}
+.g3-stepdot .gl-ico{width:11px;height:11px;vertical-align:0}
+.g4-share-ico .gl-ico,.g4-share-target .gl-ico{width:20px;height:20px;vertical-align:0}
+.g3-brand .gl-brand{width:40px;height:24px;margin:0 auto;display:block}
+.g3-paymarks{flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);margin:6px 0}
+.g3-paymarks .gl-brand{height:15px;width:auto;max-width:52px;color:var(--ink)}
+.g3-paymarks small{font-size:11px;color:var(--mute)}
+.g3-subpay{gap:6px;align-items:center;margin-top:4px}
+.g3-subpay .gl-brand{height:13px;width:auto;color:var(--ink)}
+.g3-brandgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.g3-bm{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.g3-bm-mark{display:grid;place-items:center;width:100%;height:24px;color:var(--ink)}
+.g3-bm-mark .gl-brand{width:100%;height:22px}
+.g3-bm figcaption{font-size:10px;letter-spacing:.02em;color:var(--mute)}
+.g3-brandstates{display:flex;gap:20px;align-items:center;padding:8px}
+.g3-brandstates .g3-bm-mark{width:72px}
+.g3-brandstates .g3-bm-mark.off{opacity:.4}
+.tvc .gl-ico,.tvleaf .gl-ico{width:14px;height:14px;vertical-align:0}
+.g4-folder-chev .gl-ico{width:16px;height:16px;vertical-align:0}
+.g3-menuitem .gl-ico{width:13px;height:13px;vertical-align:0}
+.g3-lb-glyph .gl-ico,#g3-lb-glyph .gl-ico{width:64px;height:64px}
