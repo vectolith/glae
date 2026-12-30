@@ -16,6 +16,10 @@ local.properties
 # Node
 node_modules/
 
+# Python
+__pycache__/
+*.pyc
+
 # Editors
 *.swp
 *~
