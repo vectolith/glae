@@ -1,5 +1,6 @@
 package com.vectolith.uiux
 
+import android.provider.Settings
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -64,6 +65,19 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Path
 
 /** Chat composer: glass pill input with a placeholder on the left and a round send button on the right. */
@@ -130,32 +144,99 @@ fun VLMessageBubble(text: String, sent: Boolean = false) {
     }
 }
 
-/** Three dots that light in sequence while the assistant is replying; static when paused. */
+/**
+ * Rounded glass speech bubble with a small two-dot tail at the lower left and three dots inside
+ * pulsing in sequence while the assistant is replying; static when paused or under reduced motion.
+ */
 @Composable
 fun VLTypingDots(paused: Boolean = false) {
     val theme = LocalVLTheme.current
-    val transition = rememberInfiniteTransition(label = "typing")
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.semantics(mergeDescendants = true) {
-            contentDescription = "Typing"
-            stateDescription = if (paused) "Paused" else "Assistant is typing"
-        },
-    ) {
-        repeat(3) { index ->
-            val pulse = transition.animateFloat(
-                initialValue = 0.3f,
-                targetValue = 1f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(VLMotion.normal * 2, delayMillis = index * 140, easing = LinearEasing),
-                    repeatMode = RepeatMode.Reverse,
-                ),
-                label = "typing-$index",
-            )
-            val alpha = if (paused) (if (index == 0) 1f else 0.45f) else pulse.value
-            Box(Modifier.size(6.dp).clip(CircleShape).background(if (alpha > 0.7f) theme.accent else theme.inkMuted.copy(alpha = alpha)))
+    val context = LocalContext.current
+    val reduceMotion = remember {
+        try {
+            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        } catch (_: Exception) {
+            false
         }
+    }
+    val still = paused || reduceMotion
+    val shape = remember { VLTypingBubbleShape() }
+    val transition = rememberInfiniteTransition(label = "typing")
+    Box(
+        modifier = Modifier
+            .size(64.dp, 44.dp)
+            .semantics(mergeDescendants = true) {
+                contentDescription = "Typing"
+                stateDescription = if (still) "Paused" else "Assistant is typing"
+            },
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(shape)
+                .background(Brush.verticalGradient(listOf(theme.glassFillTop, theme.glassFillBottom)))
+                .border(1.dp, theme.glassEdge, shape),
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(VLSpace.s1.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.offset(x = 20.5.dp, y = 14.5.dp),
+        ) {
+            repeat(3) { index ->
+                val pulse = transition.animateFloat(
+                    initialValue = 0.35f,
+                    targetValue = 1f,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(VLMotion.normal * 2, delayMillis = index * 200, easing = VLMotion.easing),
+                        repeatMode = RepeatMode.Reverse,
+                    ),
+                    label = "typing-$index",
+                )
+                val grow = transition.animateFloat(
+                    initialValue = 0.85f,
+                    targetValue = 1f,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(VLMotion.normal * 2, delayMillis = index * 200, easing = VLMotion.easing),
+                        repeatMode = RepeatMode.Reverse,
+                    ),
+                    label = "typing-scale-$index",
+                )
+                val alpha = if (still) (if (index == 0) 1f else 0.35f) else pulse.value
+                val scale = if (still) 1f else grow.value
+                Box(
+                    Modifier
+                        .size(7.dp)
+                        .graphicsLayer {
+                            scaleX = scale
+                            scaleY = scale
+                        }
+                        .clip(CircleShape)
+                        .background(theme.accent.copy(alpha = alpha)),
+                )
+            }
+        }
+    }
+}
+
+private class VLTypingBubbleShape : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val sx = size.width / 64f
+        val sy = size.height / 44f
+        val bubble = Path().apply {
+            addRoundRect(
+                RoundRect(
+                    left = 6.5f * sx,
+                    top = 0.5f * sy,
+                    right = 63.5f * sx,
+                    bottom = 35.5f * sy,
+                    cornerRadius = CornerRadius(17.5f * sy, 17.5f * sy),
+                ),
+            )
+        }
+        val tail = Path().apply { addOval(Rect(4.5f * sx, 29f * sy, 13.5f * sx, 38f * sy)) }
+        val tip = Path().apply { addOval(Rect(1f * sx, 37.5f * sy, 6f * sx, 42.5f * sy)) }
+        val merged = Path.combine(PathOperation.Union, Path.combine(PathOperation.Union, bubble, tail), tip)
+        return Outline.Generic(merged)
     }
 }
 
