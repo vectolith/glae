@@ -55,7 +55,7 @@ fun VLReactionBar(
                         .clickable(enabled = enabled, role = Role.Button) { onPick(emoji) }
                         .semantics {
                             contentDescription = spoken(emoji)
-                            selected = isOn
+                            this.selected = isOn
                         },
                 ) {
                     Text(emoji, fontSize = 18.sp)

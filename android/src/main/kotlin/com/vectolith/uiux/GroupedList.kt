@@ -67,7 +67,7 @@ fun VLGroupedList(
                                 .padding(horizontal = VLSpace.s4.dp)
                                 .semantics {
                                     contentDescription = row
-                                    selected = on
+                                    this.selected = on
                                 },
                         ) {
                             Text(

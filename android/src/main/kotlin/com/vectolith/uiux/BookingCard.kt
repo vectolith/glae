@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.sp
 fun VLBookingCard(
     modifier: Modifier = Modifier,
     service: String = "Studio session",
-    when: String = "Fri, 3 Jan · 10:00",
+    whenText: String = "Fri, 3 Jan · 10:00",
     whereText: String = "Room 204",
     status: String = "Confirmed",
     enabled: Boolean = true,
@@ -48,7 +48,7 @@ fun VLBookingCard(
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
                 VLIconView(VLIcons.calendar, tint = theme.inkMuted, size = VLIcon.medium.dp)
-                Text(when, color = theme.inkBody, fontSize = VLTypography.caption.sp)
+                Text(whenText, color = theme.inkBody, fontSize = VLTypography.caption.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
                 VLIconView(VLIcons.mapPin, tint = theme.inkMuted, size = VLIcon.medium.dp)

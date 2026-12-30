@@ -38,9 +38,9 @@ import androidx.compose.material.icons.rounded.Commit
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.CreditCard
 import androidx.compose.material.icons.rounded.DataObject
-import androidx.compose.material.icons.rounded.Database
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.DeployedCode
+import androidx.compose.material.icons.rounded.ViewInAr
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Difference
@@ -196,11 +196,11 @@ object VLIcons {
     val `closeCircle`: ImageVector get() = Icons.Rounded.Cancel
     val `cloud`: ImageVector get() = Icons.Rounded.Cloud
     val `code`: ImageVector get() = Icons.Rounded.Code
-    val `container`: ImageVector get() = Icons.Rounded.DeployedCode
+    val `container`: ImageVector get() = Icons.Rounded.ViewInAr
     val `copy`: ImageVector get() = Icons.Rounded.ContentCopy
     val `creditCard`: ImageVector get() = Icons.Rounded.CreditCard
     val `dataObject`: ImageVector get() = Icons.Rounded.DataObject
-    val `database`: ImageVector get() = Icons.Rounded.Database
+    val `database`: ImageVector get() = Icons.Rounded.Storage
     val `delete`: ImageVector get() = Icons.Rounded.Delete
     val `devices`: ImageVector get() = Icons.Rounded.Devices
     val `directions`: ImageVector get() = Icons.Rounded.Directions

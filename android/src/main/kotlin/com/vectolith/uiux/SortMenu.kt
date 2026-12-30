@@ -75,7 +75,7 @@ fun VLSortMenu(
                             .padding(horizontal = VLSpace.s3.dp)
                             .semantics {
                                 contentDescription = option
-                                selected = index == current
+                                this.selected = index == current
                             },
                     ) {
                         Text(

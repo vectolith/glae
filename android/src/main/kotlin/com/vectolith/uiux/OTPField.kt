@@ -47,7 +47,7 @@ fun VLOTPField(
                     var chars = code.padEnd(i, ' ').toMutableList()
                     if (digit != null) {
                         if (chars.size <= i) chars.add(digit) else chars[i] = digit
-                        onCodeChange(String(chars).replace(" ", "").take(length))
+                        onCodeChange(chars.joinToString("").replace(" ", "").take(length))
                         if (i < length - 1) focus[i + 1].requestFocus()
                     } else {
                         val next = code.removeRange(i, minOf(i + 1, code.length))

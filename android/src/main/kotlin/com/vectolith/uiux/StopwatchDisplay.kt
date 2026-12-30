@@ -44,7 +44,7 @@ fun VLStopwatchDisplay(
     }
     VLGlassSurface(VLGlassStyle.Surface, modifier.alpha(if (enabled) 1f else VLOpacity.disabled)) {
         Column(
-            verticalAlignment = Alignment.CenterHorizontally,
+            horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
             modifier = Modifier.fillMaxWidth().padding(VLSpace.s4.dp),
         ) {

@@ -71,15 +71,15 @@ fun VLFeedbackForm(
                         .clip(RoundedCornerShape(VLRadius.medium.dp))
                         .background(theme.surfaceRaised)
                         .border(
-                            if (message.isEmpty) 1.dp else 2.dp,
-                            if (message.isEmpty) theme.line else theme.accent,
+                            if (message.isEmpty()) 1.dp else 2.dp,
+                            if (message.isEmpty()) theme.line else theme.accent,
                             RoundedCornerShape(VLRadius.medium.dp),
                         )
                         .padding(VLSpace.s3.dp),
                 ) {
                     Text(
-                        if (message.isEmpty) "Tell us what happened" else message.take(limit),
-                        color = if (message.isEmpty) theme.inkMuted else theme.ink,
+                        if (message.isEmpty()) "Tell us what happened" else message.take(limit),
+                        color = if (message.isEmpty()) theme.inkMuted else theme.ink,
                         fontSize = VLTypography.body.sp,
                     )
                 }

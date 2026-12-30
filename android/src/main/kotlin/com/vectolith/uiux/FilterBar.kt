@@ -56,7 +56,7 @@ fun VLFilterBar(
                     .padding(horizontal = VLSpace.s3.dp)
                     .semantics {
                         contentDescription = if (count != null) "$label, $count items" else label
-                        selected = on
+                        this.selected = on
                     },
             ) {
                 Text(

@@ -122,7 +122,7 @@ fun VLRangeSlider(
                 Box(Modifier.size(14.dp).clip(CircleShape).background(theme.accent))
             }
         }
-        HStack {
+        Row {
             Text(format(bounds.start), color = theme.inkFaint, fontSize = VLTypography.caption.sp)
             Spacer(Modifier.weight(1f))
             Text(format(bounds.endInclusive), color = theme.inkFaint, fontSize = VLTypography.caption.sp)

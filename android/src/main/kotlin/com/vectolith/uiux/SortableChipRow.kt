@@ -84,7 +84,7 @@ fun VLSortableChipRow(
                     .padding(horizontal = VLSpace.s3.dp)
                     .semantics {
                         contentDescription = "$item, position ${index + 1} of ${order.size}"
-                        selected = on
+                        this.selected = on
                     },
             ) {
                 Text("≡", color = if (on) theme.onAccent.copy(alpha = 0.7f) else theme.inkMuted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)

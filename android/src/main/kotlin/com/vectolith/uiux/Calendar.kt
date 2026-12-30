@@ -55,16 +55,16 @@ fun VLCalendar(
                             Spacer(Modifier.weight(1f).height(36.dp))
                         } else {
                             val date = shown.atDay(day)
-                            val selected = date == selection
+                            val isSelected = date == selection
                             val today = date == LocalDate.now()
                             val enabled = enabledRange?.let { date in it } ?: true
                             Box(Modifier.weight(1f).height(44.dp).clip(CircleShape)
-                                .background(if (selected) theme.accent else Color.Transparent)
-                                .then(if (today && !selected) Modifier.border(1.dp, theme.lineStrong, CircleShape) else Modifier)
+                                .background(if (isSelected) theme.accent else Color.Transparent)
+                                .then(if (today && !isSelected) Modifier.border(1.dp, theme.lineStrong, CircleShape) else Modifier)
                                 .clickable(enabled = enabled) { onSelect(date) }
-                                .semantics { contentDescription = date.toString(); if (selected) selected = true },
+                                .semantics { contentDescription = date.toString(); this.selected = isSelected },
                                 contentAlignment = Alignment.Center) {
-                                Text("$day", color = if (selected) theme.onAccent else theme.ink,
+                                Text("$day", color = if (isSelected) theme.onAccent else theme.ink,
                                     fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                             }
                             day++
