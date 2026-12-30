@@ -12,45 +12,68 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - name: Download staged files
+      - name: Apply staged showcase rebuild
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
         run: |
           set -euo pipefail
-          curl -fsSL "[[file-download-link-HCG4]]" -o assets/preview.html
-          curl -fsSL "[[file-download-link-A5A3]]" -o assets/showcase.css
-          curl -fsSL "[[file-download-link-4FPH]]" -o assets/showcase.js
-          curl -fsSL "[[file-download-link-WGK2]]" -o assets/showcase-data.js
-          curl -fsSL "[[file-download-link-WKFC]]" -o assets/README.md
-          mkdir -p specs/showcase
-          curl -fsSL "[[file-download-link-43GK]]" -o specs/showcase/samples.json
-          curl -fsSL "[[file-download-link-YLTK]]" -o tools/gen_showcase.py
-          curl -fsSL "[[file-download-link-HA8K]]" -o tools/showcase.test.mjs
-          curl -fsSL "[[file-download-link-R6SR]]" -o tools/gen_snippets.py
-          curl -fsSL "[[file-download-link-53QT]]" -o README.md
-          curl -fsSL "[[file-download-link-WNJB]]" -o CONTRIBUTING.md
-          curl -fsSL "[[file-download-link-VSKF]]" -o CHANGELOG.md
-      - name: Remove retired pass scripts
-        run: |
-          set -euo pipefail
+          git fetch origin refs/heads/showcase-stage:refs/remotes/origin/showcase-stage
+          : > /tmp/stage.b64
+          for i in 0 1 2 3; do
+            git show origin/showcase-stage:.showcase-stage/$i >> /tmp/stage.b64
+          done
+          python3 - <<'PY'
+          import base64, hashlib, io, lzma, tarfile
+          data = base64.b64decode(open('/tmp/stage.b64').read())
+          assert hashlib.sha256(data).hexdigest() == "78a5e72200393d058b794e2551eaadbb746b2de1da5216ddfe068fb58a7e720e", "payload hash mismatch"
+          raw = lzma.decompress(data)
+          with tarfile.open(fileobj=io.BytesIO(raw)) as tf:
+              tf.extractall(".")
+          expected = {
+              "assets/preview.html": "21baa3e1c8de8f4a71d323eb814d42a835895fb1d5ac221f783f34a214e27bf8",
+              "assets/showcase.css": "80f8fac2c76b32748036c537bd7621a3c184edda01dfe22ae822ad2892e0b192",
+              "assets/showcase.js": "78b741527db3817eafb34622b25a83d4b7d964819046f2e72ba7610b4d432335",
+              "assets/README.md": "37522470a1999e0d956d16d054d57c5a34fa12045ce35185517fc20d398189e5",
+              "specs/showcase/samples.json": "8e67085997fc247428b526a8ebe1740ec046635aeca96be198b80207b84ca64c",
+              "tools/gen_showcase.py": "52dbb15e331ff9f66085d964e83b328bbdd974aa93661f15934873b6deeb08aa",
+              "tools/showcase.test.mjs": "2bc22fe02cd14f1af2723698456afddfcf9605deb393bc9c81a795c63915ab54",
+              "tools/gen_snippets.py": "1bec07e244c83b53dfdf1ce62cca791fe1d86bc3029e0da3e6e78b4f38ef1ad5",
+              "README.md": "269f6c9c227249812eb24c6df161037c92459fc7bf4594e1db6b149711f0f653",
+              "CONTRIBUTING.md": "91c3b039367a0b04c2724009d82a036950b661a0ba70aa46ba6faed0eab6e8ec",
+              "CHANGELOG.md": "077be97dc521d58ee9c85c59ec896e561d91bcfd898a09a5581f28b26b41c5ae",
+          }
+          for path, want in expected.items():
+              got = hashlib.sha256(open(path, "rb").read()).hexdigest()
+              assert got == want, f"{path}: {got} != {want}"
+          print("payload ok")
+          PY
           rm -f assets/components-extra.js assets/components-more.js assets/components-next.js \
             assets/descriptions.js assets/enhance.js assets/generalise.js assets/last-tone.js \
             assets/next-candidates.js assets/next-css.js assets/next-groups.js assets/next-init.js \
             assets/next-polish1.js assets/next-polish2.js assets/quality-pass.css assets/quality-pass.js \
             assets/snippets.js assets/themes.js tools/gen_spec_descriptions.py
-          rm -rf tools/__pycache__
           rm -f .github/workflows/land-showcase.yml
+          rm -rf tools/__pycache__
+      - name: Generate showcase data
+        run: |
+          set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/gen_showcase.py
+          rm -rf tools/__pycache__
       - name: Check
         run: |
           set -euo pipefail
-          python3 tools/validate_specs.py
-          python3 tools/check_platform_parity.py
-          python3 tools/check_token_drift.py
-          python3 tools/gen_showcase.py --check
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_specs.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/check_platform_parity.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/check_token_drift.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/gen_showcase.py --check
           node --test tools/showcase.test.mjs
       - name: Commit and push
         run: |
@@ -61,3 +84,4 @@ jobs:
           if git diff --cached --quiet; then echo "nothing to commit"; exit 1; fi
           git commit -m "Rebuild showcase as one generated system"
           git push origin HEAD:main
+          git push origin --delete showcase-stage
