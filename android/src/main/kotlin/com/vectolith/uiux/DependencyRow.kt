@@ -44,7 +44,7 @@ fun VLDependencyRow(
             .border(1.dp, theme.line, shape)
             .padding(horizontal = VLSpace.s3.dp, vertical = VLSpace.s1.dp),
     ) {
-        VLIconView(VLIcons.package, tint = theme.inkMuted, size = VLIcon.medium.dp)
+        VLIconView(VLIcons.`package`, tint = theme.inkMuted, size = VLIcon.medium.dp)
         Column(modifier = Modifier.weight(1f)) {
             Text(name, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace)
             Text("$version → $latest · $scope", color = theme.inkMuted, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
@@ -77,3 +77,4 @@ fun VLDependencyRow(
         }
     }
 }
+
