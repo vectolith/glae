@@ -1,0 +1,37 @@
+{
+  "name": "Lightbox",
+  "description": "Full-screen image viewer with a page counter, previous and next controls and a close action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "single",
+    "gallery"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.card",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "closed",
+    "disabled"
+  ]
+}

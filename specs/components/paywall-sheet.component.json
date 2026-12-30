@@ -1,0 +1,40 @@
+{
+  "name": "PaywallSheet",
+  "description": "Paywall sheet with trial offer, feature list, plan switch and start / restore actions.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "trial",
+    "annual",
+    "monthly"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "disabled"
+  ]
+}

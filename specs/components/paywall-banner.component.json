@@ -1,0 +1,38 @@
+{
+  "name": "PaywallBanner",
+  "description": "Inline upgrade banner with a short pitch, an upgrade button and a dismiss control.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "compact",
+    "detailed"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "dismissed"
+  ]
+}

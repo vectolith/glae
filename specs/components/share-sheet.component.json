@@ -1,0 +1,37 @@
+{
+  "name": "ShareSheet",
+  "description": "Share sheet with an item preview, a row of share destinations and secondary actions such as copy link and cancel.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "sheet",
+    "compact"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.card",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "disabled"
+  ]
+}

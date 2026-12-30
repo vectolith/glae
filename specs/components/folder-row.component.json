@@ -1,0 +1,38 @@
+{
+  "name": "FolderRow",
+  "description": "Folder row with a disclosure chevron and nested items that expand and collapse.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "collapsed",
+    "expanded"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.surfaceRaised",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "expanded",
+    "disabled"
+  ]
+}

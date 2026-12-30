@@ -10,17 +10,17 @@ Components by group, as they appear on the showcase page.
 | --- | --- | --- |
 | Surfaces & controls | 8 | GlassSurface, Button, Card, Toggle, Chip, Slider, Stepper, SegmentedControl |
 | Inputs & forms | 10 | TextField, TextArea, SearchBar, Checkbox, Radio, DatePicker, CopyField, QRPanel, FileDrop, SwipeAction |
-| Selection & input | 7 | Select, DropdownMenu, NumberField, OTPField, PinPad, TagsInput, Rating |
-| Pickers & time | 4 | TimePicker, Timeline, PullToRefresh, ScrollShade |
 | Navigation | 13 | TopBar, BottomNav, PageHeader, SectionHeader, SegmentedTabs, Drawer, AccountChip, Footer, LineScroller, Breadcrumb, Pagination, Sidebar, SplitView |
 | Overlays | 7 | Sheet, Alert, ActionSheet, Popover, ContextMenu, Banner, Toast |
 | Feedback & status | 7 | Badge, VerifiedMark, ProgressLine, ProgressRing, LineLoader, Skeleton, EmptyState |
-| Actions & status | 4 | FloatingActionButton, Tooltip, StatusPill, Kbd |
-| Actions & messages | 3 | Snackbar, ConfirmDialog, OfflineBanner |
 | Content & data | 12 | Chart, ListRow, ImageTile, StatTile, TokenIcon, Marquee, StepList, Checklist, Terminal, Avatar, AvatarStack, Wordmark |
-| Planning & data | 3 | Calendar, KeyValueList, PageDots |
-| Interaction & feedback | 4 | FocusRing, ResizablePanel, WebViewFrame, SyncIndicator |
 | Chat | 4 | Composer, MessageBubble, TypingDots, Mascot |
+| Selection & input | 7 | Select, DropdownMenu, NumberField, OTPField, PinPad, TagsInput, Rating |
+| Actions & status | 4 | FloatingActionButton, Tooltip, StatusPill, Kbd |
+| Planning & data | 3 | Calendar, KeyValueList, PageDots |
+| Pickers & time | 4 | TimePicker, Timeline, PullToRefresh, ScrollShade |
+| Interaction & feedback | 4 | FocusRing, ResizablePanel, WebViewFrame, SyncIndicator |
+| Actions & messages | 3 | Snackbar, ConfirmDialog, OfflineBanner |
 | People & content | 3 | NotificationItem, ProfileHeader, CodeBlock |
 | Media, input & data | 12 | VideoPlayer, AudioRecorder, MapPinCard, CoachMark, MediaGallery, Table, DataGrid, TreeView, MarkdownView, SegmentedToggle, ScrollableTabs, SafeAreaInset |
 | Forms & input | 8 | PasswordField, PhoneInput, CurrencyField, UnitField, RangeSlider, Combobox, MultiSelectList, WeekStrip |
@@ -28,10 +28,15 @@ Components by group, as they appear on the showcase page.
 | Data display | 9 | BarChart, DonutChart, Sparkline, Heatmap, GoalRing, PriceRow, OrderStatusTracker, SettingsRow, PresenceDot |
 | Feedback & system | 6 | ErrorState, RetryBanner, ConnectivityPill, LiveDot, WizardHeader, TimerRing |
 | Pickers & filters | 5 | DateRangePicker, FilterBar, SortMenu, SortableChipRow, SearchSuggestionRow |
-| Layout & lists | 6 | StickyHeader, GroupedList, SectionFooter, Footnote, ToolbarBar, BottomActionBar |
+| Layout & lists | 9 | StickyHeader, GroupedList, SectionFooter, Footnote, ToolbarBar, BottomActionBar, DragReorderList, FloatingPanel, KeyboardShortcutSheet |
 | Commerce | 8 | ProductCard, CartLine, CouponField, PaymentMethodRow, ReceiptCard, PlanCard, SubscriptionRow, UsageCard |
 | Content & people | 7 | ReviewCard, StarSummary, NewsCard, EventCard, LeaderboardRow, ContactCard, PersonRow |
 | Flows & feedback | 4 | QuoteBlock, InfoPanel, LoadingOverlay, ProgressSteps |
+| Media & capture | 6 | ShareSheet, Lightbox, StoryViewer, StickerPicker, ImageCropper, MediaMosaic |
+| Learning & surveys | 7 | Flashcard, PollCard, QuizCard, RatingPrompt, SurveyScale, FeedbackForm, FormErrorSummary |
+| Prompts & paywalls | 4 | UpdatePrompt, PaywallSheet, PaywallBanner, ComparisonTable |
+| Travel & tracking | 3 | MapPreviewCard, TrackingCard, TripCard |
+| Tasks & files | 7 | NoteEditor, TaskRow, ReminderRow, FolderRow, FileCard, UploadProgress, StopwatchDisplay |
 
 ## Adding a component
 

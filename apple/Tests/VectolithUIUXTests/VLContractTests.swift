@@ -71,9 +71,39 @@ final class VLContractTests: XCTestCase {
         VLQuoteBlock.self,
         VLInfoPanel.self,
         VLLoadingOverlay.self,
-        VLProgressSteps.self
+        VLProgressSteps.self,
+        VLShareSheet.self,
+        VLLightbox.self,
+        VLStoryViewer.self,
+        VLStickerPicker.self,
+        VLImageCropper.self,
+        VLMediaMosaic.self,
+        VLFlashcard.self,
+        VLPollCard.self,
+        VLQuizCard.self,
+        VLRatingPrompt.self,
+        VLSurveyScale.self,
+        VLFeedbackForm.self,
+        VLFormErrorSummary.self,
+        VLUpdatePrompt.self,
+        VLPaywallSheet.self,
+        VLPaywallBanner.self,
+        VLComparisonTable.self,
+        VLMapPreviewCard.self,
+        VLTrackingCard.self,
+        VLTripCard.self,
+        VLNoteEditor.self,
+        VLTaskRow.self,
+        VLReminderRow.self,
+        VLFolderRow.self,
+        VLFileCard.self,
+        VLUploadProgress.self,
+        VLStopwatchDisplay.self,
+        VLDragReorderList.self,
+        VLFloatingPanel.self,
+        VLKeyboardShortcutSheet.self
         ]
-        XCTAssertEqual(types.count, 161)
+        XCTAssertEqual(types.count, 191)
     }
 
     /// Smoke test: the shared building blocks construct without a host app.

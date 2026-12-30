@@ -1,0 +1,37 @@
+{
+  "name": "MediaMosaic",
+  "description": "Media mosaic grid of image tiles with an overflow count and a selectable tile.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "three",
+    "five",
+    "more"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.card",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "selected"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "TripCard",
+  "description": "Trip summary card with route, dates, status and a details toggle.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "flight",
+    "train",
+    "hotel"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "expanded",
+    "disabled"
+  ]
+}

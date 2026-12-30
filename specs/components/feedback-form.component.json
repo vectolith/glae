@@ -1,0 +1,39 @@
+{
+  "name": "FeedbackForm",
+  "description": "Feedback form with category chips, a message field, a character count and a send action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "full",
+    "compact"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.surfaceRaised",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "focused",
+    "error",
+    "sent"
+  ]
+}

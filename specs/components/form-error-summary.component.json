@@ -1,0 +1,38 @@
+{
+  "name": "FormErrorSummary",
+  "description": "Form error summary listing invalid fields with fix controls and a dismiss action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "summary",
+    "compact"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.surfaceRaised",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "resolved",
+    "dismissed"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "DragReorderList",
+  "description": "Reorderable list with drag handles and move up / move down controls.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "reorder",
+    "readonly"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "dragging",
+    "disabled"
+  ]
+}

@@ -670,6 +670,18 @@
     {
      "name": "BottomActionBar",
      "html": "<div class=\"glass g3-bottombar\" data-g3=\"bottombar\" style=\"max-width:380px\">\n  <button type=\"button\" class=\"g3-btn\" data-g3=\"bb-secondary\">Skip</button>\n  <button type=\"button\" class=\"g3-btn primary\" data-g3=\"bb-primary\" style=\"flex:1\">Continue</button>\n</div>"
+    },
+    {
+     "name": "DragReorderList",
+     "html": "<div class=\"glass g3-card g4-reorder\" data-g3=\"dragreorderlist\">\n  <div class=\"g4-re-row\" data-g3=\"dr-row\">\n    <span class=\"g4-re-handle\" aria-hidden=\"true\">≡</span>\n    <span class=\"g4-re-label\">Write the spec</span>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"dr-up\" aria-label=\"Move up\">↑</button>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"dr-down\" aria-label=\"Move down\">↓</button>\n  </div>\n  <div class=\"g4-re-row\" data-g3=\"dr-row\">\n    <span class=\"g4-re-handle\" aria-hidden=\"true\">≡</span>\n    <span class=\"g4-re-label\">Build the SwiftUI view</span>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"dr-up\" aria-label=\"Move up\">↑</button>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"dr-down\" aria-label=\"Move down\">↓</button>\n  </div>\n  <div class=\"g4-re-row\" data-g3=\"dr-row\">\n    <span class=\"g4-re-handle\" aria-hidden=\"true\">≡</span>\n    <span class=\"g4-re-label\">Update the showcase</span>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"dr-up\" aria-label=\"Move up\">↑</button>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"dr-down\" aria-label=\"Move down\">↓</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "FloatingPanel",
+     "html": "<div class=\"glass g3-card g4-panel\" data-g3=\"floatingpanel\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g4-panel-dot\" aria-hidden=\"true\">•</span>\n      <b>Inspector</b>\n    </div>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"fp-toggle\" aria-label=\"Collapse panel\" aria-expanded=\"true\">⌄</button>\n  </div>\n  <div class=\"g3-col g4-panel-body\" data-g3=\"fp-body\">\n    <small>Selected: Card</small>\n    <small>Tokens: 10</small>\n    <small>Last edited: now</small>\n  </div>\n</div>"
+    },
+    {
+     "name": "KeyboardShortcutSheet",
+     "html": "<div class=\"glass g3-card g4-keys\" data-g3=\"keyboardshortcutsheet\">\n  <b>Keyboard shortcuts</b>\n  <div class=\"g3-row\" data-g3=\"ks-tabs\">\n    <button type=\"button\" class=\"g3-chip on\" data-g3=\"ks-tab\">General</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"ks-tab\">Editing</button>\n  </div>\n  <div class=\"g3-col g4-keys-list\" data-g3=\"ks-general\">\n    <div class=\"g3-row g3-between\"><small>Search components</small><kbd class=\"g4-kbd\">⌘K</kbd></div>\n    <div class=\"g3-row g3-between\"><small>Toggle shortcuts</small><kbd class=\"g4-kbd\">⌘/</kbd></div>\n  </div>\n  <div class=\"g3-col g4-keys-list\" data-g3=\"ks-editing\" hidden>\n    <div class=\"g3-row g3-between\"><small>Save note</small><kbd class=\"g4-kbd\">⌘S</kbd></div>\n    <div class=\"g3-row g3-between\"><small>Redo</small><kbd class=\"g4-kbd\">⇧⌘Z</kbd></div>\n  </div>\n</div>"
     }
    ]
   },
@@ -761,6 +773,139 @@
     {
      "name": "ProgressSteps",
      "html": "<div class=\"g3-col\" data-g3=\"steps\" style=\"max-width:360px\">\n  <div class=\"g3-steps\" data-g3=\"ps-row\">\n    <div class=\"g3-step done\"><span class=\"g3-stepdot\">✓</span><small>Account</small></div>\n    <div class=\"g3-stepline on\"></div>\n    <div class=\"g3-step current\"><span class=\"g3-stepdot\">2</span><small>Payment</small></div>\n    <div class=\"g3-stepline\"></div>\n    <div class=\"g3-step\"><span class=\"g3-stepdot\">3</span><small>Review</small></div>\n  </div>\n  <div class=\"g3-row\">\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"ps-next\">Next step</button>\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"ps-fail\">Simulate error</button>\n  </div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Media & capture",
+   "components": [
+    {
+     "name": "ShareSheet",
+     "html": "<div class=\"glass g3-card g4-share\" data-g3=\"sharesheet\">\n  <div class=\"g3-row g4-share-head\">\n    <span class=\"g4-share-thumb\" aria-hidden=\"true\">Æ</span>\n    <div class=\"g3-col\">\n      <b>GLÆ — Components</b>\n      <small data-g3=\"ss-status\">glae.pages.dev · 24 items</small>\n    </div>\n  </div>\n  <hr class=\"g3-divider\" />\n  <div class=\"g3-row g4-share-targets\">\n    <button type=\"button\" class=\"g4-share-target\" data-g3=\"ss-target\" data-label=\"Copy\"><span class=\"g4-share-ico\" aria-hidden=\"true\">⧉</span><small>Copy</small></button>\n    <button type=\"button\" class=\"g4-share-target\" data-g3=\"ss-target\" data-label=\"Messages\"><span class=\"g4-share-ico\" aria-hidden=\"true\">✉</span><small>Messages</small></button>\n    <button type=\"button\" class=\"g4-share-target\" data-g3=\"ss-target\" data-label=\"Mail\"><span class=\"g4-share-ico\" aria-hidden=\"true\">@</span><small>Mail</small></button>\n    <button type=\"button\" class=\"g4-share-target\" data-g3=\"ss-target\" data-label=\"Save\"><span class=\"g4-share-ico\" aria-hidden=\"true\">↓</span><small>Save</small></button>\n  </div>\n  <hr class=\"g3-divider\" />\n  <div class=\"g3-row g3-between\">\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"ss-copy\">Copy link</button>\n    <button type=\"button\" class=\"g3-btn g3-small ghost\" data-g3=\"ss-cancel\">Cancel</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "Lightbox",
+     "html": "<div class=\"g3-col g4-lb\" data-g3=\"lightbox\">\n  <div class=\"g3-stage g4-lb-stage\" data-g3=\"lb-stage\">\n    <div class=\"g4-lb-img\" aria-hidden=\"true\"><span data-g3=\"lb-glyph\">▣</span></div>\n    <div class=\"g3-row g3-between g4-lb-bar\">\n      <button type=\"button\" class=\"g3-ico\" data-g3=\"lb-prev\" aria-label=\"Previous image\">‹</button>\n      <small class=\"g4-lb-count\" data-g3=\"lb-count\">1 / 3</small>\n      <button type=\"button\" class=\"g3-ico\" data-g3=\"lb-next\" aria-label=\"Next image\">›</button>\n      <button type=\"button\" class=\"g3-ico\" data-g3=\"lb-close\" aria-label=\"Close viewer\">✕</button>\n    </div>\n  </div>\n  <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"lb-reopen\" hidden>Reopen viewer</button>\n</div>"
+    },
+    {
+     "name": "StoryViewer",
+     "html": "<div class=\"glass g3-card g4-story\" data-g3=\"storyviewer\">\n  <div class=\"g4-story-bars\" data-g3=\"sv-bars\">\n    <i class=\"on\"></i><i></i><i></i>\n  </div>\n  <div class=\"g4-story-frame\" data-g3=\"sv-frame\">\n    <span data-g3=\"sv-caption\">Morning light</span>\n  </div>\n  <div class=\"g3-row\">\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"sv-pause\">Pause</button>\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"sv-next\">Next</button>\n    <button type=\"button\" class=\"g3-link\" data-g3=\"sv-close\">Close</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "StickerPicker",
+     "html": "<div class=\"glass g3-card g4-stickers\" data-g3=\"stickerpicker\">\n  <div class=\"g3-row g4-st-tabs\" data-g3=\"sp-tabs\">\n    <button type=\"button\" class=\"g3-chip on\" data-g3=\"sp-tab\">Recent</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"sp-tab\">Faces</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"sp-tab\">Objects</button>\n  </div>\n  <div class=\"g4-st-grid\" data-g3=\"sp-grid\">\n    <button type=\"button\" class=\"g4-st-cell\" data-g3=\"sp-cell\">★</button>\n    <button type=\"button\" class=\"g4-st-cell\" data-g3=\"sp-cell\">●</button>\n    <button type=\"button\" class=\"g4-st-cell\" data-g3=\"sp-cell\">◆</button>\n    <button type=\"button\" class=\"g4-st-cell\" data-g3=\"sp-cell\">▲</button>\n    <button type=\"button\" class=\"g4-st-cell\" data-g3=\"sp-cell\">✦</button>\n    <button type=\"button\" class=\"g4-st-cell\" data-g3=\"sp-cell\">✚</button>\n    <button type=\"button\" class=\"g4-st-cell\" data-g3=\"sp-cell\">☺</button>\n    <button type=\"button\" class=\"g4-st-cell\" data-g3=\"sp-cell\">♡</button>\n  </div>\n  <small class=\"g3-muted\" data-g3=\"sp-status\">Tap a sticker to pick it</small>\n</div>"
+    },
+    {
+     "name": "ImageCropper",
+     "html": "<div class=\"glass g3-card g4-crop\" data-g3=\"imagecropper\">\n  <div class=\"g4-crop-stage\">\n    <div class=\"g4-crop-frame\" data-g3=\"ic-frame\"><span>Crop area</span></div>\n  </div>\n  <div class=\"g3-row g4-crop-row\">\n    <button type=\"button\" class=\"g3-chip on\" data-g3=\"ic-aspect\" data-ratio=\"1\">1:1</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"ic-aspect\" data-ratio=\"1.333\">4:3</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"ic-aspect\" data-ratio=\"1.777\">16:9</button>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"ic-rotate\">Rotate</button>\n    <button type=\"button\" class=\"g3-btn g3-small ghost\" data-g3=\"ic-reset\">Reset</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "MediaMosaic",
+     "html": "<div class=\"glass g3-card g4-mosaic\" data-g3=\"mediamosaic\">\n  <div class=\"g4-mosaic-grid\" data-g3=\"mm-grid\">\n    <button type=\"button\" class=\"g4-mosaic-tile\" data-g3=\"mm-tile\">1</button>\n    <button type=\"button\" class=\"g4-mosaic-tile\" data-g3=\"mm-tile\">2</button>\n    <button type=\"button\" class=\"g4-mosaic-tile\" data-g3=\"mm-tile\">3</button>\n    <span class=\"g4-mosaic-more\">+3</span>\n  </div>\n  <small class=\"g3-muted\" data-g3=\"mm-status\">Tap a tile to select it</small>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Learning & surveys",
+   "components": [
+    {
+     "name": "Flashcard",
+     "html": "<div class=\"glass g3-card g4-flash\" data-g3=\"flashcard\">\n  <small class=\"g4-flash-tag\" data-g3=\"fc-tag\">QUESTION</small>\n  <p class=\"g4-flash-text\" data-g3=\"fc-text\">What does GLÆ stand for?</p>\n  <button type=\"button\" class=\"g3-btn primary g4-flash-wide\" data-g3=\"fc-reveal\">Show answer</button>\n  <div class=\"g3-row g4-flash-actions\" data-g3=\"fc-actions\" hidden>\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"fc-again\">Again</button>\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"fc-know\">Got it</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "PollCard",
+     "html": "<div class=\"glass g3-card g4-poll\" data-g3=\"pollcard\">\n  <b>Which surface do you use most?</b>\n  <div class=\"g3-col\" data-g3=\"pc-options\">\n    <button type=\"button\" class=\"g4-poll-opt\" data-g3=\"pc-opt\" data-votes=\"12\"><span>Glass</span><i class=\"g4-poll-fill\"></i><small class=\"g4-poll-pct\"></small></button>\n    <button type=\"button\" class=\"g4-poll-opt\" data-g3=\"pc-opt\" data-votes=\"7\"><span>Card</span><i class=\"g4-poll-fill\"></i><small class=\"g4-poll-pct\"></small></button>\n    <button type=\"button\" class=\"g4-poll-opt\" data-g3=\"pc-opt\" data-votes=\"3\"><span>Plain</span><i class=\"g4-poll-fill\"></i><small class=\"g4-poll-pct\"></small></button>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <small class=\"g3-muted\" data-g3=\"pc-total\">22 votes</small>\n    <button type=\"button\" class=\"g3-link\" data-g3=\"pc-undo\" hidden>Undo</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "QuizCard",
+     "html": "<div class=\"glass g3-card g4-quiz\" data-g3=\"quizcard\">\n  <b>Which component shows a short message over the screen?</b>\n  <div class=\"g3-col\" data-g3=\"qc-options\">\n    <button type=\"button\" class=\"g4-quiz-opt\" data-g3=\"qc-opt\">Popover</button>\n    <button type=\"button\" class=\"g4-quiz-opt\" data-g3=\"qc-opt\">Toast</button>\n    <button type=\"button\" class=\"g4-quiz-opt\" data-g3=\"qc-opt\">Sheet</button>\n  </div>\n  <small class=\"g4-quiz-fb\" data-g3=\"qc-fb\" hidden></small>\n  <div class=\"g3-row\">\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"qc-check\">Check answer</button>\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"qc-retry\" hidden>Try again</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "RatingPrompt",
+     "html": "<div class=\"glass g3-card g4-rate\" data-g3=\"ratingprompt\">\n  <b data-g3=\"rp-q\">Enjoying GLÆ?</b>\n  <div class=\"g4-rate-stars\" data-g3=\"rp-stars\">\n    <button type=\"button\" class=\"g4-rate-star\" data-g3=\"rp-star\" aria-label=\"1 star\">☆</button>\n    <button type=\"button\" class=\"g4-rate-star\" data-g3=\"rp-star\" aria-label=\"2 stars\">☆</button>\n    <button type=\"button\" class=\"g4-rate-star\" data-g3=\"rp-star\" aria-label=\"3 stars\">☆</button>\n    <button type=\"button\" class=\"g4-rate-star\" data-g3=\"rp-star\" aria-label=\"4 stars\">☆</button>\n    <button type=\"button\" class=\"g4-rate-star\" data-g3=\"rp-star\" aria-label=\"5 stars\">☆</button>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"rp-submit\" disabled>Submit</button>\n    <button type=\"button\" class=\"g3-btn g3-small ghost\" data-g3=\"rp-later\">Not now</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "SurveyScale",
+     "html": "<div class=\"glass g3-card g4-scale\" data-g3=\"surveyscale\">\n  <b data-g3=\"ss2-q\">How easy was setup?</b>\n  <div class=\"g4-scale-row\" data-g3=\"ss2-row\">\n    <button type=\"button\" class=\"g4-scale-cell\" data-g3=\"ss2-cell\">1</button>\n    <button type=\"button\" class=\"g4-scale-cell\" data-g3=\"ss2-cell\">2</button>\n    <button type=\"button\" class=\"g4-scale-cell\" data-g3=\"ss2-cell\">3</button>\n    <button type=\"button\" class=\"g4-scale-cell\" data-g3=\"ss2-cell\">4</button>\n    <button type=\"button\" class=\"g4-scale-cell\" data-g3=\"ss2-cell\">5</button>\n  </div>\n  <div class=\"g3-row g3-between\"><small class=\"g3-muted\">Very hard</small><small class=\"g3-muted\">Very easy</small></div>\n  <div class=\"g3-row g3-between\">\n    <small class=\"g3-muted\" data-g3=\"ss2-status\">Pick a number</small>\n    <button type=\"button\" class=\"g3-link\" data-g3=\"ss2-skip\">Skip</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "FeedbackForm",
+     "html": "<div class=\"glass g3-card g4-fb\" data-g3=\"feedbackform\">\n  <div class=\"g3-row g4-fb-cats\" data-g3=\"ff-cats\">\n    <button type=\"button\" class=\"g3-chip on\" data-g3=\"ff-cat\">Bug</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"ff-cat\">Idea</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"ff-cat\">Other</button>\n  </div>\n  <textarea class=\"g4-fb-input\" data-g3=\"ff-msg\" rows=\"3\" placeholder=\"Tell us what happened\" aria-label=\"Feedback message\"></textarea>\n  <div class=\"g3-row g3-between\">\n    <small class=\"g3-muted\" data-g3=\"ff-count\">0 / 120</small>\n    <small class=\"g3-err\" data-g3=\"ff-err\" hidden>Add a short message</small>\n  </div>\n  <button type=\"button\" class=\"g3-btn primary\" data-g3=\"ff-send\">Send feedback</button>\n</div>"
+    },
+    {
+     "name": "FormErrorSummary",
+     "html": "<div class=\"glass g3-card g4-errsum\" data-g3=\"formerrorsummary\">\n  <div class=\"g3-row g3-between\">\n    <b data-g3=\"fe-title\">3 fields need attention</b>\n    <button type=\"button\" class=\"g3-link\" data-g3=\"fe-dismiss\">Dismiss</button>\n  </div>\n  <div class=\"g3-col\" data-g3=\"fe-list\">\n    <div class=\"g3-row g4-fe-row\"><span class=\"g4-fe-mark\" aria-hidden=\"true\">!</span><small>Email is required</small><button type=\"button\" class=\"g3-link\" data-g3=\"fe-fix\">Fix</button></div>\n    <div class=\"g3-row g4-fe-row\"><span class=\"g4-fe-mark\" aria-hidden=\"true\">!</span><small>Password is too short</small><button type=\"button\" class=\"g3-link\" data-g3=\"fe-fix\">Fix</button></div>\n    <div class=\"g3-row g4-fe-row\"><span class=\"g4-fe-mark\" aria-hidden=\"true\">!</span><small>Terms must be accepted</small><button type=\"button\" class=\"g3-link\" data-g3=\"fe-fix\">Fix</button></div>\n  </div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Prompts & paywalls",
+   "components": [
+    {
+     "name": "UpdatePrompt",
+     "html": "<div class=\"glass g3-card g4-update\" data-g3=\"updateprompt\">\n  <div class=\"g3-col\">\n    <b>Update available</b>\n    <small>Version 1.1.0</small>\n  </div>\n  <ul class=\"g4-up-notes\">\n    <li>New components and layouts</li>\n    <li>Faster showcase search</li>\n    <li>Bug fixes and polish</li>\n  </ul>\n  <div class=\"g3-bar\" data-g3=\"up-bar\" hidden><i style=\"width:60%\"></i></div>\n  <div class=\"g3-row g3-between\">\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"up-update\">Update</button>\n    <button type=\"button\" class=\"g3-btn g3-small ghost\" data-g3=\"up-later\">Later</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "PaywallSheet",
+     "html": "<div class=\"glass g3-card g4-paywall\" data-g3=\"paywallsheet\">\n  <b data-g3=\"pw-title\">GLÆ Pro</b>\n  <div class=\"g3-col g4-pw-feats\" data-g3=\"pw-feats\">\n    <small>✓ Every component, every platform</small>\n    <small>✓ Theme presets</small>\n    <small>✓ Priority updates</small>\n  </div>\n  <div class=\"g3-row\" data-g3=\"pw-plans\">\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"pw-plan\" data-price=\"$4 / month\">Monthly</button>\n    <button type=\"button\" class=\"g3-chip on\" data-g3=\"pw-plan\" data-price=\"$32 / year\">Annual</button>\n  </div>\n  <b class=\"g4-pw-price\" data-g3=\"pw-price\">$32 / year</b>\n  <button type=\"button\" class=\"g3-btn primary g4-pw-wide\" data-g3=\"pw-start\">Start free trial</button>\n  <button type=\"button\" class=\"g3-link\" data-g3=\"pw-restore\">Restore purchases</button>\n</div>"
+    },
+    {
+     "name": "PaywallBanner",
+     "html": "<div class=\"g3-col g4-pbanner\" data-g3=\"paywallbanner\">\n  <div class=\"glass g4-pb\" data-g3=\"pb-box\">\n    <div class=\"g3-col g4-pb-txt\">\n      <b>Unlock every GLÆ component</b>\n      <small>One licence, both platforms, all themes.</small>\n    </div>\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"pb-upgrade\">Upgrade</button>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"pb-dismiss\" aria-label=\"Dismiss banner\">✕</button>\n  </div>\n  <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"pb-show\" hidden>Show banner</button>\n</div>"
+    },
+    {
+     "name": "ComparisonTable",
+     "html": "<div class=\"glass g3-card g4-compare\" data-g3=\"comparisontable\">\n  <div class=\"g4-cmp-row g4-cmp-head\">\n    <small>Feature</small>\n    <button type=\"button\" class=\"g4-cmp-plan\" data-g3=\"ct-plan\">Free</button>\n    <button type=\"button\" class=\"g4-cmp-plan on\" data-g3=\"ct-plan\">Pro</button>\n  </div>\n  <div class=\"g4-cmp-row\"><span>Components</span><span class=\"g4-cmp-cell\">✓</span><span class=\"g4-cmp-cell on\">✓</span></div>\n  <div class=\"g4-cmp-row\"><span>Themes</span><span class=\"g4-cmp-cell\">✓</span><span class=\"g4-cmp-cell on\">✓</span></div>\n  <div class=\"g4-cmp-row\"><span>Support</span><span class=\"g4-cmp-cell\">–</span><span class=\"g4-cmp-cell on\">✓</span></div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Travel & tracking",
+   "components": [
+    {
+     "name": "MapPreviewCard",
+     "html": "<div class=\"glass g3-card g4-map\" data-g3=\"mappreviewcard\">\n  <div class=\"g4-map-frame\" data-g3=\"mp-frame\">\n    <span class=\"g4-map-pin\" aria-hidden=\"true\">◉</span>\n    <small data-g3=\"mp-dist\">1.2 mi away</small>\n  </div>\n  <div class=\"g3-col\">\n    <b>GLÆ Studio</b>\n    <small>24 Market Street, San Francisco</small>\n  </div>\n  <div class=\"g3-row\">\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"mp-dir\">Directions</button>\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"mp-more\">Details</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "TrackingCard",
+     "html": "<div class=\"glass g3-card g4-track\" data-g3=\"trackingcard\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-col\">\n      <b>GLÆ Express</b>\n      <small data-g3=\"tc-eta\">Arrives tomorrow by 6 pm</small>\n    </div>\n    <span class=\"g3-pill\" data-g3=\"tc-pill\">IN TRANSIT</span>\n  </div>\n  <div class=\"g3-col g4-track-steps\" data-g3=\"tc-steps\">\n    <div class=\"g3-row\"><i class=\"g4-track-dot on\"></i><small>Label created</small></div>\n    <div class=\"g3-row\"><i class=\"g4-track-dot on\"></i><small>Shipped</small></div>\n    <div class=\"g3-row\"><i class=\"g4-track-dot on\"></i><small>In transit</small></div>\n    <div class=\"g3-row\"><i class=\"g4-track-dot\"></i><small>Delivered</small></div>\n  </div>\n  <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"tc-advance\">Advance status</button>\n</div>"
+    },
+    {
+     "name": "TripCard",
+     "html": "<div class=\"glass g3-card g4-trip\" data-g3=\"tripcard\">\n  <div class=\"g3-row g3-between\">\n    <b class=\"g4-trip-route\">JFK → LHR</b>\n    <span class=\"g3-pill accent\">Confirmed</span>\n  </div>\n  <small class=\"g3-muted\">Jan 12 – Jan 19</small>\n  <div class=\"g3-col g4-trip-details\" data-g3=\"tr-details\" hidden>\n    <small>Flight GL 204 · 7:30 pm</small>\n    <small>Seat 12A · Window</small>\n    <small>Hotel check-in Jan 12</small>\n  </div>\n  <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"tr-more\">Show details</button>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Tasks & files",
+   "components": [
+    {
+     "name": "NoteEditor",
+     "html": "<div class=\"glass g3-card g4-note\" data-g3=\"noteeditor\">\n  <input class=\"g4-note-title\" data-g3=\"ne-title\" value=\"Release notes\" aria-label=\"Note title\" />\n  <textarea class=\"g4-note-body\" data-g3=\"ne-body\" rows=\"3\" aria-label=\"Note body\">Added new components and refreshed the showcase.</textarea>\n  <div class=\"g3-row g3-between\">\n    <small class=\"g3-muted\" data-g3=\"ne-count\">7 words · 51 characters</small>\n    <small class=\"g4-note-saved\" data-g3=\"ne-saved\" hidden>Saved ✓</small>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"ne-save\">Save note</button>\n    <button type=\"button\" class=\"g3-btn g3-small ghost\" data-g3=\"ne-discard\">Discard</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "TaskRow",
+     "html": "<div class=\"glass g3-card g4-task\" data-g3=\"taskrow\">\n  <div class=\"g3-row g4-task-row\">\n    <button type=\"button\" class=\"g4-task-check\" data-g3=\"tr-check\" aria-label=\"Mark task done\">○</button>\n    <div class=\"g3-col g4-task-main\">\n      <b data-g3=\"tr-title\">Review component specs</b>\n      <small>Due today</small>\n    </div>\n    <span class=\"g3-pill\">High</span>\n  </div>\n  <div class=\"g3-row g4-task-row g4-task-over\">\n    <button type=\"button\" class=\"g4-task-check\" data-g3=\"tr-check\" aria-label=\"Mark task done\">○</button>\n    <div class=\"g3-col g4-task-main\">\n      <b>Send theme tokens</b>\n      <small class=\"g3-err\">Overdue by 2 days</small>\n    </div>\n    <span class=\"g3-pill danger\">High</span>\n  </div>\n</div>"
+    },
+    {
+     "name": "ReminderRow",
+     "html": "<div class=\"glass g3-card g4-rem\" data-g3=\"reminderrow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-col g4-rem-main\">\n      <b>9:00 AM</b>\n      <small>Daily standup</small>\n      <small class=\"g4-rem-rep\">Every weekday</small>\n    </div>\n    <button type=\"button\" class=\"g4-rem-toggle on\" data-g3=\"rr-toggle\" aria-label=\"Turn off reminder\" aria-pressed=\"true\"><i></i></button>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-col g4-rem-main\">\n      <b>7:30 PM</b>\n      <small>Evening stretch</small>\n      <small class=\"g4-rem-rep\">Once</small>\n    </div>\n    <button type=\"button\" class=\"g4-rem-toggle\" data-g3=\"rr-toggle\" aria-label=\"Turn on reminder\" aria-pressed=\"false\"><i></i></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "FolderRow",
+     "html": "<div class=\"glass g3-card g4-folder\" data-g3=\"folderrow\">\n  <button type=\"button\" class=\"g4-folder-head\" data-g3=\"fr-toggle\" aria-expanded=\"false\">\n    <span class=\"g4-folder-chev\" aria-hidden=\"true\">▸</span>\n    <span aria-hidden=\"true\">▣</span>\n    <b>specs</b>\n    <small>12 items</small>\n  </button>\n  <div class=\"g4-folder-kids\" data-g3=\"fr-kids\" hidden>\n    <div class=\"g4-folder-kid\">components/</div>\n    <div class=\"g4-folder-kid\">tokens/</div>\n    <div class=\"g4-folder-kid\">schemas/</div>\n  </div>\n</div>"
+    },
+    {
+     "name": "FileCard",
+     "html": "<div class=\"glass g3-card g4-file\" data-g3=\"filecard\">\n  <button type=\"button\" class=\"g4-file-row\" data-g3=\"fc-file\" aria-pressed=\"false\">\n    <span class=\"g4-file-ico\" aria-hidden=\"true\">PDF</span>\n    <span class=\"g4-file-main\"><b>showcase-spec.pdf</b><small>PDF · 2.4 MB</small></span>\n    <span class=\"g4-file-radio\" aria-hidden=\"true\">○</span>\n  </button>\n  <button type=\"button\" class=\"g4-file-row\" data-g3=\"fc-file\" aria-pressed=\"false\">\n    <span class=\"g4-file-ico\" aria-hidden=\"true\">IMG</span>\n    <span class=\"g4-file-main\"><b>hero-banner.png</b><small>PNG · 860 KB</small></span>\n    <span class=\"g4-file-radio\" aria-hidden=\"true\">○</span>\n  </button>\n</div>"
+    },
+    {
+     "name": "UploadProgress",
+     "html": "<div class=\"glass g3-card g4-upload\" data-g3=\"uploadprogress\">\n  <div class=\"g3-row g3-between\">\n    <b>release-notes.pdf</b>\n    <small class=\"g4-up-pct\" data-g3=\"up-pct\">62%</small>\n  </div>\n  <div class=\"g3-bar\" data-g3=\"up-progress\"><i style=\"width:62%\"></i></div>\n  <div class=\"g3-row g3-between\">\n    <small class=\"g3-muted\">4.2 MB</small>\n    <div class=\"g3-row\">\n      <button type=\"button\" class=\"g3-link\" data-g3=\"up-pause\">Pause</button>\n      <button type=\"button\" class=\"g3-link\" data-g3=\"up-cancel\">Cancel</button>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "name": "StopwatchDisplay",
+     "html": "<div class=\"glass g3-card g4-watch\" data-g3=\"stopwatchdisplay\">\n  <div class=\"g4-watch-time\" data-g3=\"sw-time\">00:00.0</div>\n  <div class=\"g3-row g4-watch-row\">\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"sw-toggle\">Start</button>\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"sw-lap\" disabled>Lap</button>\n    <button type=\"button\" class=\"g3-btn g3-small ghost\" data-g3=\"sw-reset\" disabled>Reset</button>\n  </div>\n  <ol class=\"g4-watch-laps\" data-g3=\"sw-laps\" hidden></ol>\n</div>"
     }
    ]
   }

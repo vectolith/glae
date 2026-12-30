@@ -1,0 +1,39 @@
+{
+  "name": "StopwatchDisplay",
+  "description": "Stopwatch display with an elapsed time, lap list and start / lap / reset controls.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "idle",
+    "running",
+    "paused"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.surfaceRaised",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "running",
+    "paused"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "StoryViewer",
+  "description": "Story viewer with segmented progress bars, tap to advance, a pause toggle and a close control.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "playing",
+    "paused",
+    "ended"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.card",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "paused",
+    "ended"
+  ]
+}

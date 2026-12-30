@@ -2819,6 +2819,560 @@ HANDLERS.ProgressSteps = function (card, demo) {
       draw();
     };
 
+HANDLERS.ShareSheet = function (card, demo) {
+      var targets = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="ss-target"]'));
+      var status = demo.querySelector('[data-g3="ss-status"]');
+      var copy = demo.querySelector('[data-g3="ss-copy"]');
+      var cancel = demo.querySelector('[data-g3="ss-cancel"]');
+      targets.forEach(function (t) {
+        t.addEventListener("click", function () {
+          targets.forEach(function (o) { o.classList.toggle("on", o === t); });
+          if (status) status.textContent = "Shared to " + t.getAttribute("data-label");
+        });
+      });
+      if (copy) copy.addEventListener("click", function () {
+        if (status) status.textContent = "Link copied";
+        toast("Link copied");
+      });
+      if (cancel) cancel.addEventListener("click", function () {
+        targets.forEach(function (o) { o.classList.remove("on"); });
+        if (status) status.textContent = "Cancelled";
+      });
+    };
+HANDLERS.Lightbox = function (card, demo) {
+      var stage = demo.querySelector('[data-g3="lb-stage"]');
+      var glyph = demo.querySelector('[data-g3="lb-glyph"]');
+      var count = demo.querySelector('[data-g3="lb-count"]');
+      var prev = demo.querySelector('[data-g3="lb-prev"]');
+      var next = demo.querySelector('[data-g3="lb-next"]');
+      var close = demo.querySelector('[data-g3="lb-close"]');
+      var reopen = demo.querySelector('[data-g3="lb-reopen"]');
+      var glyphs = ["▣", "◫", "◨"], i = 0;
+      function draw() {
+        if (glyph) glyph.textContent = glyphs[i % glyphs.length];
+        if (count) count.textContent = (i + 1) + " / 3";
+      }
+      if (prev) prev.addEventListener("click", function () { i = (i + 2) % 3; draw(); });
+      if (next) next.addEventListener("click", function () { i = (i + 1) % 3; draw(); });
+      if (close && stage && reopen) close.addEventListener("click", function () { stage.hidden = true; reopen.hidden = false; });
+      if (reopen && stage) reopen.addEventListener("click", function () { stage.hidden = false; reopen.hidden = true; });
+      draw();
+    };
+HANDLERS.StoryViewer = function (card, demo) {
+      var bars = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="sv-bars"] i'));
+      var cap = demo.querySelector('[data-g3="sv-caption"]');
+      var pause = demo.querySelector('[data-g3="sv-pause"]');
+      var next = demo.querySelector('[data-g3="sv-next"]');
+      var close = demo.querySelector('[data-g3="sv-close"]');
+      var caps = ["Morning light", "Studio desk", "New components"], i = 0, paused = false;
+      function draw() {
+        bars.forEach(function (b, n) { b.classList.toggle("on", n < i); });
+        if (cap) cap.textContent = i >= caps.length ? "Story ended" : caps[i];
+        if (pause) pause.textContent = paused ? "Play" : "Pause";
+        if (next) next.disabled = i >= caps.length;
+      }
+      if (pause) pause.addEventListener("click", function () { paused = !paused; draw(); });
+      if (next) next.addEventListener("click", function () { if (!paused && i < caps.length) { i += 1; draw(); } });
+      if (close) close.addEventListener("click", function () { i = caps.length; draw(); });
+      draw();
+    };
+HANDLERS.StickerPicker = function (card, demo) {
+      var tabs = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="sp-tab"]'));
+      var cells = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="sp-cell"]'));
+      var status = demo.querySelector('[data-g3="sp-status"]');
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          tabs.forEach(function (o) { o.classList.toggle("on", o === t); });
+          if (status) status.textContent = t.textContent + " stickers";
+        });
+      });
+      cells.forEach(function (c) {
+        c.addEventListener("click", function () {
+          cells.forEach(function (o) { o.classList.toggle("on", o === c); });
+          if (status) status.textContent = "Selected: " + c.textContent;
+        });
+      });
+    };
+HANDLERS.ImageCropper = function (card, demo) {
+      var frame = demo.querySelector('[data-g3="ic-frame"]');
+      var chips = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="ic-aspect"]'));
+      var rotate = demo.querySelector('[data-g3="ic-rotate"]');
+      var reset = demo.querySelector('[data-g3="ic-reset"]');
+      var turned = false;
+      function apply() {
+        if (!frame) return;
+        frame.style.transform = turned ? "rotate(90deg)" : "none";
+      }
+      chips.forEach(function (c) {
+        c.addEventListener("click", function () {
+          chips.forEach(function (o) { o.classList.toggle("on", o === c); });
+          if (frame) frame.style.aspectRatio = c.getAttribute("data-ratio");
+        });
+      });
+      if (rotate) rotate.addEventListener("click", function () { turned = !turned; apply(); });
+      if (reset) reset.addEventListener("click", function () {
+        turned = false;
+        chips.forEach(function (o, n) { o.classList.toggle("on", n === 0); });
+        if (frame) frame.style.aspectRatio = "1";
+        apply();
+      });
+      apply();
+    };
+HANDLERS.MediaMosaic = function (card, demo) {
+      var tiles = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="mm-tile"]'));
+      var status = demo.querySelector('[data-g3="mm-status"]');
+      tiles.forEach(function (t) {
+        t.addEventListener("click", function () {
+          tiles.forEach(function (o) { o.classList.toggle("on", o === t); });
+          if (status) status.textContent = "Tile " + t.textContent + " selected";
+        });
+      });
+    };
+HANDLERS.Flashcard = function (card, demo) {
+      var tag = demo.querySelector('[data-g3="fc-tag"]');
+      var text = demo.querySelector('[data-g3="fc-text"]');
+      var reveal = demo.querySelector('[data-g3="fc-reveal"]');
+      var actions = demo.querySelector('[data-g3="fc-actions"]');
+      var again = demo.querySelector('[data-g3="fc-again"]');
+      var know = demo.querySelector('[data-g3="fc-know"]');
+      var q = "What does GLÆ stand for?", a = "A black-and-white Liquid Glass component library for SwiftUI and Compose.";
+      function show(rev) {
+        if (tag) tag.textContent = rev ? "ANSWER" : "QUESTION";
+        if (text) text.textContent = rev ? a : q;
+        if (reveal) reveal.hidden = rev;
+        if (actions) actions.hidden = !rev;
+        if (know) know.textContent = "Got it";
+      }
+      if (reveal) reveal.addEventListener("click", function () { show(true); });
+      if (again) again.addEventListener("click", function () { show(false); });
+      if (know) know.addEventListener("click", function () { know.textContent = "Got it ✓"; });
+    };
+HANDLERS.PollCard = function (card, demo) {
+      var opts = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="pc-opt"]'));
+      var total = demo.querySelector('[data-g3="pc-total"]');
+      var undo = demo.querySelector('[data-g3="pc-undo"]');
+      var picked = -1;
+      function votes() {
+        return opts.map(function (o, n) { return Number(o.getAttribute("data-votes")) + (picked === n ? 1 : 0); });
+      }
+      function draw() {
+        var v = votes(), sum = v.reduce(function (a, b) { return a + b; }, 0) || 1;
+        opts.forEach(function (o, n) {
+          var fill = o.querySelector(".g4-poll-fill"), pct = o.querySelector(".g4-poll-pct");
+          o.classList.toggle("on", picked === n);
+          if (picked >= 0) {
+            if (fill) fill.style.width = (v[n] / sum * 100) + "%";
+            if (pct) pct.textContent = Math.round(v[n] / sum * 100) + "%";
+          } else {
+            if (fill) fill.style.width = "0";
+            if (pct) pct.textContent = "";
+          }
+        });
+        if (total) total.textContent = (picked >= 0 ? "Thanks for voting · " : "") + sum + " votes";
+        if (undo) undo.hidden = picked < 0;
+      }
+      opts.forEach(function (o, n) {
+        o.addEventListener("click", function () { if (picked < 0) { picked = n; draw(); } });
+      });
+      if (undo) undo.addEventListener("click", function () { picked = -1; draw(); });
+      draw();
+    };
+HANDLERS.QuizCard = function (card, demo) {
+      var opts = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="qc-opt"]'));
+      var fb = demo.querySelector('[data-g3="qc-fb"]');
+      var check = demo.querySelector('[data-g3="qc-check"]');
+      var retry = demo.querySelector('[data-g3="qc-retry"]');
+      var correct = 1, picked = -1, checked = false;
+      function draw() {
+        opts.forEach(function (o, n) {
+          o.classList.toggle("on", picked === n);
+          o.classList.toggle("ok", checked && n === correct);
+          o.classList.toggle("bad", checked && picked === n && n !== correct);
+          o.disabled = checked;
+        });
+        if (fb) {
+          fb.hidden = !checked;
+          fb.textContent = checked ? (picked === correct ? "Correct — nice work" : "Not quite — the answer is Toast") : "";
+          fb.classList.toggle("g3-err", checked && picked !== correct);
+        }
+        if (check) check.hidden = checked;
+        if (retry) retry.hidden = !checked;
+      }
+      opts.forEach(function (o, n) { o.addEventListener("click", function () { if (!checked) { picked = n; draw(); } }); });
+      if (check) check.addEventListener("click", function () { if (picked >= 0) { checked = true; draw(); } });
+      if (retry) retry.addEventListener("click", function () { picked = -1; checked = false; draw(); });
+      draw();
+    };
+HANDLERS.RatingPrompt = function (card, demo) {
+      var stars = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="rp-star"]'));
+      var q = demo.querySelector('[data-g3="rp-q"]');
+      var submit = demo.querySelector('[data-g3="rp-submit"]');
+      var later = demo.querySelector('[data-g3="rp-later"]');
+      var rating = 0;
+      function draw() {
+        stars.forEach(function (s, n) { s.textContent = n < rating ? "★" : "☆"; s.classList.toggle("on", n < rating); });
+        if (submit) submit.disabled = rating === 0;
+      }
+      stars.forEach(function (s, n) {
+        s.addEventListener("click", function () { rating = n + 1; draw(); });
+      });
+      if (submit) submit.addEventListener("click", function () {
+        if (!rating) return;
+        if (q) q.textContent = "Thanks for rating " + rating + " of 5";
+        stars.forEach(function (s) { s.hidden = true; });
+        submit.hidden = true;
+        if (later) later.hidden = true;
+      });
+      if (later) later.addEventListener("click", function () {
+        if (q) q.textContent = "Prompt dismissed";
+        stars.forEach(function (s) { s.hidden = true; });
+        if (submit) submit.hidden = true;
+        later.hidden = true;
+      });
+      draw();
+    };
+HANDLERS.SurveyScale = function (card, demo) {
+      var cells = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="ss2-cell"]'));
+      var status = demo.querySelector('[data-g3="ss2-status"]');
+      var skip = demo.querySelector('[data-g3="ss2-skip"]');
+      var q = demo.querySelector('[data-g3="ss2-q"]');
+      var row = demo.querySelector('[data-g3="ss2-row"]');
+      cells.forEach(function (c) {
+        c.addEventListener("click", function () {
+          cells.forEach(function (o) { o.classList.toggle("on", o === c); });
+          if (status) status.textContent = "Selected " + c.textContent + " of 5";
+        });
+      });
+      if (skip) skip.addEventListener("click", function () {
+        if (q) q.textContent = "Question skipped";
+        if (row) row.hidden = true;
+        skip.hidden = true;
+        if (status) status.textContent = "";
+      });
+    };
+HANDLERS.FeedbackForm = function (card, demo) {
+      var cats = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="ff-cat"]'));
+      var msg = demo.querySelector('[data-g3="ff-msg"]');
+      var count = demo.querySelector('[data-g3="ff-count"]');
+      var err = demo.querySelector('[data-g3="ff-err"]');
+      var send = demo.querySelector('[data-g3="ff-send"]');
+      var limit = 120;
+      cats.forEach(function (c) {
+        c.addEventListener("click", function () { cats.forEach(function (o) { o.classList.toggle("on", o === c); }); });
+      });
+      function draw() {
+        var n = msg ? msg.value.length : 0;
+        if (count) count.textContent = n + " / " + limit;
+        if (err) err.hidden = n > 0;
+        if (send) send.disabled = n === 0;
+      }
+      if (msg) msg.addEventListener("input", function () {
+        if (msg.value.length > limit) msg.value = msg.value.slice(0, limit);
+        draw();
+      });
+      if (send) send.addEventListener("click", function () {
+        if (!msg || !msg.value.trim()) { draw(); return; }
+        toast("Feedback sent");
+        if (msg) msg.disabled = true;
+        if (send) { send.textContent = "Sent ✓"; send.disabled = true; }
+      });
+      draw();
+    };
+HANDLERS.FormErrorSummary = function (card, demo) {
+      var rows = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="fe-fix"]'));
+      var title = demo.querySelector('[data-g3="fe-title"]');
+      var list = demo.querySelector('[data-g3="fe-list"]');
+      var dismiss = demo.querySelector('[data-g3="fe-dismiss"]');
+      function draw() {
+        var left = rows.filter(function (b) { return !b.disabled && b.textContent !== "✓"; }).length;
+        if (title && list && !list.hidden) title.textContent = left === 0 ? "All errors resolved" : left + " fields need attention";
+      }
+      rows.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var row = b.closest ? b.closest(".g4-fe-row") : null;
+          if (row) row.classList.add("done");
+          var small = row ? row.querySelector("small") : null;
+          if (small) small.style.textDecoration = "line-through";
+          b.textContent = "✓";
+          b.disabled = true;
+          draw();
+        });
+      });
+      if (dismiss) dismiss.addEventListener("click", function () {
+        if (list) list.hidden = true;
+        if (title) title.textContent = "Errors dismissed";
+        dismiss.hidden = true;
+      });
+      draw();
+    };
+HANDLERS.UpdatePrompt = function (card, demo) {
+      var btn = demo.querySelector('[data-g3="up-update"]');
+      var later = demo.querySelector('[data-g3="up-later"]');
+      var bar = demo.querySelector('[data-g3="up-bar"]');
+      var notes = demo.querySelector(".g4-up-notes");
+      var head = demo.querySelector(".g4-update .g3-col");
+      if (later) later.addEventListener("click", function () {
+        if (notes) notes.hidden = true;
+        if (bar) bar.hidden = true;
+        if (btn) btn.hidden = true;
+        later.hidden = true;
+        if (head) head.innerHTML = "<b>Update postponed</b>";
+      });
+      if (btn) btn.addEventListener("click", function () {
+        if (bar) bar.hidden = false;
+        btn.textContent = "Downloading…";
+        btn.disabled = true;
+        setTimeout(function () { btn.textContent = "Update ready ✓"; toast("Update ready"); }, 700);
+      });
+    };
+HANDLERS.PaywallSheet = function (card, demo) {
+      var plans = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="pw-plan"]'));
+      var price = demo.querySelector('[data-g3="pw-price"]');
+      var start = demo.querySelector('[data-g3="pw-start"]');
+      var restore = demo.querySelector('[data-g3="pw-restore"]');
+      var title = demo.querySelector('[data-g3="pw-title"]');
+      plans.forEach(function (p) {
+        p.addEventListener("click", function () {
+          plans.forEach(function (o) { o.classList.toggle("on", o === p); });
+          if (price) price.textContent = p.getAttribute("data-price");
+        });
+      });
+      if (restore) restore.addEventListener("click", function () { toast("Purchases restored"); });
+      if (start) start.addEventListener("click", function () {
+        var active = plans.filter(function (p) { return p.classList.contains("on"); })[0];
+        if (title) title.textContent = "Trial started — " + (active ? active.textContent.toLowerCase() : "annual") + " plan";
+        plans.forEach(function (p) { p.hidden = true; });
+        if (price) price.hidden = true;
+        start.hidden = true;
+        if (restore) restore.hidden = true;
+      });
+    };
+HANDLERS.PaywallBanner = function (card, demo) {
+      var box = demo.querySelector('[data-g3="pb-box"]');
+      var upgrade = demo.querySelector('[data-g3="pb-upgrade"]');
+      var dismiss = demo.querySelector('[data-g3="pb-dismiss"]');
+      var show = demo.querySelector('[data-g3="pb-show"]');
+      if (upgrade) upgrade.addEventListener("click", function () { toast("Upgrade sheet opened"); });
+      if (dismiss && box && show) dismiss.addEventListener("click", function () { box.hidden = true; show.hidden = false; });
+      if (show && box) show.addEventListener("click", function () { box.hidden = false; show.hidden = true; });
+    };
+HANDLERS.ComparisonTable = function (card, demo) {
+      var plans = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="ct-plan"]'));
+      var cells = Array.prototype.slice.call(demo.querySelectorAll('.g4-cmp-cell'));
+      plans.forEach(function (p, n) {
+        p.addEventListener("click", function () {
+          plans.forEach(function (o, i) { o.classList.toggle("on", i === n); });
+          cells.forEach(function (c, i) {
+            var col = i % plans.length;
+            c.classList.toggle("on", col === n);
+          });
+        });
+      });
+    };
+HANDLERS.MapPreviewCard = function (card, demo) {
+      var frame = demo.querySelector('[data-g3="mp-frame"]');
+      var more = demo.querySelector('[data-g3="mp-more"]');
+      var dir = demo.querySelector('[data-g3="mp-dir"]');
+      if (dir) dir.addEventListener("click", function () { toast("Opening directions"); });
+      if (more && frame) more.addEventListener("click", function () {
+        var on = frame.classList.toggle("tall");
+        more.textContent = on ? "Less" : "Details";
+      });
+    };
+HANDLERS.TrackingCard = function (card, demo) {
+      var dots = Array.prototype.slice.call(demo.querySelectorAll(".g4-track-dot"));
+      var eta = demo.querySelector('[data-g3="tc-eta"]');
+      var pill = demo.querySelector('[data-g3="tc-pill"]');
+      var adv = demo.querySelector('[data-g3="tc-advance"]');
+      var cur = 2;
+      function draw() {
+        dots.forEach(function (d, n) { d.classList.toggle("on", n <= cur); });
+        var done = cur >= dots.length - 1;
+        if (eta) eta.textContent = done ? "Delivered" : "Arrives tomorrow by 6 pm";
+        if (pill) { pill.textContent = done ? "DELIVERED" : "IN TRANSIT"; pill.classList.toggle("accent", done); }
+        if (adv) adv.hidden = done;
+      }
+      if (adv) adv.addEventListener("click", function () { cur = Math.min(cur + 1, dots.length - 1); draw(); });
+      draw();
+    };
+HANDLERS.TripCard = function (card, demo) {
+      var details = demo.querySelector('[data-g3="tr-details"]');
+      var more = demo.querySelector('[data-g3="tr-more"]');
+      if (!details || !more) return;
+      more.addEventListener("click", function () {
+        details.hidden = !details.hidden;
+        more.textContent = details.hidden ? "Show details" : "Hide details";
+      });
+    };
+HANDLERS.NoteEditor = function (card, demo) {
+      var body = demo.querySelector('[data-g3="ne-body"]');
+      var count = demo.querySelector('[data-g3="ne-count"]');
+      var saved = demo.querySelector('[data-g3="ne-saved"]');
+      var save = demo.querySelector('[data-g3="ne-save"]');
+      var discard = demo.querySelector('[data-g3="ne-discard"]');
+      function draw() {
+        if (!body || !count) return;
+        var text = body.value.trim();
+        var words = text.length ? text.split(/\s+/).length : 0;
+        count.textContent = words + " words · " + body.value.length + " characters";
+        if (save) save.disabled = body.value.length === 0;
+        if (saved) saved.hidden = true;
+      }
+      if (body) body.addEventListener("input", draw);
+      if (save) save.addEventListener("click", function () { if (saved) saved.hidden = false; });
+      if (discard) discard.addEventListener("click", function () {
+        if (body) body.value = "";
+        if (saved) saved.hidden = true;
+        draw();
+      });
+      draw();
+    };
+HANDLERS.TaskRow = function (card, demo) {
+      var checks = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="tr-check"]'));
+      checks.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var on = !b.classList.contains("on");
+          b.classList.toggle("on", on);
+          b.textContent = on ? "●" : "○";
+          var row = b.parentNode;
+          var title = row ? row.querySelector("b") : null;
+          if (title) title.classList.toggle("done", on);
+        });
+      });
+    };
+HANDLERS.ReminderRow = function (card, demo) {
+      var toggles = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="rr-toggle"]'));
+      toggles.forEach(function (t) {
+        t.addEventListener("click", function () {
+          var on = t.classList.toggle("on");
+          t.setAttribute("aria-pressed", String(on));
+        });
+      });
+    };
+HANDLERS.FolderRow = function (card, demo) {
+      var head = demo.querySelector('[data-g3="fr-toggle"]');
+      var kids = demo.querySelector('[data-g3="fr-kids"]');
+      var chev = demo.querySelector(".g4-folder-chev");
+      if (!head || !kids) return;
+      head.addEventListener("click", function () {
+        kids.hidden = !kids.hidden;
+        head.setAttribute("aria-expanded", String(!kids.hidden));
+        if (chev) chev.textContent = kids.hidden ? "▸" : "▾";
+      });
+    };
+HANDLERS.FileCard = function (card, demo) {
+      var rows = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="fc-file"]'));
+      rows.forEach(function (r) {
+        r.addEventListener("click", function () {
+          var on = !r.classList.contains("on");
+          r.classList.toggle("on", on);
+          r.setAttribute("aria-pressed", String(on));
+          var radio = r.querySelector(".g4-file-radio");
+          if (radio) radio.textContent = on ? "●" : "○";
+        });
+      });
+    };
+HANDLERS.UploadProgress = function (card, demo) {
+      var pause = demo.querySelector('[data-g3="up-pause"]');
+      var cancel = demo.querySelector('[data-g3="up-cancel"]');
+      var pct = demo.querySelector('[data-g3="up-pct"]');
+      var pctEl = demo.querySelector('[data-g3="up-pct"]');
+      var bar = demo.querySelector('[data-g3="up-progress"] i');
+      var name = demo.querySelector(".g4-upload b");
+      var paused = false;
+      if (pause) pause.addEventListener("click", function () {
+        paused = !paused;
+        pause.textContent = paused ? "Resume" : "Pause";
+        if (pctEl) pctEl.textContent = paused ? "Paused" : "62%";
+      });
+      if (cancel) cancel.addEventListener("click", function () {
+        if (name) name.textContent = "Upload cancelled";
+        if (pct) pct.hidden = true;
+        if (bar) bar.style.width = "0";
+        cancel.hidden = true;
+        if (pause) { pause.textContent = "Retry"; pause.hidden = false; }
+        toast("Upload cancelled");
+      });
+    };
+HANDLERS.StopwatchDisplay = function (card, demo) {
+      var time = demo.querySelector('[data-g3="sw-time"]');
+      var toggle = demo.querySelector('[data-g3="sw-toggle"]');
+      var lapB = demo.querySelector('[data-g3="sw-lap"]');
+      var reset = demo.querySelector('[data-g3="sw-reset"]');
+      var laps = demo.querySelector('[data-g3="sw-laps"]');
+      var elapsed = 0, running = false, timer = null, lapTimes = [];
+      function fmt(s) {
+        var t = Math.round(s * 10);
+        var m = Math.floor(t / 600), sec = Math.floor((t % 600) / 10);
+        return ("0" + m).slice(-2) + ":" + ("0" + sec).slice(-2) + "." + (t % 10);
+      }
+      function draw() {
+        if (time) time.textContent = fmt(elapsed);
+        if (toggle) toggle.textContent = running ? "Stop" : (elapsed > 0 ? "Resume" : "Start");
+        if (lapB) lapB.disabled = !running;
+        if (reset) reset.disabled = elapsed === 0;
+        if (laps) {
+          laps.hidden = lapTimes.length === 0;
+          laps.innerHTML = "";
+          lapTimes.forEach(function (t, i) {
+            var li = document.createElement("li");
+            li.textContent = "Lap " + (lapTimes.length - i) + " · " + t;
+            laps.appendChild(li);
+          });
+        }
+      }
+      if (toggle) toggle.addEventListener("click", function () {
+        running = !running;
+        clearInterval(timer);
+        if (running) timer = setInterval(function () { elapsed += 0.1; draw(); }, 100);
+        draw();
+      });
+      if (lapB) lapB.addEventListener("click", function () { if (running) { lapTimes.unshift(fmt(elapsed)); draw(); } });
+      if (reset) reset.addEventListener("click", function () {
+        running = false;
+        clearInterval(timer);
+        elapsed = 0;
+        lapTimes = [];
+        draw();
+      });
+      draw();
+    };
+HANDLERS.DragReorderList = function (card, demo) {
+      var list = demo.querySelector('[data-g3="dragreorderlist"]');
+      function rows() { return Array.prototype.slice.call(demo.querySelectorAll('[data-g3="dr-row"]')); }
+      function wire() {
+        var all = rows();
+        all.forEach(function (r, i) {
+          var up = r.querySelector('[data-g3="dr-up"]');
+          var down = r.querySelector('[data-g3="dr-down"]');
+          if (up) { up.disabled = i === 0; up.onclick = function () { if (i > 0) { list.insertBefore(r, all[i - 1]); wire(); } }; }
+          if (down) { down.disabled = i === all.length - 1; down.onclick = function () { if (i < all.length - 1) { list.insertBefore(all[i + 1], r); wire(); } }; }
+        });
+      }
+      wire();
+    };
+HANDLERS.FloatingPanel = function (card, demo) {
+      var toggle = demo.querySelector('[data-g3="fp-toggle"]');
+      var body = demo.querySelector('[data-g3="fp-body"]');
+      if (!toggle || !body) return;
+      toggle.addEventListener("click", function () {
+        body.hidden = !body.hidden;
+        toggle.textContent = body.hidden ? "⌃" : "⌄";
+        toggle.setAttribute("aria-expanded", String(!body.hidden));
+      });
+    };
+HANDLERS.KeyboardShortcutSheet = function (card, demo) {
+      var tabs = Array.prototype.slice.call(demo.querySelectorAll('[data-g3="ks-tab"]'));
+      var general = demo.querySelector('[data-g3="ks-general"]');
+      var editing = demo.querySelector('[data-g3="ks-editing"]');
+      tabs.forEach(function (t, n) {
+        t.addEventListener("click", function () {
+          tabs.forEach(function (o, i) { o.classList.toggle("on", i === n); });
+          if (general) general.hidden = n !== 0;
+          if (editing) editing.hidden = n !== 1;
+        });
+      });
+    };
   render();
   wirePageFeatures();
   syncChips();

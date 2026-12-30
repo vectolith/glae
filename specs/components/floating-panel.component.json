@@ -1,0 +1,39 @@
+{
+  "name": "FloatingPanel",
+  "description": "Floating panel with a header, a collapse toggle and body content that sits over the current screen.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "expanded",
+    "collapsed"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "collapsed",
+    "dragging"
+  ]
+}
