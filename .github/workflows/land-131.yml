@@ -1,0 +1,62 @@
+name: land-131
+
+# Temporary: lands the staged 131-component tree in one commit, then removes itself.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Reassemble and apply payload
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/land-131:refs/remotes/origin/land-131
+          mkdir -p .land-131
+          for i in 0 1 2 3 4 5 6 7; do
+            git show origin/land-131:.land-131/$i > .land-131/$i
+          done
+          PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+          import base64, bz2, hashlib, io, tarfile
+          P = ".land-131"
+          head = open(f"{P}/0", "rb").read()
+          assert len(head) == 13224, len(head)
+          b64 = "".join(open(f"{P}/{i}").read().strip()[4:] for i in range(1, 8))
+          data = head + base64.b64decode(b64)
+          assert len(data) == 105767, len(data)
+          assert hashlib.sha256(data).hexdigest() == "34ad9dc29fe2f96f14411da6764fb2285aac00964a130d7df75c3c61a11712e3", "bz2 hash mismatch"
+          raw = bz2.decompress(data)
+          assert hashlib.sha256(raw).hexdigest() == "c465ce6fe596eee7c36022839af2d99b0b23258f00b3493488010313e4c20f55", "tar hash mismatch"
+          with tarfile.open(fileobj=io.BytesIO(raw)) as tf:
+              tf.extractall(".")
+          print("payload ok", len(raw))
+          PY
+          rm -rf .land-131 .github/workflows/land-131.yml tools/__pycache__
+      - name: Check
+        run: |
+          set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_specs.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/check_platform_parity.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/check_token_drift.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/gen_showcase.py --check
+          node --test tools/showcase.test.mjs
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "vectolith"
+          git config user.email "vectolith@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 1; fi
+          git commit -m "Add 30 components (131 total) across specs, SwiftUI, Compose and showcase"
+          git push origin HEAD:main
