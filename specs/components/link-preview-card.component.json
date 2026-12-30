@@ -1,0 +1,42 @@
+{
+  "name": "LinkPreviewCard",
+  "description": "Link preview card with a thumbnail, domain, title and summary, with a loading skeleton.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.line",
+    "color.surface2",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "icon.large",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "loading",
+    "pressed",
+    "focused"
+  ]
+}

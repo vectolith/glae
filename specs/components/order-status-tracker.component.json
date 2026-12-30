@@ -1,0 +1,34 @@
+{
+  "name": "OrderStatusTracker",
+  "description": "Order status tracker: horizontal or vertical steps with done, active, failed and pending states.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "horizontal",
+    "vertical"
+  ],
+  "tokens": [
+    "color.white",
+    "color.black",
+    "color.mute",
+    "color.line",
+    "color.lineStrong",
+    "color.danger",
+    "typography.body",
+    "typography.caption",
+    "space.1",
+    "space.2",
+    "space.3",
+    "space.4",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "active",
+    "complete",
+    "failed",
+    "pending"
+  ]
+}

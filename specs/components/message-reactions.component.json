@@ -1,0 +1,35 @@
+{
+  "name": "MessageReactions",
+  "description": "Row of reaction chips with counts under a message; the sender's own reaction is highlighted.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "reacted"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.line",
+    "color.surface2",
+    "theme.accent",
+    "radius.pill",
+    "typography.caption",
+    "space.1",
+    "space.2",
+    "space.3",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "reacted",
+    "pressed",
+    "focused"
+  ]
+}

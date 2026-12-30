@@ -30,7 +30,7 @@ public struct VLToggle: View {
                     Circle()
                         .fill(isOn ? theme.canvas : theme.inkMuted)
                         .frame(width: 26, height: 26)
-                        .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+                        .shadow(color: theme.glassShadow.opacity(0.25), radius: 2, y: 1)
                         .padding(3)
                 }
             }

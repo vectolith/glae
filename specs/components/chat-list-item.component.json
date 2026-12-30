@@ -1,0 +1,41 @@
+{
+  "name": "ChatListItem",
+  "description": "Conversation row: avatar with presence, name, last message, time, pin and unread count.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "direct",
+    "group",
+    "pinned"
+  ],
+  "tokens": [
+    "color.white",
+    "color.black",
+    "color.mute",
+    "color.faint",
+    "color.line",
+    "color.surface2",
+    "theme.accent",
+    "radius.card",
+    "typography.body",
+    "typography.caption",
+    "space.1",
+    "space.2",
+    "space.3",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "unread",
+    "selected",
+    "muted",
+    "disabled"
+  ]
+}

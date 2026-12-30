@@ -1,0 +1,35 @@
+{
+  "name": "WizardHeader",
+  "description": "Multi-step wizard header: back and close controls, step count, title and segmented progress.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "minimal"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.line",
+    "radius.pill",
+    "typography.title",
+    "typography.caption",
+    "space.1",
+    "space.2",
+    "space.3",
+    "icon.medium",
+    "icon.small",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "focused",
+    "disabled"
+  ]
+}

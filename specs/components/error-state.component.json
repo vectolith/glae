@@ -1,0 +1,41 @@
+{
+  "name": "ErrorState",
+  "description": "Error state: warning icon, title, muted message and a glass retry action with loading state.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "error",
+    "offline",
+    "permission"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.danger",
+    "color.line",
+    "color.surface2",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.6",
+    "icon.xlarge",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "pressed",
+    "loading",
+    "focused",
+    "disabled"
+  ]
+}

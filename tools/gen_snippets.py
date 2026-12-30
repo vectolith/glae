@@ -14,8 +14,10 @@ def split_top(s, sep=','):
         c=s[i]
         if c=='"': instr=not instr
         if not instr:
+            prev = s[i-1] if i > 0 else ''
             if c in '(<[{': depth+=1
-            elif c in ')>]}': depth-=1
+            elif c in ')>]}' or (c=='>' and prev!='-'):
+                if depth > 0: depth-=1
             if c==sep and depth==0:
                 out.append(cur.strip()); cur=''; i+=1; continue
         cur+=c; i+=1
@@ -34,8 +36,10 @@ def has_default(p):
     for i,c in enumerate(p):
         if c=='"': instr=not instr
         if instr: continue
+        prev = p[i-1] if i > 0 else ''
         if c in '(<[{': depth+=1
-        elif c in ')>]}': depth-=1
+        elif c in ')>]}' or (c=='>' and prev!='-'):
+            if depth > 0: depth-=1
         elif c=='=' and depth==0: return True
     return False
 
@@ -49,6 +53,7 @@ def swift_ph(label, typ):
     if t.startswith('['):
         inner=t[1:-1]
         if inner=='Double': return '[24, 31, 28, 42, 38]'
+        if inner=='Int': return '[24, 31, 28]'
         if inner=='String': return '["One", "Two"]'
         return '[]'
     if t in ('String','String?','String!'):
@@ -64,13 +69,20 @@ def swift_ph(label, typ):
         if 'name' in l: return '"GLÆ Studio"'
         if 'placeholder' in l: return '"Write a message"'
         if 'time' in l: return '"2m"'
+        if 'duration' in l: return '"0:24"'
+        if 'domain' in l: return '"example.com"'
+        if 'amount' in l: return '"$24.00"'
+        if 'currency' in l: return '"$"'
+        if 'unit' in l: return '"kg"'
         if 'value' in l or 'text' in l: return '"Continue"'
         return '"Title"'
     if t in ('Bool',): return 'true' if any(k in l for k in ('open','focused','selected','isOn','checked','active','enabled')) and 'enabled' not in l else 'false'
     if t.startswith('URL'): return 'URL(string: "https://example.com")' + ('' if t.endswith('?') else '!')
     if t in ('Int','Int?','CGFloat','Double','Double?','Float'):
         return '0.6' if 'value' in l and 'Double' in t else ('0.5' if t.startswith('Double') else ('160' if 'CGFloat' in t else '1'))
-    if '->' in t: return '{ }'
+    if '->' in t:
+        inner = t[t.find('(')+1:t.find(')')] if '(' in t and ')' in t else ''
+        return '{ _, _ in }' if inner.count(',') >= 1 else '{ }'
     if t == 'Reason': return '.noResults'
     if t == 'State': return '.synced'
     if t in ('Item','Item.ID','Item.ID?'): return 'nil'
@@ -132,6 +144,11 @@ def kotlin_ph(label, typ):
         if 'initial' in l or 'symbol' in l: return '"G"'
         if 'eyebrow' in l: return '"OVERVIEW"'
         if 'time' in l: return '"2m"'
+        if 'duration' in l: return '"0:24"'
+        if 'domain' in l: return '"example.com"'
+        if 'amount' in l: return '"$24.00"'
+        if 'currency' in l: return '"$"'
+        if 'unit' in l: return '"kg"'
         if 'code' in l: return '"let button = VLButton(\\"Continue\\") { }"'
         if 'url' in l: return '"https://example.com"'
         if 'address' in l: return '"0x7F4A…3A2C"'
@@ -141,7 +158,9 @@ def kotlin_ph(label, typ):
         if any(k in l for k in ('title','label','text','value','message')): return '"Title"'
         return '"Title"'
     if t=='Boolean': return 'true' if any(k in l for k in ('selected','checked','open','visible','expanded')) else 'false'
-    if t in ('Int','Long'): return '0'
+    if t in ('Int','Long'):
+        if any(k in l for k in ('count','total')): return '3'
+        return '0'
     if t in ('Float',): return '0.6f'
     if t in ('Float?',): return '0.6f'
     if t in ('Int?',): return '0'
@@ -152,6 +171,7 @@ def kotlin_ph(label, typ):
     if t.startswith('List<'):
         inner=t[5:-1]
         if inner=='String': return 'listOf("One", "Two")'
+        if inner=='Int': return 'listOf(24, 31, 28)'
         if inner=='Double': return 'listOf(24.0, 31.0, 28.0, 42.0, 38.0)'
         return 'emptyList()'
     if t.startswith('ScrollState'): return 'rememberScrollState()'
@@ -160,7 +180,9 @@ def kotlin_ph(label, typ):
     if t == 'VLConnectivity': return 'VLConnectivity.Online'
     if t.startswith('VL') and '.' not in t:
         return take_enum_case(t)
-    if '->' in t: return '{ }'
+    if '->' in t:
+        inner = t[t.find('(')+1:t.find(')')] if '(' in t and ')' in t else ''
+        return '{ _, _ in }' if inner.count(',') >= 1 else '{ }'
     if t.endswith('State') or t=='State': return 'state'
     if t=='Modifier': return 'Modifier'
     return 'TODO()'

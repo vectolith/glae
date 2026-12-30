@@ -1,0 +1,37 @@
+{
+  "name": "TimerRing",
+  "description": "Circular timer with a progress arc, tabular time readout, optional label and play/pause control.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "countdown",
+    "stopwatch"
+  ],
+  "tokens": [
+    "color.white",
+    "color.black",
+    "color.mute",
+    "color.line",
+    "radius.pill",
+    "typography.title",
+    "typography.caption",
+    "typography.numeric",
+    "space.2",
+    "space.3",
+    "icon.medium",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "running",
+    "paused",
+    "complete",
+    "disabled"
+  ]
+}

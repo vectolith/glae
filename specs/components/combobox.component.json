@@ -1,0 +1,46 @@
+{
+  "name": "Combobox",
+  "description": "Editable combo box: a glass input that filters a glass list of suggestions as you type.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "closed",
+    "open",
+    "empty"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.line",
+    "radius.pill",
+    "radius.card",
+    "typography.body",
+    "typography.caption",
+    "space.1",
+    "space.2",
+    "space.4",
+    "icon.medium",
+    "icon.small",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "stroke.underline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "focused",
+    "open",
+    "empty",
+    "disabled"
+  ]
+}

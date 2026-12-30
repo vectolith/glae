@@ -1,0 +1,30 @@
+{
+  "name": "PresenceDot",
+  "description": "Status dot for online, away, busy and offline presence with optional caption.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "online",
+    "away",
+    "busy",
+    "offline"
+  ],
+  "tokens": [
+    "color.white",
+    "color.body",
+    "color.mute",
+    "color.faint",
+    "color.danger",
+    "color.black",
+    "radius.pill",
+    "typography.caption",
+    "space.2"
+  ],
+  "states": [
+    "default",
+    "labeled",
+    "disabled"
+  ]
+}

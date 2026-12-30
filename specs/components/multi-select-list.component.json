@@ -1,0 +1,44 @@
+{
+  "name": "MultiSelectList",
+  "description": "Multi-select checklist: a titled glass card of toggleable rows with a selected count.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "disabled"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.black",
+    "color.mute",
+    "color.line",
+    "color.lineStrong",
+    "radius.card",
+    "radius.small",
+    "typography.body",
+    "typography.caption",
+    "space.1",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "focused",
+    "disabled"
+  ]
+}

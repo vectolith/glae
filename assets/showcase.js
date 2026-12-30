@@ -1911,6 +1911,440 @@
           if (err) err.hidden = true;
         });
       });
+    },
+    PasswordField: function (card, demo) {
+      var input = demo.querySelector("#nx-pw-input");
+      var eye = demo.querySelector('[data-nx="pw-eye"]');
+      if (!input || !eye) return;
+      eye.addEventListener("click", function () {
+        var show = input.type === "password";
+        input.type = show ? "text" : "password";
+        eye.setAttribute("aria-pressed", String(show));
+        eye.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        eye.textContent = show ? "◌" : "◉";
+      });
+    },
+    PhoneInput: function (card, demo) {
+      var input = demo.querySelector("#nx-phone");
+      var code = demo.querySelector('[data-nx="phone-code"]');
+      var note = demo.querySelector('[data-nx="phone-note"]');
+      if (!input || !code) return;
+      var codes = [["+1", "United States"], ["+44", "United Kingdom"], ["+234", "Nigeria"]];
+      var idx = 0;
+      function format(v) {
+        var d = v.replace(/\D/g, "").slice(0, 10);
+        if (d.length > 6) return "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
+        if (d.length > 3) return "(" + d.slice(0, 3) + ") " + d.slice(3);
+        if (d.length > 0) return "(" + d;
+        return "";
+      }
+      code.addEventListener("click", function () {
+        idx = (idx + 1) % codes.length;
+        code.textContent = codes[idx][0] + " ▾";
+        code.setAttribute("aria-label", "Country code " + codes[idx][0]);
+        if (note) note.textContent = codes[idx][1] + " · tap the code to change";
+      });
+      input.addEventListener("input", function () { input.value = format(input.value); });
+    },
+    CurrencyField: function (card, demo) {
+      var input = demo.querySelector("#nx-amt");
+      if (!input) return;
+      input.addEventListener("input", function () {
+        input.value = input.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+      });
+      input.addEventListener("blur", function () {
+        var n = parseFloat(input.value);
+        input.value = isNaN(n) ? "0.00" : n.toFixed(2);
+      });
+    },
+    UnitField: function (card, demo) {
+      var input = demo.querySelector("#nx-unitval");
+      var btn = demo.querySelector('[data-nx="unitbtn"]');
+      if (!input || !btn) return;
+      var unit = "kg";
+      btn.addEventListener("click", function () {
+        var n = parseFloat(input.value) || 0;
+        if (unit === "kg") { unit = "lb"; input.value = (n * 2.20462).toFixed(1); }
+        else { unit = "kg"; input.value = (n / 2.20462).toFixed(1); }
+        btn.textContent = unit + " ▾";
+        btn.setAttribute("aria-label", "Unit " + unit);
+      });
+    },
+    RangeSlider: function (card, demo) {
+      var lo = demo.querySelector("#nx-rlo");
+      var hi = demo.querySelector("#nx-rhi");
+      var fill = demo.querySelector('[data-nx="rangefill"]');
+      var out = demo.querySelector('[data-nx="rangeval"]');
+      if (!lo || !hi || !fill || !out) return;
+      function draw() {
+        var a = parseInt(lo.value, 10), b = parseInt(hi.value, 10);
+        if (a > b - 5) {
+          if (document.activeElement === lo) { a = Math.max(0, b - 5); lo.value = a; }
+          else { b = Math.min(100, a + 5); hi.value = b; }
+        }
+        fill.style.left = a + "%";
+        fill.style.right = (100 - b) + "%";
+        out.textContent = "$" + a + " – $" + b;
+      }
+      lo.addEventListener("input", draw);
+      hi.addEventListener("input", draw);
+      draw();
+    },
+    Combobox: function (card, demo) {
+      var input = demo.querySelector("#nx-combo");
+      var menu = demo.querySelector('[data-nx="combo-menu"]');
+      var toggle = demo.querySelector('[data-nx="combo-toggle"]');
+      var note = demo.querySelector('[data-nx="combo-note"]');
+      if (!input || !menu || !toggle) return;
+      var opts = Array.prototype.slice.call(menu.querySelectorAll(".nx-option"));
+      function filter() {
+        var q = input.value.trim().toLowerCase(), shown = 0;
+        opts.forEach(function (b) {
+          var match = !q || b.textContent.toLowerCase().indexOf(q) !== -1;
+          b.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (note) note.textContent = q ? (shown ? shown + " match" + (shown === 1 ? "" : "es") : "No matches") : opts.length + " options";
+      }
+      function open(v) {
+        menu.hidden = !v;
+        toggle.setAttribute("aria-expanded", String(v));
+        toggle.setAttribute("aria-label", v ? "Hide options" : "Show options");
+        toggle.textContent = v ? "▴" : "▾";
+      }
+      input.addEventListener("input", function () { filter(); open(true); });
+      input.addEventListener("focus", function () { filter(); open(true); });
+      toggle.addEventListener("click", function () { filter(); open(menu.hidden); });
+      opts.forEach(function (b) {
+        b.addEventListener("click", function () {
+          input.value = b.getAttribute("data-val") || b.textContent;
+          filter();
+          open(false);
+          input.focus();
+        });
+      });
+      filter();
+      open(false);
+    },
+    MultiSelectList: function (card, demo) {
+      var rows = Array.prototype.slice.call(demo.querySelectorAll(".nx-checkrow"));
+      var count = demo.querySelector('[data-nx="ms-count"]');
+      function sync() {
+        var n = 0;
+        rows.forEach(function (r) {
+          var on = r.getAttribute("aria-pressed") === "true";
+          r.classList.toggle("on", on);
+          r.querySelector(".nx-box").textContent = on ? "✓" : "";
+          if (on) n += 1;
+        });
+        if (count) count.textContent = n + " of " + rows.length + " selected";
+      }
+      rows.forEach(function (r) {
+        r.addEventListener("click", function () {
+          r.setAttribute("aria-pressed", r.getAttribute("aria-pressed") === "true" ? "false" : "true");
+          sync();
+        });
+      });
+      sync();
+    },
+    WeekStrip: function (card, demo) {
+      var days = Array.prototype.slice.call(demo.querySelectorAll(".nx-day"));
+      days.forEach(function (d) {
+        d.addEventListener("click", function () {
+          days.forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+          d.classList.add("on");
+          d.setAttribute("aria-pressed", "true");
+        });
+      });
+    },
+    ReactionBar: function (card, demo) {
+      var btns = Array.prototype.slice.call(demo.querySelectorAll(".nx-emoji"));
+      var note = demo.querySelector('[data-nx="rebar-note"]');
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var on = b.getAttribute("aria-pressed") !== "true";
+          btns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+          if (on) b.setAttribute("aria-pressed", "true");
+          if (note) note.textContent = on ? "Reacted: " + b.getAttribute("aria-label") : "Tap a reaction";
+        });
+      });
+    },
+    MessageReactions: function (card, demo) {
+      var chips = Array.prototype.slice.call(demo.querySelectorAll(".nx-rchip"));
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var on = chip.getAttribute("aria-pressed") !== "true";
+          var count = chip.querySelector('[data-nx="rcount"]');
+          var n = parseInt(count.textContent, 10) || 0;
+          chip.setAttribute("aria-pressed", String(on));
+          chip.classList.toggle("on", on);
+          count.textContent = String(Math.max(0, n + (on ? 1 : -1)));
+        });
+      });
+    },
+    AttachmentTile: function (card, demo) {
+      var tile = demo.querySelector('[data-nx="attach"]');
+      var btn = demo.querySelector('[data-nx="attach-remove"]');
+      if (!tile || !btn) return;
+      btn.addEventListener("click", function () {
+        tile.remove();
+        toast("Attachment removed");
+      });
+    },
+    VoiceNoteBubble: function (card, demo) {
+      var btn = demo.querySelector('[data-nx="vplay"]');
+      var bars = Array.prototype.slice.call(demo.querySelectorAll('[data-nx="wave"] i'));
+      var dur = demo.querySelector('[data-nx="vdur"]');
+      if (!btn || !bars.length) return;
+      var playing = false, step = 0, timer = null;
+      function paint() {
+        bars.forEach(function (b, i) { b.classList.toggle("on", i <= step); });
+      }
+      function stop() {
+        playing = false;
+        clearInterval(timer);
+        timer = null;
+        btn.textContent = "▶";
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", "Play voice message");
+      }
+      btn.addEventListener("click", function () {
+        if (playing) {
+          clearInterval(timer);
+          timer = null;
+          playing = false;
+          btn.textContent = "▶";
+          btn.setAttribute("aria-pressed", "false");
+          btn.setAttribute("aria-label", "Play voice message");
+          return;
+        }
+        playing = true;
+        btn.textContent = "❚❚";
+        btn.setAttribute("aria-pressed", "true");
+        btn.setAttribute("aria-label", "Pause voice message");
+        timer = setInterval(function () {
+          step += 1;
+          if (step >= bars.length) {
+            stop();
+            step = 0;
+            paint();
+            if (dur) dur.textContent = "0:24";
+            return;
+          }
+          paint();
+          var left = Math.max(0, Math.round(24 - 24 * (step / bars.length)));
+          if (dur) dur.textContent = "0:" + ("0" + left).slice(-2);
+        }, 300);
+        paint();
+      });
+    },
+    LinkPreviewCard: function (card, demo) {
+      var link = demo.querySelector(".nx-link");
+      if (!link) return;
+      link.addEventListener("click", function () { toast("Opening example.com"); });
+    },
+    ChatListItem: function (card, demo) {
+      var rows = Array.prototype.slice.call(demo.querySelectorAll(".nx-chatrow"));
+      rows.forEach(function (r) {
+        r.addEventListener("click", function () {
+          rows.forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+          r.classList.add("on");
+          r.setAttribute("aria-pressed", "true");
+          var badge = r.querySelector('[data-nx="unread"]');
+          if (badge) badge.remove();
+        });
+      });
+    },
+    PhotoCarousel: function (card, demo) {
+      var wrap = demo.querySelector('[data-nx="carousel"]');
+      var counter = demo.querySelector('[data-nx="counter"]');
+      var dots = Array.prototype.slice.call(demo.querySelectorAll('[data-nx="dots"] i'));
+      var prev = demo.querySelector('[data-nx="carprev"]');
+      var next = demo.querySelector('[data-nx="carnext"]');
+      if (!wrap || !counter) return;
+      var i = 0, total = 3;
+      function draw() {
+        wrap.setAttribute("data-i", String(i));
+        counter.textContent = (i + 1) + " / " + total;
+        dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+      }
+      if (prev) prev.addEventListener("click", function () { i = (i - 1 + total) % total; draw(); });
+      if (next) next.addEventListener("click", function () { i = (i + 1) % total; draw(); });
+      draw();
+    },
+    BarChart: function (card, demo) {
+      var bars = Array.prototype.slice.call(demo.querySelectorAll('[data-nx="bar"]'));
+      var note = demo.querySelector('[data-nx="barnote"]');
+      bars.forEach(function (b) {
+        b.addEventListener("click", function () {
+          bars.forEach(function (x) { x.classList.remove("on"); });
+          b.classList.add("on");
+          if (note) note.textContent = b.getAttribute("aria-label");
+        });
+      });
+    },
+    GoalRing: function (card, demo) {
+      var ring = demo.querySelector('[data-nx="goalring"]');
+      var val = demo.querySelector('[data-nx="goalval"]');
+      var up = demo.querySelector('[data-nx="goalup"]');
+      var dn = demo.querySelector('[data-nx="goaldn"]');
+      if (!ring || !val) return;
+      var p = 68;
+      function draw() {
+        ring.style.setProperty("--p", String(p));
+        val.textContent = p >= 100 ? "✓" : p + "%";
+      }
+      if (up) up.addEventListener("click", function () { p = Math.min(100, p + 8); draw(); });
+      if (dn) dn.addEventListener("click", function () { p = Math.max(0, p - 8); draw(); });
+      draw();
+    },
+    OrderStatusTracker: function (card, demo) {
+      var steps = Array.prototype.slice.call(demo.querySelectorAll(".nx-tstep"));
+      var note = demo.querySelector('[data-nx="trackernote"]');
+      var btn = demo.querySelector('[data-nx="tadvance"]');
+      if (!steps.length || !btn) return;
+      var cur = 1;
+      function draw() {
+        steps.forEach(function (s, i) {
+          s.classList.toggle("done", i < cur);
+          s.classList.toggle("active", i === cur);
+          s.classList.remove("failed");
+          var mark = s.querySelector("i");
+          mark.textContent = i <= cur ? (i < cur ? "✓" : String(i + 1)) : String(i + 1);
+        });
+        if (note) note.textContent = "Step " + (cur + 1) + " of " + steps.length + ": " + steps[cur].querySelector("small").textContent;
+        btn.disabled = cur >= steps.length - 1;
+      }
+      btn.addEventListener("click", function () {
+        if (cur < steps.length - 1) { cur += 1; draw(); }
+      });
+      draw();
+    },
+    SettingsRow: function (card, demo) {
+      var sw = demo.querySelector(".nx-switch");
+      if (!sw) return;
+      sw.addEventListener("click", function () {
+        var on = sw.getAttribute("aria-checked") !== "true";
+        sw.setAttribute("aria-checked", String(on));
+        sw.classList.toggle("on", on);
+      });
+    },
+    ErrorState: function (card, demo) {
+      var btn = demo.querySelector('[data-nx="retry"]');
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        var old = btn.textContent;
+        btn.textContent = "Retrying…";
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.textContent = old;
+          toast("Feed reloaded");
+        }, 900);
+      });
+    },
+    RetryBanner: function (card, demo) {
+      var banner = demo.querySelector('[data-nx="banner"]');
+      var retry = demo.querySelector('[data-nx="bretry"]');
+      var dismiss = demo.querySelector('[data-nx="bdismiss"]');
+      if (!banner || !retry) return;
+      retry.addEventListener("click", function () {
+        if (retry.disabled) return;
+        retry.disabled = true;
+        var old = retry.textContent;
+        retry.textContent = "Retrying…";
+        setTimeout(function () {
+          retry.disabled = false;
+          retry.textContent = old;
+          toast("Sync resumed");
+        }, 900);
+      });
+      if (dismiss) dismiss.addEventListener("click", function () { banner.hidden = true; });
+    },
+    ConnectivityPill: function (card, demo) {
+      var pill = demo.querySelector('[data-nx="conn"]');
+      if (!pill) return;
+      var states = ["online", "weak", "offline"];
+      var labels = { online: "Online", weak: "Weak signal", offline: "Offline" };
+      var i = 0;
+      pill.addEventListener("click", function () {
+        i = (i + 1) % states.length;
+        var s = states[i];
+        pill.setAttribute("data-state", s);
+        pill.setAttribute("aria-label", "Connection status: " + labels[s]);
+        pill.querySelector("span").textContent = labels[s];
+      });
+    },
+    LiveDot: function (card, demo) {
+      var wrap = demo.querySelector('[data-nx="live"]');
+      var btn = demo.querySelector('[data-nx="livetoggle"]');
+      if (!wrap || !btn) return;
+      var on = true;
+      btn.addEventListener("click", function () {
+        on = !on;
+        wrap.classList.toggle("paused", !on);
+        wrap.querySelector("span").textContent = on ? "LIVE" : "PAUSED";
+        btn.textContent = on ? "Pause" : "Play";
+        btn.setAttribute("aria-pressed", String(on));
+      });
+    },
+    WizardHeader: function (card, demo) {
+      var back = demo.querySelector('[data-nx="wback"]');
+      var close = demo.querySelector('[data-nx="wclose"]');
+      var step = demo.querySelector('[data-nx="wstep"]');
+      var title = demo.querySelector('[data-nx="wtitle"]');
+      var bars = Array.prototype.slice.call(demo.querySelectorAll('[data-nx="wbars"] i'));
+      if (!back || !step || !title) return;
+      var titles = ["Account", "Shipping address", "Payment", "Review"];
+      var cur = 1;
+      function draw() {
+        step.textContent = "STEP " + (cur + 1) + " OF " + titles.length;
+        title.textContent = titles[cur];
+        bars.forEach(function (b, i) { b.classList.toggle("on", i <= cur); });
+      }
+      back.addEventListener("click", function () {
+        cur = (cur - 1 + titles.length) % titles.length;
+        draw();
+      });
+      if (close) close.addEventListener("click", function () { toast("Wizard closed"); });
+      draw();
+    },
+    TimerRing: function (card, demo) {
+      var btn = demo.querySelector('[data-nx="tplay"]');
+      var time = demo.querySelector('[data-nx="ttime"]');
+      var arc = demo.querySelector('[data-nx="tarc"]');
+      if (!btn || !time || !arc) return;
+      var total = 25 * 60, left = total, running = false, timer = null;
+      var circ = 2 * Math.PI * 52;
+      function draw() {
+        var m = Math.floor(left / 60), s = left % 60;
+        time.textContent = m + ":" + ("0" + s).slice(-2);
+        var frac = left / total;
+        arc.setAttribute("stroke-dasharray", circ.toFixed(1));
+        arc.setAttribute("stroke-dashoffset", (circ * (1 - frac)).toFixed(1));
+      }
+      function stop() {
+        running = false;
+        clearInterval(timer);
+        timer = null;
+        btn.textContent = "▶";
+        btn.setAttribute("aria-label", "Start timer");
+      }
+      btn.addEventListener("click", function () {
+        if (running) { stop(); return; }
+        if (left <= 0) left = total;
+        running = true;
+        btn.textContent = "❚❚";
+        btn.setAttribute("aria-label", "Pause timer");
+        timer = setInterval(function () {
+          left -= 1;
+          if (left <= 0) { left = 0; draw(); stop(); return; }
+          draw();
+        }, 1000);
+        draw();
+      });
+      draw();
     }
   };
 

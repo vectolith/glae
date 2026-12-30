@@ -78,7 +78,7 @@ fun VLTextField(
         ) {
             Box(
                 Modifier.size(36.dp).clip(CircleShape)
-                    .background(Color(0x14FFFFFF))
+                    .background(theme.ink.copy(alpha = 0.08f))
                     .clickable(enabled = onAttach != null) { onAttach?.invoke() },
                 contentAlignment = Alignment.Center,
             ) {

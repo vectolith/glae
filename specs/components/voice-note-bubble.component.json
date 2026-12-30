@@ -1,0 +1,39 @@
+{
+  "name": "VoiceNoteBubble",
+  "description": "Voice message bubble with a play control, a progress-filled waveform and its duration.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "incoming",
+    "outgoing"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.black",
+    "color.mute",
+    "radius.pill",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "icon.medium",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "playing",
+    "paused",
+    "disabled"
+  ]
+}

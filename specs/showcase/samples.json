@@ -478,6 +478,146 @@
      "html": "<div class=\"sai\"><div class=\"saicontent\">Scrollable content stays clear of the pinned bar. Line one.<br/>Line two.<br/>Line three.<br/>Line four.<br/>Line five.<br/>Line six.<br/>Line seven.<br/>Line eight.<br/>Line nine.</div><div class=\"saibar\"><span>3 items selected</span><button id=\"saidel\">Delete</button></div></div>"
     }
    ]
+  },
+  {
+   "name": "Forms & input",
+   "components": [
+    {
+     "name": "PasswordField",
+     "html": "<div class=\"nx-stack\">\n  <div class=\"nx-field\">\n    <label class=\"nx-label\" for=\"nx-pw-input\">Password</label>\n    <div class=\"nx-input glass\">\n      <span class=\"nx-ico\" aria-hidden=\"true\">▣</span>\n      <input id=\"nx-pw-input\" type=\"password\" value=\"correct horse\" placeholder=\"Password\" autocomplete=\"off\" />\n      <button type=\"button\" class=\"nx-iconbtn\" data-nx=\"pw-eye\" aria-label=\"Show password\" aria-pressed=\"false\">◉</button>\n    </div>\n    <small class=\"nx-hint\">At least 8 characters</small>\n  </div>\n  <div class=\"nx-field\">\n    <span class=\"nx-label\">Confirm password</span>\n    <div class=\"nx-input glass nx-invalid\">\n      <span class=\"nx-ico\" aria-hidden=\"true\">▣</span>\n      <input type=\"password\" value=\"short\" aria-label=\"Confirm password\" disabled=\"disabled\" />\n    </div>\n    <small class=\"nx-err\">Passwords don’t match</small>\n  </div>\n</div>"
+    },
+    {
+     "name": "PhoneInput",
+     "html": "<div class=\"nx-field\">\n  <label class=\"nx-label\" for=\"nx-phone\">Phone number</label>\n  <div class=\"nx-input glass\">\n    <button type=\"button\" class=\"nx-code\" data-nx=\"phone-code\" aria-label=\"Country code +1\">+1 ▾</button>\n    <span class=\"nx-sep\" aria-hidden=\"true\"></span>\n    <span class=\"nx-ico\" aria-hidden=\"true\">☎</span>\n    <input id=\"nx-phone\" type=\"tel\" inputmode=\"tel\" placeholder=\"(555) 010-1234\" value=\"(555) 010-1234\" />\n  </div>\n  <small class=\"nx-hint\" data-nx=\"phone-note\">United States · tap the code to change</small>\n</div>"
+    },
+    {
+     "name": "CurrencyField",
+     "html": "<div class=\"nx-field\">\n  <label class=\"nx-label\" for=\"nx-amt\">Monthly budget</label>\n  <div class=\"nx-input glass\">\n    <span class=\"nx-prefix\">$</span>\n    <input id=\"nx-amt\" type=\"text\" inputmode=\"decimal\" value=\"120.00\" />\n  </div>\n  <small class=\"nx-hint\">Formats to two decimals when you leave the field</small>\n</div>"
+    },
+    {
+     "name": "UnitField",
+     "html": "<div class=\"nx-field\">\n  <label class=\"nx-label\" for=\"nx-unitval\">Weight</label>\n  <div class=\"nx-input glass\">\n    <input id=\"nx-unitval\" type=\"text\" inputmode=\"decimal\" value=\"72.5\" />\n    <span class=\"nx-sep\" aria-hidden=\"true\"></span>\n    <button type=\"button\" class=\"nx-unitbtn\" data-nx=\"unitbtn\" aria-label=\"Unit kg\">kg ▾</button>\n  </div>\n  <small class=\"nx-hint\">Tap the unit to convert</small>\n</div>"
+    },
+    {
+     "name": "RangeSlider",
+     "html": "<div class=\"nx-range\">\n  <div class=\"nx-rangehead\"><span class=\"nx-label\">Price range</span><span class=\"nx-rangeval\" data-nx=\"rangeval\">$20 – $70</span></div>\n  <div class=\"nx-rangeslider\">\n    <div class=\"nx-rangetrack\"><span class=\"nx-rangefill\" data-nx=\"rangefill\" style=\"left:20%;right:30%\"></span></div>\n    <input class=\"nx-rangethumb\" id=\"nx-rlo\" type=\"range\" min=\"0\" max=\"100\" value=\"20\" aria-label=\"Minimum price\" />\n    <input class=\"nx-rangethumb\" id=\"nx-rhi\" type=\"range\" min=\"0\" max=\"100\" value=\"70\" aria-label=\"Maximum price\" />\n  </div>\n  <div class=\"nx-rangeends\"><span>$0</span><span>$100</span></div>\n</div>"
+    },
+    {
+     "name": "Combobox",
+     "html": "<div class=\"nx-field nx-combo\">\n  <label class=\"nx-label\" for=\"nx-combo\">City</label>\n  <div class=\"nx-input glass\">\n    <span class=\"nx-ico\" aria-hidden=\"true\">⌕</span>\n    <input id=\"nx-combo\" type=\"text\" placeholder=\"Search…\" value=\"\" autocomplete=\"off\" />\n    <button type=\"button\" class=\"nx-iconbtn\" data-nx=\"combo-toggle\" aria-label=\"Show options\" aria-expanded=\"false\">▾</button>\n  </div>\n  <div class=\"glass nx-menu\" data-nx=\"combo-menu\">\n    <button type=\"button\" class=\"nx-option\" data-val=\"Lisbon\">Lisbon</button>\n    <button type=\"button\" class=\"nx-option\" data-val=\"Lagos\">Lagos</button>\n    <button type=\"button\" class=\"nx-option\" data-val=\"Lima\">Lima</button>\n    <button type=\"button\" class=\"nx-option\" data-val=\"Lyon\">Lyon</button>\n  </div>\n  <small class=\"nx-hint\" data-nx=\"combo-note\">4 options</small>\n</div>"
+    },
+    {
+     "name": "MultiSelectList",
+     "html": "<div class=\"nx-ms\">\n  <div class=\"nx-mshead\"><span class=\"nx-label\">Notify me about</span><span class=\"nx-count\" data-nx=\"ms-count\">2 of 4 selected</span></div>\n  <div class=\"glass nx-listbox\">\n    <button type=\"button\" class=\"nx-checkrow on\" aria-pressed=\"true\"><span class=\"nx-box\">✓</span>Orders</button>\n    <button type=\"button\" class=\"nx-checkrow on\" aria-pressed=\"true\"><span class=\"nx-box\">✓</span>Shipping</button>\n    <button type=\"button\" class=\"nx-checkrow\" aria-pressed=\"false\"><span class=\"nx-box\"></span>Payouts</button>\n    <button type=\"button\" class=\"nx-checkrow\" aria-pressed=\"false\"><span class=\"nx-box\"></span>Product news</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "WeekStrip",
+     "html": "<div class=\"nx-week\" role=\"group\" aria-label=\"Week of December 29\">\n  <button type=\"button\" class=\"nx-day\" aria-pressed=\"false\"><small>Mon</small><b>29</b><i></i></button>\n  <button type=\"button\" class=\"nx-day\" aria-pressed=\"false\"><small>Tue</small><b>30</b><i></i></button>\n  <button type=\"button\" class=\"nx-day on\" aria-pressed=\"true\"><small>Wed</small><b>31</b><i></i></button>\n  <button type=\"button\" class=\"nx-day hasdot\" aria-pressed=\"false\"><small>Thu</small><b>1</b><i></i></button>\n  <button type=\"button\" class=\"nx-day\" aria-pressed=\"false\"><small>Fri</small><b>2</b><i></i></button>\n  <button type=\"button\" class=\"nx-day\" aria-pressed=\"false\"><small>Sat</small><b>3</b><i></i></button>\n  <button type=\"button\" class=\"nx-day\" aria-pressed=\"false\"><small>Sun</small><b>4</b><i></i></button>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Chat & social",
+   "components": [
+    {
+     "name": "ReactionBar",
+     "html": "<div class=\"nx-stack\">\n  <div class=\"glass nx-rebar\">\n    <button type=\"button\" class=\"nx-emoji\" aria-label=\"Like\" aria-pressed=\"false\">👍</button>\n    <button type=\"button\" class=\"nx-emoji\" aria-label=\"Love\" aria-pressed=\"false\">❤️</button>\n    <button type=\"button\" class=\"nx-emoji\" aria-label=\"Haha\" aria-pressed=\"false\">😂</button>\n    <button type=\"button\" class=\"nx-emoji\" aria-label=\"Celebrate\" aria-pressed=\"false\">🎉</button>\n    <button type=\"button\" class=\"nx-emoji\" aria-label=\"Fire\" aria-pressed=\"false\">🔥</button>\n  </div>\n  <small class=\"nx-hint\" data-nx=\"rebar-note\" aria-live=\"polite\">Tap a reaction</small>\n</div>"
+    },
+    {
+     "name": "MessageReactions",
+     "html": "<div class=\"nx-mreactions\" role=\"group\" aria-label=\"Message reactions\">\n  <button type=\"button\" class=\"nx-rchip on\" aria-pressed=\"true\" data-emoji=\"❤️\"><span>❤️</span><b data-nx=\"rcount\">4</b></button>\n  <button type=\"button\" class=\"nx-rchip\" aria-pressed=\"false\" data-emoji=\"👍\"><span>👍</span><b data-nx=\"rcount\">2</b></button>\n  <button type=\"button\" class=\"nx-rchip\" aria-pressed=\"false\" data-emoji=\"🎉\"><span>🎉</span><b data-nx=\"rcount\">1</b></button>\n</div>"
+    },
+    {
+     "name": "AttachmentTile",
+     "html": "<div class=\"nx-stack\">\n  <div class=\"nx-attach glass\" data-nx=\"attach\">\n    <span class=\"nx-fileico\" aria-hidden=\"true\">▤</span>\n    <span class=\"nx-attachinfo\"><b>quarterly-report.pdf</b><small>1.2 MB</small></span>\n    <button type=\"button\" class=\"nx-iconbtn\" data-nx=\"attach-remove\" aria-label=\"Remove quarterly-report.pdf\">✕</button>\n  </div>\n  <div class=\"nx-attach glass\">\n    <span class=\"nx-fileico\" aria-hidden=\"true\">▣</span>\n    <span class=\"nx-attachinfo\"><b>cover-photo.jpg</b><small>Uploading…</small></span>\n    <span class=\"nx-ico\" aria-hidden=\"true\">↑</span>\n  </div>\n</div>"
+    },
+    {
+     "name": "VoiceNoteBubble",
+     "html": "<div class=\"nx-voice glass\" data-nx=\"voice\">\n  <button type=\"button\" class=\"nx-play\" data-nx=\"vplay\" aria-label=\"Play voice message\" aria-pressed=\"false\">▶</button>\n  <span class=\"nx-wave\" data-nx=\"wave\" aria-hidden=\"true\">\n    <i style=\"height:8px\"></i><i style=\"height:16px\"></i><i style=\"height:24px\"></i><i style=\"height:13px\"></i><i style=\"height:29px\"></i><i style=\"height:19px\"></i><i style=\"height:10px\"></i><i style=\"height:21px\"></i><i style=\"height:27px\"></i><i style=\"height:15px\"></i><i style=\"height:9px\"></i><i style=\"height:20px\"></i>\n  </span>\n  <b class=\"nx-dur\" data-nx=\"vdur\">0:24</b>\n</div>"
+    },
+    {
+     "name": "LinkPreviewCard",
+     "html": "<button type=\"button\" class=\"nx-link glass\" aria-label=\"example.com: Design systems that hold up\">\n  <span class=\"nx-linkthumb\" aria-hidden=\"true\">↗</span>\n  <span class=\"nx-linktext\">\n    <small>EXAMPLE.COM</small>\n    <b>Design systems that hold up</b>\n    <span>A practical guide to tokens, states and accessible components.</span>\n  </span>\n</button>"
+    },
+    {
+     "name": "ChatListItem",
+     "html": "<div class=\"nx-chatlist\">\n  <button type=\"button\" class=\"nx-chatrow on\" aria-pressed=\"true\">\n    <span class=\"nx-avatar\">M<i class=\"nx-presence on\"></i></span>\n    <span class=\"nx-chatmain\">\n      <span class=\"nx-chattop\"><b>Maya Chen</b><small>2m</small></span>\n      <span class=\"nx-chatbottom\"><span>Are we still on for Saturday?</span><em data-nx=\"unread\">2</em></span>\n    </span>\n  </button>\n  <button type=\"button\" class=\"nx-chatrow\" aria-pressed=\"false\">\n    <span class=\"nx-avatar\">D<i class=\"nx-presence\"></i></span>\n    <span class=\"nx-chatmain\">\n      <span class=\"nx-chattop\"><b>Design team</b><small>1h</small></span>\n      <span class=\"nx-chatbottom\"><span>Sam: pushed the new tokens</span></span>\n    </span>\n  </button>\n</div>"
+    },
+    {
+     "name": "PhotoCarousel",
+     "html": "<div class=\"nx-carousel\" data-nx=\"carousel\" data-i=\"0\">\n  <div class=\"nx-slide\" data-nx=\"slide\">◫<span class=\"nx-counter\" data-nx=\"counter\">1 / 3</span></div>\n  <button type=\"button\" class=\"nx-carnav prev\" data-nx=\"carprev\" aria-label=\"Previous image\">‹</button>\n  <button type=\"button\" class=\"nx-carnav next\" data-nx=\"carnext\" aria-label=\"Next image\">›</button>\n  <span class=\"nx-dots\" data-nx=\"dots\" aria-hidden=\"true\"><i class=\"on\"></i><i></i><i></i></span>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Data display",
+   "components": [
+    {
+     "name": "BarChart",
+     "html": "<div class=\"nx-barchart\" data-nx=\"barchart\">\n  <div class=\"nx-bars\" role=\"group\" aria-label=\"Steps this week\">\n    <button type=\"button\" class=\"nx-bar\" data-nx=\"bar\" data-v=\"24\" style=\"height:52%\" aria-label=\"Mon: 24\"></button>\n    <button type=\"button\" class=\"nx-bar\" data-nx=\"bar\" data-v=\"31\" style=\"height:67%\" aria-label=\"Tue: 31\"></button>\n    <button type=\"button\" class=\"nx-bar\" data-nx=\"bar\" data-v=\"28\" style=\"height:61%\" aria-label=\"Wed: 28\"></button>\n    <button type=\"button\" class=\"nx-bar\" data-nx=\"bar\" data-v=\"42\" style=\"height:91%\" aria-label=\"Thu: 42\"></button>\n    <button type=\"button\" class=\"nx-bar\" data-nx=\"bar\" data-v=\"38\" style=\"height:83%\" aria-label=\"Fri: 38\"></button>\n    <button type=\"button\" class=\"nx-bar\" data-nx=\"bar\" data-v=\"46\" style=\"height:100%\" aria-label=\"Sat: 46\"></button>\n    <button type=\"button\" class=\"nx-bar\" data-nx=\"bar\" data-v=\"35\" style=\"height:76%\" aria-label=\"Sun: 35\"></button>\n  </div>\n  <div class=\"nx-barlabels\"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>\n  <small class=\"nx-hint\" data-nx=\"barnote\" aria-live=\"polite\">Tap a bar to highlight</small>\n</div>"
+    },
+    {
+     "name": "DonutChart",
+     "html": "<div class=\"nx-donutwrap\">\n  <div class=\"nx-donut\" role=\"img\" aria-label=\"68 percent of 14,200 total\">\n    <span class=\"nx-donutring\" style=\"background:conic-gradient(var(--ink) 0 42%, var(--mute) 42% 68%, var(--faint) 68% 100%)\"></span>\n    <span class=\"nx-donuthole\"></span>\n    <span class=\"nx-donutc\"><b>68%</b><small>Total</small></span>\n  </div>\n  <div class=\"nx-legend\">\n    <span><i style=\"background:var(--ink)\"></i>Organic</span>\n    <span><i style=\"background:var(--mute)\"></i>Referral</span>\n    <span><i style=\"background:var(--faint)\"></i>Direct</span>\n  </div>\n</div>"
+    },
+    {
+     "name": "Sparkline",
+     "html": "<div class=\"nx-sparkwrap\">\n  <div class=\"nx-spark\">\n    <svg viewBox=\"0 0 160 48\" preserveAspectRatio=\"none\" role=\"img\" aria-label=\"Trend up 12.4 percent\">\n      <path d=\"M0,36 L20,30 L40,33 L60,24 L80,27 L100,18 L120,21 L140,12 L160,9 L160,48 L0,48 Z\" fill=\"var(--ink)\" fill-opacity=\"0.08\" stroke=\"none\"></path>\n      <path d=\"M0,36 L20,30 L40,33 L60,24 L80,27 L100,18 L120,21 L140,12 L160,9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.5\"></path>\n    </svg>\n    <b class=\"nx-delta\">↗ +12.4%</b>\n  </div>\n  <div class=\"nx-skel-line\" aria-label=\"Loading trend\"></div>\n</div>"
+    },
+    {
+     "name": "Heatmap",
+     "html": "<div class=\"nx-heatmap\">\n  <div class=\"nx-heathead\"><span class=\"nx-label\">Activity</span><span class=\"nx-heatlegend\">Less <i class=\"nx-h0\"></i><i class=\"nx-h1\"></i><i class=\"nx-h2\"></i><i class=\"nx-h3\"></i><i class=\"nx-h4\"></i> More</span></div>\n  <div class=\"nx-heatgrid\" role=\"img\" aria-label=\"Activity heatmap, 12 weeks by day\">\n    <span class=\"nx-heatw\"><i class=\"nx-h3\"></i><i class=\"nx-h3\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i><i class=\"nx-h3\"></i><i class=\"nx-h2\"></i><i class=\"nx-h0\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h0\"></i><i class=\"nx-h1\"></i><i class=\"nx-h2\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i><i class=\"nx-h3\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h1\"></i><i class=\"nx-h1\"></i><i class=\"nx-h0\"></i><i class=\"nx-h1\"></i><i class=\"nx-h2\"></i><i class=\"nx-h3\"></i><i class=\"nx-h4\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h4\"></i><i class=\"nx-h3\"></i><i class=\"nx-h1\"></i><i class=\"nx-h0\"></i><i class=\"nx-h1\"></i><i class=\"nx-h1\"></i><i class=\"nx-h2\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h3\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i><i class=\"nx-h3\"></i><i class=\"nx-h1\"></i><i class=\"nx-h0\"></i><i class=\"nx-h0\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h2\"></i><i class=\"nx-h2\"></i><i class=\"nx-h3\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i><i class=\"nx-h1\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h0\"></i><i class=\"nx-h0\"></i><i class=\"nx-h1\"></i><i class=\"nx-h3\"></i><i class=\"nx-h3\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h3\"></i><i class=\"nx-h2\"></i><i class=\"nx-h0\"></i><i class=\"nx-h0\"></i><i class=\"nx-h1\"></i><i class=\"nx-h2\"></i><i class=\"nx-h4\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i><i class=\"nx-h2\"></i><i class=\"nx-h1\"></i><i class=\"nx-h1\"></i><i class=\"nx-h0\"></i><i class=\"nx-h1\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h2\"></i><i class=\"nx-h3\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i><i class=\"nx-h2\"></i><i class=\"nx-h1\"></i><i class=\"nx-h0\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h1\"></i><i class=\"nx-h1\"></i><i class=\"nx-h2\"></i><i class=\"nx-h3\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i><i class=\"nx-h2\"></i></span>\n    <span class=\"nx-heatw\"><i class=\"nx-h1\"></i><i class=\"nx-h0\"></i><i class=\"nx-h0\"></i><i class=\"nx-h2\"></i><i class=\"nx-h2\"></i><i class=\"nx-h4\"></i><i class=\"nx-h4\"></i></span>\n  </div>\n</div>"
+    },
+    {
+     "name": "GoalRing",
+     "html": "<div class=\"nx-goalwrap\" data-nx=\"goal\">\n  <div class=\"nx-goalring\" data-nx=\"goalring\" style=\"--p:68\">\n    <span class=\"nx-goalringin\"><b data-nx=\"goalval\">68%</b><small>Weekly goal</small></span>\n  </div>\n  <div class=\"nx-goalbtns\">\n    <button type=\"button\" class=\"nx-btn\" data-nx=\"goaldn\" aria-label=\"Decrease goal progress\">−</button>\n    <button type=\"button\" class=\"nx-btn\" data-nx=\"goalup\" aria-label=\"Increase goal progress\">+</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "PriceRow",
+     "html": "<div class=\"glass nx-pricelist\">\n  <div class=\"nx-pricerow\"><span>Subtotal</span><b>$84.00</b></div>\n  <div class=\"nx-pricerow\"><span>Shipping</span><b>$6.50</b></div>\n  <div class=\"nx-pricerow nx-discount\"><span>Discount</span><b>−$10.00</b></div>\n  <div class=\"nx-pricerow nx-total\"><span>Total</span><b>$80.50</b></div>\n</div>"
+    },
+    {
+     "name": "OrderStatusTracker",
+     "html": "<div class=\"nx-tracker\" data-nx=\"tracker\">\n  <div class=\"nx-tsteps\">\n    <span class=\"nx-tstep done\"><i>✓</i><small>Ordered</small></span>\n    <span class=\"nx-tstep active\"><i>2</i><small>Packed</small></span>\n    <span class=\"nx-tstep\"><i>3</i><small>Shipped</small></span>\n    <span class=\"nx-tstep\"><i>4</i><small>Delivered</small></span>\n  </div>\n  <small class=\"nx-hint\" data-nx=\"trackernote\" aria-live=\"polite\">Step 2 of 4: Packed</small>\n  <button type=\"button\" class=\"nx-btn nx-small\" data-nx=\"tadvance\">Advance</button>\n</div>"
+    },
+    {
+     "name": "SettingsRow",
+     "html": "<div class=\"glass nx-settings\">\n  <div class=\"nx-srow\">\n    <span class=\"nx-sicon\" aria-hidden=\"true\">◐</span>\n    <span class=\"nx-smain\"><b>Notifications</b><small>Push alerts for messages</small></span>\n    <button type=\"button\" class=\"nx-switch on\" role=\"switch\" aria-checked=\"true\" aria-label=\"Notifications\"><i></i></button>\n  </div>\n  <div class=\"nx-srow\">\n    <span class=\"nx-sicon\" aria-hidden=\"true\">☰</span>\n    <span class=\"nx-smain\"><b>Language</b></span>\n    <small class=\"nx-svalue\">English</small>\n    <span class=\"nx-schev\" aria-hidden=\"true\">›</span>\n  </div>\n  <div class=\"nx-srow nx-danger\">\n    <span class=\"nx-sicon\" aria-hidden=\"true\">⚠</span>\n    <span class=\"nx-smain\"><b>Delete account</b></span>\n  </div>\n</div>"
+    },
+    {
+     "name": "PresenceDot",
+     "html": "<div class=\"nx-presences\" role=\"group\" aria-label=\"Presence states\">\n  <span class=\"nx-presence-row\"><i class=\"nx-pdot on\"></i>Online</span>\n  <span class=\"nx-presence-row\"><i class=\"nx-pdot away\"></i>Away</span>\n  <span class=\"nx-presence-row\"><i class=\"nx-pdot busy\"></i>Busy</span>\n  <span class=\"nx-presence-row\"><i class=\"nx-pdot off\"></i>Offline</span>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Feedback & system",
+   "components": [
+    {
+     "name": "ErrorState",
+     "html": "<div class=\"nx-error\">\n  <span class=\"nx-errorico\" aria-hidden=\"true\">!</span>\n  <b>Couldn’t load your feed</b>\n  <p>Check your connection and try again.</p>\n  <button type=\"button\" class=\"nx-btn nx-primary\" data-nx=\"retry\">Try again</button>\n</div>"
+    },
+    {
+     "name": "RetryBanner",
+     "html": "<div class=\"glass nx-banner\" data-nx=\"banner\">\n  <span class=\"nx-bannerico\" aria-hidden=\"true\">!</span>\n  <span class=\"nx-bannertext\">Sync paused. Changes are saved locally.</span>\n  <button type=\"button\" class=\"nx-btn nx-primary nx-small\" data-nx=\"bretry\">Retry</button>\n  <button type=\"button\" class=\"nx-iconbtn\" data-nx=\"bdismiss\" aria-label=\"Dismiss\">✕</button>\n</div>"
+    },
+    {
+     "name": "ConnectivityPill",
+     "html": "<div class=\"nx-connwrap\">\n  <button type=\"button\" class=\"glass nx-conn\" data-nx=\"conn\" data-state=\"online\" aria-label=\"Connection status: online\"><i class=\"nx-cdot\"></i><span>Online</span></button>\n  <small class=\"nx-hint\">Tap to cycle state</small>\n</div>"
+    },
+    {
+     "name": "LiveDot",
+     "html": "<div class=\"nx-livewrap\">\n  <span class=\"nx-live\" data-nx=\"live\"><i class=\"nx-livedot\"></i><span>LIVE</span></span>\n  <button type=\"button\" class=\"nx-btn nx-small\" data-nx=\"livetoggle\" aria-pressed=\"true\">Pause</button>\n</div>"
+    },
+    {
+     "name": "WizardHeader",
+     "html": "<div class=\"nx-wizard\" data-nx=\"wizard\">\n  <div class=\"nx-whead\">\n    <button type=\"button\" class=\"nx-iconbtn\" data-nx=\"wback\" aria-label=\"Back\">‹</button>\n    <div class=\"nx-wtitle\"><small data-nx=\"wstep\">STEP 2 OF 4</small><b data-nx=\"wtitle\">Shipping address</b></div>\n    <button type=\"button\" class=\"nx-iconbtn\" data-nx=\"wclose\" aria-label=\"Close\">✕</button>\n  </div>\n  <div class=\"nx-wbars\" data-nx=\"wbars\" aria-hidden=\"true\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></div>\n</div>"
+    },
+    {
+     "name": "TimerRing",
+     "html": "<div class=\"nx-timerwrap\" data-nx=\"timer\">\n  <div class=\"nx-timer\">\n    <svg viewBox=\"0 0 120 120\" aria-hidden=\"true\">\n      <circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"8\"></circle>\n      <circle class=\"nx-timerarc\" data-nx=\"tarc\" cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"326.7\" stroke-dashoffset=\"98\" transform=\"rotate(-90 60 60)\"></circle>\n    </svg>\n    <span class=\"nx-timerc\"><b data-nx=\"ttime\">25:00</b><small>Focus</small></span>\n  </div>\n  <button type=\"button\" class=\"nx-play\" data-nx=\"tplay\" aria-label=\"Start timer\">▶</button>\n</div>"
+    }
+   ]
   }
  ]
 }

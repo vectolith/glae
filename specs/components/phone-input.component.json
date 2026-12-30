@@ -1,0 +1,47 @@
+{
+  "name": "PhoneInput",
+  "description": "Phone number field with a country dial-code chip, formatted digits and an error state.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "error",
+    "with-code-menu"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.danger",
+    "color.line",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "space.1",
+    "space.2",
+    "space.3",
+    "space.4",
+    "icon.medium",
+    "icon.small",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "stroke.underline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "disabled"
+  ]
+}

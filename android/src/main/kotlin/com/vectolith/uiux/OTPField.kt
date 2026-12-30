@@ -62,7 +62,7 @@ fun VLOTPField(
                     fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
                 cursorBrush = SolidColor(theme.accent),
                 modifier = Modifier.width(44.dp).height(52.dp).clip(shape)
-                    .background(Color(0x0DFFFFFF))
+                    .background(theme.surfaceRaised)
                     .border(1.dp, if (error) theme.danger else theme.line, shape)
                     .focusRequester(focus[i])
                     .semantics { contentDescription = "Digit ${i + 1} of $length${if (ch.isNotEmpty()) ", $ch" else ", empty"}" },

@@ -1,0 +1,44 @@
+{
+  "name": "RetryBanner",
+  "description": "Inline retry banner with tone icon, message, retry action and optional dismiss button.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "warning",
+    "error",
+    "info"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.danger",
+    "color.black",
+    "radius.card",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "icon.medium",
+    "icon.small",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "retrying",
+    "dismissed",
+    "pressed"
+  ]
+}

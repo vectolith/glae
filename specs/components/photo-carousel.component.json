@@ -1,0 +1,42 @@
+{
+  "name": "PhotoCarousel",
+  "description": "Photo pager: a framed gradient stage with counter, dots and 44pt previous and next controls.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.line",
+    "color.surface2",
+    "theme.accent",
+    "radius.large",
+    "radius.pill",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "icon.medium",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "pressed",
+    "focused",
+    "disabled"
+  ]
+}

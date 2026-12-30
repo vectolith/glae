@@ -32,7 +32,7 @@ fun VLStatusPill(
         VLStatus.Neutral -> theme.inkFaint
     }
     Row(modifier.heightIn(min = 26.dp).border(1.dp, if (status == VLStatus.Error) theme.danger.copy(alpha = 0.5f) else theme.line, RoundedCornerShape(50))
-        .background(androidx.compose.ui.graphics.Color(0x0FFFFFFF), RoundedCornerShape(50))
+        .background(theme.surfaceRaised, RoundedCornerShape(50))
         .padding(horizontal = VLSpace.s3.dp)
         .semantics { contentDescription = "$label, ${status.name.lowercase()}" },
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {

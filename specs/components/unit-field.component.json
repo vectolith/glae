@@ -1,0 +1,44 @@
+{
+  "name": "UnitField",
+  "description": "Measurement field pairing a decimal value with a trailing unit selector.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "with-unit-menu"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.line",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "space.3",
+    "space.4",
+    "icon.small",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "stroke.underline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "focused",
+    "filled",
+    "disabled"
+  ]
+}

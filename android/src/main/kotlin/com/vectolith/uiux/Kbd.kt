@@ -26,7 +26,7 @@ fun VLKbd(
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s1.dp), verticalAlignment = Alignment.CenterVertically) {
         keys.forEach { key ->
             Box(Modifier.heightIn(min = 24.dp).widthIn(min = 24.dp)
-                .background(androidx.compose.ui.graphics.Color(0x0FFFFFFF), RoundedCornerShape(VLRadius.small.dp))
+                .background(theme.surfaceRaised, RoundedCornerShape(VLRadius.small.dp))
                 .border(1.dp, theme.line, RoundedCornerShape(VLRadius.small.dp))
                 .padding(horizontal = VLSpace.s2.dp), contentAlignment = Alignment.Center) {
                 Text(key, color = theme.inkBody, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold,

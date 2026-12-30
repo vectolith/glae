@@ -1,0 +1,31 @@
+{
+  "name": "GoalRing",
+  "description": "Circular goal progress with a center percentage, a label and a completed state.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.faint",
+    "color.line",
+    "radius.pill",
+    "typography.title",
+    "typography.caption",
+    "typography.numeric",
+    "icon.large",
+    "space.2",
+    "motion.normal",
+    "motion.easing"
+  ],
+  "states": [
+    "default",
+    "complete",
+    "disabled"
+  ]
+}

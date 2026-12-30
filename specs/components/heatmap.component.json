@@ -1,0 +1,26 @@
+{
+  "name": "Heatmap",
+  "description": "Activity heatmap grid of weeks by days, shaded from empty to full on the theme ink role.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.faint",
+    "radius.small",
+    "typography.caption",
+    "space.1",
+    "space.2"
+  ],
+  "states": [
+    "default",
+    "empty",
+    "disabled"
+  ]
+}

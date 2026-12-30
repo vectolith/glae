@@ -23,6 +23,10 @@ Components by group, as they appear on the showcase page.
 | Chat | 4 | Composer, MessageBubble, TypingDots, Mascot |
 | People & content | 3 | NotificationItem, ProfileHeader, CodeBlock |
 | Media, input & data | 12 | VideoPlayer, AudioRecorder, MapPinCard, CoachMark, MediaGallery, Table, DataGrid, TreeView, MarkdownView, SegmentedToggle, ScrollableTabs, SafeAreaInset |
+| Forms & input | 8 | PasswordField, PhoneInput, CurrencyField, UnitField, RangeSlider, Combobox, MultiSelectList, WeekStrip |
+| Chat & social | 7 | ReactionBar, MessageReactions, AttachmentTile, VoiceNoteBubble, LinkPreviewCard, ChatListItem, PhotoCarousel |
+| Data display | 9 | BarChart, DonutChart, Sparkline, Heatmap, GoalRing, PriceRow, OrderStatusTracker, SettingsRow, PresenceDot |
+| Feedback & system | 6 | ErrorState, RetryBanner, ConnectivityPill, LiveDot, WizardHeader, TimerRing |
 
 ## Adding a component
 

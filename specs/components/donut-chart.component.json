@@ -1,0 +1,29 @@
+{
+  "name": "DonutChart",
+  "description": "Donut chart with up to five tonal segments, a center value and a compact legend.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "with-legend"
+  ],
+  "tokens": [
+    "color.white",
+    "color.body",
+    "color.mute",
+    "color.faint",
+    "color.line",
+    "typography.title",
+    "typography.caption",
+    "typography.numeric",
+    "space.2",
+    "space.6"
+  ],
+  "states": [
+    "default",
+    "empty",
+    "disabled"
+  ]
+}

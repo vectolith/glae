@@ -28,6 +28,7 @@ final class VLContractTests: XCTestCase {
         VLBadge.self, VLBanner.self, VLBottomNav.self, VLBreadcrumb.self, VLButton.self, VLCalendar.self,
         VLCard.self, VLChart.self, VLCheckbox.self, VLChecklist.self, VLChip.self, VLCoachMark.self,
         VLCodeBlock.self, VLComposer.self, VLConfirmDialog.self, VLContextMenu.self, VLCopyField.self, VLDataGrid.self,
+        VLPasswordField.self, VLPhoneInput.self, VLCurrencyField.self, VLUnitField.self, VLRangeSlider.self, VLCombobox.self, VLMultiSelectList.self, VLWeekStrip.self, VLReactionBar.self, VLMessageReactions.self, VLAttachmentTile.self, VLVoiceNoteBubble.self, VLLinkPreviewCard.self, VLChatListItem.self, VLPhotoCarousel.self, VLBarChart.self, VLDonutChart.self, VLSparkline.self, VLHeatmap.self, VLGoalRing.self, VLPriceRow.self, VLOrderStatusTracker.self, VLSettingsRow.self, VLPresenceDot.self, VLErrorState.self, VLRetryBanner.self, VLConnectivityPill.self, VLLiveDot.self, VLWizardHeader.self, VLTimerRing.self
         VLDatePicker.self, VLDrawer.self, VLDropdownMenu.self, VLEmptyState.self, VLFileDrop.self, VLFloatingActionButton.self,
         VLFocusRing.self, VLFooter.self, VLGlassSurface.self, VLImageTile.self, VLKbd.self, VLKeyValueList.self,
         VLLineLoader.self, VLLineScroller.self, VLListRow.self, VLMapPinCard.self, VLMarkdownView.self, VLMarquee.self,
@@ -42,7 +43,7 @@ final class VLContractTests: XCTestCase {
         VLToast.self, VLToggle.self, VLTokenIcon.self, VLTooltip.self, VLTopBar.self, VLTreeView.self,
         VLTypingDots.self, VLVerifiedMark.self, VLVideoPlayer.self, VLWebViewFrame.self, VLWordmark.self
         ]
-        XCTAssertEqual(types.count, 101)
+        XCTAssertEqual(types.count, 131)
     }
 
     /// Smoke test: the shared building blocks construct without a host app.

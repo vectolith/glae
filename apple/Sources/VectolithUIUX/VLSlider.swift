@@ -73,7 +73,7 @@ public struct VLSlider: View {
             Circle()
                 .fill(theme.accent)
                 .frame(width: thumb, height: thumb)
-                .shadow(color: .black.opacity(0.30), radius: 4, y: 2)
+                .shadow(color: theme.glassShadow.opacity(0.30), radius: 4, y: 2)
                 .offset(x: clamped * usable)
         }
         .frame(maxHeight: .infinity)

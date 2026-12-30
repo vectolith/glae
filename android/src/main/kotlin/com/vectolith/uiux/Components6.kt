@@ -250,7 +250,7 @@ fun VLQRPanel(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(148.dp)
-                .background(theme.accent, RoundedCornerShape(12.dp))
+                .background(theme.qrBackground, RoundedCornerShape(12.dp))
                 .semantics {
                     contentDescription = when {
                         hasError -> "No address to show"
@@ -260,8 +260,8 @@ fun VLQRPanel(
                 },
         ) {
             when {
-                loading -> Box(Modifier.size(24.dp).clip(CircleShape).background(theme.canvas.copy(alpha = 0.2f)))
-                hasError -> Icon(Icons.Filled.Warning, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(VLIcon.large.dp))
+                loading -> Box(Modifier.size(24.dp).clip(CircleShape).background(theme.qrForeground.copy(alpha = 0.2f)))
+                hasError -> Icon(Icons.Filled.Warning, contentDescription = null, tint = theme.qrForeground, modifier = Modifier.size(VLIcon.large.dp))
                 else -> Canvas(Modifier.fillMaxSize().padding(10.dp)) {
                     val matrix = qrMatrix(address)
                     val n = matrix.size
@@ -270,7 +270,7 @@ fun VLQRPanel(
                         for (c in 0 until n) {
                             if (matrix[r][c]) {
                                 drawRect(
-                                    color = Color.Black,
+                                    color = theme.qrForeground,
                                     topLeft = Offset(c * cell, r * cell),
                                     size = Size(cell + 0.5f, cell + 0.5f),
                                 )

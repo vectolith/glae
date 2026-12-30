@@ -1,0 +1,35 @@
+{
+  "name": "WeekStrip",
+  "description": "Seven-day strip: weekday and date cells with a selected day, today marker and event dots.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "color.white",
+    "color.black",
+    "color.mute",
+    "color.line",
+    "radius.large",
+    "typography.caption",
+    "typography.body",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "today",
+    "disabled"
+  ]
+}

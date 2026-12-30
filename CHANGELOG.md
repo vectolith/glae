@@ -6,6 +6,10 @@ All notable changes to GLÆ are recorded here. The format follows [Keep a Change
 
 ### Added
 
+- 30 new general-purpose components, each with a JSON spec, a SwiftUI view, a Compose composable, a live showcase sample and usage snippets: PasswordField, PhoneInput, CurrencyField, UnitField, RangeSlider, Combobox, MultiSelectList, WeekStrip (forms and input); ReactionBar, MessageReactions, AttachmentTile, VoiceNoteBubble, LinkPreviewCard, ChatListItem, PhotoCarousel (chat and social); BarChart, DonutChart, Sparkline, Heatmap, GoalRing, PriceRow, OrderStatusTracker, SettingsRow, PresenceDot (data display); ErrorState, RetryBanner, ConnectivityPill, LiveDot, WizardHeader, TimerRing (feedback and system).
+- `VLPressableStyle` on Apple: a shared pressed-state button style using the theme motion token.
+- `tools/gen_snippets.py` now understands generic angle brackets, multi-argument closures and integer arrays, so generated SwiftUI and Compose usage snippets skip defaulted closures and stay compilable; existing snippets were refreshed with the fix.
+- Quality sweep fixes: Android `VLTextField`, `VLKbd`, `VLOTPField`, `VLStatusPill` and `VLQRPanel` use theme roles instead of literal colours, and Apple `VLSlider` and `VLToggle` use the theme glass shadow.
 - Theme roles: 32 semantic colour roles in the `theme` group of `specs/tokens/core.tokens.json` (canvas, surfaces, ink, lines, accent, danger, scrim, QR, glass and syntax roles). Black and White stays the default theme.
 - SwiftUI theming: `VLTheme` with `EnvironmentValues.vlTheme` and the `.vlTheme(_:)` view modifier in `VLTheme.swift`. Every `VL*` view now reads its colours from `@Environment(\.vlTheme)` instead of the fixed `VLColor` constants.
 - Compose theming: `VLTheme`, `LocalVLTheme` and the `vlTheme` getter in `Theme.kt`. Every composable reads its colours from the active theme.

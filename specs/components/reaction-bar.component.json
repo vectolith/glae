@@ -1,0 +1,39 @@
+{
+  "name": "ReactionBar",
+  "description": "Horizontal emoji reaction bar with a glass track, 44pt targets and a selected state.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "selected"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.line",
+    "theme.accent",
+    "radius.pill",
+    "space.1",
+    "space.2",
+    "icon.medium",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "stroke.underline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "pressed",
+    "disabled"
+  ]
+}

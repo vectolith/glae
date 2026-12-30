@@ -1,0 +1,26 @@
+{
+  "name": "PriceRow",
+  "description": "Summary price row: a label and a tabular amount, with emphasis and discount tones.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "total",
+    "discount"
+  ],
+  "tokens": [
+    "color.white",
+    "color.body",
+    "color.mute",
+    "typography.body",
+    "typography.title",
+    "typography.numeric",
+    "space.2"
+  ],
+  "states": [
+    "default",
+    "disabled"
+  ]
+}

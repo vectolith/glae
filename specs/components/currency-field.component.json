@@ -1,0 +1,44 @@
+{
+  "name": "CurrencyField",
+  "description": "Currency amount field with a fixed symbol, decimal input, tabular digits and an error line.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "error"
+  ],
+  "tokens": [
+    "glass.fill",
+    "glass.edge",
+    "glass.sheen",
+    "glass.shadow",
+    "glass.blur",
+    "color.white",
+    "color.mute",
+    "color.danger",
+    "color.line",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "space.4",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "stroke.underline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "disabled"
+  ]
+}

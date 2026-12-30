@@ -1,0 +1,40 @@
+{
+  "name": "SettingsRow",
+  "description": "Settings row with an optional glyph tile, detail line, value, toggle or chevron accessory.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "navigation",
+    "toggle",
+    "destructive"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.danger",
+    "color.line",
+    "color.lineStrong",
+    "color.surface2",
+    "radius.medium",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "stroke.hairline",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "pressed",
+    "focused",
+    "disabled"
+  ]
+}

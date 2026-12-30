@@ -1,0 +1,28 @@
+{
+  "name": "BarChart",
+  "description": "Vertical bar chart with a baseline, value labels and an optional highlighted bar.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.line",
+    "radius.small",
+    "typography.caption",
+    "space.2",
+    "motion.fast",
+    "motion.easing"
+  ],
+  "states": [
+    "default",
+    "active",
+    "empty",
+    "disabled"
+  ]
+}

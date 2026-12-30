@@ -1,0 +1,38 @@
+{
+  "name": "RangeSlider",
+  "description": "Dual-thumb range slider with a highlighted span, tabular value labels and 44pt handles.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "disabled"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.faint",
+    "color.line",
+    "color.surface2",
+    "radius.small",
+    "radius.pill",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "icon.small",
+    "stroke.hairline",
+    "motion.fast",
+    "motion.easing",
+    "focus.width",
+    "focus.offset",
+    "opacity.disabled"
+  ],
+  "states": [
+    "default",
+    "dragging",
+    "focused",
+    "disabled"
+  ]
+}
