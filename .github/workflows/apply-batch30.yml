@@ -1,0 +1,59 @@
+name: apply-batch30
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Apply payload
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin batch30-pld
+          mkdir -p /tmp/pl
+          for i in 0 1 2 3; do git show origin/batch30-pld:payload/part$i.txt > /tmp/pl/part$i.txt; done
+          python3 - <<'PY'
+          import base64, bz2, json, pathlib, subprocess
+          root = pathlib.Path('.')
+          b64 = ''.join(pathlib.Path(f'/tmp/pl/part{i}.txt').read_text().strip() for i in range(4))
+          payload = json.loads(bz2.decompress(base64.b64decode(b64)))
+          for rel, content in payload['new'].items():
+              target = root / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_text(content, encoding='utf-8')
+          for rel, content in payload['overwrite'].items():
+              (root / rel).write_text(content, encoding='utf-8')
+          sp = root / 'specs/showcase/samples.json'
+          data = json.loads(sp.read_text(encoding='utf-8'))
+          existing = set(g['name'] for g in data['groups'])
+          for g in payload['samples_groups']:
+              if g['name'] not in existing:
+                  data['groups'].append(g)
+          sp.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding='utf-8')
+          sj = root / 'assets/showcase.js'
+          js = sj.read_text(encoding='utf-8')
+          marker = "  render();\n  wirePageFeatures();"
+          if 'HANDLERS.DateRangePicker' not in js:
+              js = js.replace(marker, payload['showcase_handlers'] + "\n" + marker, 1)
+              sj.write_text(js, encoding='utf-8')
+          sc = root / 'assets/showcase.css'
+          css = sc.read_text(encoding='utf-8')
+          if '.g3-card{' not in css:
+              sc.write_text(css.rstrip() + "\n\n" + payload['showcase_css'], encoding='utf-8')
+          subprocess.run(['python3', 'tools/gen_showcase.py'], check=True)
+          subprocess.run(['git', 'add', '-A'], check=True)
+          subprocess.run(['git', 'commit', '-m', 'Add 30 components (161 total): pickers, layout, commerce, content, flows'], check=True)
+          subprocess.run(['git', 'push', 'origin', 'HEAD:main'], check=True)
+          PY
+      - name: Remove temporary workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/apply-batch30.yml
+          git commit -m "Remove temporary batch apply workflow"
+          git push origin HEAD:main
+          git push origin --delete batch30-pld || true
