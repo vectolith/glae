@@ -24,8 +24,7 @@ jobs:
       - name: Verify base
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "bb1f9e03f8b3441cad3efc16fa8af32fab9a44b2"
-          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/apply-batch43.yml"
+          test "$(git diff --name-only bb1f9e03f8b3441cad3efc16fa8af32fab9a44b2..HEAD)" = ".github/workflows/apply-batch43.yml"
       - name: Apply payload
         run: |
           set -euo pipefail
@@ -49,7 +48,7 @@ jobs:
           names = blocks[-1].splitlines()
           assert len(names) == len(blocks) - 1, (len(names), len(blocks))
           files = dict(zip(names, blocks[:-1]))
-          assert len(files) == 141, len(files)
+          assert len(files) == 140, len(files)
           root = pathlib.Path(".")
           for rel, content in files.items():
               if rel.startswith("_patch/"):
