@@ -1,0 +1,34 @@
+{
+  "name": "ContactCard",
+  "description": "Contact card with avatar, name, role, company, contact actions and expandable details.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "compact",
+    "detailed"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "theme.accent",
+    "theme.onAccent",
+    "radius.card",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.3",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "expanded",
+    "disabled"
+  ]
+}

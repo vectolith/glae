@@ -1,0 +1,33 @@
+{
+  "name": "NewsCard",
+  "description": "News article card with source, headline, summary, timestamp and a bookmark action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "lead",
+    "compact",
+    "with image"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "radius.card",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.3",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "bookmarked",
+    "read",
+    "disabled"
+  ]
+}

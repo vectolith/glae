@@ -1,0 +1,33 @@
+{
+  "name": "CartLine",
+  "description": "Cart line item with a thumbnail, name, variant, quantity stepper, price and remove action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "compact",
+    "unavailable"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.danger",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "radius.medium",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "disabled",
+    "removed",
+    "unavailable"
+  ]
+}

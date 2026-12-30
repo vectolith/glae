@@ -1,0 +1,32 @@
+{
+  "name": "PersonRow",
+  "description": "Person row with avatar, name, subtitle, presence dot, selection and a trailing action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "with presence",
+    "with action"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.inkFaint",
+    "radius.medium",
+    "typography.body",
+    "typography.caption",
+    "space.3",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "disabled",
+    "offline"
+  ]
+}

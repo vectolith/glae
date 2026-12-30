@@ -1,0 +1,33 @@
+{
+  "name": "ProductCard",
+  "description": "Product card with a media panel, title, price, rating, badge and add-to-cart action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "grid",
+    "list",
+    "compact"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.inkBody",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "radius.card",
+    "typography.body",
+    "typography.caption",
+    "space.3",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "pressed",
+    "disabled",
+    "sold out"
+  ]
+}

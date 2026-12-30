@@ -1,0 +1,31 @@
+{
+  "name": "GroupedList",
+  "description": "Inset grouped list of selectable rows with an optional header, footer and separators.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "plain",
+    "inset",
+    "with footer"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.card",
+    "typography.body",
+    "typography.caption",
+    "space.3"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "disabled",
+    "empty"
+  ]
+}

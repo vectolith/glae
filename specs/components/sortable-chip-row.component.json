@@ -1,0 +1,29 @@
+{
+  "name": "SortableChipRow",
+  "description": "Reorderable row of filter chips with drag handles, selection and move actions.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "chips",
+    "numbered"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.onAccent",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.surfaceRaised",
+    "radius.pill",
+    "typography.caption",
+    "space.2",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "dragging",
+    "disabled"
+  ]
+}

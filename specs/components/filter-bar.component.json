@@ -1,0 +1,29 @@
+{
+  "name": "FilterBar",
+  "description": "Horizontal row of filter chips with counts, single selection and a clear-all action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "single",
+    "scroll",
+    "with counts"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.onAccent",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.surfaceRaised",
+    "radius.pill",
+    "typography.caption",
+    "space.2",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "disabled"
+  ]
+}

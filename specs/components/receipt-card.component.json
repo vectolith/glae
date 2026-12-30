@@ -1,0 +1,30 @@
+{
+  "name": "ReceiptCard",
+  "description": "Receipt card with merchant, date, itemized lines, total and a share action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "compact",
+    "detailed"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.card",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.3"
+  ],
+  "states": [
+    "default",
+    "loading",
+    "error"
+  ]
+}

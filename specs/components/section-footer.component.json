@@ -1,0 +1,26 @@
+{
+  "name": "SectionFooter",
+  "description": "Small caption below a list or form section with an optional link action and note or error tone.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "note",
+    "error",
+    "action"
+  ],
+  "tokens": [
+    "theme.inkMuted",
+    "theme.danger",
+    "theme.ink",
+    "typography.caption",
+    "space.2",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "error",
+    "hidden"
+  ]
+}

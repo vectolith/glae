@@ -1,0 +1,30 @@
+{
+  "name": "StarSummary",
+  "description": "Rating summary with average score, star row, total count and a five-bar distribution.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "compact",
+    "detailed"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.accent",
+    "theme.surfaceRaised",
+    "radius.small",
+    "typography.display",
+    "typography.caption",
+    "typography.numeric",
+    "space.2",
+    "space.3"
+  ],
+  "states": [
+    "default",
+    "empty",
+    "loading"
+  ]
+}

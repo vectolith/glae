@@ -1,0 +1,34 @@
+{
+  "name": "DateRangePicker",
+  "description": "Two-date range calendar with month navigation, quick presets and a summary of the selected range.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "calendar",
+    "presets",
+    "compact"
+  ],
+  "tokens": [
+    "color.white",
+    "color.mute",
+    "color.danger",
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.accent",
+    "theme.onAccent",
+    "radius.large",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "disabled",
+    "error"
+  ]
+}

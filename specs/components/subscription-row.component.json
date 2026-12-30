@@ -1,0 +1,31 @@
+{
+  "name": "SubscriptionRow",
+  "description": "Subscription row with service name, status pill, renewal detail, price and a manage action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "active",
+    "trial",
+    "cancelled"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.danger",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "radius.medium",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "space.3"
+  ],
+  "states": [
+    "default",
+    "disabled",
+    "cancelling"
+  ]
+}

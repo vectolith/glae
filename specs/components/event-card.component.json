@@ -1,0 +1,33 @@
+{
+  "name": "EventCard",
+  "description": "Event card with a date block, title, venue, attendee count and an RSVP action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "list",
+    "compact",
+    "featured"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "radius.card",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.3",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "going",
+    "full",
+    "disabled"
+  ]
+}

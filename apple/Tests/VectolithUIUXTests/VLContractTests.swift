@@ -41,9 +41,39 @@ final class VLContractTests: XCTestCase {
         VLStatusPill.self, VLStepList.self, VLStepper.self, VLSwipeAction.self, VLSyncIndicator.self, VLTable.self,
         VLTagsInput.self, VLTerminal.self, VLTextArea.self, VLTextField.self, VLTimePicker.self, VLTimeline.self,
         VLToast.self, VLToggle.self, VLTokenIcon.self, VLTooltip.self, VLTopBar.self, VLTreeView.self,
-        VLTypingDots.self, VLVerifiedMark.self, VLVideoPlayer.self, VLWebViewFrame.self, VLWordmark.self
+        VLTypingDots.self, VLVerifiedMark.self, VLVideoPlayer.self, VLWebViewFrame.self, VLWordmark.self,
+        VLDateRangePicker.self,
+        VLFilterBar.self,
+        VLSortMenu.self,
+        VLSortableChipRow.self,
+        VLSearchSuggestionRow.self,
+        VLStickyHeader.self,
+        VLGroupedList.self,
+        VLSectionFooter.self,
+        VLFootnote.self,
+        VLToolbarBar.self,
+        VLBottomActionBar.self,
+        VLProductCard.self,
+        VLCartLine.self,
+        VLCouponField.self,
+        VLPaymentMethodRow.self,
+        VLReceiptCard.self,
+        VLPlanCard.self,
+        VLSubscriptionRow.self,
+        VLUsageCard.self,
+        VLReviewCard.self,
+        VLStarSummary.self,
+        VLNewsCard.self,
+        VLEventCard.self,
+        VLLeaderboardRow.self,
+        VLContactCard.self,
+        VLPersonRow.self,
+        VLQuoteBlock.self,
+        VLInfoPanel.self,
+        VLLoadingOverlay.self,
+        VLProgressSteps.self
         ]
-        XCTAssertEqual(types.count, 131)
+        XCTAssertEqual(types.count, 161)
     }
 
     /// Smoke test: the shared building blocks construct without a host app.

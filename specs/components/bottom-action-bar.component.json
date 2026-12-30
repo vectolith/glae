@@ -1,0 +1,31 @@
+{
+  "name": "BottomActionBar",
+  "description": "Fixed bottom bar with a primary action, optional secondary action, loading state and destructive tone.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "single",
+    "dual",
+    "destructive"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.onAccent",
+    "theme.inkMuted",
+    "theme.danger",
+    "theme.onDanger",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.pill",
+    "typography.body",
+    "space.3",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "disabled",
+    "loading"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "SortMenu",
+  "description": "Sort control that opens a menu of sort options with the active choice marked and a direction toggle.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "menu",
+    "inline",
+    "sheet"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "radius.medium",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "open",
+    "selected",
+    "disabled"
+  ]
+}

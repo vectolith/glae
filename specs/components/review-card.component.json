@@ -1,0 +1,31 @@
+{
+  "name": "ReviewCard",
+  "description": "Customer review card with author, star rating, date, body text and a helpful action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "summary",
+    "detailed"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.line",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "theme.accent",
+    "radius.card",
+    "typography.body",
+    "typography.caption",
+    "space.3",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "collapsed",
+    "helpful"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "LeaderboardRow",
+  "description": "Leaderboard row with rank, avatar, name, score and a rank movement indicator.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "top three",
+    "compact"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.inkBody",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "radius.medium",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.3"
+  ],
+  "states": [
+    "default",
+    "highlighted",
+    "disabled"
+  ]
+}

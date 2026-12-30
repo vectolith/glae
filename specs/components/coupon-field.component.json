@@ -1,0 +1,36 @@
+{
+  "name": "CouponField",
+  "description": "Promo code field with an apply button and idle, loading, applied and invalid states.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "input",
+    "applied",
+    "error"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.danger",
+    "theme.line",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "theme.accent",
+    "theme.onAccent",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "focused",
+    "loading",
+    "applied",
+    "error",
+    "disabled"
+  ]
+}

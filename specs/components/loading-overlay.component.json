@@ -1,0 +1,33 @@
+{
+  "name": "LoadingOverlay",
+  "description": "Loading overlay with a spinner or progress bar, a status message and a cancel action over dimmed content.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "spinner",
+    "progress",
+    "blocking"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.scrim",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "theme.accent",
+    "radius.card",
+    "typography.body",
+    "typography.caption",
+    "space.3",
+    "motion.loop",
+    "motion.easing"
+  ],
+  "states": [
+    "default",
+    "progress",
+    "cancelling",
+    "hidden"
+  ]
+}

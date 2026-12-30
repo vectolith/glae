@@ -1,0 +1,32 @@
+{
+  "name": "StickyHeader",
+  "description": "Section header that pins to the top of a scrolling list and condenses once content scrolls under it.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "expanded",
+    "condensed",
+    "with action"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "theme.line",
+    "theme.surfaceRaised",
+    "radius.large",
+    "typography.title",
+    "typography.caption",
+    "space.3",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "pinned",
+    "condensed",
+    "disabled"
+  ]
+}

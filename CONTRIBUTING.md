@@ -27,6 +27,11 @@ Components by group, as they appear on the showcase page.
 | Chat & social | 7 | ReactionBar, MessageReactions, AttachmentTile, VoiceNoteBubble, LinkPreviewCard, ChatListItem, PhotoCarousel |
 | Data display | 9 | BarChart, DonutChart, Sparkline, Heatmap, GoalRing, PriceRow, OrderStatusTracker, SettingsRow, PresenceDot |
 | Feedback & system | 6 | ErrorState, RetryBanner, ConnectivityPill, LiveDot, WizardHeader, TimerRing |
+| Pickers & filters | 5 | DateRangePicker, FilterBar, SortMenu, SortableChipRow, SearchSuggestionRow |
+| Layout & lists | 6 | StickyHeader, GroupedList, SectionFooter, Footnote, ToolbarBar, BottomActionBar |
+| Commerce | 8 | ProductCard, CartLine, CouponField, PaymentMethodRow, ReceiptCard, PlanCard, SubscriptionRow, UsageCard |
+| Content & people | 7 | ReviewCard, StarSummary, NewsCard, EventCard, LeaderboardRow, ContactCard, PersonRow |
+| Flows & feedback | 4 | QuoteBlock, InfoPanel, LoadingOverlay, ProgressSteps |
 
 ## Adding a component
 

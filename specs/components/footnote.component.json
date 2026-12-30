@@ -1,0 +1,25 @@
+{
+  "name": "Footnote",
+  "description": "Quiet footnote line with an optional numbered marker and inline link.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "plain",
+    "marker",
+    "link"
+  ],
+  "tokens": [
+    "theme.inkMuted",
+    "theme.inkFaint",
+    "theme.line",
+    "typography.caption",
+    "space.1",
+    "space.2"
+  ],
+  "states": [
+    "default",
+    "disabled"
+  ]
+}

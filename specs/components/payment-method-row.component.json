@@ -1,0 +1,32 @@
+{
+  "name": "PaymentMethodRow",
+  "description": "Saved payment method row with brand mark, masked number, expiry and a selected or expired state.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "card",
+    "bank",
+    "wallet"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.danger",
+    "theme.line",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "radius.medium",
+    "typography.body",
+    "typography.caption",
+    "space.3"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "disabled",
+    "expired"
+  ]
+}

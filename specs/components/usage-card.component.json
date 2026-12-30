@@ -1,0 +1,34 @@
+{
+  "name": "UsageCard",
+  "description": "Usage meter card showing consumption against a limit with a progress bar, percentage and an upgrade action.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "storage",
+    "requests",
+    "seats"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.danger",
+    "theme.line",
+    "theme.accent",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.card",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.3",
+    "motion.normal"
+  ],
+  "states": [
+    "default",
+    "warning",
+    "exhausted",
+    "loading"
+  ]
+}

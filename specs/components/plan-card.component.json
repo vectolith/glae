@@ -1,0 +1,34 @@
+{
+  "name": "PlanCard",
+  "description": "Pricing plan card with name, price, billing period, feature list, featured badge and a select button.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "monthly",
+    "annual",
+    "featured"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.onAccent",
+    "theme.inkMuted",
+    "theme.inkBody",
+    "theme.line",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "theme.accent",
+    "radius.card",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "space.3",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "disabled"
+  ]
+}

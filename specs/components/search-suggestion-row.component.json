@@ -1,0 +1,30 @@
+{
+  "name": "SearchSuggestionRow",
+  "description": "Search suggestion row with a leading icon, highlighted match, category label and recent-search state.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "suggestion",
+    "recent",
+    "query"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.accent",
+    "theme.line",
+    "radius.medium",
+    "typography.body",
+    "typography.caption",
+    "space.2",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "disabled"
+  ]
+}

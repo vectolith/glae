@@ -1,0 +1,28 @@
+{
+  "name": "ToolbarBar",
+  "description": "Glass toolbar with a leading title, optional back control and trailing action buttons.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "standard",
+    "compact",
+    "with back"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkMuted",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "radius.pill",
+    "typography.title",
+    "space.2",
+    "motion.fast"
+  ],
+  "states": [
+    "default",
+    "disabled",
+    "active"
+  ]
+}
