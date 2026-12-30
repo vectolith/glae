@@ -1,0 +1,63 @@
+name: land-showcase
+
+# Temporary: lands the staged showcase rebuild in one commit, then removes itself.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Download staged files
+        run: |
+          set -euo pipefail
+          curl -fsSL "[[file-download-link-HCG4]]" -o assets/preview.html
+          curl -fsSL "[[file-download-link-A5A3]]" -o assets/showcase.css
+          curl -fsSL "[[file-download-link-4FPH]]" -o assets/showcase.js
+          curl -fsSL "[[file-download-link-WGK2]]" -o assets/showcase-data.js
+          curl -fsSL "[[file-download-link-WKFC]]" -o assets/README.md
+          mkdir -p specs/showcase
+          curl -fsSL "[[file-download-link-43GK]]" -o specs/showcase/samples.json
+          curl -fsSL "[[file-download-link-YLTK]]" -o tools/gen_showcase.py
+          curl -fsSL "[[file-download-link-HA8K]]" -o tools/showcase.test.mjs
+          curl -fsSL "[[file-download-link-R6SR]]" -o tools/gen_snippets.py
+          curl -fsSL "[[file-download-link-53QT]]" -o README.md
+          curl -fsSL "[[file-download-link-WNJB]]" -o CONTRIBUTING.md
+          curl -fsSL "[[file-download-link-VSKF]]" -o CHANGELOG.md
+      - name: Remove retired pass scripts
+        run: |
+          set -euo pipefail
+          rm -f assets/components-extra.js assets/components-more.js assets/components-next.js \
+            assets/descriptions.js assets/enhance.js assets/generalise.js assets/last-tone.js \
+            assets/next-candidates.js assets/next-css.js assets/next-groups.js assets/next-init.js \
+            assets/next-polish1.js assets/next-polish2.js assets/quality-pass.css assets/quality-pass.js \
+            assets/snippets.js assets/themes.js tools/gen_spec_descriptions.py
+          rm -rf tools/__pycache__
+          rm -f .github/workflows/land-showcase.yml
+      - name: Check
+        run: |
+          set -euo pipefail
+          python3 tools/validate_specs.py
+          python3 tools/check_platform_parity.py
+          python3 tools/check_token_drift.py
+          python3 tools/gen_showcase.py --check
+          node --test tools/showcase.test.mjs
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "Pally"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 1; fi
+          git commit -m "Rebuild showcase as one generated system"
+          git push origin HEAD:main
