@@ -1,0 +1,46 @@
+{
+  "name": "ExchangeRateRow",
+  "description": "Exchange rate row showing a currency pair, the rate and its update time, with a swap control that flips the pair.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "default",
+    "swapped"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.inkFaint",
+    "theme.line",
+    "theme.surface",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.glassEdge",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "space.3",
+    "motion.normal",
+    "motion.easing",
+    "icon.small",
+    "icon.medium",
+    "icon.large",
+    "opacity.disabled",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "swapped",
+    "pressed",
+    "disabled"
+  ]
+}

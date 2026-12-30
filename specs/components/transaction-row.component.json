@@ -1,0 +1,47 @@
+{
+  "name": "TransactionRow",
+  "description": "Transaction row with a category icon, merchant name, date and signed amount, with incoming and pending states.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "outgoing",
+    "incoming",
+    "pending"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.inkFaint",
+    "theme.line",
+    "theme.surface",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.glassEdge",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "space.3",
+    "motion.fast",
+    "motion.easing",
+    "icon.small",
+    "icon.medium",
+    "opacity.disabled",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "pressed",
+    "pending",
+    "disabled"
+  ]
+}

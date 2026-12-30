@@ -1,0 +1,57 @@
+{
+  "name": "PermissionRow",
+  "description": "Permission row with an icon tile, permission name, explanation and a switch to grant or revoke access.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "granted",
+    "denied"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.inkFaint",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.surface",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.onDanger",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "theme.glassSheen",
+    "theme.glassShadow",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "radius.small",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast",
+    "motion.normal",
+    "motion.easing",
+    "icon.small",
+    "icon.medium",
+    "icon.large",
+    "opacity.disabled",
+    "stroke.hairline"
+  ],
+  "states": [
+    "default",
+    "granted",
+    "denied",
+    "pressed",
+    "disabled"
+  ]
+}

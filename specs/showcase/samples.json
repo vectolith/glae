@@ -912,6 +912,218 @@
      "html": "<div class=\"glass g3-card g4-watch\" data-g3=\"stopwatchdisplay\">\n  <div class=\"g4-watch-time\" data-g3=\"sw-time\">00:00.0</div>\n  <div class=\"g3-row g4-watch-row\">\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"sw-toggle\">Start</button>\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"sw-lap\" disabled>Lap</button>\n    <button type=\"button\" class=\"g3-btn g3-small ghost\" data-g3=\"sw-reset\" disabled>Reset</button>\n  </div>\n  <ol class=\"g4-watch-laps\" data-g3=\"sw-laps\" hidden></ol>\n</div>"
     }
    ]
+  },
+  {
+   "name": "Money & assets",
+   "components": [
+    {
+     "name": "BalanceCard",
+     "html": "<div class=\"glass g3-card g5-balance\" data-g3=\"balancecard\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"g5-label\">{{icon:wallet}}<small>Main balance</small></span>\n    <button type=\"button\" class=\"g3-ico g5-eye\" data-g3=\"bc-eye\" aria-label=\"Hide balance\" aria-pressed=\"false\">{{icon:visibility}}</button>\n  </div>\n  <b class=\"g5-amount\" data-g3=\"bc-amount\">$4,280.50</b>\n  <div class=\"g3-row g5-change\">{{icon:trendingUp}}<small>+2.4% this month</small></div>\n</div>"
+    },
+    {
+     "name": "TransactionRow",
+     "html": "<div class=\"glass g3-card g5-tx\" data-g3=\"transactionrow\">\n  <button type=\"button\" class=\"g5-tx-row\" data-g3=\"tx-row\" aria-pressed=\"false\">\n    <span class=\"g5-tile\" aria-hidden=\"true\">{{icon:shoppingBag}}</span>\n    <span class=\"g5-tx-main\"><b>Coffee Lab</b><small>Today · 09:24</small></span>\n    <span class=\"g5-tx-amt\">-$4.80</span>\n  </button>\n  <button type=\"button\" class=\"g5-tx-row\" data-g3=\"tx-row\" aria-pressed=\"false\">\n    <span class=\"g5-tile\" aria-hidden=\"true\">{{icon:arrowDownRight}}</span>\n    <span class=\"g5-tx-main\"><b>Payout</b><small>Yesterday · 18:02</small></span>\n    <span class=\"g5-tx-amt in\">+$120.00</span>\n  </button>\n  <button type=\"button\" class=\"g5-tx-row\" data-g3=\"tx-row\" aria-pressed=\"false\">\n    <span class=\"g5-tile\" aria-hidden=\"true\">{{icon:receipt}}</span>\n    <span class=\"g5-tx-main\"><b>Design tools</b><small>Pending</small></span>\n    <span class=\"g5-tx-amt pend\">-$9.00</span>\n  </button>\n</div>"
+    },
+    {
+     "name": "CurrencyPicker",
+     "html": "<div class=\"glass g3-card g5-cur\" data-g3=\"currencypicker\">\n  <button type=\"button\" class=\"g5-cur-head\" data-g3=\"cp-toggle\" aria-expanded=\"false\">\n    <span class=\"g5-tile\" aria-hidden=\"true\">{{icon:swapHoriz}}</span>\n    <span class=\"g5-cur-main\"><small>Currency</small><b data-g3=\"cp-selected\">USD · US Dollar</b></span>\n    <span class=\"g5-cur-chev\" aria-hidden=\"true\">{{icon:chevronUpDown}}</span>\n  </button>\n  <div class=\"g5-cur-list\" data-g3=\"cp-list\" hidden>\n    <button type=\"button\" class=\"g5-cur-row on\" data-g3=\"cp-opt\" data-label=\"USD · US Dollar\"><span><b>USD</b><small>US Dollar</small></span>{{icon:check}}</button>\n    <button type=\"button\" class=\"g5-cur-row\" data-g3=\"cp-opt\" data-label=\"EUR · Euro\"><span><b>EUR</b><small>Euro</small></span></button>\n    <button type=\"button\" class=\"g5-cur-row\" data-g3=\"cp-opt\" data-label=\"GBP · British Pound\"><span><b>GBP</b><small>British Pound</small></span></button>\n    <button type=\"button\" class=\"g5-cur-row\" data-g3=\"cp-opt\" data-label=\"JPY · Japanese Yen\"><span><b>JPY</b><small>Japanese Yen</small></span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "ExchangeRateRow",
+     "html": "<div class=\"glass g3-card g5-rate\" data-g3=\"exchangeraterow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-col\">\n      <b data-g3=\"er-pair\">USD / EUR</b>\n      <small class=\"g5-rate-quote\" data-g3=\"er-rate\">1 USD = 0.92 EUR</small>\n      <small>Updated 2m ago</small>\n    </div>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"er-swap\" aria-label=\"Swap to EUR to USD\">{{icon:swapHoriz}}</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "AssetRow",
+     "html": "<div class=\"glass g3-card g5-asset\" data-g3=\"assetrow\">\n  <button type=\"button\" class=\"g5-asset-row\" data-g3=\"ar-row\" aria-pressed=\"false\">\n    <span class=\"g5-coin\" aria-hidden=\"true\">GL</span>\n    <span class=\"g5-asset-main\"><b>GLÆ Token</b><small>12.50 GL</small></span>\n    <span class=\"g5-asset-val\"><b>$1,240.00</b><small class=\"up\">{{icon:trendingUp}}+3.1%</small></span>\n  </button>\n  <button type=\"button\" class=\"g5-asset-row\" data-g3=\"ar-row\" aria-pressed=\"false\">\n    <span class=\"g5-coin\" aria-hidden=\"true\">ST</span>\n    <span class=\"g5-asset-main\"><b>Studio Shares</b><small>4.00 ST</small></span>\n    <span class=\"g5-asset-val\"><b>$860.00</b><small class=\"down\">{{icon:arrowDownRight}}-0.8%</small></span>\n  </button>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Shop & checkout",
+   "components": [
+    {
+     "name": "StoreCard",
+     "html": "<div class=\"glass g3-card g5-store\" data-g3=\"storecard\">\n  <button type=\"button\" class=\"g5-store-row\" data-g3=\"sc-row\" aria-pressed=\"false\">\n    <span class=\"g5-tile big\" aria-hidden=\"true\">{{icon:storefront}}</span>\n    <span class=\"g5-store-main\">\n      <b>GLÆ Store {{icon:verified}}</b>\n      <small>Design goods</small>\n      <small class=\"g5-store-rate\">{{icon:star}} 4.8 (2.4k)</small>\n    </span>\n    <span class=\"g3-pill accent\">Open</span>\n  </button>\n  <button type=\"button\" class=\"g5-store-row\" data-g3=\"sc-row\" aria-pressed=\"false\">\n    <span class=\"g5-tile big\" aria-hidden=\"true\">{{icon:shoppingBag}}</span>\n    <span class=\"g5-store-main\">\n      <b>Print Room</b>\n      <small>Books and prints</small>\n      <small class=\"g5-store-rate\">{{icon:star}} 4.6 (980)</small>\n    </span>\n    <span class=\"g3-pill\">Closed</span>\n  </button>\n</div>"
+    },
+    {
+     "name": "DealBadge",
+     "html": "<div class=\"glass g3-card g5-deals\" data-g3=\"dealbadge\">\n  <div class=\"g5-deal-row\">\n    <button type=\"button\" class=\"g5-deal hot\" data-g3=\"db-badge\"><span class=\"g5-deal-ico\">{{icon:bolt}}</span><b>-20%</b><small>Today only</small></button>\n    <button type=\"button\" class=\"g5-deal\" data-g3=\"db-badge\"><b>Free ship</b><small>$40+</small></button>\n    <button type=\"button\" class=\"g5-deal muted\" data-g3=\"db-badge\"><b>-10%</b><small>Ended</small></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "WishlistButton",
+     "html": "<div class=\"glass g3-card g5-wish\" data-g3=\"wishlistbutton\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-col\">\n      <b>GLÆ Hoodie</b>\n      <small>Black · Oversized</small>\n    </div>\n    <div class=\"g3-row\">\n      <button type=\"button\" class=\"g5-wish-btn\" data-g3=\"wb-btn\" aria-label=\"Save to wishlist\" aria-pressed=\"false\">{{icon:favoriteBorder}}</button>\n      <button type=\"button\" class=\"g5-wish-btn on\" data-g3=\"wb-btn\" aria-label=\"Remove from wishlist\" aria-pressed=\"true\">{{icon:favorite}}</button>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "name": "SizeSelector",
+     "html": "<div class=\"glass g3-card g5-size\" data-g3=\"sizeselector\">\n  <small class=\"g3-muted\">Size</small>\n  <div class=\"g5-size-row\">\n    <button type=\"button\" class=\"g5-size-chip\" data-g3=\"ss-chip\" disabled=\"\">{{icon:close}}XS</button>\n    <button type=\"button\" class=\"g5-size-chip\" data-g3=\"ss-chip\">S</button>\n    <button type=\"button\" class=\"g5-size-chip on\" data-g3=\"ss-chip\" aria-pressed=\"true\">M</button>\n    <button type=\"button\" class=\"g5-size-chip\" data-g3=\"ss-chip\">L</button>\n    <button type=\"button\" class=\"g5-size-chip\" data-g3=\"ss-chip\">XL</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "OrderItemRow",
+     "html": "<div class=\"glass g3-card g5-order\" data-g3=\"orderitemrow\">\n  <button type=\"button\" class=\"g5-order-row\" data-g3=\"oi-row\" aria-pressed=\"false\">\n    <span class=\"g5-tile\" aria-hidden=\"true\">{{icon:image}}</span>\n    <span class=\"g5-order-main\"><b>GLÆ Tee</b><small>Black · M</small></span>\n    <span class=\"g5-order-val\"><b>$32.00</b><small>Qty 1</small></span>\n  </button>\n  <button type=\"button\" class=\"g5-order-row\" data-g3=\"oi-row\" aria-pressed=\"false\">\n    <span class=\"g5-tile\" aria-hidden=\"true\">{{icon:image}}</span>\n    <span class=\"g5-order-main\"><b>Sticker pack</b><small>10 pieces</small></span>\n    <span class=\"g5-order-val\"><b>$8.00</b><small>Qty 2</small></span>\n  </button>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Comments & activity",
+   "components": [
+    {
+     "name": "FollowButton",
+     "html": "<div class=\"glass g3-card g5-follow\" data-g3=\"followbutton\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-avatar\" aria-hidden=\"true\">G</span>\n      <div class=\"g3-col\">\n        <b>GLÆ Studio</b>\n        <small>12.4k followers</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-follow-btn\" data-g3=\"fb-btn\" aria-pressed=\"false\" aria-label=\"Follow GLÆ Studio\">{{icon:personAdd}}<span>Follow</span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "CommentItem",
+     "html": "<div class=\"glass g3-card g5-comment\" data-g3=\"commentitem\">\n  <div class=\"g3-row g5-comment-head\">\n    <span class=\"g5-avatar sm\" aria-hidden=\"true\">A</span>\n    <div class=\"g3-col\">\n      <b>Ada <small>· 2h</small></b>\n    </div>\n  </div>\n  <p class=\"g5-comment-text\">This component is exactly what I needed.</p>\n  <div class=\"g3-row g5-comment-acts\">\n    <button type=\"button\" class=\"g5-act\" data-g3=\"ci-like\" aria-pressed=\"false\" aria-label=\"Like comment, 3 likes\">{{icon:favoriteBorder}}<span data-g3=\"ci-count\">3</span></button>\n    <button type=\"button\" class=\"g5-act\" data-g3=\"ci-reply\" aria-label=\"Reply to Ada\">{{icon:reply}}<span>Reply</span></button>\n  </div>\n  <small class=\"g5-comment-status\" data-g3=\"ci-status\" hidden></small>\n</div>"
+    },
+    {
+     "name": "MentionChip",
+     "html": "<div class=\"glass g3-card g5-chips\" data-g3=\"mentionchip\">\n  <div class=\"g3-row g3-wrap\">\n    <button type=\"button\" class=\"g5-mention on\" data-g3=\"mc-chip\" aria-pressed=\"true\">{{icon:alternateEmail}}<span>ada</span>{{icon:verified}}</button>\n    <button type=\"button\" class=\"g5-mention\" data-g3=\"mc-chip\" aria-pressed=\"false\">{{icon:alternateEmail}}<span>lin</span></button>\n    <button type=\"button\" class=\"g5-mention\" data-g3=\"mc-chip\" aria-pressed=\"false\">{{icon:alternateEmail}}<span>sam</span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "HashtagChip",
+     "html": "<div class=\"glass g3-card g5-chips\" data-g3=\"hashtagchip\">\n  <div class=\"g3-row g3-wrap\">\n    <button type=\"button\" class=\"g5-mention on\" data-g3=\"hc-chip\" aria-pressed=\"true\">{{icon:numbers}}<span>design</span>{{icon:fire}}</button>\n    <button type=\"button\" class=\"g5-mention\" data-g3=\"hc-chip\" aria-pressed=\"false\">{{icon:numbers}}<span>glass</span></button>\n    <button type=\"button\" class=\"g5-mention\" data-g3=\"hc-chip\" aria-pressed=\"false\">{{icon:numbers}}<span>swiftui</span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "ThreadLine",
+     "html": "<div class=\"glass g3-card g5-thread\" data-g3=\"threadline\">\n  <div class=\"g3-row g5-thread-row\">\n    <div class=\"g5-thread-col\" aria-hidden=\"true\">\n      <span class=\"g5-thread-dot on\">A</span>\n      <i class=\"g5-thread-line on\"></i>\n      <span class=\"g5-thread-dot\">B</span>\n      <i class=\"g5-thread-line\"></i>\n      <span class=\"g5-thread-dot\">C</span>\n    </div>\n    <div class=\"g3-col g5-thread-text\">\n      <b>Ada started the thread</b>\n      <small>2 replies · 4 participants</small>\n    </div>\n  </div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Calls & voice",
+   "components": [
+    {
+     "name": "CallControls",
+     "html": "<div class=\"glass g3-card g5-call\" data-g3=\"callcontrols\">\n  <b class=\"g5-call-title\">GLÆ Studio · 04:18</b>\n  <div class=\"g5-call-row\">\n    <button type=\"button\" class=\"g5-call-btn\" data-g3=\"cc-toggle\" data-on-icon=\"micOff\" data-off-icon=\"mic\" aria-pressed=\"false\" aria-label=\"Mute\">{{icon:mic}}</button>\n    <button type=\"button\" class=\"g5-call-btn on\" data-g3=\"cc-toggle\" data-on-icon=\"videocam\" data-off-icon=\"videocam\" aria-pressed=\"true\" aria-label=\"Turn camera off\">{{icon:videocam}}</button>\n    <button type=\"button\" class=\"g5-call-btn\" data-g3=\"cc-toggle\" data-on-icon=\"volumeUp\" data-off-icon=\"volumeOff\" aria-pressed=\"false\" aria-label=\"Speaker on\">{{icon:volumeOff}}</button>\n    <button type=\"button\" class=\"g5-call-btn end\" data-g3=\"cc-end\" aria-label=\"End call\">{{icon:callEnd}}</button>\n  </div>\n  <small class=\"g5-call-status\" data-g3=\"cc-status\" hidden></small>\n</div>"
+    },
+    {
+     "name": "CallParticipantTile",
+     "html": "<div class=\"glass g3-card g5-part\" data-g3=\"callparticipanttile\">\n  <div class=\"g3-row g5-part-row\">\n    <button type=\"button\" class=\"g5-part-tile speaking\" data-g3=\"pt-tile\" aria-pressed=\"false\" aria-label=\"Ada, unmuted, speaking\">\n      <span class=\"g5-part-av\" aria-hidden=\"true\">A</span>\n      <span class=\"g5-part-mic\" aria-hidden=\"true\">{{icon:mic}}</span>\n      <b>Ada</b>\n    </button>\n    <button type=\"button\" class=\"g5-part-tile\" data-g3=\"pt-tile\" aria-pressed=\"true\" aria-label=\"Lin, muted\">\n      <span class=\"g5-part-av\" aria-hidden=\"true\">L</span>\n      <span class=\"g5-part-mic muted\" aria-hidden=\"true\">{{icon:micOff}}</span>\n      <b>Lin</b>\n    </button>\n  </div>\n</div>"
+    },
+    {
+     "name": "RecordingIndicator",
+     "html": "<div class=\"glass g3-card g5-rec\" data-g3=\"recordingindicator\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"g5-rec-state\">{{icon:record}}<b data-g3=\"ri-state\">Recording</b></span>\n    <b class=\"g5-rec-time\" data-g3=\"ri-time\">00:12</b>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"ri-toggle\" aria-label=\"Stop recording\">{{icon:stop}}</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "VoiceWaveform",
+     "html": "<div class=\"glass g3-card g5-wave\" data-g3=\"voicewaveform\">\n  <div class=\"g3-row g5-wave-row\">\n    <button type=\"button\" class=\"g5-wave-play\" data-g3=\"vw-play\" aria-label=\"Play voice note\">{{icon:play}}</button>\n    <div class=\"g5-wave-bars\" data-g3=\"vw-bars\" role=\"slider\" aria-label=\"Waveform, 40 percent played\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\">\n      <i class=\"on\" style=\"height:12px\"></i><i class=\"on\" style=\"height:18px\"></i><i class=\"on\" style=\"height:26px\"></i><i class=\"on\" style=\"height:14px\"></i><i class=\"on\" style=\"height:30px\"></i><i class=\"on\" style=\"height:20px\"></i><i style=\"height:11px\"></i><i style=\"height:24px\"></i><i style=\"height:28px\"></i><i style=\"height:16px\"></i><i style=\"height:13px\"></i><i style=\"height:25px\"></i><i style=\"height:30px\"></i><i style=\"height:15px\"></i><i style=\"height:20px\"></i><i style=\"height:10px\"></i>\n    </div>\n    <small class=\"g5-wave-time\">0:24</small>\n  </div>\n</div>"
+    },
+    {
+     "name": "MissedCallRow",
+     "html": "<div class=\"glass g3-card g5-missed\" data-g3=\"missedcallrow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico\" aria-hidden=\"true\">{{icon:call}}</span>\n      <div class=\"g3-col\">\n        <b>Ada</b>\n        <small class=\"g5-missed-detail\" data-g3=\"mc-detail\">Missed · Today, 09:12</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"mc-call\" aria-label=\"Call Ada back\">{{icon:call}}</button>\n  </div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Meetings & booking",
+   "components": [
+    {
+     "name": "AgendaRow",
+     "html": "<div class=\"glass g3-card g5-agenda\" data-g3=\"agendarow\">\n  <button type=\"button\" class=\"g5-agenda-row\" data-g3=\"ag-row\" aria-pressed=\"false\">\n    <span class=\"g5-agenda-time\">09:00</span>\n    <i class=\"g5-agenda-bar\"></i>\n    <span class=\"g5-agenda-main\"><b>Standup</b><small>{{icon:mapPin}} Room 1</small></span>\n  </button>\n  <button type=\"button\" class=\"g5-agenda-row current\" data-g3=\"ag-row\" aria-pressed=\"true\">\n    <span class=\"g5-agenda-time\">10:00</span>\n    <i class=\"g5-agenda-bar on\"></i>\n    <span class=\"g5-agenda-main\"><b>Design review</b><small>{{icon:mapPin}} Room 2</small></span>\n    <span class=\"g3-pill accent\">Now</span>\n  </button>\n  <button type=\"button\" class=\"g5-agenda-row past\" data-g3=\"ag-row\" aria-pressed=\"false\">\n    <span class=\"g5-agenda-time\">11:30</span>\n    <i class=\"g5-agenda-bar\"></i>\n    <span class=\"g5-agenda-main\"><b>Lunch with Lin</b><small>{{icon:mapPin}} Café</small></span>\n  </button>\n</div>"
+    },
+    {
+     "name": "MeetingLinkRow",
+     "html": "<div class=\"glass g3-card g5-link\" data-g3=\"meetinglinkrow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:link}}</span>\n      <div class=\"g3-col\">\n        <b>Design review</b>\n        <small>glae.me/design-review</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-copy\" data-g3=\"ml-copy\" aria-label=\"Copy meeting link\">{{icon:copy}}<span>Copy</span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "AttendeeRow",
+     "html": "<div class=\"glass g3-card g5-attend\" data-g3=\"attendeerow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-avatar sm\" aria-hidden=\"true\">A</span>\n      <div class=\"g3-col\">\n        <b>Ada <span class=\"g3-pill\">Organizer</span></b>\n        <small>Design</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-rsvp\" data-g3=\"at-rsvp\" data-state=\"accepted\">{{icon:checkCircle}}<span>Accepted</span></button>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-avatar sm\" aria-hidden=\"true\">L</span>\n      <div class=\"g3-col\">\n        <b>Lin</b>\n        <small>Engineering</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-rsvp\" data-g3=\"at-rsvp\" data-state=\"pending\">{{icon:clock}}<span>Pending</span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "TimeSlotGrid",
+     "html": "<div class=\"glass g3-card g5-slots\" data-g3=\"timeslotgrid\">\n  <div class=\"g5-slots-grid\">\n    <button type=\"button\" class=\"g5-slot\" data-g3=\"ts-slot\">09:00</button>\n    <button type=\"button\" class=\"g5-slot\" data-g3=\"ts-slot\" disabled=\"\">{{icon:close}}09:30</button>\n    <button type=\"button\" class=\"g5-slot on\" data-g3=\"ts-slot\" aria-pressed=\"true\">10:00</button>\n    <button type=\"button\" class=\"g5-slot\" data-g3=\"ts-slot\">10:30</button>\n    <button type=\"button\" class=\"g5-slot\" data-g3=\"ts-slot\">11:00</button>\n    <button type=\"button\" class=\"g5-slot\" data-g3=\"ts-slot\">11:30</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "BookingCard",
+     "html": "<div class=\"glass g3-card g5-booking\" data-g3=\"bookingcard\">\n  <div class=\"g3-row g3-between\">\n    <b>Studio session</b>\n    <span class=\"g3-pill accent\" data-g3=\"bk-status\">Confirmed</span>\n  </div>\n  <div class=\"g3-row g5-booking-line\">{{icon:calendar}}<small>Fri, 3 Jan · 10:00</small></div>\n  <div class=\"g3-row g5-booking-line\">{{icon:mapPin}}<small>Room 204</small></div>\n  <div class=\"g3-row g5-booking-acts\">\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"bk-resched\">Reschedule</button>\n    <button type=\"button\" class=\"g3-btn g3-small danger\" data-g3=\"bk-cancel\">Cancel</button>\n  </div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Device & security",
+   "components": [
+    {
+     "name": "PermissionRow",
+     "html": "<div class=\"glass g3-card g5-perm\" data-g3=\"permissionrow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:notifications}}</span>\n      <div class=\"g3-col\">\n        <b>Notifications</b>\n        <small>Alerts, sounds and badges</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-switch on\" data-g3=\"pr-switch\" role=\"switch\" aria-checked=\"true\" aria-label=\"Notifications grant\"><i></i></button>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:camera}}</span>\n      <div class=\"g3-col\">\n        <b>Camera</b>\n        <small>Scan codes and attach photos</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-switch\" data-g3=\"pr-switch\" role=\"switch\" aria-checked=\"false\" aria-label=\"Camera grant\"><i></i></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "SecurityKeyRow",
+     "html": "<div class=\"glass g3-card g5-key\" data-g3=\"securitykeyrow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:key}}</span>\n      <div class=\"g3-col\">\n        <b>GLÆ Key 5</b>\n        <small data-g3=\"sk-detail\">Last used · 2 days ago</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-remove\" data-g3=\"sk-remove\" aria-label=\"Remove GLÆ Key 5\">Remove</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "TwoFactorRow",
+     "html": "<div class=\"glass g3-card g5-2fa\" data-g3=\"twofactorrow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:shield}}</span>\n      <div class=\"g3-col\">\n        <b>Authenticator app <span class=\"g3-pill accent\" data-g3=\"tf-pill\">On</span></b>\n        <small>6-digit codes every 30s</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"tf-toggle\">Manage</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "SessionRow",
+     "html": "<div class=\"glass g3-card g5-session\" data-g3=\"sessionrow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:smartphone}}</span>\n      <div class=\"g3-col\">\n        <b>Chrome on iPhone <span class=\"g3-pill accent\">This device</span></b>\n        <small>Jacksonville · Active now</small>\n      </div>\n    </div>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:devices}}</span>\n      <div class=\"g3-col\">\n        <b>GLÆ Desktop</b>\n        <small data-g3=\"sr-detail\">Jacksonville · 2 hours ago</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-remove\" data-g3=\"sr-out\" aria-label=\"Sign out GLÆ Desktop\">Sign out</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "DeviceRow",
+     "html": "<div class=\"glass g3-card g5-device\" data-g3=\"devicerow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:devices}}</span>\n      <div class=\"g3-col\">\n        <b>MacBook Pro</b>\n        <small>GLÆ OS · 14-inch · Online</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-trust on\" data-g3=\"dr-trust\" aria-pressed=\"true\">{{icon:verified}}<span>Trusted</span></button>\n  </div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Developer",
+   "components": [
+    {
+     "name": "DiffView",
+     "html": "<div class=\"glass g3-card g5-diff\" data-g3=\"diffview\">\n  <button type=\"button\" class=\"g5-diff-head\" data-g3=\"dv-toggle\" aria-expanded=\"true\">\n    {{icon:gitDiff}}<b>Sources/App.swift</b>\n    <span class=\"g5-diff-add\">+2</span><span class=\"g5-diff-del\">-1</span>\n    {{icon:chevronDown}}\n  </button>\n  <div class=\"g5-diff-lines\" data-g3=\"dv-lines\">\n    <code class=\"add\">+ let theme = VLTheme()</code>\n    <code class=\"del\">- let color = Color.black</code>\n    <code>  import SwiftUI</code>\n    <code class=\"add\">+ VLButton(\"Continue\") { }</code>\n  </div>\n</div>"
+    },
+    {
+     "name": "LogViewer",
+     "html": "<div class=\"glass g3-card g5-log\" data-g3=\"logviewer\">\n  <div class=\"g3-row g5-log-chips\">\n    <button type=\"button\" class=\"g3-chip on\" data-g3=\"lv-chip\" data-level=\"All\">All</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"lv-chip\" data-level=\"Info\">Info</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"lv-chip\" data-level=\"Warn\">Warn</button>\n    <button type=\"button\" class=\"g3-chip\" data-g3=\"lv-chip\" data-level=\"Error\">Error</button>\n  </div>\n  <div class=\"g5-log-body\" data-g3=\"lv-body\">\n    <code data-level=\"Info\">12:04:01 INFO  build started</code>\n    <code data-level=\"Warn\">12:04:03 WARN  cache cold</code>\n    <code class=\"err\" data-level=\"Error\">12:04:07 ERROR deploy failed</code>\n    <code data-level=\"Info\">12:04:09 INFO  retry queued</code>\n  </div>\n</div>"
+    },
+    {
+     "name": "StackTraceBlock",
+     "html": "<div class=\"glass g3-card g5-trace\" data-g3=\"stacktraceblock\">\n  <div class=\"g3-row g5-trace-head\">\n    <span class=\"g5-trace-ico\" aria-hidden=\"true\">{{icon:bug}}</span>\n    <div class=\"g3-col g5-trace-main\">\n      <code class=\"err\">TypeError: cannot read property 'theme'</code>\n      <small>App.swift:42</small>\n    </div>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"st-copy\" aria-label=\"Copy stack trace\">{{icon:copy}}</button>\n  </div>\n  <div class=\"g5-trace-frames\" data-g3=\"st-frames\">\n    <code>1  App.view(_:) · App.swift:42</code>\n    <code>2  App.body · App.swift:18</code>\n    <code>3  SwiftUI · run()</code>\n  </div>\n  <button type=\"button\" class=\"g3-btn g3-small ghost\" data-g3=\"st-toggle\">Hide frames</button>\n</div>"
+    },
+    {
+     "name": "JSONViewer",
+     "html": "<div class=\"glass g3-card g5-json\" data-g3=\"jsonviewer\">\n  <button type=\"button\" class=\"g5-json-head\" data-g3=\"jv-toggle\" aria-expanded=\"true\">\n    {{icon:unfoldLess}}<b>response</b><small>{3}</small>\n  </button>\n  <div class=\"g5-json-body\" data-g3=\"jv-body\">\n    <code><i>1</i><span class=\"k\">id:</span> <span class=\"v\">\"gl_1042\"</span></code>\n    <code><i>2</i><span class=\"k\">count:</span> <span class=\"v\">12</span></code>\n    <code><i>3</i><span class=\"k\">ok:</span> <span class=\"v\">true</span></code>\n  </div>\n</div>"
+    },
+    {
+     "name": "ApiEndpointRow",
+     "html": "<div class=\"glass g3-card g5-api\" data-g3=\"apiendpointrow\">\n  <button type=\"button\" class=\"g5-api-row\" data-g3=\"ae-row\" aria-label=\"GET /v1/components, status 200, 42 ms\">\n    <span class=\"g5-api-method\">GET</span>\n    <code>/v1/components</code>\n    <span class=\"g5-api-status ok\">200</span>\n    <small>42 ms</small>\n    <span class=\"g5-api-copy\">{{icon:copy}}</span>\n  </button>\n  <button type=\"button\" class=\"g5-api-row\" data-g3=\"ae-row\" aria-label=\"POST /v1/sessions, status 201, 88 ms\">\n    <span class=\"g5-api-method\">POST</span>\n    <code>/v1/sessions</code>\n    <span class=\"g5-api-status ok\">201</span>\n    <small>88 ms</small>\n    <span class=\"g5-api-copy\">{{icon:copy}}</span>\n  </button>\n  <button type=\"button\" class=\"g5-api-row\" data-g3=\"ae-row\" aria-label=\"DELETE /v1/tokens, status 404, 12 ms\">\n    <span class=\"g5-api-method\">DELETE</span>\n    <code>/v1/tokens</code>\n    <span class=\"g5-api-status err\">404</span>\n    <small>12 ms</small>\n    <span class=\"g5-api-copy\">{{icon:copy}}</span>\n  </button>\n</div>"
+    },
+    {
+     "name": "EnvVarRow",
+     "html": "<div class=\"glass g3-card g5-env\" data-g3=\"envvarrow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-col\">\n      <code class=\"g5-env-name\">API_URL</code>\n      <code class=\"g5-env-val\" data-g3=\"ev-val\">••••••••••</code>\n    </div>\n    <div class=\"g3-row\">\n      <button type=\"button\" class=\"g3-ico\" data-g3=\"ev-eye\" aria-label=\"Reveal API_URL\">{{icon:visibility}}</button>\n      <button type=\"button\" class=\"g3-ico\" data-g3=\"ev-copy\" aria-label=\"Copy API_URL\">{{icon:copy}}</button>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "name": "ApiKeyRow",
+     "html": "<div class=\"glass g3-card g5-keyrow\" data-g3=\"apikeyrow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:key}}</span>\n      <div class=\"g3-col\">\n        <b>Live key <span class=\"g3-pill accent\" data-g3=\"ak-pill\">Active</span></b>\n        <code class=\"g5-env-val\">gl_live_9f2c…a41</code>\n        <small data-g3=\"ak-detail\">Created 12 Dec · Last used 2 days ago</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-remove\" data-g3=\"ak-revoke\" aria-label=\"Revoke Live key\">Revoke</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "IconGrid",
+     "html": "<div class=\"glass g3-card g5-icons\" data-g3=\"icongrid\">\n  <div class=\"g5-icons-grid\">\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"terminal\">{{icon:terminal}}<small>terminal</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"code\">{{icon:code}}<small>code</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"gitBranch\">{{icon:gitBranch}}<small>gitBranch</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"gitCommit\">{{icon:gitCommit}}<small>gitCommit</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"gitMerge\">{{icon:gitMerge}}<small>gitMerge</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"gitDiff\">{{icon:gitDiff}}<small>gitDiff</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"bug\">{{icon:bug}}<small>bug</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"build\">{{icon:build}}<small>build</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"science\">{{icon:science}}<small>science</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"package\">{{icon:package}}<small>package</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"rocket\">{{icon:rocket}}<small>rocket</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"container\">{{icon:container}}<small>container</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"database\">{{icon:database}}<small>database</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"server\">{{icon:server}}<small>server</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"cloud\">{{icon:cloud}}<small>cloud</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"webhook\">{{icon:webhook}}<small>webhook</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"api\">{{icon:api}}<small>api</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"lockOpen\">{{icon:lockOpen}}<small>lockOpen</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"memory\">{{icon:memory}}<small>memory</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"wifi\">{{icon:wifi}}<small>wifi</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"network\">{{icon:network}}<small>network</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"pipeline\">{{icon:pipeline}}<small>pipeline</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"checklist\">{{icon:checklist}}<small>checklist</small></button>\n    <button type=\"button\" class=\"g5-icon-tile\" data-g3=\"ig-tile\" data-name=\"key\">{{icon:key}}<small>key</small></button>\n  </div>\n  <small class=\"g5-icons-sel\" data-g3=\"ig-sel\">Tap an icon</small>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "Git & CI",
+   "components": [
+    {
+     "name": "BranchSelector",
+     "html": "<div class=\"glass g3-card g5-branch\" data-g3=\"branchselector\">\n  <button type=\"button\" class=\"g5-branch-head\" data-g3=\"bs-toggle\" aria-expanded=\"false\">\n    {{icon:gitBranch}}<b data-g3=\"bs-current\">main</b>\n    <span class=\"g5-branch-chev\">{{icon:chevronUpDown}}</span>\n  </button>\n  <div class=\"g5-branch-list\" data-g3=\"bs-list\" hidden>\n    <button type=\"button\" class=\"g5-branch-row on\" data-g3=\"bs-opt\" data-branch=\"main\">{{icon:gitBranch}}<span>main</span>{{icon:check}}</button>\n    <button type=\"button\" class=\"g5-branch-row\" data-g3=\"bs-opt\" data-branch=\"feat/icons\">{{icon:gitBranch}}<span>feat/icons</span></button>\n    <button type=\"button\" class=\"g5-branch-row\" data-g3=\"bs-opt\" data-branch=\"fix/ci\">{{icon:gitBranch}}<span>fix/ci</span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "CommitRow",
+     "html": "<div class=\"glass g3-card g5-commits\" data-g3=\"commitrow\">\n  <div class=\"g3-row g5-commit-row\">\n    <span class=\"g5-commit-ico\" aria-hidden=\"true\">{{icon:gitCommit}}</span>\n    <div class=\"g3-col g5-commit-main\">\n      <b>Add icon map checks</b>\n      <small><code>b3f9a1c</code> · VECTOLITH · 2h ago</small>\n    </div>\n    <span class=\"g5-commit-status ok\" aria-label=\"passed\">{{icon:checkCircle}}</span>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"cm-copy\" aria-label=\"Copy commit hash b3f9a1c\">{{icon:copy}}</button>\n  </div>\n  <div class=\"g3-row g5-commit-row\">\n    <span class=\"g5-commit-ico\" aria-hidden=\"true\">{{icon:gitCommit}}</span>\n    <div class=\"g3-col g5-commit-main\">\n      <b>Refine showcase styles</b>\n      <small><code>7d86a9d</code> · VECTOLITH · 1d ago</small>\n    </div>\n    <span class=\"g5-commit-status err\" aria-label=\"failed\">{{icon:closeCircle}}</span>\n    <button type=\"button\" class=\"g3-ico\" data-g3=\"cm-copy\" aria-label=\"Copy commit hash 7d86a9d\">{{icon:copy}}</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "PullRequestCard",
+     "html": "<div class=\"glass g3-card g5-pr\" data-g3=\"pullrequestcard\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"g5-pr-title\">{{icon:gitMerge}}<code>#42</code><b>Add icon system</b></span>\n    <span class=\"g3-pill accent\" data-g3=\"pr-state\">Open</span>\n  </div>\n  <div class=\"g3-row g3-between g5-pr-row\">\n    <span class=\"g5-pr-branches\"><code>feat/icons</code>{{icon:arrowForward}}<code>main</code></span>\n    <small>+240 -18</small>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <span class=\"g5-pr-checks\">{{icon:checkCircle}}<small>3/3 passed</small></span>\n    <button type=\"button\" class=\"g3-btn g3-small primary\" data-g3=\"pr-merge\">Merge</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "PipelineSteps",
+     "html": "<div class=\"glass g3-card g5-pipe\" data-g3=\"pipelinesteps\">\n  <div class=\"g5-pipe-track\" data-g3=\"ps-track\">\n    <span class=\"g5-pipe-step done\" data-step=\"0\"><i>{{icon:check}}</i><small>Install</small></span>\n    <b class=\"g5-pipe-line done\"></b>\n    <span class=\"g5-pipe-step done\" data-step=\"1\"><i>{{icon:check}}</i><small>Lint</small></span>\n    <b class=\"g5-pipe-line done\"></b>\n    <span class=\"g5-pipe-step running\" data-step=\"2\"><i>{{icon:sync}}</i><small>Test</small></span>\n    <b class=\"g5-pipe-line\"></b>\n    <span class=\"g5-pipe-step\" data-step=\"3\"><i></i><small>Build</small></span>\n    <b class=\"g5-pipe-line\"></b>\n    <span class=\"g5-pipe-step\" data-step=\"4\"><i></i><small>Deploy</small></span>\n  </div>\n  <div class=\"g3-row g3-between\">\n    <small class=\"g3-muted\" data-g3=\"ps-status\">Test · running</small>\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"ps-next\">Run next</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "TestResultRow",
+     "html": "<div class=\"glass g3-card g5-tests\" data-g3=\"testresultrow\">\n  <button type=\"button\" class=\"g5-test-row\" data-g3=\"tr-row\" aria-expanded=\"false\">\n    <span class=\"g5-test-ico ok\" aria-hidden=\"true\">{{icon:checkCircle}}</span>\n    <span class=\"g5-test-main\"><b>testSpecsValid</b><small>specs</small></span>\n    <small>8 ms</small>\n  </button>\n  <button type=\"button\" class=\"g5-test-row\" data-g3=\"tr-row\" aria-expanded=\"false\">\n    <span class=\"g5-test-ico err\" aria-hidden=\"true\">{{icon:closeCircle}}</span>\n    <span class=\"g5-test-main\"><b>testIconMap</b><small>icons</small></span>\n    <small>12 ms</small>\n  </button>\n  <div class=\"g5-test-msg\" data-g3=\"tr-msg\" hidden><code>Expected 104 icons, found 105</code></div>\n</div>"
+    }
+   ]
   }
  ]
 }

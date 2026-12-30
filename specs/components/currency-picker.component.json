@@ -1,0 +1,52 @@
+{
+  "name": "CurrencyPicker",
+  "description": "Currency picker that expands to a selectable list of currencies, each with its code, name and a check on the selected one.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "collapsed",
+    "expanded"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.inkFaint",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.surface",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "theme.glassSheen",
+    "theme.glassShadow",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.normal",
+    "motion.easing",
+    "icon.small",
+    "icon.medium",
+    "icon.large",
+    "opacity.disabled",
+    "stroke.hairline",
+    "z.sheet"
+  ],
+  "states": [
+    "collapsed",
+    "expanded",
+    "selected",
+    "disabled"
+  ]
+}

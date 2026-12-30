@@ -37,6 +37,14 @@ Components by group, as they appear on the showcase page.
 | Prompts & paywalls | 4 | UpdatePrompt, PaywallSheet, PaywallBanner, ComparisonTable |
 | Travel & tracking | 3 | MapPreviewCard, TrackingCard, TripCard |
 | Tasks & files | 7 | NoteEditor, TaskRow, ReminderRow, FolderRow, FileCard, UploadProgress, StopwatchDisplay |
+| Money & assets | 5 | BalanceCard, TransactionRow, CurrencyPicker, ExchangeRateRow, AssetRow |
+| Shop & checkout | 5 | StoreCard, DealBadge, WishlistButton, SizeSelector, OrderItemRow |
+| Comments & activity | 5 | FollowButton, CommentItem, MentionChip, HashtagChip, ThreadLine |
+| Calls & voice | 5 | CallControls, CallParticipantTile, RecordingIndicator, VoiceWaveform, MissedCallRow |
+| Meetings & booking | 5 | AgendaRow, MeetingLinkRow, AttendeeRow, TimeSlotGrid, BookingCard |
+| Device & security | 5 | PermissionRow, SecurityKeyRow, TwoFactorRow, SessionRow, DeviceRow |
+| Developer | 8 | DiffView, LogViewer, StackTraceBlock, JSONViewer, ApiEndpointRow, EnvVarRow, ApiKeyRow, IconGrid |
+| Git & CI | 5 | BranchSelector, CommitRow, PullRequestCard, PipelineSteps, TestResultRow |
 
 ## Adding a component
 

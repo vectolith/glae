@@ -1,0 +1,62 @@
+{
+  "name": "PipelineSteps",
+  "description": "CI pipeline steps shown as dots and labels across stages with passed, running, queued and failed states and a run control.",
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "variants": [
+    "idle",
+    "running",
+    "failed"
+  ],
+  "tokens": [
+    "theme.ink",
+    "theme.inkBody",
+    "theme.inkMuted",
+    "theme.inkFaint",
+    "theme.line",
+    "theme.lineStrong",
+    "theme.surface",
+    "theme.surfaceRaised",
+    "theme.accent",
+    "theme.onAccent",
+    "theme.danger",
+    "theme.onDanger",
+    "theme.glassFillTop",
+    "theme.glassEdge",
+    "theme.glassSheen",
+    "theme.glassShadow",
+    "theme.syntaxString",
+    "theme.syntaxComment",
+    "theme.syntaxKeyword",
+    "radius.card",
+    "radius.medium",
+    "radius.pill",
+    "radius.small",
+    "typography.title",
+    "typography.body",
+    "typography.caption",
+    "typography.numeric",
+    "space.1",
+    "space.2",
+    "space.3",
+    "space.4",
+    "motion.fast",
+    "motion.normal",
+    "motion.easing",
+    "icon.small",
+    "icon.medium",
+    "icon.large",
+    "opacity.disabled",
+    "stroke.hairline"
+  ],
+  "states": [
+    "passed",
+    "running",
+    "queued",
+    "failed",
+    "pressed",
+    "disabled"
+  ]
+}
