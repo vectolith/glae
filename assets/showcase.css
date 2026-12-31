@@ -2157,3 +2157,54 @@ a{color:inherit}
 .nb-cam-shutter.video i{width:30px;height:30px;border-radius:6px;background:var(--danger)}
 .nb-cam.shot .nb-cam-shutter::before{border-color:var(--accent)}
 .nb-cam-spacer{width:48px}
+
+/* Second batch: gauge, funnel, bullet, uptime, composition, accordion */
+.nb-gauge{max-width:280px;align-items:center;position:relative;padding-bottom:14px}
+.nb-gauge-svg{width:100%;height:auto;display:block}
+.nb-gauge-read{position:absolute;top:48%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nb-gauge-read b{font-family:var(--font-heading);font-size:22px;font-weight:600}
+.nb-gauge-read small{font-size:11px;color:var(--mute)}
+.nb-gauge-label{font-size:12px;color:var(--mute);margin-top:4px}
+.nb-funnel,.nb-bullet,.nb-uptime,.nb-comp{max-width:400px}
+.nb-funnel{gap:8px}
+.nb-funnel-row{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:4px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.nb-funnel-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--mute)}
+.nb-funnel-row.on .nb-funnel-top{color:var(--ink)}
+.nb-funnel-top small{font-family:var(--font-heading);font-weight:600}
+.nb-funnel-track{display:block;height:22px;border-radius:999px;background:var(--line);display:grid;align-items:center}
+.nb-funnel-track i{display:block;height:22px;border-radius:999px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.nb-funnel-row.on .nb-funnel-track i{background:var(--accent)}
+.nb-funnel-row:focus-visible,.nb-acc-head:focus-visible,.nb-comp-row:focus-visible,.nb-uptime-day:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nb-bullet-val{font-family:var(--font-heading)}
+.nb-bullet-track{position:relative;height:24px;display:flex;align-items:center}
+.nb-bullet-track::before{content:"";position:absolute;left:0;right:0;height:12px;border-radius:999px;background:var(--line)}
+.nb-bullet-fill{position:relative;display:block;height:12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 55%,transparent)}
+.nb-bullet-target{position:absolute;top:0;width:2px;height:24px;background:var(--ink);transform:translateX(-1px)}
+.nb-uptime-row{display:flex;gap:2px;align-items:center}
+.nb-uptime-day{flex:1;min-width:0;height:44px;padding:0;border:0;background:none;display:grid;align-items:center;cursor:pointer}
+.nb-uptime-day i{display:block;height:26px;border-radius:4px;background:var(--accent)}
+.nb-uptime-day.s1 i{background:var(--mute)}
+.nb-uptime-day.s2 i{background:var(--danger)}
+.nb-uptime-day.on i{height:32px}
+.nb-uptime-row.picked .nb-uptime-day:not(.on) i{opacity:.45}
+.nb-comp-bar{display:flex;gap:2px;height:14px}
+.nb-comp-bar i{display:block;border-radius:999px;background:var(--accent)}
+.nb-comp-bar i:nth-child(2){background:color-mix(in srgb,var(--ink) 65%,transparent)}
+.nb-comp-bar i:nth-child(3){background:var(--mute)}
+.nb-comp-bar i:nth-child(4){background:var(--faint)}
+.nb-comp-bar.picked i:not(.on){opacity:.4}
+.nb-comp-legend{display:flex;flex-direction:column}
+.nb-comp-row{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.nb-comp-row span:nth-child(2){flex:1}
+.nb-comp-row small{font-family:var(--font-heading);font-size:11px;color:var(--mute)}
+.nb-comp-row.on{color:var(--ink);font-weight:600}
+.nb-comp-dot{width:10px;height:10px;border-radius:999px;background:var(--accent);flex:none}
+.nb-comp-dot.d1{background:color-mix(in srgb,var(--ink) 65%,transparent)}
+.nb-comp-dot.d2{background:var(--mute)}
+.nb-comp-dot.d3{background:var(--faint)}
+.nb-acc{max-width:400px;padding:0;gap:0;overflow:hidden}
+.nb-acc-item+.nb-acc-item{border-top:1px solid var(--line)}
+.nb-acc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;padding:0 12px;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.nb-acc-head .gl-ico{width:12px;height:12px;color:var(--mute)}
+.nb-acc-body{margin:0;padding:0 12px 12px;font-size:12px;color:var(--body)}
+.nb-acc-body[hidden]{display:none}

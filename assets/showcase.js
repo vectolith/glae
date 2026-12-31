@@ -4696,6 +4696,85 @@ HANDLERS.CameraControls = function (card, demo) {
     };
 
 
+HANDLERS.FunnelChart = function (card, demo) {
+      var rows = Array.prototype.slice.call(demo.querySelectorAll(".nb-funnel-row"));
+      var note = demo.querySelector("#nb-funnel-note");
+      rows.forEach(function (r) {
+        r.addEventListener("click", function () {
+          var was = r.classList.contains("on");
+          rows.forEach(function (o) { o.classList.remove("on"); });
+          if (!was) {
+            r.classList.add("on");
+            if (note) note.textContent = r.getAttribute("data-text");
+          } else if (note) {
+            note.textContent = "Select a stage";
+          }
+        });
+      });
+    };
+
+HANDLERS.UptimeBar = function (card, demo) {
+      var row = demo.querySelector("#nb-uptime-row");
+      var detail = demo.querySelector("#nb-uptime-detail");
+      if (!row) return;
+      var days = Array.prototype.slice.call(row.querySelectorAll(".nb-uptime-day"));
+      days.forEach(function (d) {
+        d.addEventListener("click", function () {
+          days.forEach(function (o) { o.classList.remove("on"); });
+          d.classList.add("on");
+          row.classList.add("picked");
+          if (detail) detail.textContent = d.getAttribute("data-label");
+        });
+      });
+    };
+
+HANDLERS.CompositionBar = function (card, demo) {
+      var bar = demo.querySelector("#nb-comp-bar");
+      var rows = Array.prototype.slice.call(demo.querySelectorAll("#nb-comp-legend .nb-comp-row"));
+      if (!bar) return;
+      var segs = Array.prototype.slice.call(bar.querySelectorAll("i"));
+      rows.forEach(function (r, i) {
+        r.addEventListener("click", function () {
+          var was = r.classList.contains("on");
+          rows.forEach(function (o) { o.classList.remove("on"); });
+          segs.forEach(function (s) { s.classList.remove("on"); });
+          if (!was) {
+            r.classList.add("on");
+            if (segs[i]) segs[i].classList.add("on");
+            bar.classList.add("picked");
+          } else {
+            bar.classList.remove("picked");
+          }
+        });
+      });
+    };
+
+HANDLERS.Accordion = function (card, demo) {
+      var items = Array.prototype.slice.call(demo.querySelectorAll(".nb-acc-item"));
+      items.forEach(function (item) {
+        var head = item.querySelector(".nb-acc-head");
+        var body = item.querySelector(".nb-acc-body");
+        if (!head || !body) return;
+        head.addEventListener("click", function () {
+          var open = !item.classList.contains("on");
+          items.forEach(function (other) {
+            other.classList.remove("on");
+            var h = other.querySelector(".nb-acc-head");
+            var b = other.querySelector(".nb-acc-body");
+            if (h) { h.setAttribute("aria-expanded", "false"); h.innerHTML = I("chevronDown") + "<span>" + h.querySelector("span").textContent + "</span>"; }
+            if (b) b.hidden = true;
+          });
+          if (open) {
+            item.classList.add("on");
+            head.setAttribute("aria-expanded", "true");
+            head.innerHTML = I("chevronUp") + "<span>" + head.querySelector("span").textContent + "</span>";
+            body.hidden = false;
+          }
+        });
+      });
+    };
+
+
   render();
   wirePageFeatures();
   syncChips();

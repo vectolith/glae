@@ -275,9 +275,21 @@
         "SignaturePad": "src/main/kotlin/com/vectolith/uiux/SignaturePad.kt",
         "CountryPicker": "src/main/kotlin/com/vectolith/uiux/CountryPicker.kt",
         "ColorPicker": "src/main/kotlin/com/vectolith/uiux/ColorPicker.kt",
-        "CameraControls": "src/main/kotlin/com/vectolith/uiux/CameraControls.kt"
+        "CameraControls": "src/main/kotlin/com/vectolith/uiux/CameraControls.kt",
+        "GaugeChart": "src/main/kotlin/com/vectolith/uiux/GaugeChart.kt",
+        "FunnelChart": "src/main/kotlin/com/vectolith/uiux/FunnelChart.kt",
+        "BulletChart": "src/main/kotlin/com/vectolith/uiux/BulletChart.kt",
+        "UptimeBar": "src/main/kotlin/com/vectolith/uiux/UptimeBar.kt",
+        "CompositionBar": "src/main/kotlin/com/vectolith/uiux/CompositionBar.kt",
+        "Accordion": "src/main/kotlin/com/vectolith/uiux/Accordion.kt"
     },
     "api": {
+        "Accordion": [
+            "items",
+            "bodies",
+            "openIndex",
+            "onToggle"
+        ],
         "AccountChip": [
             "address",
             "open",
@@ -458,6 +470,14 @@
             "duration",
             "onRerun"
         ],
+        "BulletChart": [
+            "label",
+            "value",
+            "target",
+            "max",
+            "valueText",
+            "targetText"
+        ],
         "Button": [
             "title",
             "onTap",
@@ -608,6 +628,12 @@
             "placeholder",
             "sending",
             "onSend"
+        ],
+        "CompositionBar": [
+            "title",
+            "labels",
+            "values",
+            "onSelect"
         ],
         "ConfirmDialog": [
             "title",
@@ -888,6 +914,18 @@
             "errors",
             "onFix",
             "onDismiss"
+        ],
+        "FunnelChart": [
+            "title",
+            "stages",
+            "values",
+            "onSelect"
+        ],
+        "GaugeChart": [
+            "percent",
+            "value",
+            "caption",
+            "label"
         ],
         "GlassSurface": [
             "style",
@@ -1970,6 +2008,12 @@
             "progress",
             "onPause",
             "onCancel"
+        ],
+        "UptimeBar": [
+            "title",
+            "uptime",
+            "days",
+            "onSelect"
         ],
         "UsageCard": [
             "title",

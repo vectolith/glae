@@ -275,9 +275,21 @@
         "SignaturePad": "Sources/VectolithUIUX/VLSignaturePad.swift",
         "CountryPicker": "Sources/VectolithUIUX/VLCountryPicker.swift",
         "ColorPicker": "Sources/VectolithUIUX/VLColorPicker.swift",
-        "CameraControls": "Sources/VectolithUIUX/VLCameraControls.swift"
+        "CameraControls": "Sources/VectolithUIUX/VLCameraControls.swift",
+        "GaugeChart": "Sources/VectolithUIUX/VLGaugeChart.swift",
+        "FunnelChart": "Sources/VectolithUIUX/VLFunnelChart.swift",
+        "BulletChart": "Sources/VectolithUIUX/VLBulletChart.swift",
+        "UptimeBar": "Sources/VectolithUIUX/VLUptimeBar.swift",
+        "CompositionBar": "Sources/VectolithUIUX/VLCompositionBar.swift",
+        "Accordion": "Sources/VectolithUIUX/VLAccordion.swift"
     },
     "api": {
+        "Accordion": [
+            "items",
+            "bodies",
+            "openIndex",
+            "onToggle"
+        ],
         "AccountChip": [
             "address",
             "open",
@@ -458,6 +470,14 @@
             "duration",
             "onRerun"
         ],
+        "BulletChart": [
+            "label",
+            "value",
+            "target",
+            "max",
+            "valueText",
+            "targetText"
+        ],
         "Button": [
             "title",
             "onTap",
@@ -608,6 +628,12 @@
             "placeholder",
             "sending",
             "onSend"
+        ],
+        "CompositionBar": [
+            "title",
+            "labels",
+            "values",
+            "onSelect"
         ],
         "ConfirmDialog": [
             "title",
@@ -888,6 +914,18 @@
             "errors",
             "onFix",
             "onDismiss"
+        ],
+        "FunnelChart": [
+            "title",
+            "stages",
+            "values",
+            "onSelect"
+        ],
+        "GaugeChart": [
+            "percent",
+            "value",
+            "caption",
+            "label"
         ],
         "GlassSurface": [
             "style",
@@ -1970,6 +2008,12 @@
             "progress",
             "onPause",
             "onCancel"
+        ],
+        "UptimeBar": [
+            "title",
+            "uptime",
+            "days",
+            "onSelect"
         ],
         "UsageCard": [
             "title",
