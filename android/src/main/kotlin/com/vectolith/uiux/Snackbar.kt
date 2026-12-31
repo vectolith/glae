@@ -27,9 +27,9 @@ import androidx.compose.ui.unit.sp
  * Bottom action bar: a Liquid Glass surface with a short message, an optional action button and a
  * dismiss control, with 44dp targets and a hidden state.
  */
-@Composable
 enum class VLSnackbarState { Hidden, Visible, Dismissed }
 
+@Composable
 fun VLSnackbar(
     message: String,
     modifier: Modifier = Modifier,

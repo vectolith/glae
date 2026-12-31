@@ -26,6 +26,7 @@ fun VLSelect(
     onSelect: (Int) -> Unit,
     error: String? = null,
     enabled: Boolean = true,
+    modifier: Modifier = Modifier,
 ) {
     val theme = LocalVLTheme.current
     var open by remember { mutableStateOf(false) }

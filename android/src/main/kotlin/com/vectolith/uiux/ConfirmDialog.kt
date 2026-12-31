@@ -45,7 +45,7 @@ fun VLConfirmDialog(
     val theme = LocalVLTheme.current
     if (!presented) return
     Dialog(onDismissRequest = { if (!loading) onCancel() }) {
-        VLGlassSurface(VLGlassStyle.Surface, modifier.widthIn(max = 320.dp).fillMaxWidth()) {
+        VLGlassSurface(VLGlassStyle.Surface, Modifier.widthIn(max = 320.dp).fillMaxWidth()) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
                 modifier = Modifier.padding(VLSpace.s4.dp),

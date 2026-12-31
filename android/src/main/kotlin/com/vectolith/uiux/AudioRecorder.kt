@@ -39,9 +39,9 @@ import androidx.compose.ui.unit.sp
  * Audio recorder: a 56dp record control that becomes stop while recording, a level meter driven
  * by the levels you supply, an elapsed clock and pause and resume actions.
  */
-@Composable
 enum class VLAudioRecorderPhase { Idle, Recording, Paused, Finished }
 
+@Composable
 fun VLAudioRecorder(
     limit: Float = 300f,
     elapsed: Float,

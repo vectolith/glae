@@ -43,9 +43,9 @@ internal fun vlClock(value: Float): String {
  * Video player frame: a 16:9 stage with a centred play control, play and pause, a scrubbable
  * progress bar with elapsed and total time, and a mute toggle, all on 44dp targets.
  */
-@Composable
 enum class VLVideoPlayerPlayback { Idle, Playing, Paused, Buffering, Ended }
 
+@Composable
 fun VLVideoPlayer(
     title: String = "",
     duration: Float = 90f,

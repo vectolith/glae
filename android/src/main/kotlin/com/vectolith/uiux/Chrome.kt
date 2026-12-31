@@ -309,9 +309,9 @@ fun VLPageHeader(
 }
 
 /** Side drawer over a scrim: glass panel sliding from the leading or trailing edge with a title and 44dp close control. */
-@Composable
 enum class VLDrawerSide { Left, Right }
 
+@Composable
 fun VLDrawer(
     title: String,
     open: Boolean,

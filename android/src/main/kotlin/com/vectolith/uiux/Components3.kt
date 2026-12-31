@@ -113,9 +113,9 @@ fun VLVerifiedMark(
  * Line loader: a row of vertical lines that breathe in sequence. Pauses statically when paused or
  * under reduced motion, and settles into a done state.
  */
-@Composable
 enum class VLLineLoaderVariant { Inline, Full }
 
+@Composable
 fun VLLineLoader(
     count: Int = 12,
     height: Dp = 16.dp,

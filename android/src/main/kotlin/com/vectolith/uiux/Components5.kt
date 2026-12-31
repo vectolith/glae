@@ -45,9 +45,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.stateDescription
 
 /** Toast: floating glass capsule with a leading icon, one short line and optional 44dp action and dismiss controls. */
-@Composable
 enum class VLToastKind { Success, Error, Sent }
 
+@Composable
 fun VLToast(
     text: String,
     kind: VLToastKind = VLToastKind.Success,
@@ -117,10 +117,10 @@ fun VLToast(
 }
 
 /** EmptyState: reason icon, one muted line, one 44dp glass button with pressed, focused, loading and disabled states. */
-@Composable
 enum class VLEmptyStateReason { NoResults, NoItems, NoActivity, AllClear }
 enum class VLEmptyStateAction { Explore, Create }
 
+@Composable
 fun VLEmptyState(
     reason: VLEmptyStateReason,
     message: String,
@@ -195,9 +195,9 @@ fun VLEmptyState(
 }
 
 /** Skeleton: outlined glass rows or one card with a block and two bars, pulsing unless paused. */
-@Composable
 enum class VLSkeletonVariant { Row, Card }
 
+@Composable
 fun VLSkeleton(rows: Int = 3, variant: VLSkeletonVariant = VLSkeletonVariant.Row, paused: Boolean = false) {
     val theme = LocalVLTheme.current
     val alpha = if (paused) {
@@ -262,9 +262,9 @@ fun VLSkeleton(rows: Int = 3, variant: VLSkeletonVariant = VLSkeletonVariant.Row
  * Chip: filter pill with a leading icon, 44dp tall; filled white when selected, glass outline when
  * not, with selectable semantics, a focus ring and selected state.
  */
-@Composable
 enum class VLChipIcon { Grid, Image, Music, Tag }
 
+@Composable
 fun VLChip(
     title: String,
     modifier: Modifier = Modifier,

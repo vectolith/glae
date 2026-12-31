@@ -77,12 +77,12 @@ fun VLIconGrid(
                             }
                             .padding(4.dp)
                             .semantics {
-                                contentDescription = "Icon $name"
+                                contentDescription = "Icon ${item.name}"
                                 this.selected = active
                             },
                     ) {
-                        VLIconView(vector, tint = if (active) theme.onAccent else theme.ink, size = VLIcon.large.dp)
-                        Text(name, color = if (active) theme.onAccent else theme.inkMuted, fontSize = (VLTypography.caption - 1).sp, maxLines = 1)
+                        VLIconView(item.icon, tint = if (active) theme.onAccent else theme.ink, size = VLIcon.large.dp)
+                        Text(item.name, color = if (active) theme.onAccent else theme.inkMuted, fontSize = (VLTypography.caption - 1).sp, maxLines = 1)
                     }
                 }
                 if (row.size < 4) {

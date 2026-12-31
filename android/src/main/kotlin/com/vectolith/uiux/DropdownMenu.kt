@@ -26,6 +26,7 @@ fun VLDropdownMenu(
     selectedIndex: Int? = null,
     onSelect: (Int) -> Unit,
     enabled: Boolean = true,
+    modifier: Modifier = Modifier,
 ) {
     val theme = LocalVLTheme.current
     var open by remember { mutableStateOf(false) }

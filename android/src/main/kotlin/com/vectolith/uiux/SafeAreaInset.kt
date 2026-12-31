@@ -18,9 +18,9 @@ import androidx.compose.ui.unit.dp
  * Safe area inset container: pins a glass bar to the leading, trailing, top or bottom safe edge
  * with a hairline separator and blurred material, keeping content clear of it.
  */
-@Composable
 enum class VLSafeAreaInsetEdge { Top, Bottom, Leading, Trailing }
 
+@Composable
 fun VLSafeAreaInset(
     modifier: Modifier = Modifier,
     edge: VLSafeAreaInsetEdge = VLSafeAreaInsetEdge.Bottom,

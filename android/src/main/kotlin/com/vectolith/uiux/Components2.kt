@@ -247,9 +247,9 @@ fun VLAvatar(initial: String, size: Dp = 32.dp) {
 }
 
 /** Small count or status pill over a dark edge: count, status and dot styles with danger and muted tones. */
-@Composable
 enum class VLBadgeStyle { Count, Status, Dot }
 
+@Composable
 fun VLBadge(
     text: String,
     danger: Boolean = false,

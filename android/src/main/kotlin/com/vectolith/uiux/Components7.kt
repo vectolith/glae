@@ -25,9 +25,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /** Chart: the dotted grid is the rectangle (no outline), a white line with a soft fill, range pills below. */
-@Composable
 enum class VLChartRange(val label: String) { Day("1D"), Week("1W"), Month("1M") }
 
+@Composable
 fun VLChart(
     points: List<Double>,
     range: VLChartRange = VLChartRange.Day,

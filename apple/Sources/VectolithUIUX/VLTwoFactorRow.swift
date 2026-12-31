@@ -3,7 +3,7 @@ import SwiftUI
 /// Two-factor authentication row with method, status pill and a manage button.
 public struct VLTwoFactorRow: View {
     @Environment(\.vlTheme) private var theme
-    @Environment(\.isEnabled) private var (isEnabled && enabled)
+    @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var on: Bool
     private let enabled: Bool
