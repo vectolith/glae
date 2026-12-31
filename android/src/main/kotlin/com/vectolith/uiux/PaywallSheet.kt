@@ -46,7 +46,7 @@ fun VLPaywallSheet(
                 Column(verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
                     features.forEach { feature ->
                         Row(horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text("✓", color = theme.ink, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            VLIconView(VLIcons.check, tint = theme.ink, size = VLIcon.small.dp)
                             Text(feature, color = theme.inkBody, fontSize = VLTypography.caption.sp)
                         }
                     }

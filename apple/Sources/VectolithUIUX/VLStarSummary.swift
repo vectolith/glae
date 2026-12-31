@@ -35,10 +35,12 @@ public struct VLStarSummary: View {
                         .font(.system(size: displaySize, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(theme.ink)
-                    Text("★★★★★")
-                        .font(.system(size: captionSize))
-                        .foregroundStyle(theme.ink)
-                        .accessibilityHidden(true)
+                    HStack(spacing: 1) {
+                        ForEach(0..<5, id: \.self) { _ in
+                            VLIconView(.star, size: captionSize, tint: theme.ink)
+                        }
+                    }
+                    .accessibilityHidden(true)
                     Text(count == 0 ? "No ratings yet" : "\(count) ratings")
                         .font(.system(size: captionSize))
                         .foregroundStyle(theme.inkMuted)
@@ -47,10 +49,13 @@ public struct VLStarSummary: View {
                 VStack(spacing: 4) {
                     ForEach(0..<5, id: \.self) { index in
                         HStack(spacing: VLSpace.s2) {
-                            Text("\(5 - index)★")
-                                .font(.system(size: captionSize))
-                                .foregroundStyle(theme.inkMuted)
-                                .frame(width: 22, alignment: .leading)
+                            HStack(spacing: 1) {
+                                Text("\(5 - index)")
+                                    .font(.system(size: captionSize))
+                                    .foregroundStyle(theme.inkMuted)
+                                VLIconView(.star, size: 10, tint: theme.inkMuted)
+                            }
+                            .frame(width: 28, alignment: .leading)
                             GeometryReader { geo in
                                 ZStack(alignment: .leading) {
                                     Capsule().fill(theme.line)

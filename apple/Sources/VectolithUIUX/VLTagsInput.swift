@@ -5,30 +5,34 @@ public struct VLTagsInput: View {
     @Environment(\.vlTheme) private var theme
     @Binding private var tags: [String]
     private let placeholder: String
+    private let error: Bool
     @State private var draft = ""
     @FocusState private var focused: Bool
     @Environment(\.isEnabled) private var isEnabled
 
-    public init(tags: Binding<[String]>, placeholder: String = "Add a tag") {
+    public init(tags: Binding<[String]>, placeholder: String = "Add a tag", error: Bool = false) {
         self._tags = tags
         self.placeholder = placeholder
+        self.error = error
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: VLSpace.s2) {
             FlowLayout(spacing: VLSpace.s2) {
                 ForEach(tags, id: \.self) { tag in
-                    HStack(spacing: VLSpace.s1) {
+                    HStack(spacing: 0) {
                         Text(tag).font(.system(size: VLTypography.caption))
                         Button { withAnimation(VLMotion.fast) { tags.removeAll { $0 == tag } } } label: {
-                            Image(systemName: "xmark").font(.system(size: 10, weight: .bold))
+                            VLIconView(.close, size: 10, weight: .bold, tint: theme.onAccent)
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Remove \(tag)")
                     }
                     .foregroundStyle(theme.onAccent)
-                    .padding(.horizontal, VLSpace.s3)
-                    .frame(minHeight: 30)
+                    .padding(.leading, VLSpace.s3)
+                    .frame(minHeight: 44)
                     .background(theme.accent, in: Capsule())
                 }
                 TextField(placeholder, text: $draft)
@@ -42,10 +46,22 @@ public struct VLTagsInput: View {
             }
             .padding(VLSpace.s3)
             .background { VLGlassSurface(.surface) { Color.clear } }
-            .overlay(RoundedRectangle(cornerRadius: VLRadius.card).stroke(focused ? theme.lineStrong : Color.clear, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: VLRadius.card).stroke(error ? theme.danger : (focused ? theme.lineStrong : Color.clear), lineWidth: 1))
+            if !tags.isEmpty {
+                Button { withAnimation(VLMotion.fast) { tags.removeAll() } } label: {
+                    Text("Clear all")
+                        .font(.system(size: VLTypography.caption, weight: .semibold))
+                        .foregroundStyle(theme.inkMuted)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear all tags")
+            }
         }
         .disabled(!isEnabled)
         .opacity(isEnabled ? 1 : VLOpacity.disabled)
+        .accessibilityValue(error ? "Invalid tags" : "")
         .onTapGesture { focused = true }
     }
 

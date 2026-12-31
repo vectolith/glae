@@ -66,8 +66,8 @@ fun VLQuizCard(
                         fontWeight = if (selected == i) FontWeight.SemiBold else FontWeight.Normal,
                         modifier = Modifier.weight(1f),
                     )
-                    if (checked && i == correctIndex) Text("✓", color = theme.ink, fontSize = 12.sp)
-                    else if (checked && selected == i) Text("✕", color = theme.danger, fontSize = 12.sp)
+                    if (checked && i == correctIndex) VLIconView(VLIcons.check, tint = theme.ink, size = VLIcon.small.dp)
+                    else if (checked && selected == i) VLIconView(VLIcons.close, tint = theme.danger, size = VLIcon.small.dp)
                 }
             }
             if (checked) {

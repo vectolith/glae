@@ -202,6 +202,31 @@ test("every icon and brand mark comes from the shared map with real glyphs", () 
   assert.equal(gen.status, 0, `generated icon files are stale:\n${gen.stderr || gen.stdout}`);
 });
 
+test("showcase scripts parse and CSS braces balance", () => {
+  assert.doesNotThrow(() => new vm.Script(showcaseJs, { filename: "showcase.js" }), "showcase.js parses");
+  const css = read(path.join(assets, "showcase.css")) + read(path.join(assets, "tokens.css"));
+  let depth = 0;
+  for (const ch of css) {
+    if (ch === "{") depth += 1;
+    else if (ch === "}") depth -= 1;
+    assert.ok(depth >= 0, "CSS has an unmatched closing brace");
+  }
+  assert.equal(depth, 0, "CSS braces balance");
+});
+
+test("no Python caches or stray bytecode are committed", () => {
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "node_modules") continue;
+      const full = path.join(dir, entry.name);
+      assert.notEqual(entry.name, "__pycache__", `committed cache directory ${path.relative(root, full)}`);
+      if (entry.isDirectory()) walk(full);
+      else assert.ok(!/\.(pyc|pyo)$/.test(entry.name), `committed bytecode ${path.relative(root, full)}`);
+    }
+  };
+  walk(root);
+});
+
 test("no placeholder glyphs remain in any showcase sample", () => {
   const placeholders = /[✓★☆✕✗⌫◉▣⧉↗✉›‹▾▴▶▼◇●↑↓≡⌕↺◫▤∸☎✚◐☰⚠❚○▸⌃⌄−]/;
   for (const card of allCards) {

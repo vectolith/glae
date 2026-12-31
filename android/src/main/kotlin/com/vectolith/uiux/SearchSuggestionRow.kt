@@ -59,7 +59,7 @@ fun VLSearchSuggestionRow(
             .alpha(if (enabled) 1f else VLOpacity.disabled)
             .semantics(mergeDescendants = true) { contentDescription = "$suggestion, $category" },
     ) {
-        Text(if (recent) "↺" else "⌕", color = theme.inkMuted, fontSize = 13.sp)
+        VLIconView(if (recent) VLIcons.history else VLIcons.search, tint = theme.inkMuted, size = VLIcon.medium.dp)
         Text(label, fontSize = VLTypography.body.sp, maxLines = 1, modifier = Modifier.weight(1f))
         Text(category, color = theme.inkMuted, fontSize = VLTypography.caption.sp, maxLines = 1)
     }

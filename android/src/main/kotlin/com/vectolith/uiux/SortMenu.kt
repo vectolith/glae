@@ -51,7 +51,7 @@ fun VLSortMenu(
                 .semantics { contentDescription = "Sort by $currentLabel" },
         ) {
             Text("Sort · $currentLabel", color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
-            Text(if (open) "▴" else "▾", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
+            VLIconView(if (open) VLIcons.chevronUp else VLIcons.chevronDown, tint = theme.inkMuted, size = VLIcon.small.dp)
         }
         if (open) {
             Column(
@@ -86,7 +86,7 @@ fun VLSortMenu(
                             modifier = Modifier.weight(1f),
                         )
                         if (index == current) {
-                            Text("✓", color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.Bold)
+                            VLIconView(VLIcons.check, tint = theme.ink, size = VLIcon.small.dp)
                         }
                     }
                 }
@@ -104,7 +104,7 @@ fun VLSortMenu(
                         .padding(horizontal = VLSpace.s3.dp)
                         .semantics { contentDescription = if (asc) "Sort ascending" else "Sort descending" },
                 ) {
-                    Text(if (asc) "↑" else "↓", color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                    VLIconView(if (asc) VLIcons.arrowUp else VLIcons.arrowDown, tint = theme.ink, size = VLIcon.small.dp)
                     Text(if (asc) "Ascending" else "Descending", color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                 }
             }

@@ -31,7 +31,7 @@ public struct VLAccountChip: View {
                         .rotationEffect(.degrees(open ? 180 : 0))
                 }
                 .padding(.horizontal, VLSpace.s3)
-                .frame(minHeight: 34)
+                .frame(minHeight: 44)
             }
         }
         .buttonStyle(.plain)

@@ -33,11 +33,11 @@ public struct VLInfoPanel: View {
         self.onDismiss = onDismiss
     }
 
-    private var glyph: String {
+    private var glyph: VLSymbol {
         switch tone {
-        case .info: return "i"
-        case .tip: return "★"
-        case .warning: return "!"
+        case .info: return .info
+        case .tip: return .sparkle
+        case .warning: return .warning
         }
     }
 
@@ -47,12 +47,9 @@ public struct VLInfoPanel: View {
         if !dismissed {
             VLGlassSurface(.surface) {
                 HStack(alignment: .top, spacing: VLSpace.s3) {
-                    Text(glyph)
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(tone == .warning ? theme.onDanger : theme.onAccent)
+                    VLIconView(glyph, size: 12, tint: tone == .warning ? theme.onDanger : theme.onAccent)
                         .frame(width: 24, height: 24)
                         .background(tone == .warning ? theme.danger : theme.accent, in: Circle())
-                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
                             .font(.system(size: bodySize, weight: .semibold))

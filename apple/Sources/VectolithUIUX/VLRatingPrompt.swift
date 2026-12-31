@@ -44,9 +44,7 @@ public struct VLRatingPrompt: View {
                             Button {
                                 withAnimation(reduceMotion ? nil : VLMotion.easing) { rating = star }
                             } label: {
-                                Text(star <= rating ? "★" : "☆")
-                                    .font(.system(size: 22))
-                                    .foregroundStyle(star <= rating ? theme.ink : theme.inkFaint)
+                                VLIconView(star <= rating ? .star : .starOutline, size: 22, tint: star <= rating ? theme.ink : theme.inkFaint)
                                     .frame(width: 44, height: 44)
                             }
                             .buttonStyle(VLPressableStyle())

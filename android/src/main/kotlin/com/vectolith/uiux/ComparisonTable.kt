@@ -69,7 +69,12 @@ fun VLComparisonTable(
                                 .heightIn(min = 44.dp)
                                 .background(if (picked == col) theme.surfaceRaised else theme.surface),
                         ) {
-                            Text(if (has) "✓" else "–", color = if (has) theme.ink else theme.inkMuted, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                            VLIconView(
+                                if (has) VLIcons.check else VLIcons.remove,
+                                tint = if (has) theme.ink else theme.inkMuted,
+                                size = VLIcon.small.dp,
+                                contentDescription = if (has) "Included" else "Not included",
+                            )
                         }
                     }
                 }

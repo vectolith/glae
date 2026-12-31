@@ -56,9 +56,12 @@ public struct VLNoteEditor: View {
                         .foregroundStyle(theme.inkMuted)
                     Spacer()
                     if saved {
-                        Text("Saved ✓")
-                            .font(.system(size: captionSize, weight: .semibold))
-                            .foregroundStyle(theme.ink)
+                        HStack(spacing: 4) {
+                            VLIconView(.check, size: VLIcon.small, tint: theme.ink)
+                            Text("Saved")
+                                .font(.system(size: captionSize, weight: .semibold))
+                                .foregroundStyle(theme.ink)
+                        }
                     }
                 }
                 HStack(spacing: VLSpace.s2) {

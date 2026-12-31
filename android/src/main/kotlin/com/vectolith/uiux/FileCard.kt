@@ -60,6 +60,6 @@ fun VLFileCard(
             Text(name, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             Text("$kind · $size", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
         }
-        Text(if (on) "●" else "○", color = if (on) theme.accent else theme.inkMuted, fontSize = 16.sp)
+        VLIconView(if (on) VLIcons.record else VLIcons.radioOutline, tint = if (on) theme.accent else theme.inkMuted, size = VLIcon.medium.dp)
     }
 }

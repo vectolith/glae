@@ -69,9 +69,12 @@ public struct VLProductCard: View {
                             .monospacedDigit()
                             .foregroundStyle(theme.ink)
                         Spacer()
-                        Text(String(format: "★ %.1f", rating))
-                            .font(.system(size: captionSize))
-                            .foregroundStyle(theme.inkMuted)
+                        HStack(spacing: 2) {
+                            VLIconView(.star, size: VLIcon.small, tint: theme.inkMuted)
+                            Text(String(format: "%.1f", rating))
+                                .font(.system(size: captionSize))
+                                .foregroundStyle(theme.inkMuted)
+                        }
                     }
                 }
                 if soldOut {
@@ -84,9 +87,12 @@ public struct VLProductCard: View {
                         added.toggle()
                         onAdd?()
                     } label: {
-                        Text(added ? "Added ✓" : "Add to cart")
-                            .font(.system(size: captionSize, weight: .semibold))
-                            .foregroundStyle(added ? theme.ink : theme.onAccent)
+                        HStack(spacing: 4) {
+                            if added { VLIconView(.check, size: VLIcon.small, tint: theme.ink) }
+                            Text(added ? "Added" : "Add to cart")
+                                .font(.system(size: captionSize, weight: .semibold))
+                                .foregroundStyle(added ? theme.ink : theme.onAccent)
+                        }
                             .frame(maxWidth: .infinity, minHeight: 44)
                             .background(added ? theme.surfaceRaised : theme.accent, in: Capsule())
                     }

@@ -55,7 +55,7 @@ fun VLTaskRow(
                     this.selected = checked
                 },
         ) {
-            Text(if (checked) "●" else "○", color = if (checked) theme.accent else theme.inkMuted, fontSize = 18.sp)
+            VLIconView(if (checked) VLIcons.record else VLIcons.radioOutline, tint = if (checked) theme.accent else theme.inkMuted, size = VLIcon.large.dp)
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(

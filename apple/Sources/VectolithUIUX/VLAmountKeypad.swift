@@ -23,11 +23,11 @@ public struct VLAmountKeypad: View {
         self._amount = State(initialValue: amount)
     }
 
-    private let keys: [[String]] = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [".", "0", "⌫"]]
+    private let keys: [[String]] = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [".", "0", "backspace"]]
 
     private func press(_ key: String) {
         var next = amount
-        if key == "⌫" {
+        if key == "backspace" {
             if !next.isEmpty { next.removeLast() }
         } else if key == "." {
             if !next.contains(".") {
@@ -64,7 +64,7 @@ public struct VLAmountKeypad: View {
                                 withAnimation(reduceMotion ? nil : VLMotion.easing) { press(key) }
                             } label: {
                                 Group {
-                                    if key == "⌫" {
+                                    if key == "backspace" {
                                         VLIconView(.backspace, size: VLIcon.medium, tint: theme.ink)
                                     } else {
                                         Text(key)
@@ -78,7 +78,7 @@ public struct VLAmountKeypad: View {
                             }
                             .buttonStyle(VLPressableStyle())
                             .disabled(!isEnabled)
-                            .accessibilityLabel(key == "⌫" ? "Delete digit" : (key == "." ? "Decimal point" : key))
+                            .accessibilityLabel(key == "backspace" ? "Delete digit" : (key == "." ? "Decimal point" : key))
                         }
                     }
                 }

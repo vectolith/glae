@@ -5,8 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -73,7 +71,7 @@ fun VLMultiSelectList(
                                 .background(if (on) theme.accent else Color.Transparent)
                                 .border(1.dp, if (on) Color.Transparent else theme.lineStrong, RoundedCornerShape(VLRadius.small.dp)),
                         ) {
-                            if (on) Icon(Icons.Filled.Check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(13.dp))
+                            if (on) Icon(VLIcons.check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(13.dp))
                         }
                         Text(option, color = theme.ink, fontSize = VLTypography.body.sp)
                     }

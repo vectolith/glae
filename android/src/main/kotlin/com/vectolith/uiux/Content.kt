@@ -24,9 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -194,11 +191,10 @@ fun VLStatTile(
             }
             if (delta != null && !loading) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(
-                        if (deltaUp) "↗" else "↘",
-                        color = if (accent) theme.onAccent.copy(alpha = 0.7f) else if (deltaUp) theme.inkBody else theme.danger,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Bold,
+                    VLIconView(
+                        if (deltaUp) VLIcons.arrowUpRight else VLIcons.arrowDownRight,
+                        tint = if (accent) theme.onAccent.copy(alpha = 0.7f) else if (deltaUp) theme.inkBody else theme.danger,
+                        size = 10.dp,
                     )
                     Text(
                         delta,
@@ -366,13 +362,14 @@ fun VLAccountChip(address: String, open: Boolean = false, action: () -> Unit = {
             .clip(CircleShape)
             .background(theme.glassFillTop)
             .border(1.dp, theme.line, CircleShape)
-            .clickable(onClick = action)
+            .heightIn(min = 44.dp)
+            .clickable(role = Role.Button, onClick = action)
             .padding(horizontal = VLSpace.s3.dp, vertical = 8.dp),
     ) {
         Box(Modifier.size(18.dp).background(theme.surfaceRaised, CircleShape).border(1.dp, theme.line, CircleShape))
         Text(short, color = theme.ink, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
         Icon(
-            Icons.Filled.KeyboardArrowDown,
+            VLIcons.chevronDown,
             contentDescription = null,
             tint = theme.inkMuted,
             modifier = Modifier
@@ -405,7 +402,7 @@ fun VLFileDrop(title: String = "Drop a file", hint: String = "PNG, JPG, GIF, SVG
             }
             .padding(VLSpace.s4.dp),
     ) {
-        Icon(Icons.Filled.Upload, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.large.dp))
+        Icon(VLIcons.upload, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.large.dp))
         Text(title, color = theme.ink, fontSize = VLTypography.body.sp)
         Text(hint, color = theme.inkMuted, fontSize = VLTypography.caption.sp)
     }
@@ -459,7 +456,7 @@ fun VLStepList(
                                 ),
                         ) {
                             if (isDone) {
-                                Icon(Icons.Filled.Check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(12.dp))
+                                Icon(VLIcons.check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(12.dp))
                             } else {
                                 Text(
                                     "${index + 1}",
@@ -595,7 +592,7 @@ fun VLChecklist(
                         ),
                 ) {
                     if (isDone) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size((circleSize.value * 0.5f).dp))
+                        Icon(VLIcons.check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size((circleSize.value * 0.5f).dp))
                     }
                 }
                 Text(

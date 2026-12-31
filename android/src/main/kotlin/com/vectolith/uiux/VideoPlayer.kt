@@ -13,12 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.VolumeOff
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -90,7 +85,7 @@ fun VLVideoPlayer(
                     modifier = Modifier.size(56.dp).clip(CircleShape).background(theme.accent),
                 ) {
                     Icon(
-                        if (ended) Icons.Filled.Refresh else Icons.Filled.PlayArrow,
+                        if (ended) VLIcons.refresh else VLIcons.play,
                         contentDescription = null,
                         tint = theme.onAccent,
                         modifier = Modifier.size(VLIcon.large.dp),
@@ -126,7 +121,7 @@ fun VLVideoPlayer(
                     .semantics { contentDescription = if (playing) "Pause" else "Play" },
             ) {
                 Icon(
-                    if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    if (playing) VLIcons.pause else VLIcons.play,
                     contentDescription = null,
                     tint = theme.ink,
                     modifier = Modifier.size(VLIcon.medium.dp),
@@ -152,7 +147,7 @@ fun VLVideoPlayer(
                     .semantics { contentDescription = if (muted) "Unmute" else "Mute" },
             ) {
                 Icon(
-                    if (muted) Icons.Filled.VolumeOff else Icons.Filled.VolumeUp,
+                    if (muted) VLIcons.volumeOff else VLIcons.volumeUp,
                     contentDescription = null,
                     tint = if (muted) theme.inkMuted else theme.ink,
                     modifier = Modifier.size(VLIcon.medium.dp),

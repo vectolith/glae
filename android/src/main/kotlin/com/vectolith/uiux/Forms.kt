@@ -18,8 +18,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -92,7 +90,7 @@ fun VLCheckbox(
                 ),
         ) {
             if (checked) {
-                Icon(Icons.Filled.Check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(13.dp))
+                Icon(VLIcons.check, contentDescription = null, tint = theme.onAccent, modifier = Modifier.size(13.dp))
             }
         }
         if (label != null) Text(label, color = theme.ink, fontSize = VLTypography.body.sp)

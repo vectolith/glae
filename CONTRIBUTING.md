@@ -62,6 +62,7 @@ Components by group, as they appear on the showcase page.
 python3 tools/validate_specs.py
 python3 tools/check_platform_parity.py
 python3 tools/check_token_drift.py
+python3 tools/check_quality.py
 python3 tools/gen_icons.py --check
 python3 tools/gen_showcase.py --check
 node --test tools/showcase.test.mjs
@@ -69,7 +70,7 @@ swiftc -parse apple/Sources/VectolithUIUX/*.swift   # Linux syntax check in ci.y
 swift test --package-path apple   # manual workflow: .github/workflows/apple.yml
 ```
 
-The three Python scripts and `tools/gen_showcase.py` need only the standard library. The Node test needs Node 20 or newer and fails if `assets/showcase-data.js` is stale. The Swift tests need Xcode 26+ on macOS (iOS 26 / macOS 26).
+The Python scripts and `tools/gen_showcase.py` need only the standard library. `tools/check_quality.py` enforces the source rules that are not visible in generated output: adapter hygiene, no literal colours or unguarded UIKit APIs, icons only from `specs/icons/icons.json`, no placeholder glyphs, Compose touch targets of at least 44dp, defined CSS variables and complete theme blocks, and matching component counts across the showcase, README and CONTRIBUTING. The Node test needs Node 20 or newer and fails if `assets/showcase-data.js` is stale. The Swift tests need Xcode 26+ on macOS (iOS 26 / macOS 26).
 
 ## Building the Android library
 

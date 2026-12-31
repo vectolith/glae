@@ -77,11 +77,10 @@ fun VLGroupedList(
                                 fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
                                 modifier = Modifier.weight(1f),
                             )
-                            Text(
-                                if (on) "✓" else "›",
-                                color = if (on) theme.ink else theme.inkMuted,
-                                fontSize = VLTypography.caption.sp,
-                                fontWeight = FontWeight.SemiBold,
+                            VLIconView(
+                                if (on) VLIcons.check else VLIcons.chevronRight,
+                                tint = if (on) theme.ink else theme.inkMuted,
+                                size = VLIcon.small.dp,
                             )
                         }
                         if (index < rows.size - 1) {

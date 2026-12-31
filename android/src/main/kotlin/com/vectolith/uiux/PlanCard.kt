@@ -11,7 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -59,7 +58,7 @@ fun VLPlanCard(
                 Column(verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
                     features.forEach { feature ->
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
-                            Text("✓", color = theme.ink, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            VLIconView(VLIcons.check, tint = theme.ink, size = VLIcon.small.dp)
                             Text(feature, color = theme.inkBody, fontSize = VLTypography.caption.sp)
                         }
                     }
@@ -80,8 +79,12 @@ fun VLPlanCard(
                             this.selected = on
                         },
                 ) {
+                    if (on) {
+                        VLIconView(VLIcons.check, tint = theme.ink, size = VLIcon.small.dp)
+                        Spacer(Modifier.width(4.dp))
+                    }
                     Text(
-                        if (on) "Selected ✓" else "Choose $name",
+                        if (on) "Selected" else "Choose $name",
                         color = if (on) theme.ink else theme.onAccent,
                         fontSize = VLTypography.caption.sp,
                         fontWeight = FontWeight.SemiBold,

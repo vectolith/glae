@@ -23,14 +23,9 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -47,17 +42,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.focusable
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.material.icons.filled.Person
 
 /** Floating composer capsule the size of a search bar: glass surface, attachment button, input, send button. */
 @Composable
@@ -76,12 +62,12 @@ fun VLTextField(
             modifier = Modifier.padding(6.dp),
         ) {
             Box(
-                Modifier.size(36.dp).clip(CircleShape)
+                Modifier.size(44.dp).clip(CircleShape)
                     .background(theme.ink.copy(alpha = 0.08f))
-                    .clickable(enabled = onAttach != null) { onAttach?.invoke() },
+                    .clickable(enabled = onAttach != null, role = Role.Button) { onAttach?.invoke() },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.Add, contentDescription = "Attach", tint = theme.inkMuted)
+                VLIconView(VLIcons.add, tint = theme.inkMuted, contentDescription = "Attach file")
             }
             BasicTextField(
                 value = value,
@@ -94,11 +80,11 @@ fun VLTextField(
                 },
             )
             Box(
-                Modifier.size(36.dp).clip(CircleShape).background(theme.accent)
-                    .clickable(enabled = onSend != null) { onSend?.invoke() },
+                Modifier.size(44.dp).clip(CircleShape).background(theme.accent)
+                    .clickable(enabled = onSend != null, role = Role.Button) { onSend?.invoke() },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.ArrowUpward, contentDescription = "Send", tint = theme.onAccent)
+                VLIconView(VLIcons.arrowUp, tint = theme.onAccent, contentDescription = "Send")
             }
         }
     }

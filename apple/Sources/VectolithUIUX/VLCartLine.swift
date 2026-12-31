@@ -56,9 +56,7 @@ public struct VLCartLine: View {
                     .lineLimit(1)
                 HStack(spacing: VLSpace.s1) {
                     Button { setQuantity(quantity - 1) } label: {
-                        Text("−")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(theme.ink)
+                        VLIconView(.remove, size: VLIcon.medium, tint: theme.ink)
                             .frame(width: 44, height: 44)
                             .background(theme.surfaceRaised, in: Circle())
                     }
@@ -73,9 +71,7 @@ public struct VLCartLine: View {
                         .frame(minWidth: 28)
 
                     Button { setQuantity(quantity + 1) } label: {
-                        Text("+")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(theme.ink)
+                        VLIconView(.add, size: VLIcon.medium, tint: theme.ink)
                             .frame(width: 44, height: 44)
                             .background(theme.surfaceRaised, in: Circle())
                     }

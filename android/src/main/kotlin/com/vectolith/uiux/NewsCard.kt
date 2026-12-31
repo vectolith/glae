@@ -58,7 +58,7 @@ fun VLNewsCard(
                             selected = saved
                         },
                 ) {
-                    Text(if (saved) "★" else "☆", color = if (saved) theme.accent else theme.inkMuted, fontSize = 15.sp)
+                    VLIconView(if (saved) VLIcons.bookmark else VLIcons.bookmarkBorder, tint = if (saved) theme.accent else theme.inkMuted, size = VLIcon.medium.dp)
                 }
             }
             Text(headline, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)

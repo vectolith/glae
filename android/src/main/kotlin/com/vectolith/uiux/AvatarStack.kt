@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -61,7 +59,7 @@ fun VLAvatarStack(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(diameter).clip(CircleShape).border(1.dp, theme.line, CircleShape),
             ) {
-                Icon(Icons.Filled.Person, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
+                Icon(VLIcons.person, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
             }
             Text("No people", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
         }

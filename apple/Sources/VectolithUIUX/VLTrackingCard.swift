@@ -62,7 +62,7 @@ public struct VLTrackingCard: View {
                                 .foregroundStyle(i <= current ? theme.ink : theme.inkMuted)
                             Spacer()
                             if i < current {
-                                Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)).foregroundStyle(theme.inkMuted).accessibilityHidden(true)
+                                VLIconView(.check, size: 10, tint: theme.inkMuted)
                             }
                         }
                     }

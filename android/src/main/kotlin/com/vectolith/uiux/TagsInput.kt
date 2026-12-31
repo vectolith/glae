@@ -13,7 +13,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -30,6 +29,7 @@ fun VLTagsInput(
     modifier: Modifier = Modifier,
     placeholder: String = "Add a tag",
     enabled: Boolean = true,
+    error: Boolean = false,
 ) {
     val theme = LocalVLTheme.current
     var draft by remember { mutableStateOf("") }
@@ -40,16 +40,15 @@ fun VLTagsInput(
         draft = ""
     }
     FlowRowCompat(Modifier.fillMaxWidth().clip(shape).background(theme.glassFillTop)
-        .border(1.dp, theme.glassEdge, shape).padding(VLSpace.s3.dp),
+        .border(1.dp, if (error) theme.danger else theme.glassEdge, shape).padding(VLSpace.s3.dp),
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp), verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
         tags.forEach { tag ->
-            Row(Modifier.clip(RoundedCornerShape(50)).background(theme.accent).padding(horizontal = VLSpace.s3.dp).height(30.dp),
+            Row(Modifier.clip(RoundedCornerShape(50)).background(theme.accent).padding(start = VLSpace.s3.dp).heightIn(min = 44.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Text(tag, color = theme.onAccent, fontSize = VLTypography.caption.sp)
-                Spacer(Modifier.width(VLSpace.s1.dp))
-                Box(Modifier.size(24.dp).clickable(enabled = enabled) { onTagsChange(tags - tag) }
+                Box(Modifier.size(44.dp).clickable(enabled = enabled, role = Role.Button) { onTagsChange(tags - tag) }
                     .semantics { contentDescription = "Remove $tag" }, contentAlignment = Alignment.Center) {
-                    Text("\u00d7", color = theme.onAccent, fontSize = VLTypography.caption.sp)
+                    VLIconView(VLIcons.close, tint = theme.onAccent, size = VLIcon.small.dp)
                 }
             }
         }
@@ -59,6 +58,19 @@ fun VLTagsInput(
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { commit() }),
             modifier = Modifier.widthIn(min = 100.dp).height(44.dp).semantics { contentDescription = "Add a tag" })
+    }
+    if (tags.isNotEmpty()) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .padding(top = VLSpace.s1.dp)
+                .heightIn(min = 44.dp)
+                .clip(RoundedCornerShape(50))
+                .clickable(enabled = enabled, role = Role.Button) { onTagsChange(emptyList()) }
+                .semantics { contentDescription = "Clear all tags" },
+        ) {
+            Text("Clear all", color = theme.inkMuted, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+        }
     }
 }
 

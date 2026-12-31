@@ -92,11 +92,14 @@ The roles are `canvas`, `surface`, `surfaceRaised`, `ink`, `inkBody`, `inkMuted`
 python3 tools/validate_specs.py
 python3 tools/check_platform_parity.py
 python3 tools/check_token_drift.py
+python3 tools/check_quality.py
+python3 tools/gen_icons.py --check
+python3 tools/gen_showcase.py --check
 node --test tools/showcase.test.mjs
 swift test --package-path apple   # manual: .github/workflows/apple.yml
 ```
 
-The first three validate the specs and tokens; the Node test checks the showcase data, interactive samples and that `assets/showcase-data.js` is in sync with its sources (`python3 tools/gen_showcase.py --check`); the Swift tests check the contract and token constants. The Python scripts need only the standard library (Python 3.12) and the Node test needs Node 20 or newer. See [CONTRIBUTING.md](CONTRIBUTING.md#checks) for what each script checks.
+The first four validate the specs, tokens and source quality guards (no literal colours, shared icon map, no placeholder glyphs, touch targets, CSS variables and doc counts); the `--check` scripts catch stale generated files; the Node test checks the showcase data, interactive samples and that `assets/showcase-data.js` is in sync with its sources; the Swift tests check the contract and token constants. The Python scripts need only the standard library (Python 3.12) and the Node test needs Node 20 or newer. See [CONTRIBUTING.md](CONTRIBUTING.md#checks) for what each script checks.
 
 ## Contributing
 

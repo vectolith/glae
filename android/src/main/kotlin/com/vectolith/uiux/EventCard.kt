@@ -77,8 +77,12 @@ fun VLEventCard(
                         selected = on
                     },
             ) {
+                if (on) {
+                    VLIconView(VLIcons.check, tint = theme.ink, size = VLIcon.small.dp)
+                    Spacer(Modifier.width(4.dp))
+                }
                 Text(
-                    if (full && !on) "Full" else if (on) "Going ✓" else "RSVP",
+                    if (full && !on) "Full" else if (on) "Going" else "RSVP",
                     color = if (on) theme.ink else theme.onAccent,
                     fontSize = VLTypography.caption.sp,
                     fontWeight = FontWeight.SemiBold,

@@ -25,9 +25,9 @@ public struct VLComparisonTable: View {
         self._highlight = State(initialValue: highlight)
     }
 
-    private func mark(_ row: Int, _ plan: Int) -> String {
-        guard included.indices.contains(row), included[row].indices.contains(plan) else { return "–" }
-        return included[row][plan] ? "✓" : "–"
+    private func hasFeature(_ row: Int, _ plan: Int) -> Bool {
+        guard included.indices.contains(row), included[row].indices.contains(plan) else { return false }
+        return included[row][plan]
     }
 
     public var body: some View {
@@ -61,9 +61,7 @@ public struct VLComparisonTable: View {
                             .foregroundStyle(theme.inkBody)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         ForEach(Array(plans.enumerated()), id: \.offset) { col, _ in
-                            Text(mark(row, col))
-                                .font(.system(size: captionSize, weight: .semibold))
-                                .foregroundStyle(included.indices.contains(row) && included[row].indices.contains(col) && included[row][col] ? theme.ink : theme.inkMuted)
+                            VLIconView(hasFeature(row, col) ? .check : .remove, size: VLIcon.small, tint: hasFeature(row, col) ? theme.ink : theme.inkMuted)
                                 .frame(width: 64).frame(minHeight: 44)
                                 .background(highlight == col ? theme.surfaceRaised : Color.clear)
                                 .accessibilityLabel("\(feature), \(plans[col]): \(included.indices.contains(row) && included[row].indices.contains(col) && included[row][col] ? "included" : "not included")")

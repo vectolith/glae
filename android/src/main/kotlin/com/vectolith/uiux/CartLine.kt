@@ -72,7 +72,7 @@ fun VLCartLine(
                         .clickable(enabled = enabled && !unavailable && qty > 1, role = Role.Button) { setQty(qty - 1) }
                         .semantics { contentDescription = "Decrease quantity" },
                 ) {
-                    Text("−", color = theme.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    VLIconView(VLIcons.remove, tint = theme.ink, size = VLIcon.medium.dp)
                 }
                 Text("$qty", color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.widthIn(min = 28.dp))
                 Box(
@@ -84,7 +84,7 @@ fun VLCartLine(
                         .clickable(enabled = enabled && !unavailable, role = Role.Button) { setQty(qty + 1) }
                         .semantics { contentDescription = "Increase quantity" },
                 ) {
-                    Text("+", color = theme.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    VLIconView(VLIcons.add, tint = theme.ink, size = VLIcon.medium.dp)
                 }
             }
         }

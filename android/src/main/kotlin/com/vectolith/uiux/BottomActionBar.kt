@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -67,10 +66,10 @@ fun VLBottomActionBar(
                     .semantics { contentDescription = if (loading) "Working" else primaryTitle },
             ) {
                 if (loading) {
-                    CircularProgressIndicator(
+                    VLSpinner(
                         color = if (destructive) theme.onDanger else theme.onAccent,
+                        size = 16.dp,
                         strokeWidth = 2.dp,
-                        modifier = Modifier.size(16.dp),
                     )
                     Spacer(Modifier.width(VLSpace.s2.dp))
                 }

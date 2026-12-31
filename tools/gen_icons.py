@@ -420,7 +420,6 @@ def kotlin_brand(brands):
         "import androidx.compose.foundation.Image",
         "import androidx.compose.foundation.layout.aspectRatio",
         "import androidx.compose.foundation.layout.height",
-        "import androidx.compose.material3.LocalContentColor",
         "import androidx.compose.runtime.Composable",
         "import androidx.compose.runtime.remember",
         "import androidx.compose.ui.Modifier",

@@ -90,7 +90,7 @@ public struct VLCopyField: View {
     private var copyButton: some View {
         Button(role: .none) {
             guard enabled, !error else { return }
-            UIPasteboard.general.string = value
+            VLClipboard.copy(value)
             onCopy?(value)
             copied = true
             copyTask?.cancel()

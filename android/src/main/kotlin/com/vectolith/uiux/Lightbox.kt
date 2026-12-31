@@ -58,7 +58,7 @@ fun VLLightbox(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier.size(44.dp).clickable(enabled = enabled && images.size > 1, role = Role.Button) { step(-1) }
                                 .semantics { contentDescription = "Previous image" },
-                        ) { Text("‹", color = theme.ink, fontSize = 18.sp) }
+                        ) { VLIconView(VLIcons.chevronLeft, tint = theme.ink, size = VLIcon.large.dp) }
                         Spacer(Modifier.weight(1f))
                         Text(
                             "${index + 1} / ${maxOf(1, images.size)}",
@@ -71,14 +71,14 @@ fun VLLightbox(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier.size(44.dp).clickable(enabled = enabled && images.size > 1, role = Role.Button) { step(1) }
                                 .semantics { contentDescription = "Next image" },
-                        ) { Text("›", color = theme.ink, fontSize = 18.sp) }
+                        ) { VLIconView(VLIcons.chevronRight, tint = theme.ink, size = VLIcon.large.dp) }
                         Box(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier.size(44.dp).clickable(enabled = enabled, role = Role.Button) {
                                 open = false
                                 onClose?.invoke()
                             }.semantics { contentDescription = "Close viewer" },
-                        ) { Text("✕", color = theme.ink, fontSize = 13.sp) }
+                        ) { VLIconView(VLIcons.close, tint = theme.ink, size = VLIcon.small.dp) }
                     }
                 }
             }

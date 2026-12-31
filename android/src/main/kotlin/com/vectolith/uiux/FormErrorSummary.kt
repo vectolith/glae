@@ -61,7 +61,7 @@ fun VLFormErrorSummary(
                 errors.forEachIndexed { i, message ->
                     val done = resolved.contains(i)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
-                        Text(if (done) "✓" else "!", color = if (done) theme.ink else theme.danger, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.Bold)
+                        VLIconView(if (done) VLIcons.check else VLIcons.error, tint = if (done) theme.ink else theme.danger, size = VLIcon.small.dp)
                         Text(
                             message,
                             color = if (done) theme.inkMuted else theme.ink,

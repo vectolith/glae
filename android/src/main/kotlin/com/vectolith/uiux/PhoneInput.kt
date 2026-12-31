@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -73,11 +71,11 @@ fun VLPhoneInput(
                     .semantics { contentDescription = "Country code $countryCode" },
             ) {
                 Text(countryCode, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
-                Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
+                Icon(VLIcons.chevronDown, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
             }
             Box(Modifier.width(VLStroke.hairline.dp).height(24.dp).background(theme.line))
             Icon(
-                Icons.Filled.Phone,
+                VLIcons.call,
                 contentDescription = null,
                 tint = theme.inkMuted,
                 modifier = Modifier.padding(start = VLSpace.s3.dp).size(VLIcon.medium.dp),

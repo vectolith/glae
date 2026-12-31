@@ -50,7 +50,7 @@ fun VLProductCard(
                     .background(theme.surfaceRaised)
                     .border(1.dp, theme.line, RoundedCornerShape(VLRadius.medium.dp)),
             ) {
-                Text("◫", color = theme.inkMuted, fontSize = 28.sp)
+                VLIconView(VLIcons.image, tint = theme.inkMuted, size = 28.dp)
                 if (badge != null) {
                     Box(
                         modifier = Modifier.align(Alignment.TopStart).padding(VLSpace.s2.dp)
@@ -65,7 +65,10 @@ fun VLProductCard(
                 Text(title, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     Text(price, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                    Text("★ " + String.format(java.util.Locale.US, "%.1f", rating), color = theme.inkMuted, fontSize = VLTypography.caption.sp)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                        VLIconView(VLIcons.star, tint = theme.inkMuted, size = VLIcon.small.dp)
+                        Text(String.format(java.util.Locale.US, "%.1f", rating), color = theme.inkMuted, fontSize = VLTypography.caption.sp)
+                    }
                 }
             }
             if (soldOut) {
@@ -86,8 +89,12 @@ fun VLProductCard(
                         }
                         .semantics { contentDescription = if (added) "$title added to cart" else "Add $title to cart" },
                 ) {
+                    if (added) {
+                        VLIconView(VLIcons.check, tint = theme.ink, size = VLIcon.small.dp)
+                        Spacer(Modifier.width(4.dp))
+                    }
                     Text(
-                        if (added) "Added ✓" else "Add to cart",
+                        if (added) "Added" else "Add to cart",
                         color = if (added) theme.ink else theme.onAccent,
                         fontSize = VLTypography.caption.sp,
                         fontWeight = FontWeight.SemiBold,

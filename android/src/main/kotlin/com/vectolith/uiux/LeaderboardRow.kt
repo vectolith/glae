@@ -29,11 +29,12 @@ fun VLLeaderboardRow(
     highlighted: Boolean = false,
 ) {
     val theme = LocalVLTheme.current
-    val deltaText = when {
-        delta > 0 -> "↑ $delta"
-        delta < 0 -> "↓ ${abs(delta)}"
-        else -> "—"
+    val deltaIcon = when {
+        delta > 0 -> VLIcons.arrowUp
+        delta < 0 -> VLIcons.arrowDown
+        else -> null
     }
+    val deltaText = if (delta == 0) "—" else "${abs(delta)}"
     val label = "Rank $rank, $name, $score points, " + when {
         delta > 0 -> "up $delta"
         delta < 0 -> "down ${abs(delta)}"
@@ -69,7 +70,10 @@ fun VLLeaderboardRow(
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(name, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = if (highlighted) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
-            Text(deltaText, color = if (delta < 0) theme.danger else theme.inkMuted, fontSize = VLTypography.caption.sp)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (deltaIcon != null) VLIconView(deltaIcon, tint = if (delta < 0) theme.danger else theme.inkMuted, size = 10.dp)
+                Text(deltaText, color = if (delta < 0) theme.danger else theme.inkMuted, fontSize = VLTypography.caption.sp)
+            }
         }
         Text(score, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
     }

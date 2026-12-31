@@ -79,7 +79,7 @@ public struct VLCodeBlock: View {
                     .foregroundStyle(theme.syntaxPrompt)
                 Spacer(minLength: VLSpace.s2)
                 Button {
-                    UIPasteboard.general.string = code
+                    VLClipboard.copy(code)
                     withAnimation(.easeOut(duration: VLMotion.fast)) { copied = true }
                 } label: {
                     Image(systemName: copied ? "checkmark" : "doc.on.doc")

@@ -44,7 +44,7 @@ fun VLFloatingPanel(
                         }
                         .semantics { contentDescription = if (shut) "Expand panel" else "Collapse panel" },
                 ) {
-                    Text(if (shut) "⌃" else "⌄", color = theme.ink, fontSize = 14.sp)
+                    VLIconView(if (shut) VLIcons.chevronUp else VLIcons.chevronDown, tint = theme.ink, size = VLIcon.small.dp)
                 }
             }
             if (!shut) {

@@ -24,14 +24,13 @@ public struct VLTextField: View {
         VLGlassSurface(.pill, interactive: true) {
             HStack(spacing: 10) {
                 Button { onAttach?() } label: {
-                    Image(systemName: "plus")
-                        .font(.system(size: 15, weight: .medium))
-                        .foregroundStyle(theme.inkMuted)
-                        .frame(width: 36, height: 36)
+                    VLIconView(.add, size: 15, weight: .medium, tint: theme.inkMuted)
+                        .frame(width: 44, height: 44)
                         .background(theme.ink.opacity(0.08))
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Attach file")
 
                 TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkMuted))
                     .font(.system(size: 14))
@@ -39,15 +38,15 @@ public struct VLTextField: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 Button { onSend?() } label: {
-                    Image(systemName: "arrow.up")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(theme.onAccent)
-                        .frame(width: 36, height: 36)
+                    VLIconView(.arrowUp, size: 14, weight: .semibold, tint: theme.onAccent)
+                        .frame(width: 44, height: 44)
                         .background(theme.accent)
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .opacity(text.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
+                .accessibilityLabel("Send")
+                .disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
             }
             .padding(.horizontal, 6)
             .padding(.vertical, 6)

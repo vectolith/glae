@@ -17,6 +17,8 @@ import pathlib
 import re
 import sys
 
+sys.dont_write_bytecode = True
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 SPECS = ROOT / "specs" / "components"

@@ -61,15 +61,17 @@ public struct VLMediaGallery: View {
                                 )
                                 if editable {
                                     Button { onRemove(index) } label: {
-                                        Image(systemName: "xmark")
-                                            .font(.system(size: VLIcon.small, weight: .bold))
-                                            .foregroundStyle(theme.ink)
-                                            .frame(width: 28, height: 28)
-                                            .background { Color.clear.glassEffect(VLGlass.clear(theme, interactive: true), in: Circle()) }
-                                            .overlay(Circle().strokeBorder(theme.glassEdge, lineWidth: VLStroke.hairline))
+                                        ZStack {
+                                            Color.clear
+                                                .glassEffect(VLGlass.clear(theme, interactive: true), in: Circle())
+                                                .overlay(Circle().strokeBorder(theme.glassEdge, lineWidth: VLStroke.hairline))
+                                                .frame(width: 28, height: 28)
+                                            VLIconView(.close, size: VLIcon.small, weight: .bold, tint: theme.ink)
+                                        }
+                                        .frame(width: 44, height: 44)
+                                        .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
-                                    .padding(VLSpace.s1)
                                     .accessibilityLabel("Remove \(item)")
                                 }
                             }

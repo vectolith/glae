@@ -78,15 +78,14 @@ fun VLCouponField(
         }
         if (message != null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s1.dp)) {
-                Text(
+                VLIconView(
                     when (status) {
-                        VLCouponStatus.Invalid -> "!"
-                        VLCouponStatus.Applied -> "✓"
-                        else -> "i"
+                        VLCouponStatus.Invalid -> VLIcons.error
+                        VLCouponStatus.Applied -> VLIcons.checkCircle
+                        else -> VLIcons.info
                     },
-                    color = if (status == VLCouponStatus.Invalid) theme.danger else if (status == VLCouponStatus.Applied) theme.accent else theme.inkMuted,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    tint = if (status == VLCouponStatus.Invalid) theme.danger else if (status == VLCouponStatus.Applied) theme.accent else theme.inkMuted,
+                    size = VLIcon.small.dp,
                 )
                 Text(
                     message,

@@ -40,7 +40,9 @@ fun VLStarSummary(
                     fontSize = VLTypography.display.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
-                Text("★★★★★", color = theme.ink, fontSize = VLTypography.caption.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+                    repeat(5) { VLIconView(VLIcons.star, tint = theme.ink, size = VLIcon.small.dp) }
+                }
                 Text(if (count == 0) "No ratings yet" else "$count ratings", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
             }
             Column(
@@ -49,7 +51,10 @@ fun VLStarSummary(
             ) {
                 (0..4).forEach { index ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
-                        Text("${5 - index}★", color = theme.inkMuted, fontSize = VLTypography.caption.sp, modifier = Modifier.width(24.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.width(28.dp)) {
+                            Text("${5 - index}", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
+                            VLIconView(VLIcons.star, tint = theme.inkMuted, size = 10.dp)
+                        }
                         Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(50)).background(theme.line)) {
                             Box(
                                 Modifier

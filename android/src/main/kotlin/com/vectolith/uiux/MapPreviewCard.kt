@@ -44,7 +44,7 @@ fun VLMapPreviewCard(
                     .semantics { contentDescription = "Map preview for $place" },
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("●", color = theme.ink, fontSize = 20.sp)
+                    VLIconView(VLIcons.mapPin, tint = theme.ink, size = VLIcon.large.dp)
                     Text(distance, color = theme.inkMuted, fontSize = (VLTypography.caption - 1).sp)
                 }
             }

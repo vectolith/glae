@@ -73,7 +73,7 @@ fun VLPaywallBanner(
                         dismissed = true
                     }.semantics { contentDescription = "Dismiss banner" },
                 ) {
-                    Text("✕", color = theme.inkMuted, fontSize = 13.sp)
+                    VLIconView(VLIcons.close, tint = theme.inkMuted, size = VLIcon.small.dp)
                 }
             }
         }

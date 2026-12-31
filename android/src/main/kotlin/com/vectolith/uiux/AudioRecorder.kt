@@ -14,10 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -30,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -126,7 +122,7 @@ fun VLAudioRecorder(
                         .semantics { contentDescription = if (phase == "recording") "Pause recording" else "Resume recording" },
                 ) {
                     Icon(
-                        if (phase == "recording") Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                        if (phase == "recording") VLIcons.pause else VLIcons.play,
                         contentDescription = null,
                         tint = theme.ink,
                         modifier = Modifier.size(VLIcon.medium.dp),
@@ -143,7 +139,7 @@ fun VLAudioRecorder(
                     .semantics { contentDescription = if (busy) "Stop recording" else "Record" },
             ) {
                 Icon(
-                    if (busy) Icons.Filled.Stop else Icons.Filled.Mic,
+                    if (busy) VLIcons.stop else VLIcons.mic,
                     contentDescription = null,
                     tint = if (busy) theme.onDanger else theme.onAccent,
                     modifier = Modifier.size(VLIcon.large.dp),

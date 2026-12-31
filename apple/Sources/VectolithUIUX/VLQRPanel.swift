@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreGraphics
 import CoreImage.CIFilterBuiltins
 
 /// Receive panel: QR block in a rounded light square, short address and two 44pt glass buttons
@@ -38,12 +39,12 @@ public struct VLQRPanel: View {
         return String(address.prefix(6)) + "…" + String(address.suffix(4))
     }
 
-    private var qr: UIImage? {
+    private var qr: CGImage? {
         guard !hasError else { return nil }
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(address.utf8)
         guard let output = filter.outputImage?.transformed(by: CGAffineTransform(scaleX: 8, y: 8)) else { return nil }
-        return UIImage(ciImage: output)
+        return CIContext().createCGImage(output, from: output.extent)
     }
 
     public var body: some View {
@@ -59,7 +60,7 @@ public struct VLQRPanel: View {
                                 .font(.system(size: VLIcon.large, weight: .medium))
                                 .foregroundStyle(theme.qrForeground)
                         } else if let qr {
-                            Image(uiImage: qr)
+                            Image(decorative: qr, scale: 1, orientation: .up)
                                 .interpolation(.none)
                                 .resizable()
                                 .scaledToFit()
@@ -85,7 +86,7 @@ public struct VLQRPanel: View {
                             symbol: copied ? "checkmark" : "doc.on.doc",
                             focused: copyFocused,
                             action: {
-                                UIPasteboard.general.string = address
+                                VLClipboard.copy(address)
                                 onCopy?()
                                 copied = true
                                 copyTask?.cancel()

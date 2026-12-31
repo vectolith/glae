@@ -71,9 +71,12 @@ public struct VLFlashcard: View {
                             reviewed = true
                             onKnow?()
                         } label: {
-                            Text(reviewed == true ? "Got it ✓" : "Got it")
-                                .font(.system(size: captionSize, weight: .semibold))
-                                .foregroundStyle(theme.onAccent)
+                            HStack(spacing: 4) {
+                                if reviewed == true { VLIconView(.check, size: VLIcon.small, tint: theme.onAccent) }
+                                Text("Got it")
+                                    .font(.system(size: captionSize, weight: .semibold))
+                                    .foregroundStyle(theme.onAccent)
+                            }
                                 .frame(maxWidth: .infinity, minHeight: 44)
                                 .background(theme.accent, in: Capsule())
                         }

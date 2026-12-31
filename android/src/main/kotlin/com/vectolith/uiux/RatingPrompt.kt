@@ -52,7 +52,7 @@ fun VLRatingPrompt(
                                     this.selected = star == rating
                                 },
                         ) {
-                            Text(if (star <= rating) "★" else "☆", color = if (star <= rating) theme.ink else theme.inkFaint, fontSize = 22.sp)
+                            VLIconView(if (star <= rating) VLIcons.star else VLIcons.starOutline, tint = if (star <= rating) theme.ink else theme.inkFaint, size = 22.dp)
                         }
                     }
                 }

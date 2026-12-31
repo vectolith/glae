@@ -8,10 +8,6 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -63,7 +59,7 @@ fun VLCombobox(
                 .border(if (focused) VLStroke.underline.dp else VLStroke.hairline.dp, if (focused) theme.accent else theme.glassEdge, shape)
                 .padding(start = VLSpace.s4.dp, end = VLSpace.s1.dp),
         ) {
-            Icon(Icons.Filled.Search, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.medium.dp))
+            Icon(VLIcons.search, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.medium.dp))
             BasicTextField(
                 value = value,
                 onValueChange = { onValueChange(it); open = true },
@@ -93,7 +89,7 @@ fun VLCombobox(
                     .semantics { contentDescription = if (open) "Hide options" else "Show options" },
             ) {
                 Icon(
-                    if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                    if (open) VLIcons.chevronUp else VLIcons.chevronDown,
                     contentDescription = null,
                     tint = theme.inkMuted,
                     modifier = Modifier.size(VLIcon.small.dp),
@@ -128,7 +124,7 @@ fun VLCombobox(
                                 Text(option, color = theme.ink, fontSize = VLTypography.body.sp)
                                 Spacer(Modifier.weight(1f))
                                 if (option == value) {
-                                    Icon(Icons.Filled.Check, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
+                                    Icon(VLIcons.check, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
                                 }
                             }
                         }

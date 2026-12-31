@@ -49,8 +49,8 @@ fun VLFolderRow(
                 }
                 .semantics { contentDescription = "$name folder, $count items, ${if (open) "expanded" else "collapsed"}" },
         ) {
-            Text(if (open) "▾" else "▸", color = theme.inkMuted, fontSize = 12.sp)
-            Text("▣", color = theme.ink, fontSize = 13.sp)
+            VLIconView(if (open) VLIcons.chevronDown else VLIcons.chevronRight, tint = theme.inkMuted, size = VLIcon.small.dp)
+            VLIconView(VLIcons.folder, tint = theme.ink, size = VLIcon.small.dp)
             Text(name, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             Text("$count items", color = theme.inkMuted, fontSize = VLTypography.caption.sp)
         }

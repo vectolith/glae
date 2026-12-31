@@ -76,9 +76,12 @@ public struct VLPlanCard: View {
                     selected = true
                     onSelect?()
                 } label: {
-                    Text(selected ? "Selected ✓" : "Choose \(name)")
-                        .font(.system(size: captionSize, weight: .semibold))
-                        .foregroundStyle(selected ? theme.ink : theme.onAccent)
+                    HStack(spacing: 4) {
+                        if selected { VLIconView(.check, size: VLIcon.small, tint: theme.ink) }
+                        Text(selected ? "Selected" : "Choose \(name)")
+                            .font(.system(size: captionSize, weight: .semibold))
+                            .foregroundStyle(selected ? theme.ink : theme.onAccent)
+                    }
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .background(selected ? theme.surfaceRaised : theme.accent, in: Capsule())
                 }

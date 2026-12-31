@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -77,7 +75,7 @@ fun VLMapPinCard(
                     drawLine(theme.line, Offset(0f, vstep * j), Offset(size.width, vstep * j), strokeWidth = VLStroke.hairline.toFloat())
                 }
             }
-            Icon(Icons.Filled.LocationOn, contentDescription = null, tint = theme.ink, modifier = Modifier.size(28.dp))
+            Icon(VLIcons.mapPin, contentDescription = null, tint = theme.ink, modifier = Modifier.size(28.dp))
         }
         if (compact) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s3.dp)) {

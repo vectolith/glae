@@ -25,10 +25,15 @@ public struct VLLeaderboardRow: View {
         self.highlighted = highlighted
     }
 
+    private var deltaSymbol: VLSymbol? {
+        if delta > 0 { return .arrowUp }
+        if delta < 0 { return .arrowDown }
+        return nil
+    }
+
     private var deltaText: String {
-        if delta > 0 { return "↑ \(delta)" }
-        if delta < 0 { return "↓ \(abs(delta))" }
-        return "—"
+        if delta == 0 { return "—" }
+        return "\(abs(delta))"
     }
 
     public var body: some View {
@@ -54,10 +59,15 @@ public struct VLLeaderboardRow: View {
                     .font(.system(size: bodySize, weight: highlighted ? .semibold : .regular))
                     .foregroundStyle(theme.ink)
                     .lineLimit(1)
-                Text(deltaText)
-                    .font(.system(size: captionSize))
-                    .monospacedDigit()
-                    .foregroundStyle(delta < 0 ? theme.danger : theme.inkMuted)
+                HStack(spacing: 2) {
+                    if let deltaSymbol {
+                        VLIconView(deltaSymbol, size: 10, tint: delta < 0 ? theme.danger : theme.inkMuted)
+                    }
+                    Text(deltaText)
+                        .font(.system(size: captionSize))
+                        .monospacedDigit()
+                        .foregroundStyle(delta < 0 ? theme.danger : theme.inkMuted)
+                }
             }
             Spacer(minLength: VLSpace.s2)
             Text(score)

@@ -51,10 +51,7 @@ public struct VLSearchSuggestionRow: View {
                     .font(.system(size: captionSize))
                     .foregroundStyle(theme.inkMuted)
                     .lineLimit(1)
-                Image(systemName: "arrow.up.left")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(theme.inkMuted)
-                    .accessibilityHidden(true)
+                VLIconView(.reply, size: 10, tint: theme.inkMuted)
             }
             .padding(.horizontal, VLSpace.s3)
             .frame(maxWidth: .infinity, minHeight: 44)

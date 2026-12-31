@@ -11,11 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -61,10 +56,10 @@ fun VLSyncIndicator(
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
     ) {
         when (state) {
-            VLSyncState.Syncing -> Icon(Icons.Filled.Refresh, null, tint = theme.ink, modifier = spin)
-            VLSyncState.Synced -> Icon(Icons.Filled.CheckCircle, null, tint = theme.ink)
-            VLSyncState.Offline -> Icon(Icons.Filled.Close, null, tint = theme.inkMuted)
-            VLSyncState.Error -> Icon(Icons.Filled.Warning, null, tint = theme.danger)
+            VLSyncState.Syncing -> Icon(VLIcons.refresh, null, tint = theme.ink, modifier = spin)
+            VLSyncState.Synced -> Icon(VLIcons.checkCircle, null, tint = theme.ink)
+            VLSyncState.Offline -> Icon(VLIcons.close, null, tint = theme.inkMuted)
+            VLSyncState.Error -> Icon(VLIcons.warning, null, tint = theme.danger)
         }
         Column {
             Text(label, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)

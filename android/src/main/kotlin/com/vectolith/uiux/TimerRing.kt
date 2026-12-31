@@ -5,9 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -78,7 +76,7 @@ fun VLTimerRing(
                     modifier = Modifier.size(48.dp).clip(CircleShape).background(theme.accent),
                 ) {
                     Icon(
-                        if (running) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                        if (running) VLIcons.pause else VLIcons.play,
                         contentDescription = null,
                         tint = theme.onAccent,
                         modifier = Modifier.size(VLIcon.medium.dp),

@@ -33,10 +33,7 @@ public struct VLDragReorderList: View {
             VStack(spacing: 0) {
                 ForEach(Array(items.enumerated()), id: \.element) { index, item in
                     HStack(spacing: VLSpace.s2) {
-                        Text("≡")
-                            .font(.system(size: 16))
-                            .foregroundStyle(theme.inkMuted)
-                            .accessibilityHidden(true)
+                        VLIconView(.dragHandle, size: VLIcon.medium, tint: theme.inkMuted)
                         Text(item)
                             .font(.system(size: bodySize))
                             .foregroundStyle(theme.ink)
@@ -45,9 +42,8 @@ public struct VLDragReorderList: View {
                         Button {
                             move(index, by: -1)
                         } label: {
-                            Image(systemName: "chevron.up")
+                            VLIconView(.chevronUp, size: VLIcon.medium, tint: index == 0 ? theme.inkFaint : theme.ink)
                                 .frame(width: 44, height: 44)
-                                .foregroundStyle(index == 0 ? theme.inkFaint : theme.ink)
                         }
                         .buttonStyle(VLPressableStyle())
                         .disabled(!isEnabled || index == 0)
@@ -55,9 +51,8 @@ public struct VLDragReorderList: View {
                         Button {
                             move(index, by: 1)
                         } label: {
-                            Image(systemName: "chevron.down")
+                            VLIconView(.chevronDown, size: VLIcon.medium, tint: index == items.count - 1 ? theme.inkFaint : theme.ink)
                                 .frame(width: 44, height: 44)
-                                .foregroundStyle(index == items.count - 1 ? theme.inkFaint : theme.ink)
                         }
                         .buttonStyle(VLPressableStyle())
                         .disabled(!isEnabled || index == items.count - 1)

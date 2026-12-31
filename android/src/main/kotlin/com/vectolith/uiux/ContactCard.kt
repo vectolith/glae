@@ -62,7 +62,7 @@ fun VLContactCard(
                         }
                         .semantics { contentDescription = if (open) "Hide details" else "Show details" },
                 ) {
-                    Text(if (open) "▴" else "▾", color = theme.inkMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    VLIconView(if (open) VLIcons.chevronUp else VLIcons.chevronDown, tint = theme.inkMuted, size = VLIcon.small.dp)
                 }
             }
             if (open) {

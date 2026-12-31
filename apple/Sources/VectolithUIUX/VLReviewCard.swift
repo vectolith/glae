@@ -53,9 +53,7 @@ public struct VLReviewCard: View {
                     Spacer()
                     HStack(spacing: 1) {
                         ForEach(1...5, id: \.self) { index in
-                            Text("★")
-                                .font(.system(size: captionSize))
-                                .foregroundStyle(index <= rating ? theme.ink : theme.inkFaint)
+                            VLIconView(.star, size: captionSize, tint: index <= rating ? theme.ink : theme.inkFaint)
                         }
                     }
                     .accessibilityElement(children: .ignore)

@@ -31,7 +31,7 @@ fun VLDragReorderList(
                     horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = VLSpace.s3.dp),
                 ) {
-                    Text("≡", color = theme.inkMuted, fontSize = 16.sp)
+                    VLIconView(VLIcons.dragHandle, tint = theme.inkMuted, size = VLIcon.medium.dp)
                     Text(item, color = theme.ink, fontSize = VLTypography.body.sp, maxLines = 1, modifier = Modifier.weight(1f))
                     Box(
                         contentAlignment = Alignment.Center,
@@ -45,7 +45,7 @@ fun VLDragReorderList(
                                 onMove?.invoke(index, index - 1)
                             }
                             .semantics { contentDescription = "Move $item up" },
-                    ) { Text("↑", color = if (index == 0) theme.inkFaint else theme.ink, fontSize = 13.sp) }
+                    ) { VLIconView(VLIcons.arrowUp, tint = if (index == 0) theme.inkFaint else theme.ink, size = VLIcon.medium.dp) }
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier.size(44.dp)
@@ -58,7 +58,7 @@ fun VLDragReorderList(
                                 onMove?.invoke(index, index + 1)
                             }
                             .semantics { contentDescription = "Move $item down" },
-                    ) { Text("↓", color = if (index == list.size - 1) theme.inkFaint else theme.ink, fontSize = 13.sp) }
+                    ) { VLIconView(VLIcons.arrowDown, tint = if (index == list.size - 1) theme.inkFaint else theme.ink, size = VLIcon.medium.dp) }
                 }
                 if (index < list.size - 1) {
                     Box(Modifier.fillMaxWidth().height(1.dp).then(Modifier))

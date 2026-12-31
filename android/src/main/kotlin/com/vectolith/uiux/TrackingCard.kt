@@ -60,7 +60,7 @@ fun VLTrackingCard(
                             fontWeight = if (i == step) FontWeight.SemiBold else FontWeight.Normal,
                             modifier = Modifier.weight(1f),
                         )
-                        if (i < step) Text("✓", color = theme.inkMuted, fontSize = 10.sp)
+                        if (i < step) VLIconView(VLIcons.check, tint = theme.inkMuted, size = VLIcon.small.dp)
                     }
                 }
             }

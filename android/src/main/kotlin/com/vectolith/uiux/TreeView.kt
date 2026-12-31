@@ -11,10 +11,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -83,7 +79,7 @@ fun VLTreeView(
             ) {
                 if (leaf) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.width(28.dp).height(44.dp)) {
-                        Icon(Icons.Filled.Description, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
+                        Icon(VLIcons.file, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.small.dp))
                     }
                 } else {
                     Box(
@@ -97,7 +93,7 @@ fun VLTreeView(
                             .semantics { contentDescription = if (open) "Collapse ${node.title}" else "Expand ${node.title}" },
                     ) {
                         Icon(
-                            if (open) Icons.Filled.KeyboardArrowDown else Icons.Filled.KeyboardArrowRight,
+                            if (open) VLIcons.chevronDown else VLIcons.chevronRight,
                             contentDescription = null,
                             tint = theme.inkMuted,
                             modifier = Modifier.size(VLIcon.small.dp),

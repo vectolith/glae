@@ -9,14 +9,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -76,15 +73,20 @@ fun VLMediaGallery(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
-                                    .padding(VLSpace.s1.dp)
-                                    .size(28.dp)
-                                    .clip(CircleShape)
-                                    .background(theme.canvas.copy(alpha = 0.75f))
-                                    .border(1.dp, theme.line, CircleShape)
+                                    .size(44.dp)
                                     .clickable(enabled = enabled, role = Role.Button) { onRemove(index) }
                                     .semantics { contentDescription = "Remove $item" },
                             ) {
-                                Icon(Icons.Filled.Close, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.small.dp))
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier
+                                        .size(28.dp)
+                                        .clip(CircleShape)
+                                        .background(theme.canvas.copy(alpha = 0.75f))
+                                        .border(1.dp, theme.line, CircleShape),
+                                ) {
+                                    VLIconView(VLIcons.close, tint = theme.ink, size = VLIcon.small.dp)
+                                }
                             }
                         }
                     }
@@ -115,6 +117,6 @@ private fun vlAddTile(enabled: Boolean, onAdd: () -> Unit) {
             .clickable(enabled = enabled, role = Role.Button) { onAdd() }
             .semantics { contentDescription = "Add media" },
     ) {
-        Icon(Icons.Filled.Add, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.medium.dp))
+        Icon(VLIcons.add, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.medium.dp))
     }
 }

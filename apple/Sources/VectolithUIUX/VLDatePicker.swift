@@ -70,8 +70,8 @@ public struct VLDatePicker: View {
                         .font(.system(size: VLTypography.caption, weight: .semibold))
                         .foregroundStyle(theme.ink)
                     Spacer()
-                    monthButton("chevron.left", step: -1)
-                    monthButton("chevron.right", step: 1)
+                    monthButton(.chevronLeft, label: "Previous month", step: -1)
+                    monthButton(.chevronRight, label: "Next month", step: 1)
                 }
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 6) {
                     ForEach(weekdaySymbols.indices, id: \.self) { index in
@@ -84,7 +84,7 @@ public struct VLDatePicker: View {
                         if let day = days[index] {
                             dayButton(day)
                         } else {
-                            Color.clear.frame(height: 30)
+                            Color.clear.frame(height: 44)
                         }
                     }
                 }
@@ -93,17 +93,19 @@ public struct VLDatePicker: View {
         .padding(14)
     }
 
-    private func monthButton(_ systemName: String, step: Int) -> some View {
+    private func monthButton(_ symbol: VLSymbol, label: String, step: Int) -> some View {
         Button {
             if let next = calendar.date(byAdding: .month, value: step, to: month) { month = next }
         } label: {
-            Image(systemName: systemName)
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(theme.ink)
-                .frame(width: 26, height: 26)
-                .overlay { Circle().strokeBorder(theme.line, lineWidth: 1) }
+            ZStack {
+                Circle().strokeBorder(theme.line, lineWidth: VLStroke.hairline).frame(width: 30, height: 30)
+                VLIconView(symbol, size: 11, tint: theme.ink)
+            }
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 
     private func dayButton(_ day: Date) -> some View {
@@ -116,7 +118,7 @@ public struct VLDatePicker: View {
                 .font(.system(size: 11, weight: selected ? .semibold : .regular))
                 .monospacedDigit()
                 .foregroundStyle(selected ? theme.onAccent : (today ? theme.ink : theme.inkBody))
-                .frame(maxWidth: .infinity, minHeight: 30)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .background {
                     if selected {
                         Capsule().fill(theme.accent)

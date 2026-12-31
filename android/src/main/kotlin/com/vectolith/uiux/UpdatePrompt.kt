@@ -76,8 +76,12 @@ fun VLUpdatePrompt(
                             .padding(horizontal = VLSpace.s3.dp)
                             .semantics { contentDescription = "Update now" },
                     ) {
+                        if (ready) {
+                            VLIconView(VLIcons.check, tint = theme.onAccent, size = VLIcon.small.dp)
+                            Spacer(Modifier.width(4.dp))
+                        }
                         Text(
-                            if (ready) "Update ready ✓" else if (downloading) "Downloading…" else "Update",
+                            if (ready) "Update ready" else if (downloading) "Downloading…" else "Update",
                             color = theme.onAccent,
                             fontSize = VLTypography.caption.sp,
                             fontWeight = FontWeight.SemiBold,

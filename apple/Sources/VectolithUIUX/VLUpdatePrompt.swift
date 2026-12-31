@@ -68,9 +68,12 @@ public struct VLUpdatePrompt: View {
                             withAnimation(reduceMotion ? nil : VLMotion.easing) { downloading = true }
                             DispatchQueue.main.asyncAfter(deadline: .now() + VLMotion.normal * 4) { ready = true }
                         } label: {
-                            Text(ready ? "Update ready ✓" : (downloading ? "Downloading…" : "Update"))
-                                .font(.system(size: captionSize, weight: .semibold))
-                                .foregroundStyle(theme.onAccent)
+                            HStack(spacing: 4) {
+                                if ready { VLIconView(.check, size: VLIcon.small, tint: theme.onAccent) }
+                                Text(ready ? "Update ready" : (downloading ? "Downloading…" : "Update"))
+                                    .font(.system(size: captionSize, weight: .semibold))
+                                    .foregroundStyle(theme.onAccent)
+                            }
                                 .frame(minHeight: 44)
                                 .padding(.horizontal, VLSpace.s3)
                                 .background(downloading ? theme.inkMuted : theme.accent, in: Capsule())

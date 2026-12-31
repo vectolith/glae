@@ -98,7 +98,8 @@ fun VLFlashcard(
                                 this.selected = reviewed == true
                             },
                     ) {
-                        Text(if (reviewed == true) "Got it ✓" else "Got it", color = theme.onAccent, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                        if (reviewed == true) { VLIconView(VLIcons.check, tint = theme.onAccent, size = VLIcon.small.dp); Spacer(Modifier.width(4.dp)) }
+                        Text("Got it", color = theme.onAccent, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

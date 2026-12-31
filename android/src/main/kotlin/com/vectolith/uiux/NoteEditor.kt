@@ -57,7 +57,12 @@ fun VLNoteEditor(
                     fontSize = VLTypography.caption.sp,
                     modifier = Modifier.weight(1f),
                 )
-                if (saved) Text("Saved ✓", color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                if (saved) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        VLIconView(VLIcons.check, tint = theme.ink, size = VLIcon.small.dp)
+                        Text("Saved", color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(

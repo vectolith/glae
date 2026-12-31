@@ -43,7 +43,7 @@ fun VLReceiptCard(
                         modifier = Modifier.size(44.dp).clickable(role = Role.Button, onClick = onShare)
                             .semantics { contentDescription = "Share receipt" },
                     ) {
-                        Text("↗", color = theme.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        VLIconView(VLIcons.share, tint = theme.ink, size = VLIcon.medium.dp)
                     }
                 }
             }

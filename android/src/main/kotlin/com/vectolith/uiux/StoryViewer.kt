@@ -95,7 +95,7 @@ fun VLStoryViewer(
                         onClose?.invoke()
                         index = total
                     }.semantics { contentDescription = "Close story" },
-                ) { Text("✕", color = theme.inkMuted, fontSize = 13.sp) }
+                ) { VLIconView(VLIcons.close, tint = theme.inkMuted, size = VLIcon.small.dp) }
             }
         }
     }

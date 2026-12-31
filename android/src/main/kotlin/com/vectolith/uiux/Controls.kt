@@ -25,10 +25,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -182,7 +178,7 @@ fun VLStepper(
             Text(title, color = theme.ink, fontSize = VLTypography.body.sp)
             Spacer(Modifier.weight(1f))
         }
-        VLStepButton(Icons.Filled.Remove, contentDescription = "Decrease ${title ?: "value"}", enabled = enabled && value > range.first) {
+        VLStepButton(VLIcons.remove, contentDescription = "Decrease ${title ?: "value"}", enabled = enabled && value > range.first) {
             onValueChange((value - 1).coerceAtLeast(range.first))
         }
         Text(
@@ -193,7 +189,7 @@ fun VLStepper(
             modifier = Modifier.width(28.dp).semantics { contentDescription = "Value $value" },
             textAlign = TextAlign.Center,
         )
-        VLStepButton(Icons.Filled.Add, contentDescription = "Increase ${title ?: "value"}", enabled = enabled && value < range.last) {
+        VLStepButton(VLIcons.add, contentDescription = "Increase ${title ?: "value"}", enabled = enabled && value < range.last) {
             onValueChange((value + 1).coerceAtMost(range.last))
         }
     }
@@ -316,7 +312,7 @@ fun VLSearchBar(
                         .heightIn(min = 44.dp),
                 ) {
                     Icon(
-                        Icons.Filled.Search,
+                        VLIcons.search,
                         contentDescription = null,
                         tint = if (focused) theme.ink else theme.inkMuted,
                         modifier = Modifier.size(15.dp),
@@ -343,7 +339,7 @@ fun VLSearchBar(
                                 .clickable(enabled = enabled) { onValueChange("") }
                                 .semantics { contentDescription = "Clear search" },
                         ) {
-                            Icon(Icons.Filled.Close, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(15.dp))
+                            Icon(VLIcons.close, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(15.dp))
                         }
                     }
                 }
@@ -405,14 +401,14 @@ fun VLDatePicker(
                     week.forEach { day ->
                         Box(
                             contentAlignment = Alignment.Center,
-                            modifier = Modifier.weight(1f).height(30.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                         ) {
                             if (day != null) {
                                 val isSelected = day == selected
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
-                                        .size(30.dp)
+                                        .size(36.dp)
                                         .clip(CircleShape)
                                         .background(if (isSelected) theme.accent else Color.Transparent)
                                         .border(

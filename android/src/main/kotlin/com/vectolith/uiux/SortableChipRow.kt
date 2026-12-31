@@ -87,7 +87,7 @@ fun VLSortableChipRow(
                         this.selected = on
                     },
             ) {
-                Text("≡", color = if (on) theme.onAccent.copy(alpha = 0.7f) else theme.inkMuted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                VLIconView(VLIcons.dragHandle, tint = if (on) theme.onAccent.copy(alpha = 0.7f) else theme.inkMuted, size = VLIcon.small.dp)
                 Text(item, color = if (on) theme.onAccent else theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
             }
         }

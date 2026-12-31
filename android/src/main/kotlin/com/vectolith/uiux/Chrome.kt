@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
@@ -41,7 +39,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.alpha
@@ -49,24 +46,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.toMutableStateList
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.Path
 
 /** Glass top bar: wordmark on the left, actions on the right, one hairline under it. */
 @Composable
@@ -262,7 +243,7 @@ fun VLPageHeader(
                             .semantics { contentDescription = backTitle }
                             .padding(horizontal = VLSpace.s2.dp),
                     ) {
-                        Icon(Icons.Filled.KeyboardArrowLeft, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.medium.dp))
+                        Icon(VLIcons.chevronLeft, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.medium.dp))
                         Text(backTitle, color = theme.ink, fontSize = VLTypography.body.sp)
                     }
                 }
@@ -389,7 +370,7 @@ fun VLDrawer(
                         .focusable(interactionSource = closeInteraction)
                         .semantics { contentDescription = "Close" },
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.medium.dp))
+                    Icon(VLIcons.close, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.medium.dp))
                 }
             }
             content()

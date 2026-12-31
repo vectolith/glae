@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,8 +59,9 @@ fun VLWebViewFrame(
             },
         )
         if (loading) {
-            CircularProgressIndicator(
+            VLSpinner(
                 color = theme.ink,
+                size = 20.dp,
                 strokeWidth = 2.dp,
                 modifier = Modifier.align(Alignment.TopCenter).padding(16.dp),
             )

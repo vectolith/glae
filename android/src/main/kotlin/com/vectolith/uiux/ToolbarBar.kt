@@ -44,7 +44,7 @@ fun VLToolbarBar(
                         .padding(horizontal = VLSpace.s2.dp)
                         .semantics { contentDescription = "Back to $backTitle" },
                 ) {
-                    Text("‹", color = theme.ink, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    VLIconView(VLIcons.chevronLeft, tint = theme.ink, size = VLIcon.medium.dp)
                     Text(backTitle, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                 }
             }

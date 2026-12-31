@@ -47,12 +47,16 @@ fun VLProgressSteps(
                 )
                 .semantics { contentDescription = "Step ${index + 1}, ${steps.getOrNull(index) ?: ""}$state" },
         ) {
-            Text(
-                if (done) "✓" else "${index + 1}",
-                color = if (done) theme.onAccent else if (error) theme.onDanger else if (isCurrent) theme.ink else theme.inkMuted,
-                fontSize = VLTypography.caption.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
+            if (done) {
+                VLIconView(VLIcons.check, tint = theme.onAccent, size = VLIcon.small.dp)
+            } else {
+                Text(
+                    "${index + 1}",
+                    color = if (error) theme.onDanger else if (isCurrent) theme.ink else theme.inkMuted,
+                    fontSize = VLTypography.caption.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
         }
     }
 

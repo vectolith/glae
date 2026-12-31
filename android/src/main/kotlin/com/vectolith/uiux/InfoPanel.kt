@@ -36,9 +36,9 @@ fun VLInfoPanel(
     var gone by remember { mutableStateOf(false) }
     if (gone) return
     val glyph = when (tone) {
-        VLInfoPanelTone.Info -> "i"
-        VLInfoPanelTone.Tip -> "★"
-        VLInfoPanelTone.Warning -> "!"
+        VLInfoPanelTone.Info -> VLIcons.info
+        VLInfoPanelTone.Tip -> VLIcons.sparkle
+        VLInfoPanelTone.Warning -> VLIcons.warning
     }
     VLGlassSurface(VLGlassStyle.Surface, modifier) {
         Row(
@@ -47,7 +47,7 @@ fun VLInfoPanel(
             modifier = Modifier.fillMaxWidth().padding(VLSpace.s3.dp),
         ) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.size(24.dp).clip(CircleShape).background(if (tone == VLInfoPanelTone.Warning) theme.danger else theme.accent)) {
-                Text(glyph, color = if (tone == VLInfoPanelTone.Warning) theme.onDanger else theme.onAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                VLIconView(glyph, tint = if (tone == VLInfoPanelTone.Warning) theme.onDanger else theme.onAccent, size = VLIcon.small.dp)
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
                 Text(title, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
@@ -80,7 +80,7 @@ fun VLInfoPanel(
                         }
                         .semantics { contentDescription = "Dismiss" },
                 ) {
-                    Text("✕", color = theme.inkMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    VLIconView(VLIcons.close, tint = theme.inkMuted, size = VLIcon.small.dp)
                 }
             }
         }

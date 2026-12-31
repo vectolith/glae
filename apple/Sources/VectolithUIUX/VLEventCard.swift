@@ -72,9 +72,12 @@ public struct VLEventCard: View {
                     going.toggle()
                     onRsvp?(going)
                 } label: {
-                    Text(full && !going ? "Full" : (going ? "Going ✓" : "RSVP"))
-                        .font(.system(size: captionSize, weight: .semibold))
-                        .foregroundStyle(going ? theme.ink : theme.onAccent)
+                    HStack(spacing: 4) {
+                        if going { VLIconView(.check, size: VLIcon.small, tint: theme.ink) }
+                        Text(full && !going ? "Full" : (going ? "Going" : "RSVP"))
+                            .font(.system(size: captionSize, weight: .semibold))
+                            .foregroundStyle(going ? theme.ink : theme.onAccent)
+                    }
                         .padding(.horizontal, VLSpace.s3)
                         .frame(minHeight: 44)
                         .background(going ? theme.surfaceRaised : theme.accent, in: Capsule())

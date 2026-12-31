@@ -55,7 +55,7 @@ fun VLReviewCard(
                     modifier = Modifier.semantics { contentDescription = "Rated $stars out of 5" },
                 ) {
                     (1..5).forEach { index ->
-                        Text("★", color = if (index <= stars) theme.ink else theme.inkFaint, fontSize = VLTypography.caption.sp)
+                        VLIconView(VLIcons.star, tint = if (index <= stars) theme.ink else theme.inkFaint, size = VLIcon.small.dp)
                     }
                 }
             }

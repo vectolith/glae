@@ -10,10 +10,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.ui.text.font.FontWeight
@@ -71,7 +67,7 @@ fun VLPasswordField(
                 .border(if (error != null || focused) VLStroke.underline.dp else VLStroke.hairline.dp, edge, shape)
                 .padding(start = VLSpace.s4.dp, end = VLSpace.s1.dp),
         ) {
-            Icon(Icons.Filled.Lock, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.medium.dp))
+            Icon(VLIcons.lock, contentDescription = null, tint = theme.inkMuted, modifier = Modifier.size(VLIcon.medium.dp))
             BasicTextField(
                 value = value,
                 onValueChange = onValueChange,
@@ -107,7 +103,7 @@ fun VLPasswordField(
                     },
             ) {
                 Icon(
-                    if (revealed) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                    if (revealed) VLIcons.visibilityOff else VLIcons.visibility,
                     contentDescription = null,
                     tint = if (revealed) theme.ink else theme.inkMuted,
                     modifier = Modifier.size(VLIcon.medium.dp),

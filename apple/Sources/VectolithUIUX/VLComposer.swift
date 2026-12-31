@@ -25,11 +25,11 @@ public struct VLComposer: View {
                     .foregroundStyle(theme.ink)
                     .textFieldStyle(.plain)
                 Button(action: onSend) {
-                    Image(systemName: "arrow.up")
-                        .font(.system(size: VLIcon.medium, weight: .bold))
-                        .foregroundStyle(theme.onAccent)
+                    VLIconView(.arrowUp, size: VLIcon.medium, weight: .bold, tint: theme.onAccent)
                         .frame(width: 34, height: 34)
                         .background(theme.accent, in: Circle())
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .disabled(!canSend)

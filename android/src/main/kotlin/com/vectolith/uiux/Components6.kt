@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -27,45 +25,29 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.toMutableStateList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import androidx.compose.ui.semantics.clearAndSetSemantics
 
 /**
  * Glass capsule holding a monospaced value with a 44dp copy control; copying flips the icon to a
@@ -121,7 +103,7 @@ fun VLCopyField(
                 },
         ) {
             Icon(
-                if (error) Icons.Filled.Warning else if (copied) Icons.Filled.Check else Icons.Filled.ContentCopy,
+                if (error) VLIcons.warning else if (copied) VLIcons.check else VLIcons.copy,
                 contentDescription = null,
                 tint = if (error) theme.danger else theme.onAccent,
                 modifier = Modifier.size(VLIcon.medium.dp),
@@ -260,7 +242,7 @@ fun VLQRPanel(
         ) {
             when {
                 loading -> Box(Modifier.size(24.dp).clip(CircleShape).background(theme.qrForeground.copy(alpha = 0.2f)))
-                hasError -> Icon(Icons.Filled.Warning, contentDescription = null, tint = theme.qrForeground, modifier = Modifier.size(VLIcon.large.dp))
+                hasError -> Icon(VLIcons.warning, contentDescription = null, tint = theme.qrForeground, modifier = Modifier.size(VLIcon.large.dp))
                 else -> Canvas(Modifier.fillMaxSize().padding(10.dp)) {
                     val matrix = qrMatrix(address)
                     val n = matrix.size
@@ -307,7 +289,7 @@ fun VLQRPanel(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = shareModifier,
             ) {
-                Icon(Icons.Filled.Share, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.small.dp))
+                Icon(VLIcons.share, contentDescription = null, tint = theme.ink, modifier = Modifier.size(VLIcon.small.dp))
                 Text("Share", color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
             }
             val copyModifier = Modifier
@@ -340,7 +322,7 @@ fun VLQRPanel(
                 modifier = copyModifier,
             ) {
                 Icon(
-                    if (copied) Icons.Filled.Check else Icons.Filled.ContentCopy,
+                    if (copied) VLIcons.check else VLIcons.copy,
                     contentDescription = null,
                     tint = theme.ink,
                     modifier = Modifier.size(VLIcon.small.dp),
