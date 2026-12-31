@@ -281,7 +281,13 @@
         "BulletChart": "src/main/kotlin/com/vectolith/uiux/BulletChart.kt",
         "UptimeBar": "src/main/kotlin/com/vectolith/uiux/UptimeBar.kt",
         "CompositionBar": "src/main/kotlin/com/vectolith/uiux/CompositionBar.kt",
-        "Accordion": "src/main/kotlin/com/vectolith/uiux/Accordion.kt"
+        "Accordion": "src/main/kotlin/com/vectolith/uiux/Accordion.kt",
+        "CardFace": "src/main/kotlin/com/vectolith/uiux/CardFace.kt",
+        "SplitBillRow": "src/main/kotlin/com/vectolith/uiux/SplitBillRow.kt",
+        "BoardingPass": "src/main/kotlin/com/vectolith/uiux/BoardingPass.kt",
+        "SeatMap": "src/main/kotlin/com/vectolith/uiux/SeatMap.kt",
+        "SleepChart": "src/main/kotlin/com/vectolith/uiux/SleepChart.kt",
+        "MealRow": "src/main/kotlin/com/vectolith/uiux/MealRow.kt"
     },
     "api": {
         "Accordion": [
@@ -418,6 +424,19 @@
             "highlight",
             "height"
         ],
+        "BoardingPass": [
+            "airline",
+            "flight",
+            "from",
+            "to",
+            "fromCity",
+            "toCity",
+            "date",
+            "boarding",
+            "gate",
+            "seat",
+            "passenger"
+        ],
         "BookingCard": [
             "service",
             "whenText",
@@ -517,6 +536,14 @@
             "loading",
             "onTap",
             "content"
+        ],
+        "CardFace": [
+            "brand",
+            "last4",
+            "holder",
+            "expiry",
+            "frozenInitially",
+            "onToggle"
         ],
         "CartLine": [
             "name",
@@ -1109,6 +1136,16 @@
             "status",
             "glyph"
         ],
+        "MealRow": [
+            "title",
+            "items",
+            "calories",
+            "protein",
+            "carbs",
+            "fat",
+            "loggedInitially",
+            "onLog"
+        ],
         "MediaGallery": [
             "items",
             "editable",
@@ -1570,6 +1607,14 @@
             "recent",
             "onTap"
         ],
+        "SeatMap": [
+            "rows",
+            "letters",
+            "aisleAfter",
+            "taken",
+            "selected",
+            "onSelect"
+        ],
         "SectionFooter": [
             "text",
             "actionTitle",
@@ -1669,6 +1714,13 @@
             "variant",
             "paused"
         ],
+        "SleepChart": [
+            "title",
+            "duration",
+            "quality",
+            "goal",
+            "stages"
+        ],
         "Slider": [
             "value",
             "label",
@@ -1701,6 +1753,14 @@
             "filled",
             "loading",
             "height"
+        ],
+        "SplitBillRow": [
+            "title",
+            "total",
+            "perPerson",
+            "people",
+            "paid",
+            "onToggle"
         ],
         "SplitView": [
             "sidebarWidth",

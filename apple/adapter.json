@@ -281,7 +281,13 @@
         "BulletChart": "Sources/VectolithUIUX/VLBulletChart.swift",
         "UptimeBar": "Sources/VectolithUIUX/VLUptimeBar.swift",
         "CompositionBar": "Sources/VectolithUIUX/VLCompositionBar.swift",
-        "Accordion": "Sources/VectolithUIUX/VLAccordion.swift"
+        "Accordion": "Sources/VectolithUIUX/VLAccordion.swift",
+        "CardFace": "Sources/VectolithUIUX/VLCardFace.swift",
+        "SplitBillRow": "Sources/VectolithUIUX/VLSplitBillRow.swift",
+        "BoardingPass": "Sources/VectolithUIUX/VLBoardingPass.swift",
+        "SeatMap": "Sources/VectolithUIUX/VLSeatMap.swift",
+        "SleepChart": "Sources/VectolithUIUX/VLSleepChart.swift",
+        "MealRow": "Sources/VectolithUIUX/VLMealRow.swift"
     },
     "api": {
         "Accordion": [
@@ -418,6 +424,19 @@
             "highlight",
             "height"
         ],
+        "BoardingPass": [
+            "airline",
+            "flight",
+            "from",
+            "to",
+            "fromCity",
+            "toCity",
+            "date",
+            "boarding",
+            "gate",
+            "seat",
+            "passenger"
+        ],
         "BookingCard": [
             "service",
             "whenText",
@@ -517,6 +536,14 @@
             "loading",
             "onTap",
             "content"
+        ],
+        "CardFace": [
+            "brand",
+            "last4",
+            "holder",
+            "expiry",
+            "frozenInitially",
+            "onToggle"
         ],
         "CartLine": [
             "name",
@@ -1109,6 +1136,16 @@
             "status",
             "glyph"
         ],
+        "MealRow": [
+            "title",
+            "items",
+            "calories",
+            "protein",
+            "carbs",
+            "fat",
+            "loggedInitially",
+            "onLog"
+        ],
         "MediaGallery": [
             "items",
             "editable",
@@ -1570,6 +1607,14 @@
             "recent",
             "onTap"
         ],
+        "SeatMap": [
+            "rows",
+            "letters",
+            "aisleAfter",
+            "taken",
+            "selected",
+            "onSelect"
+        ],
         "SectionFooter": [
             "text",
             "actionTitle",
@@ -1669,6 +1714,13 @@
             "variant",
             "paused"
         ],
+        "SleepChart": [
+            "title",
+            "duration",
+            "quality",
+            "goal",
+            "stages"
+        ],
         "Slider": [
             "value",
             "label",
@@ -1701,6 +1753,14 @@
             "filled",
             "loading",
             "height"
+        ],
+        "SplitBillRow": [
+            "title",
+            "total",
+            "perPerson",
+            "people",
+            "paid",
+            "onToggle"
         ],
         "SplitView": [
             "sidebarWidth",

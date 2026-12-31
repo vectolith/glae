@@ -35,9 +35,9 @@ Components by group, as they appear on the showcase page.
 | Media & capture | 7 | ShareSheet, Lightbox, StoryViewer, StickerPicker, ImageCropper, MediaMosaic, CameraControls |
 | Learning & surveys | 7 | Flashcard, PollCard, QuizCard, RatingPrompt, SurveyScale, FeedbackForm, FormErrorSummary |
 | Prompts & paywalls | 4 | UpdatePrompt, PaywallSheet, PaywallBanner, ComparisonTable |
-| Travel & tracking | 3 | MapPreviewCard, TrackingCard, TripCard |
+| Travel & tracking | 5 | MapPreviewCard, TrackingCard, TripCard, BoardingPass, SeatMap |
 | Tasks & files | 10 | NoteEditor, TaskRow, ReminderRow, FolderRow, FileCard, UploadProgress, StopwatchDisplay, StorageMeter, SubtaskList, DueDateChip |
-| Money & assets | 9 | BalanceCard, TransactionRow, CurrencyPicker, ExchangeRateRow, AssetRow, AmountKeypad, InvoiceCard, BudgetMeter, TipSelector |
+| Money & assets | 11 | BalanceCard, TransactionRow, CurrencyPicker, ExchangeRateRow, AssetRow, AmountKeypad, InvoiceCard, BudgetMeter, TipSelector, CardFace, SplitBillRow |
 | Shop & checkout | 9 | StoreCard, DealBadge, WishlistButton, SizeSelector, OrderItemRow, RefundStatus, AddressCard, ShippingOptionRow, PriceBreakdown |
 | Comments & activity | 5 | FollowButton, CommentItem, MentionChip, HashtagChip, ThreadLine |
 | Calls & voice | 5 | CallControls, CallParticipantTile, RecordingIndicator, VoiceWaveform, MissedCallRow |
@@ -45,7 +45,7 @@ Components by group, as they appear on the showcase page.
 | Device & security | 5 | PermissionRow, SecurityKeyRow, TwoFactorRow, SessionRow, DeviceRow |
 | Developer | 18 | DiffView, LogViewer, StackTraceBlock, JSONViewer, ApiEndpointRow, EnvVarRow, ApiKeyRow, IconGrid, CommandPalette, IssueRow, WebhookRow, RepoCard, InstallCommand, DependencyRow, OutlinePanel, TraceSpan, ReviewComment, PackageCard |
 | Git & CI | 7 | BranchSelector, CommitRow, PullRequestCard, PipelineSteps, TestResultRow, CoverageBar, BuildStatusBadge |
-| Health & habits | 5 | WorkoutRow, StreakCalendar, WaterTracker, MedicationRow, HeartRateChart |
+| Health & habits | 7 | WorkoutRow, StreakCalendar, WaterTracker, MedicationRow, HeartRateChart, SleepChart, MealRow |
 
 ## Adding a component
 

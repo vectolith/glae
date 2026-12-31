@@ -4775,6 +4775,67 @@ HANDLERS.Accordion = function (card, demo) {
     };
 
 
+HANDLERS.CardFace = function (card, demo) {
+      var btn = demo.querySelector("#nb-card-toggle");
+      var state = demo.querySelector("#nb-card-state");
+      var frozen = demo.querySelector("#nb-card-frozen");
+      if (!btn || !frozen) return;
+      btn.addEventListener("click", function () {
+        var on = frozen.hidden;
+        frozen.hidden = !on;
+        if (state) state.textContent = on ? "Frozen" : "Active";
+        btn.setAttribute("aria-pressed", String(on));
+        btn.setAttribute("aria-label", on ? "Visa ending 4242, A. SHITTU, expires 08/29, frozen" : "Visa ending 4242, A. SHITTU, expires 08/29, active");
+      });
+    };
+
+HANDLERS.SplitBillRow = function (card, demo) {
+      var rows = Array.prototype.slice.call(demo.querySelectorAll("#nb-split-list .nb-split-row"));
+      var count = demo.querySelector("#nb-split-count");
+      function draw() {
+        var paid = rows.filter(function (r) { return r.classList.contains("on"); }).length;
+        if (count) count.textContent = paid === rows.length ? "Settled" : paid + " of " + rows.length + " paid";
+      }
+      rows.forEach(function (r) {
+        r.addEventListener("click", function () {
+          var on = !r.classList.contains("on");
+          r.classList.toggle("on", on);
+          var ico = r.querySelector(".nb-split-ico .gl-ico");
+          if (ico) ico.outerHTML = I(on ? "checkCircle" : "radioOutline", "gl-ico");
+          var small = r.querySelector("small");
+          if (small) small.textContent = on ? "Paid" : "$28.00";
+          draw();
+        });
+      });
+      draw();
+    };
+
+HANDLERS.SeatMap = function (card, demo) {
+      var readout = demo.querySelector("#nb-seat-readout");
+      var seats = Array.prototype.slice.call(demo.querySelectorAll(".nb-seat:not([disabled])"));
+      seats.forEach(function (s) {
+        s.addEventListener("click", function () {
+          seats.forEach(function (o) { o.classList.remove("on"); o.setAttribute("aria-pressed", "false"); });
+          s.classList.add("on");
+          s.setAttribute("aria-pressed", "true");
+          if (readout) readout.textContent = "Seat " + s.getAttribute("data-seat");
+        });
+      });
+    };
+
+HANDLERS.MealRow = function (card, demo) {
+      var btn = demo.querySelector("#nb-meal-log");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var on = !btn.classList.contains("on");
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", String(on));
+        btn.innerHTML = I(on ? "check" : "add") + "<span>" + (on ? "Logged" : "Log") + "</span>";
+        btn.setAttribute("aria-label", on ? "Lunch logged, tap to undo" : "Log Lunch");
+      });
+    };
+
+
   render();
   wirePageFeatures();
   syncChips();
