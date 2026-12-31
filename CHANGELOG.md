@@ -6,6 +6,7 @@ All notable changes to GLÆ are recorded here. The format follows [Keep a Change
 
 ### Added
 
+- 5 new components — PasswordStrength, SignaturePad and CountryPicker (forms and input), ColorPicker (pickers and filters) and CameraControls (media and capture) — each with a JSON spec, a SwiftUI view, a Compose composable, a live showcase sample and usage snippets; CameraControls groups its controls in `GlassEffectContainer` and PasswordStrength, SignaturePad, CountryPicker and ColorPicker carry disabled and accessibility states.
 - Whole-repo audit pass: every Swift and Compose source read for correctness, parity and quality, with the fixes below. New `tools/check_quality.py` guard in CI (specs job) checks adapter hygiene, no literal colours or Material look-alikes, platform icon map usage, no placeholder glyphs, Compose 44dp touch targets, CSS variable and theme completeness, and matching counts across preview.html, README, CONTRIBUTING and VERSION; `showcase.test.mjs` also checks that `showcase.js` parses, CSS braces balance and no Python caches are committed.
 - `VLClipboard` Swift helper and `CGImage`-based QR generation in `VLQRPanel` so the Apple package no longer uses UIKit-only `UIPasteboard`/`UIImage` and compiles on macOS 26 as well as iOS 26.
 - `VLSpinner` Compose composable replaces the Material `CircularProgressIndicator` in `VLWebViewFrame`, `VLLoadingOverlay` and `VLBottomActionBar`.

@@ -270,7 +270,12 @@
         "SystemMessageRow": "src/main/kotlin/com/vectolith/uiux/SystemMessageRow.kt",
         "ReadReceipt": "src/main/kotlin/com/vectolith/uiux/ReadReceipt.kt",
         "DateChip": "src/main/kotlin/com/vectolith/uiux/DateChip.kt",
-        "CountdownDisplay": "src/main/kotlin/com/vectolith/uiux/CountdownDisplay.kt"
+        "CountdownDisplay": "src/main/kotlin/com/vectolith/uiux/CountdownDisplay.kt",
+        "PasswordStrength": "src/main/kotlin/com/vectolith/uiux/PasswordStrength.kt",
+        "SignaturePad": "src/main/kotlin/com/vectolith/uiux/SignaturePad.kt",
+        "CountryPicker": "src/main/kotlin/com/vectolith/uiux/CountryPicker.kt",
+        "ColorPicker": "src/main/kotlin/com/vectolith/uiux/ColorPicker.kt",
+        "CameraControls": "src/main/kotlin/com/vectolith/uiux/CameraControls.kt"
     },
     "api": {
         "AccountChip": [
@@ -475,6 +480,16 @@
             "speaking",
             "onToggleMute"
         ],
+        "CameraControls": [
+            "flash",
+            "mode",
+            "zoomLabel",
+            "busy",
+            "onShutter",
+            "onFlip",
+            "onFlashChange",
+            "onModeChange"
+        ],
         "Card": [
             "glass",
             "selected",
@@ -544,6 +559,12 @@
             "language",
             "numbered",
             "enabled"
+        ],
+        "ColorPicker": [
+            "colors",
+            "selected",
+            "title",
+            "onSelect"
         ],
         "Combobox": [
             "label",
@@ -632,6 +653,12 @@
             "running",
             "onToggle",
             "onReset"
+        ],
+        "CountryPicker": [
+            "selected",
+            "title",
+            "placeholder",
+            "onSelect"
         ],
         "CouponField": [
             "code",
@@ -1193,6 +1220,12 @@
             "hint",
             "error"
         ],
+        "PasswordStrength": [
+            "strength",
+            "requirements",
+            "met",
+            "onGenerate"
+        ],
         "PaymentMethodRow": [
             "brand",
             "last4",
@@ -1578,6 +1611,13 @@
             "items",
             "selection",
             "title"
+        ],
+        "SignaturePad": [
+            "title",
+            "hint",
+            "clearLabel",
+            "signedInitially",
+            "onChange"
         ],
         "SizeSelector": [
             "label",

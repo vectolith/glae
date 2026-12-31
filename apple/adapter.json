@@ -270,7 +270,12 @@
         "SystemMessageRow": "Sources/VectolithUIUX/VLSystemMessageRow.swift",
         "ReadReceipt": "Sources/VectolithUIUX/VLReadReceipt.swift",
         "DateChip": "Sources/VectolithUIUX/VLDateChip.swift",
-        "CountdownDisplay": "Sources/VectolithUIUX/VLCountdownDisplay.swift"
+        "CountdownDisplay": "Sources/VectolithUIUX/VLCountdownDisplay.swift",
+        "PasswordStrength": "Sources/VectolithUIUX/VLPasswordStrength.swift",
+        "SignaturePad": "Sources/VectolithUIUX/VLSignaturePad.swift",
+        "CountryPicker": "Sources/VectolithUIUX/VLCountryPicker.swift",
+        "ColorPicker": "Sources/VectolithUIUX/VLColorPicker.swift",
+        "CameraControls": "Sources/VectolithUIUX/VLCameraControls.swift"
     },
     "api": {
         "AccountChip": [
@@ -475,6 +480,16 @@
             "speaking",
             "onToggleMute"
         ],
+        "CameraControls": [
+            "flash",
+            "mode",
+            "zoomLabel",
+            "busy",
+            "onShutter",
+            "onFlip",
+            "onFlashChange",
+            "onModeChange"
+        ],
         "Card": [
             "glass",
             "selected",
@@ -544,6 +559,12 @@
             "language",
             "numbered",
             "enabled"
+        ],
+        "ColorPicker": [
+            "colors",
+            "selected",
+            "title",
+            "onSelect"
         ],
         "Combobox": [
             "label",
@@ -632,6 +653,12 @@
             "running",
             "onToggle",
             "onReset"
+        ],
+        "CountryPicker": [
+            "selected",
+            "title",
+            "placeholder",
+            "onSelect"
         ],
         "CouponField": [
             "code",
@@ -1193,6 +1220,12 @@
             "hint",
             "error"
         ],
+        "PasswordStrength": [
+            "strength",
+            "requirements",
+            "met",
+            "onGenerate"
+        ],
         "PaymentMethodRow": [
             "brand",
             "last4",
@@ -1578,6 +1611,13 @@
             "items",
             "selection",
             "title"
+        ],
+        "SignaturePad": [
+            "title",
+            "hint",
+            "clearLabel",
+            "signedInitially",
+            "onChange"
         ],
         "SizeSelector": [
             "label",

@@ -23,16 +23,16 @@ Components by group, as they appear on the showcase page.
 | Actions & messages | 3 | Snackbar, ConfirmDialog, OfflineBanner |
 | People & content | 3 | NotificationItem, ProfileHeader, CodeBlock |
 | Media, input & data | 12 | VideoPlayer, AudioRecorder, MapPinCard, CoachMark, MediaGallery, Table, DataGrid, TreeView, MarkdownView, SegmentedToggle, ScrollableTabs, SafeAreaInset |
-| Forms & input | 8 | PasswordField, PhoneInput, CurrencyField, UnitField, RangeSlider, Combobox, MultiSelectList, WeekStrip |
+| Forms & input | 11 | PasswordField, PhoneInput, CurrencyField, UnitField, RangeSlider, Combobox, MultiSelectList, WeekStrip, PasswordStrength, SignaturePad, CountryPicker |
 | Chat & social | 10 | ReactionBar, MessageReactions, AttachmentTile, VoiceNoteBubble, LinkPreviewCard, ChatListItem, PhotoCarousel, ChatDateDivider, SystemMessageRow, ReadReceipt |
 | Data display | 9 | BarChart, DonutChart, Sparkline, Heatmap, GoalRing, PriceRow, OrderStatusTracker, SettingsRow, PresenceDot |
 | Feedback & system | 6 | ErrorState, RetryBanner, ConnectivityPill, LiveDot, WizardHeader, TimerRing |
-| Pickers & filters | 5 | DateRangePicker, FilterBar, SortMenu, SortableChipRow, SearchSuggestionRow |
+| Pickers & filters | 6 | DateRangePicker, FilterBar, SortMenu, SortableChipRow, SearchSuggestionRow, ColorPicker |
 | Layout & lists | 9 | StickyHeader, GroupedList, SectionFooter, Footnote, ToolbarBar, BottomActionBar, DragReorderList, FloatingPanel, KeyboardShortcutSheet |
 | Commerce | 9 | ProductCard, CartLine, CouponField, PaymentMethodRow, BrandMark, ReceiptCard, PlanCard, SubscriptionRow, UsageCard |
 | Content & people | 7 | ReviewCard, StarSummary, NewsCard, EventCard, LeaderboardRow, ContactCard, PersonRow |
 | Flows & feedback | 4 | QuoteBlock, InfoPanel, LoadingOverlay, ProgressSteps |
-| Media & capture | 6 | ShareSheet, Lightbox, StoryViewer, StickerPicker, ImageCropper, MediaMosaic |
+| Media & capture | 7 | ShareSheet, Lightbox, StoryViewer, StickerPicker, ImageCropper, MediaMosaic, CameraControls |
 | Learning & surveys | 7 | Flashcard, PollCard, QuizCard, RatingPrompt, SurveyScale, FeedbackForm, FormErrorSummary |
 | Prompts & paywalls | 4 | UpdatePrompt, PaywallSheet, PaywallBanner, ComparisonTable |
 | Travel & tracking | 3 | MapPreviewCard, TrackingCard, TripCard |

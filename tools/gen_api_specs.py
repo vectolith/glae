@@ -96,7 +96,7 @@ def main():
         CONTRIBUTING.write_text(doc[:start] + PARITY_SECTION + doc[end:])
 
     tests = APPLE_TESTS.read_text()
-    if "testSupportingItemModelsConstruct" not in tests:
+    if 'VLIconGridItem(name: "terminal", icon: .terminal)' not in tests:
         marker = "        _ = VLEmptyState(reason: .noResults, message: \"No results\")\n"
         addition = (
             marker

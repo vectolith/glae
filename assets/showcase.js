@@ -4562,6 +4562,140 @@ HANDLERS.CountdownDisplay = function (card, demo) {
     };
 
 
+HANDLERS.PasswordStrength = function (card, demo) {
+      var steps = [
+        { label: "Weak", bars: 1, met: [true, false, false, false] },
+        { label: "Fair", bars: 2, met: [true, true, false, false] },
+        { label: "Good", bars: 3, met: [true, true, true, false] },
+        { label: "Strong", bars: 4, met: [true, true, true, true] }
+      ];
+      var step = 1;
+      var label = demo.querySelector("#nb-pw-label");
+      var bars = Array.prototype.slice.call(demo.querySelectorAll("#nb-pw-bars i"));
+      var rows = Array.prototype.slice.call(demo.querySelectorAll("#nb-pw-req > span"));
+      function draw() {
+        var s = steps[step];
+        if (label) { label.textContent = s.label; label.classList.toggle("bad", step === 0); }
+        bars.forEach(function (b, i) { b.classList.toggle("on", i < s.bars); b.classList.toggle("bad", step === 0); });
+        rows.forEach(function (r, i) {
+          var ok = !!s.met[i];
+          r.classList.toggle("ok", ok);
+          var ico = r.querySelector(".gl-ico");
+          if (ico) ico.outerHTML = I(ok ? "check" : "close", "gl-ico");
+        });
+      }
+      var gen = demo.querySelector("#nb-pw-gen");
+      if (gen) gen.addEventListener("click", function () { step = (step + 1) % steps.length; draw(); });
+      draw();
+    };
+
+HANDLERS.SignaturePad = function (card, demo) {
+      var box = demo.querySelector("#nb-sig-box");
+      var status = demo.querySelector("#nb-sig-status");
+      var hint = demo.querySelector("#nb-sig-hint");
+      var stroke = demo.querySelector("#nb-sig-stroke");
+      var clear = demo.querySelector("#nb-sig-clear");
+      if (!box || !stroke) return;
+      function draw(on) {
+        stroke.hidden = !on;
+        if (hint) hint.hidden = on;
+        if (clear) clear.hidden = !on;
+        if (status) status.textContent = on ? "Signed" : "Unsigned";
+        box.setAttribute("aria-label", on ? "Signature pad, signed" : "Signature pad, empty");
+      }
+      box.addEventListener("click", function () { draw(true); });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); draw(true); }
+      });
+      if (clear) clear.addEventListener("click", function () { draw(false); });
+      draw(false);
+    };
+
+
+HANDLERS.CountryPicker = function (card, demo) {
+      var input = demo.querySelector("#nb-cp-search");
+      var list = demo.querySelector("#nb-cp-list");
+      var empty = demo.querySelector("#nb-cp-empty");
+      if (!input || !list) return;
+      var rows = Array.prototype.slice.call(list.querySelectorAll(".nb-cp-row"));
+      function filter() {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        rows.forEach(function (r) {
+          var hit = !q || r.getAttribute("data-search").indexOf(q) >= 0;
+          r.hidden = !hit;
+          if (hit) shown += 1;
+        });
+        if (empty) empty.hidden = shown > 0;
+        list.hidden = shown === 0;
+      }
+      input.addEventListener("input", filter);
+      rows.forEach(function (r) {
+        r.addEventListener("click", function () {
+          rows.forEach(function (o) { o.classList.toggle("on", o === r); });
+        });
+      });
+    };
+
+
+HANDLERS.ColorPicker = function (card, demo) {
+      var grid = demo.querySelector("#nb-cpick-grid");
+      var val = demo.querySelector("#nb-cpick-val");
+      if (!grid) return;
+      var swatches = Array.prototype.slice.call(grid.querySelectorAll(".nb-swatch"));
+      swatches.forEach(function (s) {
+        if (!s.querySelector(".nb-swatch-dot")) {
+          var dot = document.createElement("span");
+          dot.className = "nb-swatch-dot";
+          dot.innerHTML = I("check");
+          s.appendChild(dot);
+        }
+        s.addEventListener("click", function () {
+          swatches.forEach(function (o) { o.classList.toggle("on", o === s); o.setAttribute("aria-pressed", String(o === s)); });
+          if (val) val.textContent = s.getAttribute("data-hex");
+        });
+      });
+    };
+
+
+HANDLERS.CameraControls = function (card, demo) {
+      var flash = demo.querySelector("#nb-cam-flash");
+      var photo = demo.querySelector("#nb-cam-photo");
+      var video = demo.querySelector("#nb-cam-video");
+      var shutter = demo.querySelector("#nb-cam-shutter");
+      var flip = demo.querySelector("#nb-cam-flip");
+      var root = demo.querySelector(".nb-cam");
+      var steps = ["Off", "Auto", "On"];
+      var fi = 1, videoOn = false, front = false;
+      if (flash) flash.addEventListener("click", function () {
+        fi = (fi + 1) % steps.length;
+        flash.innerHTML = I("bolt") + "<span>" + steps[fi] + "</span>";
+        flash.setAttribute("aria-label", "Flash " + steps[fi]);
+      });
+      function setMode(on) {
+        videoOn = on;
+        if (photo) { photo.classList.toggle("on", !on); photo.setAttribute("aria-pressed", String(!on)); }
+        if (video) { video.classList.toggle("on", on); video.setAttribute("aria-pressed", String(on)); }
+        if (shutter) {
+          shutter.classList.toggle("video", on);
+          shutter.setAttribute("aria-label", on ? "Start recording" : "Take photo");
+        }
+      }
+      if (photo) photo.addEventListener("click", function () { setMode(false); });
+      if (video) video.addEventListener("click", function () { setMode(true); });
+      if (flip) flip.addEventListener("click", function () {
+        front = !front;
+        flip.setAttribute("aria-label", front ? "Flip to back camera" : "Flip camera");
+      });
+      if (shutter) shutter.addEventListener("click", function () {
+        if (!root) return;
+        root.classList.add("shot");
+        setTimeout(function () { root.classList.remove("shot"); }, 220);
+      });
+      setMode(false);
+    };
+
+
   render();
   wirePageFeatures();
   syncChips();
