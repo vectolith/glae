@@ -3,34 +3,36 @@ import SwiftUI
 /// Round or extended Liquid Glass floating action button.
 public struct VLFloatingActionButton: View {
     @Environment(\.vlTheme) private var theme
-    private let title: String?
-    private let systemImage: String
-    private let action: () -> Void
     @Environment(\.isEnabled) private var isEnabled
+    private let label: String?
+    private let onTap: () -> Void
+    private let enabled: Bool
 
-    public init(_ systemImage: String, title: String? = nil, action: @escaping () -> Void) {
-        self.systemImage = systemImage
-        self.title = title
-        self.action = action
+    public init(label: String? = nil, onTap: @escaping () -> Void, enabled: Bool = true) {
+        self.label = label
+        self.onTap = onTap
+        self.enabled = enabled
     }
 
+    private var isActive: Bool { isEnabled && enabled }
+
     public var body: some View {
-        Button(action: action) {
+        Button(action: onTap) {
             HStack(spacing: VLSpace.s2) {
-                Image(systemName: systemImage).font(.system(size: VLIcon.large, weight: .semibold))
-                if let title {
-                    Text(title).font(.system(size: VLTypography.body, weight: .semibold))
+                Image(systemName: "plus").font(.system(size: VLIcon.large, weight: .semibold))
+                if let label {
+                    Text(label).font(.system(size: VLTypography.body, weight: .semibold))
                 }
             }
             .foregroundStyle(theme.ink)
-            .padding(.horizontal, title == nil ? 0 : VLSpace.s4)
+            .padding(.horizontal, label == nil ? 0 : VLSpace.s4)
             .frame(minWidth: 56, minHeight: 56)
             .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }
         }
         .buttonStyle(FABStyle())
-        .disabled(!isEnabled)
-        .opacity(isEnabled ? 1 : VLOpacity.disabled)
-        .accessibilityLabel(title ?? systemImage.replacingOccurrences(of: ".fill", with: ""))
+        .disabled(!isActive)
+        .opacity(isActive ? 1 : VLOpacity.disabled)
+        .accessibilityLabel(label ?? "Add")
     }
 }
 

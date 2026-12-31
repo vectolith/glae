@@ -7,16 +7,21 @@ public struct VLCodeBlock: View {
     private let code: String
     private let language: String
     private let numbered: Bool
-    private let disabled: Bool
+    private let enabled: Bool
     @State private var copied = false
 
     private static let keywords: Set<String> = ["let","var","func","return","if","else","for","in","while","struct","class","enum","case","switch","guard","import","public","private","static","true","false","nil","try","await","async","throw","init","self","extension","protocol","const","fun","val"]
 
-    public init(_ code: String, language: String = "text", numbered: Bool = false, disabled: Bool = false) {
+    public init(
+        code: String,
+        language: String = "text",
+        numbered: Bool = false,
+        enabled: Bool = true
+    ) {
         self.code = code
         self.language = language
         self.numbered = numbered
-        self.disabled = disabled
+        self.enabled = enabled
     }
 
     private var lines: [String] { code.components(separatedBy: "\n") }
@@ -96,7 +101,7 @@ public struct VLCodeBlock: View {
                         .overlay(Circle().strokeBorder(copied ? Color.clear : theme.glassEdge, lineWidth: VLStroke.hairline))
                 }
                 .buttonStyle(.plain)
-                .disabled(disabled)
+                .disabled(!enabled)
                 .accessibilityLabel(copied ? "Copied" : "Copy code")
             }
             .padding(.horizontal, VLSpace.s3)
@@ -125,7 +130,7 @@ public struct VLCodeBlock: View {
         .background(theme.canvas)
         .clipShape(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous).strokeBorder(theme.line, lineWidth: 1))
-        .opacity(disabled ? VLOpacity.disabled : 1)
+        .opacity(enabled ? 1 : VLOpacity.disabled)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Code block, \(language)")
     }

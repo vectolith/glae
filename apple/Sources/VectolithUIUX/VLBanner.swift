@@ -6,7 +6,7 @@ public struct VLBanner: View {
     @Environment(\.vlTheme) private var theme
     private let title: String
     private let message: String?
-    private let systemImage: String
+    private let icon: VLSymbol
     private let warning: Bool
     private let success: Bool
     private let actionTitle: String?
@@ -23,7 +23,7 @@ public struct VLBanner: View {
     public init(
         _ title: String,
         message: String? = nil,
-        systemImage: String = "info.circle",
+        icon: VLSymbol = .info,
         warning: Bool = false,
         actionTitle: String? = nil,
         onAction: (() -> Void)? = nil,
@@ -34,7 +34,7 @@ public struct VLBanner: View {
     ) {
         self.title = title
         self.message = message
-        self.systemImage = systemImage
+        self.icon = icon
         self.warning = warning
         self.success = success
         self.actionTitle = actionTitle
@@ -44,18 +44,16 @@ public struct VLBanner: View {
         self.onDismiss = onDismiss
     }
 
-    private var symbol: String {
-        if systemImage != "info.circle" { return systemImage }
-        if success { return "checkmark.circle" }
-        return warning ? "exclamationmark.triangle" : "info.circle"
+    private var symbol: VLSymbol {
+        if icon != .info { return icon }
+        if success { return .checkCircle }
+        return warning ? .warning : .info
     }
 
     public var body: some View {
         VLGlassSurface(.surface) {
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: symbol)
-                    .font(.system(size: VLIcon.medium, weight: .medium))
-                    .foregroundStyle(warning ? theme.danger : theme.ink)
+                VLIconView(symbol, size: VLIcon.medium, tint: warning ? theme.danger : theme.ink)
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {

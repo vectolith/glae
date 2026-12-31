@@ -23,9 +23,8 @@ import androidx.compose.ui.unit.sp
 fun VLDropdownMenu(
     title: String,
     items: List<String>,
-    onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier,
     selectedIndex: Int? = null,
+    onSelect: (Int) -> Unit,
     enabled: Boolean = true,
 ) {
     val theme = LocalVLTheme.current

@@ -9,7 +9,12 @@ public struct VLPinPad: View {
     private let onComplete: (String) -> Void
     @Environment(\.isEnabled) private var isEnabled
 
-    public init(length: Int = 4, pin: Binding<String>, error: Bool = false, onComplete: @escaping (String) -> Void) {
+    public init(
+        pin: Binding<String>,
+        length: Int = 4,
+        error: Bool = false,
+        onComplete: @escaping (String) -> Void
+    ) {
         self.length = length
         self._pin = pin
         self.error = error

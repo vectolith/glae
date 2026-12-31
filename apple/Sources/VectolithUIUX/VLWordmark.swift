@@ -5,7 +5,7 @@ import SwiftUI
 public struct VLWordmark: View {
     @Environment(\.vlTheme) private var theme
     private let name: String
-    private let glyph: String?
+    private let glyph: VLSymbol?
     private let compact: Bool
     private let enabled: Bool
     private let onTap: (() -> Void)?
@@ -14,7 +14,7 @@ public struct VLWordmark: View {
     @State private var pressed = false
     @ScaledMetric(relativeTo: .title) private var titleSize: CGFloat = VLTypography.title
 
-    public init(_ name: String, glyph: String? = nil, compact: Bool = false, enabled: Bool = true, onTap: (() -> Void)? = nil) {
+    public init(name: String, glyph: VLSymbol? = nil, compact: Bool = false, enabled: Bool = true, onTap: (() -> Void)? = nil) {
         self.name = name
         self.glyph = glyph
         self.compact = compact
@@ -25,9 +25,7 @@ public struct VLWordmark: View {
     private var content: some View {
         HStack(spacing: VLSpace.s1 + 2) {
             if let glyph {
-                Image(systemName: glyph)
-                    .font(.system(size: compact ? VLIcon.small : VLIcon.medium, weight: .bold))
-                    .foregroundStyle(theme.ink)
+                VLIconView(glyph, size: compact ? VLIcon.small : VLIcon.medium, tint: theme.ink)
                     .accessibilityHidden(true)
             }
             Text(name)

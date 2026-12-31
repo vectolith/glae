@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Numbered steps: a circled index beside a title and a short body, one per row, with active,
 /// done and disabled states and 44pt rows.
+public typealias VLStepListStep = VLStepList.Step
+
 public struct VLStepList: View {
     @Environment(\.vlTheme) private var theme
     public struct Step: Identifiable {
@@ -16,7 +18,7 @@ public struct VLStepList: View {
         }
     }
 
-    private let steps: [Step]
+    private let steps: [VLStepListStep]
     private let activeIndex: Int?
     private let plain: Bool
     private let enabled: Bool
@@ -27,7 +29,7 @@ public struct VLStepList: View {
     @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
 
     public init(
-        _ steps: [Step],
+        steps: [VLStepListStep],
         activeIndex: Int? = nil,
         plain: Bool = false,
         enabled: Bool = true,

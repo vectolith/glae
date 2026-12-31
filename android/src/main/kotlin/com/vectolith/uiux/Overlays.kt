@@ -94,9 +94,9 @@ fun VLAlert(title: String, message: String? = null, actions: List<VLAlertAction>
 @Composable
 fun VLActionSheet(
     actions: List<VLAlertAction>,
-    onCancel: () -> Unit,
     title: String? = null,
     message: String? = null,
+    onCancel: () -> Unit,
 ) {
     val theme = LocalVLTheme.current
     Box(

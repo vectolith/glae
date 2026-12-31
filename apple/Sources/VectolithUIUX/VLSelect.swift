@@ -1,27 +1,39 @@
 import SwiftUI
 
 /// Single-choice select field: glass capsule showing the current value, with a menu of options.
-public struct VLSelect<Item: Identifiable>: View {
+public struct VLSelect: View {
     @Environment(\.vlTheme) private var theme
     private let label: String
-    private let options: [Item]
-    private let optionLabel: (Item) -> String
-    @Binding private var selection: Item.ID?
+    private let options: [String]
+    private let selectedIndex: Int?
+    private let onSelect: (Int) -> Void
     private let error: String?
+    private let enabled: Bool
     @Environment(\.isEnabled) private var isEnabled
     @State private var open = false
     @Namespace private var glass
 
-    public init(_ label: String, options: [Item], selection: Binding<Item.ID?>, error: String? = nil,
-                optionLabel: @escaping (Item) -> String) {
+    public init(
+        label: String,
+        options: [String],
+        selectedIndex: Int? = nil,
+        onSelect: @escaping (Int) -> Void,
+        error: String? = nil,
+        enabled: Bool = true
+    ) {
         self.label = label
         self.options = options
-        self._selection = selection
+        self.selectedIndex = selectedIndex
+        self.onSelect = onSelect
         self.error = error
-        self.optionLabel = optionLabel
+        self.enabled = enabled
     }
 
-    private var current: Item? { options.first { $0.id == selection } }
+    private var currentLabel: String? {
+        guard let selectedIndex, options.indices.contains(selectedIndex) else { return nil }
+        return options[selectedIndex]
+    }
+    private var isActive: Bool { isEnabled && enabled }
 
     public var body: some View {
         GlassEffectContainer(spacing: VLSpace.s2) {
@@ -31,9 +43,9 @@ public struct VLSelect<Item: Identifiable>: View {
                     withAnimation(VLMotion.easing) { open.toggle() }
                 } label: {
                     HStack {
-                        Text(current.map(optionLabel) ?? "Choose")
+                        Text(currentLabel ?? "Choose")
                             .font(.system(size: VLTypography.body))
-                            .foregroundStyle(current == nil ? theme.inkMuted : theme.ink)
+                            .foregroundStyle(currentLabel == nil ? theme.inkMuted : theme.ink)
                         Spacer()
                         Image(systemName: open ? "chevron.up" : "chevron.down").font(.system(size: VLIcon.small))
                             .foregroundStyle(theme.inkMuted)
@@ -47,31 +59,31 @@ public struct VLSelect<Item: Identifiable>: View {
                     .overlay(Capsule().stroke(error != nil ? theme.danger : Color.clear, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
-                .disabled(!isEnabled)
-                .opacity(isEnabled ? 1 : VLOpacity.disabled)
-                .accessibilityLabel("\(label): \(current.map(optionLabel) ?? "none")")
+                .disabled(!isActive)
+                .opacity(isActive ? 1 : VLOpacity.disabled)
+                .accessibilityLabel("\(label): \(currentLabel ?? "none")")
                 .accessibilityHint("Opens options")
                 if let error {
                     Text(error).font(.system(size: VLTypography.caption)).foregroundStyle(theme.danger)
                 }
                 if open {
                     VStack(spacing: 0) {
-                        ForEach(options) { option in
+                        ForEach(options.indices, id: \.self) { index in
                             Button {
-                                selection = option.id
+                                onSelect(index)
                                 withAnimation(VLMotion.easing) { open = false }
                             } label: {
                                 HStack {
-                                    Text(optionLabel(option)).font(.system(size: VLTypography.caption))
+                                    Text(options[index]).font(.system(size: VLTypography.caption))
                                     Spacer()
-                                    if selection == option.id { Image(systemName: "checkmark") }
+                                    if selectedIndex == index { Image(systemName: "checkmark") }
                                 }
                                 .foregroundStyle(theme.ink)
                                 .padding(.horizontal, VLSpace.s3)
                                 .frame(minHeight: 44)
                             }
                             .buttonStyle(.plain)
-                            .accessibilityAddTraits(selection == option.id ? [.isSelected] : [])
+                            .accessibilityAddTraits(selectedIndex == index ? [.isSelected] : [])
                         }
                     }
                     .background {

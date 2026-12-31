@@ -22,9 +22,8 @@ import androidx.compose.ui.unit.sp
 fun VLSelect(
     label: String,
     options: List<String>,
-    selectedIndex: Int?,
+    selectedIndex: Int? = null,
     onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier,
     error: String? = null,
     enabled: Boolean = true,
 ) {

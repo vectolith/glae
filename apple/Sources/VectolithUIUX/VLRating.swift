@@ -5,13 +5,11 @@ public struct VLRating: View {
     @Environment(\.vlTheme) private var theme
     @Binding private var value: Int
     private let maximum: Int
-    private let onCommit: ((Int) -> Void)?
     @Environment(\.isEnabled) private var isEnabled
 
-    public init(value: Binding<Int>, maximum: Int = 5, onCommit: ((Int) -> Void)? = nil) {
+    public init(value: Binding<Int>, maximum: Int = 5) {
         self._value = value
         self.maximum = maximum
-        self.onCommit = onCommit
     }
 
     public var body: some View {
@@ -21,7 +19,6 @@ public struct VLRating: View {
                     withAnimation(VLMotion.fast) {
                         value = star
                     }
-                    onCommit?(star)
                 } label: {
                     Image(systemName: star <= value ? "star.fill" : "star")
                         .font(.system(size: VLIcon.large))

@@ -19,25 +19,27 @@ import androidx.compose.ui.unit.dp
  * with a hairline separator and blurred material, keeping content clear of it.
  */
 @Composable
+enum class VLSafeAreaInsetEdge { Top, Bottom, Leading, Trailing }
+
 fun VLSafeAreaInset(
     modifier: Modifier = Modifier,
-    edge: String = "bottom",
+    edge: VLSafeAreaInsetEdge = VLSafeAreaInsetEdge.Bottom,
     visible: Boolean = true,
     bar: @Composable () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    val horizontalBar = edge == "top" || edge == "bottom"
+    val horizontalBar = edge == VLSafeAreaInsetEdge.Top || edge == VLSafeAreaInsetEdge.Bottom
     if (horizontalBar) {
         Column(modifier.fillMaxSize()) {
-            if (visible && edge == "top") vlInsetBar(horizontal = true, trailing = false, bar = bar)
+            if (visible && edge == VLSafeAreaInsetEdge.Top) vlInsetBar(horizontal = true, trailing = false, bar = bar)
             Box(Modifier.weight(1f).fillMaxWidth()) { content() }
-            if (visible && edge == "bottom") vlInsetBar(horizontal = true, trailing = true, bar = bar)
+            if (visible && edge == VLSafeAreaInsetEdge.Bottom) vlInsetBar(horizontal = true, trailing = true, bar = bar)
         }
     } else {
         Row(modifier.fillMaxSize()) {
-            if (visible && edge == "leading") vlInsetBar(horizontal = false, trailing = false, bar = bar)
+            if (visible && edge == VLSafeAreaInsetEdge.Leading) vlInsetBar(horizontal = false, trailing = false, bar = bar)
             Box(Modifier.weight(1f).fillMaxHeight()) { content() }
-            if (visible && edge == "trailing") vlInsetBar(horizontal = false, trailing = true, bar = bar)
+            if (visible && edge == VLSafeAreaInsetEdge.Trailing) vlInsetBar(horizontal = false, trailing = true, bar = bar)
         }
     }
 }

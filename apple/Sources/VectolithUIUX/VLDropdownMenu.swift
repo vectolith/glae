@@ -1,25 +1,32 @@
 import SwiftUI
 
 /// Anchor that opens a floating Liquid Glass menu with selectable actions.
-public struct VLDropdownMenu<Item: Identifiable>: View {
+public struct VLDropdownMenu: View {
     @Environment(\.vlTheme) private var theme
     private let title: String
-    private let items: [Item]
-    private let label: (Item) -> String
-    private let onSelect: (Item) -> Void
-    @Binding private var selection: Item.ID?
+    private let items: [String]
+    private let selectedIndex: Int?
+    private let onSelect: (Int) -> Void
+    private let enabled: Bool
     @State private var open = false
     @Environment(\.isEnabled) private var isEnabled
     @Namespace private var glass
 
-    public init(_ title: String, items: [Item], selection: Binding<Item.ID?>? = nil,
-                label: @escaping (Item) -> String, onSelect: @escaping (Item) -> Void) {
+    public init(
+        title: String,
+        items: [String],
+        selectedIndex: Int? = nil,
+        onSelect: @escaping (Int) -> Void,
+        enabled: Bool = true
+    ) {
         self.title = title
         self.items = items
-        if let selection { self._selection = selection } else { self._selection = .constant(nil) }
-        self.label = label
+        self.selectedIndex = selectedIndex
         self.onSelect = onSelect
+        self.enabled = enabled
     }
+
+    private var isActive: Bool { isEnabled && enabled }
 
     public var body: some View {
         GlassEffectContainer(spacing: VLSpace.s2) {
@@ -41,29 +48,28 @@ public struct VLDropdownMenu<Item: Identifiable>: View {
                     }
                 }
                 .buttonStyle(.plain)
-                .disabled(!isEnabled)
-                .opacity(isEnabled ? 1 : VLOpacity.disabled)
+                .disabled(!isActive)
+                .opacity(isActive ? 1 : VLOpacity.disabled)
                 .accessibilityLabel("\(title), menu")
                 if open {
                     VStack(spacing: 0) {
-                        ForEach(items) { item in
+                        ForEach(items.indices, id: \.self) { index in
                             Button {
-                                selection = item.id
-                                onSelect(item)
+                                onSelect(index)
                                 withAnimation(VLMotion.easing) { open = false }
                             } label: {
                                 HStack {
-                                    Text(label(item)).font(.system(size: VLTypography.caption))
+                                    Text(items[index]).font(.system(size: VLTypography.caption))
                                     Spacer()
-                                    if selection == item.id { Image(systemName: "checkmark").font(.system(size: VLIcon.small, weight: .semibold)) }
+                                    if selectedIndex == index { Image(systemName: "checkmark").font(.system(size: VLIcon.small, weight: .semibold)) }
                                 }
                                 .foregroundStyle(theme.ink)
                                 .padding(.horizontal, VLSpace.s3)
                                 .frame(minHeight: 44)
                             }
                             .buttonStyle(.plain)
-                            .accessibilityAddTraits(selection == item.id ? [.isSelected] : [])
-                            if item.id != items.last?.id { Divider().overlay(theme.line) }
+                            .accessibilityAddTraits(selectedIndex == index ? [.isSelected] : [])
+                            if index != items.count - 1 { Divider().overlay(theme.line) }
                         }
                     }
                     .frame(minWidth: 200)

@@ -10,7 +10,12 @@ public struct VLSafeAreaInset<Content: View, Bar: View>: View {
     private let content: Content
     private let bar: Bar
 
-    public init(_ edge: Edge = .bottom, visible: Bool = true, @ViewBuilder content: () -> Content, @ViewBuilder bar: () -> Bar) {
+    public init(
+        edge: Edge = .bottom,
+        visible: Bool = true,
+        @ViewBuilder bar: () -> Bar,
+        @ViewBuilder content: () -> Content
+    ) {
         self.edge = edge
         self.visible = visible
         self.content = content()

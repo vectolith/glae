@@ -27,7 +27,7 @@ fun VLPinPad(
     length: Int = 4,
     error: Boolean = false,
     enabled: Boolean = true,
-    onComplete: (String) -> Unit = {},
+    onComplete: (String) -> Unit,
 ) {
     val theme = LocalVLTheme.current
     Column(modifier.alpha(if (enabled) 1f else VLOpacity.disabled), horizontalAlignment = Alignment.CenterHorizontally,

@@ -5,12 +5,10 @@ public struct VLPageDots: View {
     @Environment(\.vlTheme) private var theme
     @Binding private var page: Int
     private let count: Int
-    private let onSelect: ((Int) -> Void)?
 
-    public init(count: Int, page: Binding<Int>, onSelect: ((Int) -> Void)? = nil) {
+    public init(count: Int, page: Binding<Int>) {
         self.count = count
         self._page = page
-        self.onSelect = onSelect
     }
 
     public var body: some View {
@@ -18,7 +16,6 @@ public struct VLPageDots: View {
             ForEach(0..<count, id: \.self) { index in
                 Button {
                     withAnimation(VLMotion.easing) { page = index }
-                    onSelect?(index)
                 } label: {
                     Capsule()
                         .fill(index == page ? theme.accent : theme.inkMuted.opacity(VLOpacity.thumb))

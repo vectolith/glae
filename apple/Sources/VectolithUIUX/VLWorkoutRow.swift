@@ -18,12 +18,12 @@ public struct VLWorkoutRow: View {
     @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
 
     public init(
+        icon: VLSymbol = .run,
         title: String = "Morning run",
         duration: String = "32:10",
         calories: String = "284 kcal",
         distance: String = "5.2 km",
         detail: String = "Avg pace 6:11 /km · Zone 3",
-        icon: VLSymbol = .run,
         expandedInitially: Bool = false,
         onToggle: ((Bool) -> Void)? = nil
     ) {

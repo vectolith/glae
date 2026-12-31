@@ -65,7 +65,7 @@ fun VLComposer(
     onTextChange: (String) -> Unit,
     placeholder: String = "Message",
     sending: Boolean = false,
-    onSend: () -> Unit = {},
+    onSend: () -> Unit,
 ) {
     val theme = LocalVLTheme.current
     val canSend = text.isNotBlank() && !sending

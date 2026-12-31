@@ -3,20 +3,28 @@ import SwiftUI
 /// Two-factor authentication row with method, status pill and a manage button.
 public struct VLTwoFactorRow: View {
     @Environment(\.vlTheme) private var theme
-    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.isEnabled) private var (isEnabled && enabled)
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var on: Bool
+    private let enabled: Bool
     private let method: String
     private let detail: String
     private let onToggle: ((Bool) -> Void)?
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = VLTypography.body
     @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
 
-    public init(method: String = "Authenticator app", detail: String = "6-digit codes every 30s", enabled: Bool = true, onToggle: ((Bool) -> Void)? = nil) {
+    public init(
+        method: String = "Authenticator app",
+        detail: String = "6-digit codes every 30s",
+        enabled: Bool = true,
+        enabledInitially: Bool = true,
+        onToggle: ((Bool) -> Void)? = nil
+    ) {
         self.method = method
         self.detail = detail
+        self.enabled = enabled
         self.onToggle = onToggle
-        self._on = State(initialValue: enabled)
+        self._on = State(initialValue: enabledInitially)
     }
 
     public var body: some View {
@@ -57,12 +65,12 @@ public struct VLTwoFactorRow: View {
                     .background(theme.surfaceRaised, in: Capsule())
             }
             .buttonStyle(VLPressableStyle())
-            .disabled(!isEnabled)
+            .disabled(!(isEnabled && enabled))
             .accessibilityLabel(on ? "Manage \(method)" : "Enable \(method)")
         }
         .padding(.horizontal, VLSpace.s3)
         .padding(.vertical, VLSpace.s2)
         .background(theme.surface, in: RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous))
-        .opacity(isEnabled ? 1 : VLOpacity.disabled)
+        .opacity((isEnabled && enabled) ? 1 : VLOpacity.disabled)
     }
 }

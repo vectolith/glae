@@ -26,7 +26,14 @@ import androidx.compose.ui.unit.sp
 
 /** Chart: the dotted grid is the rectangle (no outline), a white line with a soft fill, range pills below. */
 @Composable
-fun VLChart(points: List<Double>, range: String = "1D", onRange: (String) -> Unit = {}) {
+enum class VLChartRange(val label: String) { Day("1D"), Week("1W"), Month("1M") }
+
+fun VLChart(
+    points: List<Double>,
+    range: VLChartRange = VLChartRange.Day,
+    emptyText: String = "No data for this range yet",
+    onRange: (VLChartRange) -> Unit = {},
+) {
     val theme = LocalVLTheme.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.fillMaxWidth().height(120.dp)) {
@@ -70,11 +77,11 @@ fun VLChart(points: List<Double>, range: String = "1D", onRange: (String) -> Uni
                 drawPath(line, theme.accent, style = Stroke(width = 1.5.dp.toPx()))
             }
             if (points.size < 2) {
-                Text("No data for this range yet", color = theme.inkMuted, fontSize = 12.sp, modifier = Modifier.align(Alignment.Center))
+                Text(emptyText, color = theme.inkMuted, fontSize = 12.sp, modifier = Modifier.align(Alignment.Center))
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("1D", "1W", "1M").forEach { option ->
+            VLChartRange.values().forEach { option ->
                 val selected = option == range
                 Box(
                     Modifier
@@ -83,7 +90,7 @@ fun VLChart(points: List<Double>, range: String = "1D", onRange: (String) -> Uni
                         .clickable { onRange(option) }
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
-                    Text(option, color = if (selected) theme.ink else theme.inkMuted, fontSize = 12.sp)
+                    Text(option.label, color = if (selected) theme.ink else theme.inkMuted, fontSize = 12.sp)
                 }
             }
         }

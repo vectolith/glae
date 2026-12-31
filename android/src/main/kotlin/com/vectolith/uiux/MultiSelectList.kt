@@ -28,7 +28,7 @@ fun VLMultiSelectList(
     title: String,
     options: List<String>,
     selected: List<String>,
-    onSelectionChange: (List<String>) -> Unit,
+    onSelectionChange: (List<String>) -> Unit = {},
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {

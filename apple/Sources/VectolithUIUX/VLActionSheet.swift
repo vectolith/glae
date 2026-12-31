@@ -1,32 +1,22 @@
 import SwiftUI
 
 /// One action in an action sheet.
-public struct VLActionSheetAction {
-    public let title: String
-    public let destructive: Bool
-    public let action: () -> Void
-
-    public init(_ title: String, destructive: Bool = false, action: @escaping () -> Void = {}) {
-        self.title = title
-        self.destructive = destructive
-        self.action = action
-    }
-}
+public typealias VLActionSheetAction = VLAlertAction
 
 /// Glass sheet of stacked actions anchored to the bottom edge, with a separate cancel button.
 public struct VLActionSheet: View {
     @Environment(\.vlTheme) private var theme
     private let title: String?
     private let message: String?
-    private let actions: [VLActionSheetAction]
+    private let actions: [VLAlertAction]
     @Binding private var isPresented: Bool
     @Namespace private var glass
 
     public init(
+        actions: [VLAlertAction],
         title: String? = nil,
         message: String? = nil,
-        isPresented: Binding<Bool>,
-        actions: [VLActionSheetAction]
+        isPresented: Binding<Bool>
     ) {
         self.title = title
         self.message = message

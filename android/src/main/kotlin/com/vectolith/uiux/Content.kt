@@ -62,7 +62,7 @@ import androidx.compose.ui.unit.sp
  */
 @Composable
 fun VLMarquee(
-    duration: Float = VLMotion.loop / 1000f,
+    duration: Float = 18f,
     content: @Composable () -> Unit,
 ) {
     val theme = LocalVLTheme.current
@@ -412,11 +412,12 @@ fun VLFileDrop(title: String = "Drop a file", hint: String = "PNG, JPG, GIF, SVG
  * Numbered steps: a circled index beside a title and a short body, one per row, with active, done
  * and disabled states and 44dp rows.
  */
+data class VLStepListStep(val title: String, val body: String, val done: Boolean = false)
+
 @Composable
 fun VLStepList(
-    steps: List<Pair<String, String>>,
+    steps: List<VLStepListStep>,
     activeIndex: Int? = null,
-    done: List<Boolean> = emptyList(),
     plain: Boolean = false,
     enabled: Boolean = true,
     onTap: ((Int) -> Unit)? = null,
@@ -427,7 +428,7 @@ fun VLStepList(
         modifier = Modifier,
     ) {
         steps.forEachIndexed { index, step ->
-            val isDone = done.getOrElse(index) { false }
+            val isDone = step.done
             val active = activeIndex == index
             val interaction = remember { MutableInteractionSource() }
             val pressed by interaction.collectIsPressedAsState()
@@ -470,13 +471,13 @@ fun VLStepList(
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
                         Text(
-                            step.first,
+                            step.title,
                             color = if (isDone) theme.inkMuted else theme.ink,
                             fontSize = VLTypography.body.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
-                            step.second,
+                            step.body,
                             color = if (isDone) theme.inkFaint else theme.inkBody,
                             fontSize = VLTypography.caption.sp,
                         )
@@ -497,7 +498,7 @@ fun VLStepList(
                         ) { onTap(index) }
                         .focusable(enabled = enabled, interactionSource = interaction)
                         .semantics(mergeDescendants = true) {
-                            contentDescription = "Step ${index + 1} of ${steps.size}, ${step.first}"
+                            contentDescription = "Step ${index + 1} of ${steps.size}, ${step.title}"
                             stateDescription = if (isDone) "Done" else if (active) "Active" else "Not started"
                         },
                 ) { row() }
@@ -507,7 +508,7 @@ fun VLStepList(
                         .fillMaxWidth()
                         .alpha(if (enabled) 1f else VLOpacity.disabled)
                         .semantics(mergeDescendants = true) {
-                            contentDescription = "Step ${index + 1} of ${steps.size}, ${step.first}"
+                            contentDescription = "Step ${index + 1} of ${steps.size}, ${step.title}"
                             stateDescription = if (isDone) "Done" else if (active) "Active" else "Not started"
                         },
                 ) { row() }
@@ -520,9 +521,11 @@ fun VLStepList(
  * Tick list: a check circle beside each item, filled white when done and a hairline ring when
  * not; each row is a 44dp toggle with pressed, focused and disabled states and an empty state.
  */
+data class VLChecklistItem(val text: String, val done: Boolean = false)
+
 @Composable
 fun VLChecklist(
-    items: List<Pair<String, Boolean>>,
+    items: List<VLChecklistItem>,
     compact: Boolean = false,
     enabled: Boolean = true,
     emptyMessage: String = "Nothing to do",
@@ -541,12 +544,12 @@ fun VLChecklist(
         )
         return
     }
-    var states by remember(items) { mutableStateOf(items.map { it.second }) }
+    var states by remember(items) { mutableStateOf(items.map { it.done }) }
     val circleSize = if (compact) 18.dp else 22.dp
     val fontSize = if (compact) VLTypography.caption.sp else VLTypography.body.sp
     Column(verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else VLSpace.s1.dp)) {
         items.forEachIndexed { index, item ->
-            val isDone = states.getOrElse(index) { item.second }
+            val isDone = states.getOrElse(index) { item.done }
             val interaction = remember { MutableInteractionSource() }
             val pressed by interaction.collectIsPressedAsState()
             val focused by interaction.collectIsFocusedAsState()
@@ -574,7 +577,7 @@ fun VLChecklist(
                     ) { toggle() }
                     .focusable(enabled = enabled, interactionSource = interaction)
                     .semantics(mergeDescendants = true) {
-                        contentDescription = item.first
+                        contentDescription = item.text
                         stateDescription = if (isDone) "Done" else "Not done"
                     }
                     .padding(vertical = if (compact) 4.dp else 6.dp),
@@ -596,7 +599,7 @@ fun VLChecklist(
                     }
                 }
                 Text(
-                    item.first,
+                    item.text,
                     color = if (isDone) theme.inkMuted else theme.inkBody,
                     fontSize = fontSize,
                     modifier = Modifier.weight(1f),

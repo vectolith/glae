@@ -52,17 +52,19 @@ import androidx.compose.material.icons.filled.Close
 /** Glass top bar: wordmark on the left, actions on the right, one hairline under it. */
 @Composable
 fun VLTopBar(
+    compact: Boolean = false,
+    scrolled: Boolean = false,
     modifier: Modifier = Modifier,
-    leading: @Composable RowScope.() -> Unit = {},
-    trailing: @Composable RowScope.() -> Unit = {},
+    leading: @Composable RowScope.() -> Unit,
+    trailing: @Composable RowScope.() -> Unit,
 ) {
     val theme = LocalVLTheme.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
-            .height(52.dp)
-            .background(theme.glassFillTop)
+            .height(if (compact) 44.dp else 52.dp)
+            .background(if (scrolled) theme.glassFillHoverTop else theme.glassFillTop)
             .drawBehind {
                 drawLine(
                     color = theme.line,
@@ -308,11 +310,13 @@ fun VLPageHeader(
 
 /** Side drawer over a scrim: glass panel sliding from the leading or trailing edge with a title and 44dp close control. */
 @Composable
+enum class VLDrawerSide { Left, Right }
+
 fun VLDrawer(
     title: String,
     open: Boolean,
+    side: VLDrawerSide = VLDrawerSide.Left,
     onClose: () -> Unit,
-    side: String = "left",
     content: @Composable () -> Unit,
 ) {
     val theme = LocalVLTheme.current
@@ -320,7 +324,7 @@ fun VLDrawer(
     val closeInteraction = remember { MutableInteractionSource() }
     val closeFocused by closeInteraction.collectIsFocusedAsState()
     Box(
-        contentAlignment = if (side == "right") Alignment.TopEnd else Alignment.TopStart,
+        contentAlignment = if (side == VLDrawerSide.Right) Alignment.TopEnd else Alignment.TopStart,
         modifier = Modifier
             .fillMaxWidth()
             .background(theme.scrim.copy(alpha = VLOpacity.scrim))

@@ -99,8 +99,8 @@ fun VLSwipeAction(
 fun VLSectionHeader(
     title: String,
     actionTitle: String? = null,
-    onAction: (() -> Unit)? = null,
     actionEnabled: Boolean = true,
+    onAction: (() -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }

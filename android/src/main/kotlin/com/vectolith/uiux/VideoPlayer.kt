@@ -44,18 +44,21 @@ internal fun vlClock(value: Float): String {
  * progress bar with elapsed and total time, and a mute toggle, all on 44dp targets.
  */
 @Composable
+enum class VLVideoPlayerPlayback { Idle, Playing, Paused, Buffering, Ended }
+
 fun VLVideoPlayer(
-    time: Float,
-    onTimeChange: (Float) -> Unit,
-    modifier: Modifier = Modifier,
     title: String = "",
     duration: Float = 90f,
+    time: Float,
+    onTimeChange: (Float) -> Unit,
+    state: VLVideoPlayerPlayback = VLVideoPlayerPlayback.Idle,
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
     val theme = LocalVLTheme.current
     val total = duration.coerceAtLeast(1f)
-    var playing by remember { mutableStateOf(false) }
-    var ended by remember { mutableStateOf(false) }
+    var playing by remember { mutableStateOf(state == VLVideoPlayerPlayback.Playing || state == VLVideoPlayerPlayback.Buffering) }
+    var ended by remember { mutableStateOf(state == VLVideoPlayerPlayback.Ended) }
     var muted by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(VLRadius.card.dp)
     fun toggle() {

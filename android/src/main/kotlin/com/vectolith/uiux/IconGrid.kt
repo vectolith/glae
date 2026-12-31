@@ -19,34 +19,36 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /** Grid of developer icons from the shared icon map, each tile a button with glyph and name. */
+data class VLIconGridItem(val name: String, val icon: ImageVector)
+
 @Composable
 fun VLIconGrid(
     modifier: Modifier = Modifier,
-    icons: List<Pair<String, ImageVector>> = listOf(
-        "terminal" to VLIcons.terminal,
-        "code" to VLIcons.code,
-        "gitBranch" to VLIcons.gitBranch,
-        "gitCommit" to VLIcons.gitCommit,
-        "gitMerge" to VLIcons.gitMerge,
-        "gitDiff" to VLIcons.gitDiff,
-        "bug" to VLIcons.bug,
-        "build" to VLIcons.build,
-        "science" to VLIcons.science,
-        "package" to VLIcons.`package`,
-        "rocket" to VLIcons.rocket,
-        "container" to VLIcons.container,
-        "database" to VLIcons.database,
-        "server" to VLIcons.server,
-        "cloud" to VLIcons.cloud,
-        "webhook" to VLIcons.webhook,
-        "api" to VLIcons.api,
-        "lockOpen" to VLIcons.lockOpen,
-        "memory" to VLIcons.memory,
-        "wifi" to VLIcons.wifi,
-        "network" to VLIcons.network,
-        "pipeline" to VLIcons.pipeline,
-        "checklist" to VLIcons.checklist,
-        "key" to VLIcons.key,
+    icons: List<VLIconGridItem> = listOf(
+        VLIconGridItem("terminal", VLIcons.`terminal`),
+        VLIconGridItem("code", VLIcons.`code`),
+        VLIconGridItem("gitBranch", VLIcons.`gitBranch`),
+        VLIconGridItem("gitCommit", VLIcons.`gitCommit`),
+        VLIconGridItem("gitMerge", VLIcons.`gitMerge`),
+        VLIconGridItem("gitDiff", VLIcons.`gitDiff`),
+        VLIconGridItem("bug", VLIcons.`bug`),
+        VLIconGridItem("build", VLIcons.`build`),
+        VLIconGridItem("science", VLIcons.`science`),
+        VLIconGridItem("package", VLIcons.`package`),
+        VLIconGridItem("rocket", VLIcons.`rocket`),
+        VLIconGridItem("container", VLIcons.`container`),
+        VLIconGridItem("database", VLIcons.`database`),
+        VLIconGridItem("server", VLIcons.`server`),
+        VLIconGridItem("cloud", VLIcons.`cloud`),
+        VLIconGridItem("webhook", VLIcons.`webhook`),
+        VLIconGridItem("api", VLIcons.`api`),
+        VLIconGridItem("lockOpen", VLIcons.`lockOpen`),
+        VLIconGridItem("memory", VLIcons.`memory`),
+        VLIconGridItem("wifi", VLIcons.`wifi`),
+        VLIconGridItem("network", VLIcons.`network`),
+        VLIconGridItem("pipeline", VLIcons.`pipeline`),
+        VLIconGridItem("checklist", VLIcons.`checklist`),
+        VLIconGridItem("key", VLIcons.`key`),
     ),
     enabled: Boolean = true,
     onSelect: ((String) -> Unit)? = null,
@@ -59,8 +61,8 @@ fun VLIconGrid(
     ) {
         icons.chunked(4).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp), modifier = Modifier.fillMaxWidth()) {
-                row.forEach { (name, vector) ->
-                    val active = selected == name
+                row.forEach { item ->
+                    val active = selected == item.name
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(VLSpace.s1.dp),
@@ -70,8 +72,8 @@ fun VLIconGrid(
                             .clip(RoundedCornerShape(VLRadius.medium.dp))
                             .background(if (active) theme.accent else theme.surfaceRaised)
                             .clickable(enabled = enabled, role = Role.Button) {
-                                selected = name
-                                onSelect?.invoke(name)
+                                selected = item.name
+                                onSelect?.invoke(item.name)
                             }
                             .padding(4.dp)
                             .semantics {

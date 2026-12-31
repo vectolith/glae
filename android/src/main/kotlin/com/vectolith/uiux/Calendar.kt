@@ -24,11 +24,10 @@ fun VLCalendar(
     selection: LocalDate,
     onSelect: (LocalDate) -> Unit,
     modifier: Modifier = Modifier,
-    month: YearMonth = YearMonth.from(selection),
-    enabledRange: ClosedRange<LocalDate>? = null,
+    range: ClosedRange<LocalDate>? = null,
 ) {
     val theme = LocalVLTheme.current
-    var shown by remember(month) { mutableStateOf(month) }
+    var shown by remember(selection) { mutableStateOf(YearMonth.from(selection)) }
     val labels = listOf("S", "M", "T", "W", "T", "F", "S")
     VLGlassSurface(VLGlassStyle.Surface, modifier.fillMaxWidth()) {
         Column(Modifier.padding(VLSpace.s4.dp), verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp)) {
@@ -57,7 +56,7 @@ fun VLCalendar(
                             val date = shown.atDay(day)
                             val isSelected = date == selection
                             val today = date == LocalDate.now()
-                            val enabled = enabledRange?.let { date in it } ?: true
+                            val enabled = range?.let { date in it } ?: true
                             Box(Modifier.weight(1f).height(44.dp).clip(CircleShape)
                                 .background(if (isSelected) theme.accent else Color.Transparent)
                                 .then(if (today && !isSelected) Modifier.border(1.dp, theme.lineStrong, CircleShape) else Modifier)

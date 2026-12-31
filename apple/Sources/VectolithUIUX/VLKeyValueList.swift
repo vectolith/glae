@@ -1,6 +1,8 @@
 import SwiftUI
 
 /// Card of label/value rows with hairline dividers.
+public typealias VLKeyValue = VLKeyValueList.Item
+
 public struct VLKeyValueList: View {
     @Environment(\.vlTheme) private var theme
     public struct Item: Identifiable {
@@ -12,9 +14,9 @@ public struct VLKeyValueList: View {
             self.key = key; self.value = value; self.mono = mono
         }
     }
-    private let items: [Item]
+    private let items: [VLKeyValue]
 
-    public init(_ items: [Item]) { self.items = items }
+    public init(items: [VLKeyValue]) { self.items = items }
 
     public var body: some View {
         VLGlassSurface(.surface) {

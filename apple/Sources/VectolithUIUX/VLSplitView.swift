@@ -4,18 +4,25 @@ import SwiftUI
 public struct VLSplitView<Side: View, Detail: View>: View {
     @Environment(\.vlTheme) private var theme
     private let sidebarWidth: CGFloat
+    private let compact: Bool
     private let side: Side
     private let detail: Detail
     @Environment(\.horizontalSizeClass) private var sizeClass
 
-    public init(sidebarWidth: CGFloat = 280, @ViewBuilder sidebar: () -> Side, @ViewBuilder detail: () -> Detail) {
+    public init(
+        sidebarWidth: CGFloat = 280,
+        compact: Bool = false,
+        @ViewBuilder sidebar: () -> Side,
+        @ViewBuilder detail: () -> Detail
+    ) {
         self.sidebarWidth = sidebarWidth
+        self.compact = compact
         self.side = sidebar()
         self.detail = detail()
     }
 
     public var body: some View {
-        if sizeClass == .compact {
+        if compact || sizeClass == .compact {
             VStack(spacing: 0) { side; detail }
         } else {
             HStack(spacing: 0) {

@@ -7,7 +7,11 @@ public struct VLStepper: View {
     @Binding private var value: Int
     private let range: ClosedRange<Int>
 
-    public init(_ title: String? = nil, value: Binding<Int>, in range: ClosedRange<Int> = 0...99) {
+    public init(
+        value: Binding<Int>,
+        _ title: String? = nil,
+        range: ClosedRange<Int> = 0...99
+    ) {
         self.title = title
         self._value = value
         self.range = range

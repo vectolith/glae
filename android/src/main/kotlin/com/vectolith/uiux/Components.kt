@@ -1,4 +1,5 @@
 package com.vectolith.uiux
+import androidx.compose.ui.unit.Dp
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -55,18 +56,21 @@ enum class VLGlassStyle { Surface, Bar, Pill }
 fun VLGlassSurface(
     style: VLGlassStyle = VLGlassStyle.Surface,
     modifier: Modifier = Modifier,
+    radius: Dp? = null,
+    interactive: Boolean = false,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val theme = LocalVLTheme.current
-    val shape: Shape = when (style) {
-        VLGlassStyle.Surface -> RoundedCornerShape(VLRadius.card.dp)
+    val shape: Shape = when {
+        radius != null -> RoundedCornerShape(radius)
+        style == VLGlassStyle.Surface -> RoundedCornerShape(VLRadius.card.dp)
         else -> RoundedCornerShape(50)
     }
     Box(
         modifier
             .clip(shape)
             .background(Brush.verticalGradient(listOf(theme.glassFillTop, theme.glassFillBottom)))
-            .border(1.dp, theme.glassEdge, shape)
+            .border(if (interactive) 1.5.dp else 1.dp, theme.glassEdge, shape)
             .padding(1.dp),
         content = content,
     )

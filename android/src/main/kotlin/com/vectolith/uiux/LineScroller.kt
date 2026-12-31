@@ -1,4 +1,8 @@
 package com.vectolith.uiux
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ScrollState
@@ -28,28 +32,27 @@ import kotlin.math.abs
  */
 @Composable
 fun VLLineScroller(
-    state: ScrollState,
-    viewportHeight: Int,
+    content: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val theme = LocalVLTheme.current
+    val state = rememberScrollState()
     val ticks = 21
     var visible by remember { mutableStateOf(false) }
     val maxValue = state.maxValue.coerceAtLeast(1)
     val progress = (state.value.toFloat() / maxValue).coerceIn(0f, 1f)
-    val alpha by animateFloatAsState(if (visible) 1f else 0f)
-
+    val alpha by animateFloatAsState(if (visible) 1f else 0f, label = "lineScrollerAlpha")
     LaunchedEffect(state.value) {
         visible = true
         delay(900)
         visible = false
     }
-
-    Box(modifier, contentAlignment = Alignment.Center) {
+    Box(modifier, contentAlignment = Alignment.BottomCenter) {
+        Column(Modifier.fillMaxSize().verticalScroll(state)) { content() }
         Row(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.graphicsLayer { this.alpha = alpha },
+            modifier = Modifier.padding(bottom = 10.dp).graphicsLayer { this.alpha = alpha },
         ) {
             repeat(ticks) { index ->
                 val position = index.toFloat() / (ticks - 1)
@@ -58,10 +61,7 @@ fun VLLineScroller(
                     Modifier
                         .width(if (active) 5.dp else 1.5.dp)
                         .height(if (active) 18.dp else 10.dp)
-                        .background(
-                            theme.accent.copy(alpha = if (active) 1f else 0.35f),
-                            RoundedCornerShape(50),
-                        )
+                        .background(theme.accent.copy(alpha = if (active) 1f else 0.35f), RoundedCornerShape(50))
                 )
             }
         }

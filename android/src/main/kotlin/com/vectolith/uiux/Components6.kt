@@ -56,11 +56,11 @@ import kotlinx.coroutines.launch
 @Composable
 fun VLCopyField(
     value: String,
-    onCopy: ((String) -> Unit)? = null,
     label: String? = null,
     inline: Boolean = false,
     enabled: Boolean = true,
     error: Boolean = false,
+    onCopy: ((String) -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
     val clipboard = LocalClipboardManager.current
@@ -199,10 +199,10 @@ private fun qrMatrix(address: String): List<List<Boolean>> {
 @Composable
 fun VLQRPanel(
     address: String,
-    onShare: (() -> Unit)? = null,
-    onCopy: (() -> Unit)? = null,
     enabled: Boolean = true,
     loading: Boolean = false,
+    onShare: (() -> Unit)? = null,
+    onCopy: (() -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
     val clipboard = LocalClipboardManager.current

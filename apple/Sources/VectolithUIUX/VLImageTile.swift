@@ -3,9 +3,9 @@ import SwiftUI
 /// Square artwork tile with rounded edges and a hairline border.
 public struct VLImageTile: View {
     @Environment(\.vlTheme) private var theme
-    private let url: URL?
+    private let url: String?
 
-    public init(url: URL?) {
+    public init(url: String? = nil) {
         self.url = url
     }
 
@@ -13,8 +13,8 @@ public struct VLImageTile: View {
         Color.clear
             .aspectRatio(1, contentMode: .fit)
             .overlay {
-                if let url {
-                    AsyncImage(url: url) { image in image.resizable().scaledToFill() } placeholder: { Color.clear }
+                if let url, let parsed = URL(string: url) {
+                    AsyncImage(url: parsed) { image in image.resizable().scaledToFill() } placeholder: { Color.clear }
                 }
             }
             .background(theme.surfaceRaised)

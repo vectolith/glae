@@ -228,14 +228,14 @@ fun VLAvatar(initial: String, size: Dp = 32.dp) {
             .border(1.dp, theme.line, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(cell.dp * 0.25f)) {
+        Column(verticalArrangement = Arrangement.spacedBy(cell * 0.25f)) {
             repeat(5) { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(cell.dp * 0.25f)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(cell * 0.25f)) {
                     repeat(5) { col ->
                         val on = row == 0 || row == 4 || col == 0 || col == 4 ||
                             ((code shr ((row * 5 + col) % 7)) and 1) == 1
                         Box(
-                            Modifier.size(cell.dp)
+                            Modifier.size(cell)
                                 .background(if (on) theme.accent.copy(alpha = 0.9f) else Color.Transparent)
                         )
                     }
@@ -248,10 +248,12 @@ fun VLAvatar(initial: String, size: Dp = 32.dp) {
 
 /** Small count or status pill over a dark edge: count, status and dot styles with danger and muted tones. */
 @Composable
+enum class VLBadgeStyle { Count, Status, Dot }
+
 fun VLBadge(
     text: String,
     danger: Boolean = false,
-    style: String = "count",
+    style: VLBadgeStyle = VLBadgeStyle.Count,
     muted: Boolean = false,
     enabled: Boolean = true,
     accessibilityLabel: String? = null,
@@ -259,8 +261,8 @@ fun VLBadge(
     val theme = LocalVLTheme.current
     val trimmed = text.trim()
     val display = when {
-        style == "count" && (trimmed.toIntOrNull() ?: 0) > 99 -> "99+"
-        style == "status" -> trimmed.uppercase()
+        style == VLBadgeStyle.Count && (trimmed.toIntOrNull() ?: 0) > 99 -> "99+"
+        style == VLBadgeStyle.Status -> trimmed.uppercase()
         else -> trimmed
     }
     val tone = when {
@@ -268,14 +270,14 @@ fun VLBadge(
         danger -> theme.danger
         else -> theme.ink
     }
-    val spoken = accessibilityLabel ?: if (style == "dot") "Status" else display
+    val spoken = accessibilityLabel ?: if (style == VLBadgeStyle.Dot) "Status" else display
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .alpha(if (enabled) 1f else VLOpacity.disabled)
             .semantics(mergeDescendants = true) { contentDescription = spoken },
     ) {
-        if (style == "dot") {
+        if (style == VLBadgeStyle.Dot) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier

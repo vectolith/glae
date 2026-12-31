@@ -26,24 +26,23 @@ import androidx.compose.ui.unit.sp
 /** Round or extended Liquid Glass floating action button. */
 @Composable
 fun VLFloatingActionButton(
-    label: String,
-    contentDescription: String,
-    onClick: () -> Unit,
+    label: String? = null,
+    onTap: () -> Unit,
     modifier: Modifier = Modifier,
-    extended: Boolean = false,
     enabled: Boolean = true,
 ) {
     val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
+    val extended = label != null
     val scale by animateFloatAsState(if (pressed) 0.94f else 1f, label = "fabScale")
     val shape = RoundedCornerShape(50)
     Row(modifier.scale(scale).height(56.dp)
         .clip(shape).background(theme.glassFillTop).border(1.dp, theme.glassEdge, shape)
-        .clickable(enabled = enabled, interactionSource = interaction, indication = null, onClick = onClick)
+        .clickable(enabled = enabled, interactionSource = interaction, indication = null, onClick = onTap)
         .padding(horizontal = if (extended) VLSpace.s4.dp else 16.dp)
         .alpha(if (enabled) 1f else VLOpacity.disabled)
-        .semantics { this.contentDescription = contentDescription },
+        .semantics { this.contentDescription = label ?: "Add" },
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
         Text(if (extended) "+  $label" else "+", color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
     }

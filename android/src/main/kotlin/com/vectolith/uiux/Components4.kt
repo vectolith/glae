@@ -1,4 +1,13 @@
 package com.vectolith.uiux
+import java.net.URL
+import android.graphics.BitmapFactory
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.runtime.produceState
+import androidx.compose.foundation.Image
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -52,14 +61,14 @@ fun VLListRow(
     subtitle: String? = null,
     trailing: String? = null,
     enabled: Boolean = true,
-    onClick: (() -> Unit)? = null,
-    leading: @Composable () -> Unit = {},
+    onTap: (() -> Unit)? = null,
+    leading: @Composable () -> Unit,
 ) {
     val theme = LocalVLTheme.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val label = listOfNotNull(title, subtitle, trailing).joinToString(", ")
-    val rowModifier = if (onClick != null) {
+    val rowModifier = if (onTap != null) {
         modifier
             .fillMaxWidth()
             .heightIn(min = 44.dp)
@@ -70,7 +79,7 @@ fun VLListRow(
                 indication = null,
                 enabled = enabled,
                 role = Role.Button,
-                onClick = onClick,
+                onClick = onTap,
             )
     } else {
         modifier.fillMaxWidth().heightIn(min = 44.dp)
@@ -94,13 +103,30 @@ fun VLListRow(
 
 /** Square artwork tile with rounded edges and a hairline border. */
 @Composable
-fun VLImageTile(modifier: Modifier = Modifier, content: @Composable () -> Unit = {}) {
+fun VLImageTile(
+    url: String? = null,
+    modifier: Modifier = Modifier,
+) {
     val theme = LocalVLTheme.current
     val shape = RoundedCornerShape(VLRadius.large.dp)
+    val bitmap by produceState<ImageBitmap?>(initialValue = null, url) {
+        value = if (url.isNullOrBlank()) null else withContext(Dispatchers.IO) {
+            runCatching {
+                URL(url).openConnection().getInputStream().use { stream ->
+                    BitmapFactory.decodeStream(stream)?.asImageBitmap()
+                }
+            }.getOrNull()
+        }
+    }
     Box(
         modifier.fillMaxWidth().aspectRatio(1f).clip(shape)
             .background(theme.surfaceRaised).border(1.dp, theme.line, shape)
-    ) { content() }
+    ) {
+        val image = bitmap
+        if (image != null) {
+            Image(image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        }
+    }
 }
 
 /** Liquid Glass bottom sheet over a scrim, with a grabber, a title row and a 44dp close control. */

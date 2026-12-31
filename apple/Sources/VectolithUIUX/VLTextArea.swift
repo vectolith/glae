@@ -8,7 +8,11 @@ public struct VLTextArea: View {
     private let limit: Int?
     @FocusState private var isFocused: Bool
 
-    public init(_ placeholder: String = "", text: Binding<String>, limit: Int? = nil) {
+    public init(
+        text: Binding<String>,
+        _ placeholder: String = "",
+        limit: Int? = nil
+    ) {
         self.placeholder = placeholder
         self._text = text
         self.limit = limit

@@ -34,14 +34,13 @@ import androidx.compose.ui.window.Dialog
 fun VLConfirmDialog(
     title: String,
     message: String,
-    onConfirm: () -> Unit,
-    onCancel: () -> Unit,
-    modifier: Modifier = Modifier,
     confirmTitle: String = "Confirm",
     cancelTitle: String = "Cancel",
     destructive: Boolean = false,
     loading: Boolean = false,
     presented: Boolean = true,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
 ) {
     val theme = LocalVLTheme.current
     if (!presented) return

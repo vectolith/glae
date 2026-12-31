@@ -5,28 +5,23 @@ public struct VLDatePicker: View {
     @Environment(\.vlTheme) private var theme
     private let title: String
     @Binding private var date: Date
-    private let calendar: Calendar
-    private let showsTime: Bool
+    private let calendar: Calendar = .current
     @State private var month: Date
 
     public init(
-        _ title: String,
-        date: Binding<Date>,
-        showsTime: Bool = false,
-        calendar: Calendar = .current
+        title: String,
+        date: Binding<Date>
     ) {
         self.title = title
         self._date = date
-        self.showsTime = showsTime
-        self.calendar = calendar
-        let start = calendar.date(from: calendar.dateComponents([.year, .month], from: date.wrappedValue)) ?? date.wrappedValue
+        let start = Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: date.wrappedValue)) ?? date.wrappedValue
         self._month = State(initialValue: start)
     }
 
     private var dateText: String {
         let formatter = DateFormatter()
         formatter.calendar = calendar
-        formatter.dateFormat = showsTime ? "EEE, MMM d · h:mm a" : "EEE, MMM d"
+        formatter.dateFormat = "EEE, MMM d"
         return formatter.string(from: date)
     }
 

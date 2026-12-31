@@ -26,7 +26,7 @@ fun VLWeekStrip(
     days: List<String>,
     dates: List<String>,
     selectedIndex: Int,
-    onSelect: (Int) -> Unit,
+    onSelect: (Int) -> Unit = {},
     modifier: Modifier = Modifier,
     marked: List<Int> = emptyList(),
     enabled: Boolean = true,

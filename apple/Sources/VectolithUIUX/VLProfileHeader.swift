@@ -19,8 +19,8 @@ public struct VLProfileHeader: View {
     public init(
         name: String,
         handle: String,
-        bio: String = "",
         initial: String,
+        bio: String = "",
         verified: Bool = false,
         stats: [(String, String)] = [],
         primaryTitle: String = "Follow",

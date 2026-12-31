@@ -28,16 +28,18 @@ import androidx.compose.ui.unit.sp
  * dismiss control, with 44dp targets and a hidden state.
  */
 @Composable
+enum class VLSnackbarState { Hidden, Visible, Dismissed }
+
 fun VLSnackbar(
     message: String,
     modifier: Modifier = Modifier,
     actionTitle: String? = null,
+    state: VLSnackbarState = VLSnackbarState.Visible,
     onAction: (() -> Unit)? = null,
     onDismiss: (() -> Unit)? = null,
-    visible: Boolean = true,
 ) {
     val theme = LocalVLTheme.current
-    if (!visible) return
+    if (state != VLSnackbarState.Visible) return
     VLGlassSurface(VLGlassStyle.Surface, modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

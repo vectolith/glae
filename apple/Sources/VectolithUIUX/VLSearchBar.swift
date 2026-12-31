@@ -10,8 +10,8 @@ public struct VLSearchBar: View {
     @FocusState private var focused: Bool
 
     public init(
-        _ placeholder: String = "Search",
         text: Binding<String>,
+        _ placeholder: String = "Search",
         onSubmit: (() -> Void)? = nil,
         onCancel: (() -> Void)? = nil
     ) {

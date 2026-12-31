@@ -3,12 +3,17 @@ import SwiftUI
 /// Scroll container that triggers an async refresh when pulled past the threshold.
 public struct VLPullToRefresh<Content: View>: View {
     @Environment(\.vlTheme) private var theme
-    private let onRefresh: () async -> Void
+    private let refreshing: Bool
+    private let onRefresh: () -> Void
     private let content: Content
-    @State private var refreshing = false
     @State private var progress: CGFloat = 0
 
-    public init(onRefresh: @escaping () async -> Void, @ViewBuilder content: () -> Content) {
+    public init(
+        refreshing: Bool,
+        onRefresh: @escaping () -> Void,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.refreshing = refreshing
         self.onRefresh = onRefresh
         self.content = content()
     }
@@ -50,15 +55,9 @@ public struct VLPullToRefresh<Content: View>: View {
     }
 
     private func trigger() {
-        refreshing = true
-        Task {
-            await onRefresh()
-            await MainActor.run {
-                withAnimation(VLMotion.easing) {
-                    refreshing = false
-                    progress = 0
-                }
-            }
+        onRefresh()
+        withAnimation(VLMotion.easing) {
+            progress = 0
         }
     }
 }

@@ -1,4 +1,9 @@
 package com.vectolith.uiux
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import java.time.YearMonth
+import java.time.LocalDate
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -281,6 +286,7 @@ fun VLSearchBar(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     placeholder: String = "Search",
+    onSubmit: (() -> Unit)? = null,
     onCancel: (() -> Unit)? = null,
     enabled: Boolean = true,
 ) {
@@ -325,6 +331,8 @@ fun VLSearchBar(
                         textStyle = TextStyle(color = theme.ink, fontSize = 14.sp),
                         interactionSource = interaction,
                         singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(onSearch = { onSubmit?.invoke() }),
                         decorationBox = { inner ->
                             if (value.isEmpty()) Text(placeholder, color = theme.inkMuted, fontSize = 14.sp)
                             inner()
@@ -368,66 +376,74 @@ fun VLSearchBar(
 @Composable
 fun VLDatePicker(
     title: String,
-    dateLabel: String,
-    monthLabel: String,
-    days: List<Int?>,
-    selected: Int?,
-    onSelect: (Int) -> Unit,
-    today: Int? = null,
+    date: LocalDate,
+    onSelect: (LocalDate) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val theme = LocalVLTheme.current
-    Column(verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp), modifier = Modifier.fillMaxWidth()) {
+    val month = remember(date) { mutableStateOf(java.time.YearMonth.from(date)) }
+    val monthValue = month.value
+    val dateFormatter = remember { java.time.format.DateTimeFormatter.ofPattern("EEE, MMM d", java.util.Locale.US) }
+    val monthFormatter = remember { java.time.format.DateTimeFormatter.ofPattern("MMMM yyyy", java.util.Locale.US) }
+    val weekdaySymbols = listOf("S", "M", "T", "W", "T", "F", "S")
+    val leading = monthValue.atDay(1).dayOfWeek.value % 7
+    val dayCount = monthValue.lengthOfMonth()
+    val cells: List<Int?> = List(leading) { null } + (1..dayCount).toList()
+    val selectedDay = if (java.time.YearMonth.from(date) == monthValue) date.dayOfMonth else null
+    val todayDate = LocalDate.now()
+    val todayDay = if (java.time.YearMonth.from(todayDate) == monthValue) todayDate.dayOfMonth else null
+    Column(verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp), modifier = modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(title, color = theme.inkBody, fontSize = VLTypography.body.sp)
             Spacer(Modifier.weight(1f))
-            Text(dateLabel, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
+            Text(date.format(dateFormatter), color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
         }
-        Text(monthLabel, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(monthValue.format(monthFormatter), color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.weight(1f))
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(44.dp).clip(CircleShape).clickable(role = Role.Button) { month.value = monthValue.minusMonths(1) }
+                    .semantics { contentDescription = "Previous month" },
+            ) { VLIconView(VLIcons.chevronLeft, tint = theme.ink, size = 12.dp) }
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(44.dp).clip(CircleShape).clickable(role = Role.Button) { month.value = monthValue.plusMonths(1) }
+                    .semantics { contentDescription = "Next month" },
+            ) { VLIconView(VLIcons.chevronRight, tint = theme.ink, size = 12.dp) }
+        }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                listOf("S", "M", "T", "W", "T", "F", "S").forEach { symbol ->
-                    Text(
-                        symbol,
-                        color = theme.inkMuted,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.weight(1f),
-                    )
+                weekdaySymbols.forEach { symbol ->
+                    Text(symbol, color = theme.inkMuted, fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
                 }
             }
-            days.chunked(7).forEach { week ->
+            cells.chunked(7).forEach { week ->
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     week.forEach { day ->
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.weight(1f).heightIn(min = 44.dp),
-                        ) {
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.weight(1f).heightIn(min = 44.dp)) {
                             if (day != null) {
-                                val isSelected = day == selected
+                                val isSelected = day == selectedDay
+                                val isToday = day == todayDay
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
                                         .size(36.dp)
                                         .clip(CircleShape)
                                         .background(if (isSelected) theme.accent else Color.Transparent)
-                                        .border(
-                                            1.dp,
-                                            if (day == today && !isSelected) theme.line else Color.Transparent,
-                                            CircleShape,
-                                        )
-                                        .clickable { onSelect(day) },
+                                        .border(1.dp, if (isToday && !isSelected) theme.line else Color.Transparent, CircleShape)
+                                        .clickable(role = Role.Button) { onSelect(monthValue.atDay(day)) }
+                                        .semantics { contentDescription = "Day $day" },
                                 ) {
-                                    Text(
-                                        day.toString(),
-                                        color = if (isSelected) theme.onAccent else if (day == today) theme.ink else theme.inkBody,
+                                    Text("$day",
+                                        color = if (isSelected) theme.onAccent else if (isToday) theme.ink else theme.inkBody,
                                         fontSize = 11.sp,
-                                    )
+                                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal)
                                 }
                             }
                         }
                     }
-                    repeat(7 - week.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }

@@ -9,8 +9,8 @@ public struct VLEmptyState: View {
 
     private let reason: Reason
     private let message: String
-    private let action: Action?
-    private let actionTitle: String
+    private let actionTitle: String?
+    private let action: Action
     private let loading: Bool
     private let enabled: Bool
     private let onAction: (() -> Void)?
@@ -22,19 +22,19 @@ public struct VLEmptyState: View {
     public init(
         reason: Reason,
         message: String,
-        action: Action? = nil,
-        actionTitle: String = "Explore",
+        actionTitle: String? = nil,
+        action: Action = .explore,
+        onAction: (() -> Void)? = nil,
         loading: Bool = false,
-        enabled: Bool = true,
-        onAction: (() -> Void)? = nil
+        enabled: Bool = true
     ) {
         self.reason = reason
         self.message = message
-        self.action = action
         self.actionTitle = actionTitle
+        self.action = action
+        self.onAction = onAction
         self.loading = loading
         self.enabled = enabled
-        self.onAction = onAction
     }
 
     private var symbol: String {
@@ -59,7 +59,7 @@ public struct VLEmptyState: View {
                 .foregroundStyle(theme.inkMuted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            if let action, let onAction {
+            if let actionTitle, let onAction {
                 Button {
                     if !loading { onAction() }
                 } label: {

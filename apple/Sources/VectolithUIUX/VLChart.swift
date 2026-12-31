@@ -7,11 +7,18 @@ public struct VLChart: View {
     public enum Range: String, CaseIterable { case day = "1D", week = "1W", month = "1M" }
     private let points: [Double]
     private let emptyText: String
+    private let onRange: (Range) -> Void
     @State private var range: Range
 
-    public init(points: [Double], range: Range = .day, emptyText: String = "No data for this range yet") {
+    public init(
+        points: [Double],
+        range: Range = .day,
+        emptyText: String = "No data for this range yet",
+        onRange: @escaping (Range) -> Void = { _ in }
+    ) {
         self.points = points
         self.emptyText = emptyText
+        self.onRange = onRange
         self._range = State(initialValue: range)
     }
 
@@ -60,7 +67,10 @@ public struct VLChart: View {
             GlassEffectContainer(spacing: 8) {
                 HStack(spacing: 8) {
                     ForEach(Range.allCases, id: \.self) { option in
-                        Button { range = option } label: {
+                        Button {
+                            range = option
+                            onRange(option)
+                        } label: {
                             Text(option.rawValue)
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(range == option ? theme.ink : theme.inkMuted)

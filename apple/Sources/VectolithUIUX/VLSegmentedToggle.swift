@@ -5,12 +5,16 @@ import SwiftUI
 public struct VLSegmentedToggle: View {
     @Environment(\.vlTheme) private var theme
     private let options: [String]
-    private let icons: [String]
+    private let icons: [VLSymbol]
     @Binding private var selection: Int
     @Namespace private var thumb
     @Environment(\.isEnabled) private var isEnabled
 
-    public init(options: [String], icons: [String] = [], selection: Binding<Int>) {
+    public init(
+        options: [String],
+        selection: Binding<Int>,
+        icons: [VLSymbol] = []
+    ) {
         self.options = options
         self.icons = icons
         self._selection = selection
@@ -25,8 +29,7 @@ public struct VLSegmentedToggle: View {
                 } label: {
                     HStack(spacing: 6) {
                         if index < icons.count {
-                            Image(systemName: icons[index])
-                                .font(.system(size: VLIcon.medium, weight: .semibold))
+                            VLIconView(icons[index], size: VLIcon.medium, tint: on ? theme.onAccent : theme.inkMuted)
                         }
                         Text(options[index])
                             .font(.system(size: VLTypography.caption, weight: .semibold))

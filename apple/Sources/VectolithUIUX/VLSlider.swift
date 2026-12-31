@@ -10,10 +10,10 @@ public struct VLSlider: View {
     @Environment(\.isEnabled) private var isEnabled
 
     public init(
-        _ label: String? = nil,
         value: Binding<Double>,
-        in range: ClosedRange<Double> = 0...1,
-        valueLabel: String? = nil
+        _ label: String? = nil,
+        valueLabel: String? = nil,
+        range: ClosedRange<Double> = 0...1
     ) {
         self.label = label
         self._value = value

@@ -26,7 +26,7 @@ enum class VLCouponStatus { Idle, Loading, Applied, Invalid }
 @Composable
 fun VLCouponField(
     modifier: Modifier = Modifier,
-    code: String = "",
+    code: String,
     onCodeChange: ((String) -> Unit)? = null,
     status: VLCouponStatus = VLCouponStatus.Idle,
     message: String? = null,

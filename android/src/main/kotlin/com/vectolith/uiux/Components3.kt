@@ -114,16 +114,18 @@ fun VLVerifiedMark(
  * under reduced motion, and settles into a done state.
  */
 @Composable
+enum class VLLineLoaderVariant { Inline, Full }
+
 fun VLLineLoader(
     count: Int = 12,
     height: Dp = 16.dp,
-    variant: String = "inline",
+    variant: VLLineLoaderVariant = VLLineLoaderVariant.Inline,
     paused: Boolean = false,
     done: Boolean = false,
 ) {
     val theme = LocalVLTheme.current
     val still = paused || done
-    val spacing = if (variant == "full") 4.dp else 3.dp
+    val spacing = if (variant == VLLineLoaderVariant.Full) 4.dp else 3.dp
     fun level(index: Int): Float = when {
         done -> 0.4f
         still -> 0.6f
@@ -133,7 +135,7 @@ fun VLLineLoader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing),
         modifier = Modifier
-            .then(if (variant == "full") Modifier.fillMaxWidth() else Modifier)
+            .then(if (variant == VLLineLoaderVariant.Full) Modifier.fillMaxWidth() else Modifier)
             .height(height)
             .semantics(mergeDescendants = true) {
                 contentDescription = "Loading"

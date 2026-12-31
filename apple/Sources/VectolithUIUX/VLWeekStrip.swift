@@ -16,8 +16,8 @@ public struct VLWeekStrip: View {
         _ days: [String],
         dates: [String],
         selectedIndex: Int,
-        marked: [Int] = [],
-        onSelect: @escaping (Int) -> Void = { _ in }
+        onSelect: @escaping (Int) -> Void = { _ in },
+        marked: [Int] = []
     ) {
         self.days = days
         self.dates = dates

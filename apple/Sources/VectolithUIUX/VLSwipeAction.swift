@@ -11,8 +11,8 @@ public struct VLSwipeAction<Content: View>: View {
 
     public init(
         _ title: String,
-        destructive: Bool = false,
         onAction: @escaping () -> Void,
+        destructive: Bool = false,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title

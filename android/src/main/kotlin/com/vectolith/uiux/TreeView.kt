@@ -46,11 +46,12 @@ fun VLTreeView(
     roots: List<VLTreeNode>,
     modifier: Modifier = Modifier,
     initiallyExpanded: Set<String> = emptySet(),
+    selected: String? = null,
     enabled: Boolean = true,
 ) {
     val theme = LocalVLTheme.current
     var expanded by remember { mutableStateOf(initiallyExpanded) }
-    var selected by remember { mutableStateOf<String?>(null) }
+    var selectedState by remember { mutableStateOf<String?>(selected) }
     val rows = mutableListOf<Pair<VLTreeNode, Int>>()
     fun flatten(nodes: List<VLTreeNode>, depth: Int) {
         nodes.forEach { node ->
@@ -63,14 +64,14 @@ fun VLTreeView(
         rows.forEach { (node, depth) ->
             val leaf = node.children.isEmpty()
             val open = expanded.contains(node.id)
-            val on = selected == node.id
+            val on = selectedState == node.id
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 44.dp)
                     .background(if (on) theme.surfaceRaised else Color.Transparent)
-                    .clickable(enabled = enabled, role = Role.Button) { selected = node.id }
+                    .clickable(enabled = enabled, role = Role.Button) { selectedState = node.id }
                     .semantics {
                         contentDescription = node.title
                         this.selected = on

@@ -22,7 +22,12 @@ public struct VLAlert: View {
     @Binding private var isPresented: Bool
     @Namespace private var glass
 
-    public init(title: String, message: String? = nil, isPresented: Binding<Bool>, actions: [VLAlertAction]) {
+    public init(
+        title: String,
+        message: String? = nil,
+        actions: [VLAlertAction],
+        isPresented: Binding<Bool>
+    ) {
         self.title = title
         self.message = message
         self._isPresented = isPresented

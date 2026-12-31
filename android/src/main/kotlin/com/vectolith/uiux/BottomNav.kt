@@ -44,9 +44,10 @@ data class VLNavItem(
     val badge: String? = null,
     val showDot: Boolean = false,
     val enabled: Boolean = true,
+    val id: String = title,
 )
 
-enum class VLNavStyle { Automatic, IconOnly, Labeled }
+enum class VLBottomNavStyle { Automatic, IconOnly, Labeled }
 
 /**
  * Floating Liquid Glass navigation pill for any app: 2 or more destinations with icons, optional
@@ -59,14 +60,14 @@ fun VLBottomNav(
     selected: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    style: VLNavStyle = VLNavStyle.Automatic,
+    style: VLBottomNavStyle = VLBottomNavStyle.Automatic,
     enabled: Boolean = true,
 ) {
     val theme = LocalVLTheme.current
     val showLabels = when (style) {
-        VLNavStyle.Labeled -> true
-        VLNavStyle.IconOnly -> false
-        VLNavStyle.Automatic -> items.size <= 5
+        VLBottomNavStyle.Labeled -> true
+        VLBottomNavStyle.IconOnly -> false
+        VLBottomNavStyle.Automatic -> items.size <= 5
     }
     VLGlassSurface(VLGlassStyle.Pill, modifier) {
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(6.dp)) {

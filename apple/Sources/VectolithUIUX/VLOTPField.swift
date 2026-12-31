@@ -8,7 +8,11 @@ public struct VLOTPField: View {
     private let error: Bool
     @FocusState private var focusedIndex: Int?
 
-    public init(length: Int = 6, code: Binding<String>, error: Bool = false) {
+    public init(
+        code: Binding<String>,
+        length: Int = 6,
+        error: Bool = false
+    ) {
         self.length = length
         self._code = code
         self.error = error

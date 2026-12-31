@@ -9,21 +9,30 @@ public struct VLCoachMark: View {
     private let total: Int
     private let title: String
     private let message: String
-    private let pointer: Pointer
+    private let pointerTop: Bool
     private let nextTitle: String
     private let onNext: () -> Void
     private let onSkip: () -> Void
     @Namespace private var glass
 
-    public init(step: Int, total: Int, title: String, message: String, pointer: Pointer = .top, nextTitle: String = "Next", onNext: @escaping () -> Void, onSkip: @escaping () -> Void) {
+    public init(
+        step: Int,
+        total: Int,
+        title: String,
+        message: String,
+        onNext: @escaping () -> Void,
+        onSkip: @escaping () -> Void,
+        pointerTop: Bool = true,
+        nextTitle: String = "Next"
+    ) {
         self.step = max(1, min(step, max(total, 1)))
         self.total = max(total, 1)
         self.title = title
         self.message = message
-        self.pointer = pointer
-        self.nextTitle = nextTitle
         self.onNext = onNext
         self.onSkip = onSkip
+        self.pointerTop = pointerTop
+        self.nextTitle = nextTitle
     }
 
     private var isLast: Bool { step >= total }
@@ -40,7 +49,7 @@ public struct VLCoachMark: View {
     public var body: some View {
         GlassEffectContainer(spacing: VLSpace.s2) {
             VStack(spacing: 0) {
-                if pointer == .top { diamond.offset(y: 6) }
+                if pointerTop { diamond.offset(y: 6) }
                 VLGlassSurface(.surface) {
                     VStack(alignment: .leading, spacing: VLSpace.s2) {
                         HStack(spacing: VLSpace.s2) {
@@ -90,7 +99,7 @@ public struct VLCoachMark: View {
                     .padding(VLSpace.s4)
                 }
                 .glassEffectID("coach", in: glass)
-                if pointer == .bottom { diamond.offset(y: -6) }
+                if !pointerTop { diamond.offset(y: -6) }
             }
         }
         .accessibilityElement(children: .contain)

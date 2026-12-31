@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Tick list: a check circle beside each item, filled white when done and a hairline ring when
 /// not. Each row is a 44pt toggle with pressed, focused and disabled states.
+public typealias VLChecklistItem = VLChecklist.Item
+
 public struct VLChecklist: View {
     @Environment(\.vlTheme) private var theme
     public struct Item: Identifiable {
@@ -14,7 +16,7 @@ public struct VLChecklist: View {
         }
     }
 
-    private let items: [Item]
+    private let items: [VLChecklistItem]
     private let compact: Bool
     private let enabled: Bool
     private let emptyMessage: String
@@ -25,7 +27,7 @@ public struct VLChecklist: View {
     @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
 
     public init(
-        _ items: [Item],
+        items: [VLChecklistItem],
         compact: Bool = false,
         enabled: Bool = true,
         emptyMessage: String = "Nothing to do",

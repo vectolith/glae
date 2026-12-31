@@ -46,9 +46,11 @@ import androidx.compose.ui.semantics.stateDescription
 
 /** Toast: floating glass capsule with a leading icon, one short line and optional 44dp action and dismiss controls. */
 @Composable
+enum class VLToastKind { Success, Error, Sent }
+
 fun VLToast(
     text: String,
-    kind: String = "success",
+    kind: VLToastKind = VLToastKind.Success,
     visible: Boolean = true,
     actionTitle: String? = null,
     onAction: (() -> Unit)? = null,
@@ -57,11 +59,11 @@ fun VLToast(
     val theme = LocalVLTheme.current
     if (!visible) return
     val icon = when (kind) {
-        "error" -> VLIcons.close
-        "sent" -> VLIcons.arrowUp
-        else -> VLIcons.checkCircle
+        VLToastKind.Error -> VLIcons.close
+        VLToastKind.Sent -> VLIcons.arrowUp
+        VLToastKind.Success -> VLIcons.checkCircle
     }
-    val tint = if (kind == "error") theme.danger else theme.ink
+    val tint = if (kind == VLToastKind.Error) theme.danger else theme.ink
     val actionInteraction = remember { MutableInteractionSource() }
     val actionFocused by actionInteraction.collectIsFocusedAsState()
     val dismissInteraction = remember { MutableInteractionSource() }
@@ -116,23 +118,26 @@ fun VLToast(
 
 /** EmptyState: reason icon, one muted line, one 44dp glass button with pressed, focused, loading and disabled states. */
 @Composable
+enum class VLEmptyStateReason { NoResults, NoItems, NoActivity, AllClear }
+enum class VLEmptyStateAction { Explore, Create }
+
 fun VLEmptyState(
-    reason: String,
+    reason: VLEmptyStateReason,
     message: String,
     actionTitle: String? = null,
-    action: String = "explore",
+    action: VLEmptyStateAction = VLEmptyStateAction.Explore,
     onAction: (() -> Unit)? = null,
     loading: Boolean = false,
     enabled: Boolean = true,
 ) {
     val theme = LocalVLTheme.current
     val icon: ImageVector = when (reason) {
-        "no-items" -> VLIcons.`package`
-        "no-activity" -> VLIcons.clock
-        "all-clear" -> VLIcons.inbox
+        VLEmptyStateReason.NoItems -> VLIcons.`package`
+        VLEmptyStateReason.NoActivity -> VLIcons.clock
+        VLEmptyStateReason.AllClear -> VLIcons.inbox
         else -> VLIcons.search
     }
-    val actionIcon: ImageVector = if (action == "create") VLIcons.add else VLIcons.explore
+    val actionIcon: ImageVector = if (action == VLEmptyStateAction.Create) VLIcons.add else VLIcons.explore
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     Column(
@@ -191,7 +196,9 @@ fun VLEmptyState(
 
 /** Skeleton: outlined glass rows or one card with a block and two bars, pulsing unless paused. */
 @Composable
-fun VLSkeleton(rows: Int = 3, variant: String = "row", paused: Boolean = false) {
+enum class VLSkeletonVariant { Row, Card }
+
+fun VLSkeleton(rows: Int = 3, variant: VLSkeletonVariant = VLSkeletonVariant.Row, paused: Boolean = false) {
     val theme = LocalVLTheme.current
     val alpha = if (paused) {
         1f
@@ -218,7 +225,7 @@ fun VLSkeleton(rows: Int = 3, variant: String = "row", paused: Boolean = false) 
                 stateDescription = if (paused) "Paused" else "Loading"
             },
     ) {
-        if (variant == "card") {
+        if (variant == VLSkeletonVariant.Card) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
                 modifier = Modifier
@@ -256,20 +263,22 @@ fun VLSkeleton(rows: Int = 3, variant: String = "row", paused: Boolean = false) 
  * not, with selectable semantics, a focus ring and selected state.
  */
 @Composable
+enum class VLChipIcon { Grid, Image, Music, Tag }
+
 fun VLChip(
     title: String,
     modifier: Modifier = Modifier,
-    icon: String = "tag",
+    icon: VLChipIcon = VLChipIcon.Tag,
     selected: Boolean = false,
     enabled: Boolean = true,
     onTap: (() -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
     val vector: ImageVector = when (icon) {
-        "grid" -> VLIcons.gridView
-        "image" -> VLIcons.image
-        "music" -> VLIcons.musicNote
-        else -> VLIcons.tag
+        VLChipIcon.Grid -> VLIcons.gridView
+        VLChipIcon.Image -> VLIcons.image
+        VLChipIcon.Music -> VLIcons.musicNote
+        VLChipIcon.Tag -> VLIcons.tag
     }
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()

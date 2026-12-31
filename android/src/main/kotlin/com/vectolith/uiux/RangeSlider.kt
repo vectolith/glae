@@ -27,11 +27,11 @@ fun VLRangeSlider(
     label: String,
     lower: Double,
     upper: Double,
-    onRangeChange: (Double, Double) -> Unit,
-    modifier: Modifier = Modifier,
+    onRangeChange: (Double, Double) -> Unit = { _, _ -> },
     bounds: ClosedRange<Double> = 0.0..100.0,
     step: Double = 1.0,
-    enabled: Boolean = true,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     val theme = LocalVLTheme.current
     val span = (bounds.endInclusive - bounds.start).coerceAtLeast(0.0001)

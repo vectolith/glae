@@ -22,7 +22,11 @@ public struct VLSidebar: View {
     @Binding private var selection: String
     private let title: String?
 
-    public init(title: String? = nil, items: [VLSidebarItem], selection: Binding<String>) {
+    public init(
+        items: [VLSidebarItem],
+        selection: Binding<String>,
+        title: String? = nil
+    ) {
         self.title = title
         self.items = items
         self._selection = selection

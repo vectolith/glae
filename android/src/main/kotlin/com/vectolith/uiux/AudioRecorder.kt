@@ -40,22 +40,34 @@ import androidx.compose.ui.unit.sp
  * by the levels you supply, an elapsed clock and pause and resume actions.
  */
 @Composable
+enum class VLAudioRecorderPhase { Idle, Recording, Paused, Finished }
+
 fun VLAudioRecorder(
+    limit: Float = 300f,
     elapsed: Float,
     onElapsedChange: (Float) -> Unit,
-    modifier: Modifier = Modifier,
-    limit: Float = 300f,
     levels: List<Float> = emptyList(),
+    phase: VLAudioRecorderPhase = VLAudioRecorderPhase.Idle,
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onStart: (() -> Unit)? = null,
     onStop: (() -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
-    var phase by remember { mutableStateOf("idle") }
+    var phaseState by remember {
+        mutableStateOf(
+            when (phase) {
+                VLAudioRecorderPhase.Idle -> "idle"
+                VLAudioRecorderPhase.Recording -> "recording"
+                VLAudioRecorderPhase.Paused -> "paused"
+                VLAudioRecorderPhase.Finished -> "finished"
+            }
+        )
+    }
     val meter = if (levels.isEmpty()) List(24) { 0.3f } else levels.take(24)
-    val busy = phase == "recording" || phase == "paused"
+    val busy = phaseState == "recording" || phaseState == "paused"
     val atLimit = elapsed >= limit
-    val status = when (phase) {
+    val status = when (phaseState) {
         "recording" -> "Recording"
         "paused" -> "Paused"
         "finished" -> "Recording saved"
@@ -63,12 +75,12 @@ fun VLAudioRecorder(
     }
     fun main() {
         if (!enabled) return
-        if (phase == "idle" || phase == "finished") {
+        if (phaseState == "idle" || phaseState == "finished") {
             onElapsedChange(0f)
-            phase = "recording"
+            phaseState = "recording"
             onStart?.invoke()
         } else {
-            phase = "finished"
+            phaseState = "finished"
             onStop?.invoke()
         }
     }
@@ -95,7 +107,7 @@ fun VLAudioRecorder(
                         .width(3.dp)
                         .height((6 + level.coerceIn(0f, 1f) * 26).dp)
                         .clip(CircleShape)
-                        .background(if (phase == "recording") theme.accent else theme.line)
+                        .background(if (phaseState == "recording") theme.accent else theme.line)
                 )
             }
         }
@@ -107,7 +119,7 @@ fun VLAudioRecorder(
                 fontWeight = FontWeight.SemiBold,
                 fontFamily = FontFamily.Monospace,
             )
-            Text(status, color = if (phase == "recording") theme.danger else theme.inkMuted, fontSize = VLTypography.caption.sp)
+            Text(status, color = if (phaseState == "recording") theme.danger else theme.inkMuted, fontSize = VLTypography.caption.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(VLSpace.s6.dp)) {
             if (busy) {
@@ -118,11 +130,11 @@ fun VLAudioRecorder(
                         .clip(CircleShape)
                         .background(theme.ink.copy(alpha = 0.08f))
                         .border(1.dp, theme.line, CircleShape)
-                        .clickable(enabled = enabled, role = Role.Button) { phase = if (phase == "recording") "paused" else "recording" }
-                        .semantics { contentDescription = if (phase == "recording") "Pause recording" else "Resume recording" },
+                        .clickable(enabled = enabled, role = Role.Button) { phaseState = if (phaseState == "recording") "paused" else "recording" }
+                        .semantics { contentDescription = if (phaseState == "recording") "Pause recording" else "Resume recording" },
                 ) {
                     Icon(
-                        if (phase == "recording") VLIcons.pause else VLIcons.play,
+                        if (phaseState == "recording") VLIcons.pause else VLIcons.play,
                         contentDescription = null,
                         tint = theme.ink,
                         modifier = Modifier.size(VLIcon.medium.dp),

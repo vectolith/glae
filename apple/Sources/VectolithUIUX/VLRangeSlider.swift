@@ -17,9 +17,9 @@ public struct VLRangeSlider: View {
         _ label: String,
         lower: Double,
         upper: Double,
+        onRangeChange: @escaping (Double, Double) -> Void = { _, _ in },
         bounds: ClosedRange<Double> = 0...100,
-        step: Double = 1,
-        onRangeChange: @escaping (Double, Double) -> Void = { _, _ in }
+        step: Double = 1
     ) {
         self.label = label
         self.lower = lower
