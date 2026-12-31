@@ -186,7 +186,7 @@ final class VLContractTests: XCTestCase {
     /// Smoke test: the shared building blocks construct without a host app.
     func testRepresentativeViewsConstruct() {
         _ = VLGlassSurface(.surface) { Color.clear }
-        _ = VLButton("Continue") {}
+        _ = VLButton(title: "Continue") {}
         _ = VLBadge("12")
         _ = VLTextField("Write a message", text: .constant(""))
         _ = VLToggle("Live updates", isOn: .constant(true))
