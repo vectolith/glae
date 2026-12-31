@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Build the SwiftUI and Compose usage snippets for every component from the public
 initialisers in apple/ and the composable signatures in android/. Used by tools/gen_showcase.py."""
-import re, json, pathlib
+import re, json, pathlib, sys
+sys.dont_write_bytecode = True
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import parity_lib as P
 ap=json.loads((ROOT/'apple/adapter.json').read_text())['components']
 an=json.loads((ROOT/'android/adapter.json').read_text())['components']
 specs=[json.loads(p.read_text())['name'] for p in sorted((ROOT/'specs/components').glob('*.json'))]
@@ -25,11 +28,8 @@ def split_top(s, sep=','):
     return out
 
 def swift_params(n):
-    f=ROOT/'apple'/ap[n]; s=f.read_text()
-    m=re.search(r'public struct VL'+re.escape(n)+r'\b[\s\S]*?public init\(([\s\S]*?)\)\s*(?:\{|where)', s)
-    if not m: return None
-    return split_top(' '.join(m.group(1).split()))
-
+    s = (ROOT/'apple'/ap[n]).read_text()
+    return P.swift_init_params(s, n)
 def has_default(p):
     # default at top-level '='
     depth=0; instr=False
@@ -90,52 +90,23 @@ def swift_ph(label, typ):
     return 'false'
 
 def swift_snippet(n):
-    params=swift_params(n)
-    if params is None: return 'VL'+n+'()'
-    args=[]
+    params = swift_params(n)
+    if params is None:
+        return 'VL' + n + '()'
+    args = []
     for p in params:
-        if has_default(p): continue
-        p=p.strip()
-        if not p: continue
-        # strip attributes
-        p2=re.sub(r'@\w+(\([^)]*\))?\s*','',p)
-        m=re.match(r'(_\s+)?(\w+)\s*:\s*(.+)$', p2)
-        if not m:
-            # e.g. '_ keys: String...'
+        if p['default'] is not None:
             continue
-        pos,hasp,label,typ = True, '', None, None
-        # redo parse robustly
-        colon=p2.find(':')
-        left=p2[:colon].strip(); typ=p2[colon+1:].strip()
-        parts=left.split()
-        if parts[0]=='_':
-            label=None; name=parts[1] if len(parts)>1 else 'value'
-        else:
-            label=parts[0]; name=parts[0]
-        ph=swift_ph(name, typ)
-        if label is None:
+        ph = swift_ph(p['name'], p['type'])
+        if p['label'] is None:
             args.append(ph)
         else:
-            args.append(f'{label}: {ph}')
+            args.append(f"{p['label']}: {ph}")
     return f'VL{n}(' + ', '.join(args) + ')'
 
 def kotlin_params(n):
-    f=ROOT/'android'/an[n]; s=f.read_text()
-    # find @Composable ... fun VLName(  (may have annotations/line breaks)
-    m=re.search(r'fun\s+VL'+re.escape(n)+r'\s*\(', s)
-    if not m: return None
-    i=m.end()+ -1  # at '('
-    depth=0; j=i; instr=False
-    while j < len(s):
-        c=s[j]
-        if c=='"': instr=not instr
-        if not instr:
-            if c=='(': depth+=1
-            elif c==')':
-                depth-=1
-                if depth==0: break
-        j+=1
-    return split_top(' '.join(s[i+1:j].split()))
+    s = (ROOT/'android'/an[n]).read_text()
+    return P.kotlin_params(s, n)
 
 def kotlin_ph(label, typ):
     t=typ.strip()
@@ -188,23 +159,27 @@ def kotlin_ph(label, typ):
     return 'TODO()'
 
 def take_enum_case(t):
-    return {'VLGlassStyle':'VLGlassStyle.Surface','VLButtonVariant':'VLButtonVariant.Primary','VLEmptyStateReason':'VLEmptyStateReason.NoResults','VLSyncState':'VLSyncState.Synced','VLToastKind':'VLToastKind.Copied'}.get(t, t+'.Default')
+    return {
+        'VLGlassStyle':'VLGlassStyle.Surface','VLButtonVariant':'VLButtonVariant.Primary',
+        'VLEmptyStateReason':'VLEmptyStateReason.NoResults','VLEmptyStateAction':'VLEmptyStateAction.Explore',
+        'VLSyncState':'VLSyncState.Synced','VLToastKind':'VLToastKind.Success',
+        'VLBadgeStyle':'VLBadgeStyle.Count','VLChipIcon':'VLChipIcon.Tag',
+        'VLChartRange':'VLChartRange.Day','VLDrawerSide':'VLDrawerSide.Left',
+        'VLSafeAreaInsetEdge':'VLSafeAreaInsetEdge.Bottom','VLSkeletonVariant':'VLSkeletonVariant.Row',
+        'VLLineLoaderVariant':'VLLineLoaderVariant.Inline','VLSnackbarState':'VLSnackbarState.Visible',
+        'VLConnectivity':'VLConnectivity.Offline','VLBottomNavStyle':'VLBottomNavStyle.Automatic',
+    }.get(t, t + '.Default')
 
 def kotlin_snippet(n):
-    params=kotlin_params(n)
-    if params is None: return 'VL'+n+'()'
-    args=[]
+    params = kotlin_params(n)
+    if params is None:
+        return 'VL' + n + '()'
+    args = []
     for p in params:
-        if has_default(p): continue
-        p=p.strip()
-        if not p: continue
-        colon=p.find(':')
-        if colon<0: continue
-        left=p[:colon].strip(); typ=p[colon+1:].strip()
-        name=left.split()[-1]
-        ph=kotlin_ph(name, typ)
-        if n=='EmptyState' and name=='reason': ph='"noResults"'
-        args.append(f'{name} = {ph}')
+        if p['name'] == 'modifier' or p['default'] is not None:
+            continue
+        ph = kotlin_ph(p['name'], p['type'])
+        args.append(f"{p['name']} = {ph}")
     return f'VL{n}(' + ', '.join(args) + ')'
 
 def build_snippets():
