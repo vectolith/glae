@@ -7,20 +7,25 @@ public struct VLButton: View {
     private let title: String
     private let variant: Variant
     private let loading: Bool
-    private let action: () -> Void
+    private let onTap: () -> Void
     @Environment(\.isEnabled) private var isEnabled
     @State private var pressed = false
     @FocusState private var focused: Bool
 
-    public init(_ title: String, variant: Variant = .primary, loading: Bool = false, action: @escaping () -> Void) {
+    public init(
+        title: String,
+        onTap: @escaping () -> Void,
+        variant: Variant = .primary,
+        loading: Bool = false
+    ) {
         self.title = title
+        self.onTap = onTap
         self.variant = variant
         self.loading = loading
-        self.action = action
     }
 
     public var body: some View {
-        Button(action: action) {
+        Button(action: onTap) {
             HStack(spacing: VLSpace.s2) {
                 if loading {
                     ProgressView().tint(variant == .primary ? theme.onAccent : theme.ink).scaleEffect(0.8)

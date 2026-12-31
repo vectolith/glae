@@ -28,12 +28,12 @@ fun VLDiffView(
     additions: String = "2",
     deletions: String = "1",
     lines: List<String> = listOf("+ let theme = VLTheme()", "- let color = Color.black", "  import SwiftUI", "+ VLButton(\"Continue\") { }"),
-    collapsedInitially: Boolean = false,
+    collapsed: Boolean = false,
     enabled: Boolean = true,
     onToggle: ((Boolean) -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
-    var collapsed by remember { mutableStateOf(collapsedInitially) }
+    var collapsedState by remember { mutableStateOf(collapsed) }
     val shape = RoundedCornerShape(VLRadius.medium.dp)
     Column(
         modifier = modifier
@@ -49,8 +49,8 @@ fun VLDiffView(
                 .fillMaxWidth()
                 .heightIn(min = 44.dp)
                 .clickable(enabled = enabled, role = Role.Button) {
-                    collapsed = !collapsed
-                    onToggle?.invoke(collapsed)
+                    collapsedState = !collapsedState
+                    onToggle?.invoke(collapsedState)
                 }
                 .padding(horizontal = VLSpace.s3.dp)
                 .semantics { contentDescription = "$filename, $additions added, $deletions removed" },
@@ -59,9 +59,9 @@ fun VLDiffView(
             Text(filename, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), maxLines = 1)
             Text("+$additions", color = theme.syntaxSuccess, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
             Text("-$deletions", color = theme.danger, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold)
-            VLIconView(if (collapsed) VLIcons.chevronRight else VLIcons.chevronDown, tint = theme.inkMuted, size = VLIcon.small.dp)
+            VLIconView(if (collapsedState) VLIcons.chevronRight else VLIcons.chevronDown, tint = theme.inkMuted, size = VLIcon.small.dp)
         }
-        if (!collapsed) {
+        if (!collapsedState) {
             lines.forEach { line ->
                 val tone: Color = when {
                     line.startsWith("+") -> theme.syntaxString

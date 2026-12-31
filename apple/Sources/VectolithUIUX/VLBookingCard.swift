@@ -7,7 +7,7 @@ public struct VLBookingCard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var status: String
     private let service: String
-    private let when: String
+    private let whenText: String
     private let whereText: String
     private let onReschedule: (() -> Void)?
     private let onCancel: (() -> Void)?
@@ -16,14 +16,14 @@ public struct VLBookingCard: View {
 
     public init(
         service: String = "Studio session",
-        when: String = "Fri, 3 Jan · 10:00",
+        whenText: String = "Fri, 3 Jan · 10:00",
         whereText: String = "Room 204",
         status: String = "Confirmed",
         onReschedule: (() -> Void)? = nil,
         onCancel: (() -> Void)? = nil
     ) {
         self.service = service
-        self.when = when
+        self.whenText = whenText
         self.whereText = whereText
         self.onReschedule = onReschedule
         self.onCancel = onCancel
@@ -47,7 +47,7 @@ public struct VLBookingCard: View {
                 }
                 HStack(spacing: VLSpace.s2) {
                     VLIconView(.calendar, size: VLIcon.medium, tint: theme.inkMuted)
-                    Text(when)
+                    Text(whenText)
                         .font(.system(size: captionSize))
                         .monospacedDigit()
                         .foregroundStyle(theme.inkBody)

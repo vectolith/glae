@@ -56,7 +56,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun VLCopyField(
     value: String,
-    onCopy: (() -> Unit)? = null,
+    onCopy: ((String) -> Unit)? = null,
     label: String? = null,
     inline: Boolean = false,
     enabled: Boolean = true,
@@ -85,7 +85,7 @@ fun VLCopyField(
                     role = Role.Button,
                 ) {
                     clipboard.setText(AnnotatedString(value))
-                    onCopy?.invoke()
+                    onCopy?.invoke(value)
                     copied = true
                     scope.launch {
                         delay(1500)

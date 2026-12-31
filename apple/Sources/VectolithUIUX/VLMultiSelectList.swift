@@ -7,7 +7,7 @@ public struct VLMultiSelectList: View {
     private let title: String
     private let options: [String]
     private let selected: [String]
-    private let onChange: ([String]) -> Void
+    private let onSelectionChange: ([String]) -> Void
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = VLTypography.body
     @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
 
@@ -15,12 +15,12 @@ public struct VLMultiSelectList: View {
         _ title: String,
         options: [String],
         selected: [String],
-        onChange: @escaping ([String]) -> Void = { _ in }
+        onSelectionChange: @escaping ([String]) -> Void = { _ in }
     ) {
         self.title = title
         self.options = options
         self.selected = selected
-        self.onChange = onChange
+        self.onSelectionChange = onSelectionChange
     }
 
     private func toggle(_ option: String) {
@@ -30,7 +30,7 @@ public struct VLMultiSelectList: View {
         } else {
             next.append(option)
         }
-        onChange(next)
+        onSelectionChange(next)
     }
 
     public var body: some View {

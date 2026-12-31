@@ -5,17 +5,17 @@ public struct VLRadio: View {
     @Environment(\.vlTheme) private var theme
     private let label: String
     private let selected: Bool
-    private let action: () -> Void
+    private let onSelect: () -> Void
     @Environment(\.isEnabled) private var isEnabled
 
-    public init(_ label: String, selected: Bool, action: @escaping () -> Void) {
+    public init(label: String, selected: Bool, onSelect: @escaping () -> Void) {
         self.label = label
         self.selected = selected
-        self.action = action
+        self.onSelect = onSelect
     }
 
     public var body: some View {
-        Button(action: action) {
+        Button(action: onSelect) {
             HStack(spacing: VLSpace.s3) {
                 ZStack {
                     Circle()

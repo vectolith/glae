@@ -30,7 +30,7 @@ enum class VLConnectivity { Hidden, Offline, Reconnecting }
  */
 @Composable
 fun VLOfflineBanner(
-    state: VLConnectivity,
+    state: VLConnectivity = VLConnectivity.Offline,
     modifier: Modifier = Modifier,
     lastSync: String? = null,
     onRetry: (() -> Unit)? = null,

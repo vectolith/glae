@@ -27,14 +27,14 @@ fun VLExchangeRateRow(
     rate: String = "0.92",
     inverse: String = "1.09",
     updated: String = "Updated 2m ago",
-    swappedInitially: Boolean = false,
+    swapped: Boolean = false,
     enabled: Boolean = true,
     onSwap: ((Boolean) -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
-    var swapped by remember { mutableStateOf(swappedInitially) }
-    val from = if (swapped) quote else base
-    val to = if (swapped) base else quote
+    var swappedState by remember { mutableStateOf(swapped) }
+    val from = if (swappedState) quote else base
+    val to = if (swappedState) base else quote
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
@@ -47,7 +47,7 @@ fun VLExchangeRateRow(
         Column(modifier = Modifier.weight(1f)) {
             Text("$from / $to", color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold)
             Text(
-                "1 $from = ${if (swapped) inverse else rate} $to",
+                "1 $from = ${if (swappedState) inverse else rate} $to",
                 color = theme.inkBody,
                 fontSize = VLTypography.caption.sp,
             )
@@ -60,8 +60,8 @@ fun VLExchangeRateRow(
                 .clip(CircleShape)
                 .background(theme.surfaceRaised)
                 .clickable(enabled = enabled, role = Role.Button) {
-                    swapped = !swapped
-                    onSwap?.invoke(swapped)
+                    swappedState = !swappedState
+                    onSwap?.invoke(swappedState)
                 }
                 .semantics { contentDescription = "Swap to $to to $from" },
         ) {

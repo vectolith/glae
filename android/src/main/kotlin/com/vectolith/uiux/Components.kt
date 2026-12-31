@@ -81,7 +81,7 @@ enum class VLButtonVariant { Primary, Secondary, Ghost }
 @Composable
 fun VLButton(
     title: String,
-    onClick: () -> Unit,
+    onTap: () -> Unit,
     modifier: Modifier = Modifier,
     variant: VLButtonVariant = VLButtonVariant.Primary,
     loading: Boolean = false,
@@ -129,7 +129,7 @@ fun VLButton(
                     indication = null,
                     enabled = active,
                     role = Role.Button,
-                    onClick = onClick,
+                    onClick = onTap,
                 )
                 .padding(horizontal = 18.dp, vertical = 11.dp)
                 .semantics(mergeDescendants = true) {

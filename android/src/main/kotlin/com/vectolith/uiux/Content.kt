@@ -62,7 +62,7 @@ import androidx.compose.ui.unit.sp
  */
 @Composable
 fun VLMarquee(
-    durationMillis: Int = VLMotion.loop,
+    duration: Float = VLMotion.loop / 1000f,
     content: @Composable () -> Unit,
 ) {
     val theme = LocalVLTheme.current
@@ -81,14 +81,14 @@ fun VLMarquee(
     val focused by interaction.collectIsFocusedAsState()
     val phase = remember { mutableStateOf(0f) }
 
-    LaunchedEffect(paused, durationMillis) {
-        if (paused || durationMillis <= 0) return@LaunchedEffect
+    LaunchedEffect(paused, duration) {
+        if (paused || duration <= 0f) return@LaunchedEffect
         var last = 0L
         while (true) {
             withFrameNanos { now ->
                 if (last != 0L) {
                     val delta = (now - last) / 1_000_000_000f
-                    phase.value = (phase.value + delta * 1000f / durationMillis) % 1f
+                    phase.value = (phase.value + delta / duration) % 1f
                 }
                 last = now
             }
@@ -352,7 +352,7 @@ fun VLTokenIcon(
 
 /** Account chip: glass capsule with the avatar, a short handle and a chevron. */
 @Composable
-fun VLAccountChip(address: String, open: Boolean = false, action: () -> Unit = {}) {
+fun VLAccountChip(address: String, open: Boolean = false, onAction: () -> Unit) {
     val theme = LocalVLTheme.current
     val short = if (address.length > 10) address.take(4) + "…" + address.takeLast(4) else address
     Row(
@@ -363,7 +363,7 @@ fun VLAccountChip(address: String, open: Boolean = false, action: () -> Unit = {
             .background(theme.glassFillTop)
             .border(1.dp, theme.line, CircleShape)
             .heightIn(min = 44.dp)
-            .clickable(role = Role.Button, onClick = action)
+            .clickable(role = Role.Button, onClick = onAction)
             .padding(horizontal = VLSpace.s3.dp, vertical = 8.dp),
     ) {
         Box(Modifier.size(18.dp).background(theme.surfaceRaised, CircleShape).border(1.dp, theme.line, CircleShape))

@@ -6,7 +6,7 @@ public struct VLPopover: View {
     @Environment(\.vlTheme) private var theme
     private let text: String
     private let actionTitle: String?
-    private let action: (() -> Void)?
+    private let onAction: (() -> Void)?
     private let arrowUp: Bool
     private let isPresented: Bool
     private let enabled: Bool
@@ -19,14 +19,14 @@ public struct VLPopover: View {
     public init(
         _ text: String,
         actionTitle: String? = nil,
-        action: (() -> Void)? = nil,
+        onAction: (() -> Void)? = nil,
         arrowUp: Bool = true,
         isPresented: Bool = true,
         enabled: Bool = true
     ) {
         self.text = text
         self.actionTitle = actionTitle
-        self.action = action
+        self.onAction = onAction
         self.arrowUp = arrowUp
         self.isPresented = isPresented
         self.enabled = enabled
@@ -43,9 +43,9 @@ public struct VLPopover: View {
                                 .font(.system(size: captionSize))
                                 .foregroundStyle(theme.ink)
                                 .fixedSize(horizontal: false, vertical: true)
-                            if let actionTitle, let action {
+                            if let actionTitle, let onAction {
                                 Button {
-                                    if enabled { action() }
+                                    if enabled { onAction() }
                                 } label: {
                                     Text(actionTitle)
                                         .font(.system(size: bodySize, weight: .semibold))

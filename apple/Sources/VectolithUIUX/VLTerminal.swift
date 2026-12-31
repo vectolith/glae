@@ -10,8 +10,8 @@ public struct VLTerminal: View {
     private let lines: [Line]
     private let title: String
 
-    public init(_ raw: [String], title: String = "Terminal") {
-        self.lines = raw.map { text in
+    public init(lines: [String], title: String = "Terminal") {
+        self.lines = lines.map { text in
             let trimmed = text.trimmingCharacters(in: .whitespaces)
             if trimmed.hasPrefix("$ ") || trimmed.hasPrefix("> ") { return Line(text, kind: .prompt) }
             if trimmed.hasPrefix("\u{2713}") || trimmed.lowercased().hasPrefix("ok ") || trimmed.lowercased().hasPrefix("done") { return Line(text, kind: .success) }
@@ -21,10 +21,6 @@ public struct VLTerminal: View {
         self.title = title
     }
 
-    public init(_ lines: [Line], title: String = "Terminal") {
-        self.lines = lines
-        self.title = title
-    }
 
     private func tone(_ kind: Kind) -> Color {
         switch kind {

@@ -25,13 +25,13 @@ fun VLBranchSelector(
     modifier: Modifier = Modifier,
     branches: List<String> = listOf("main", "feat/icons", "fix/ci"),
     selected: String = "main",
-    expandedInitially: Boolean = false,
+    expanded: Boolean = false,
     enabled: Boolean = true,
     onSelect: ((String) -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
     var pick by remember { mutableStateOf(selected) }
-    var expanded by remember { mutableStateOf(expandedInitially) }
+    var expandedState by remember { mutableStateOf(expanded) }
     Column(
         verticalArrangement = Arrangement.spacedBy(VLSpace.s2.dp),
         modifier = modifier.alpha(if (enabled) 1f else VLOpacity.disabled),
@@ -44,15 +44,15 @@ fun VLBranchSelector(
                 .heightIn(min = 44.dp)
                 .clip(RoundedCornerShape(VLRadius.medium.dp))
                 .background(theme.surface)
-                .clickable(enabled = enabled, role = Role.Button) { expanded = !expanded }
+                .clickable(enabled = enabled, role = Role.Button) { expandedState = !expandedState }
                 .padding(horizontal = VLSpace.s3.dp)
                 .semantics { contentDescription = "Branch $pick" },
         ) {
             VLIconView(VLIcons.gitBranch, tint = theme.inkMuted, size = VLIcon.medium.dp)
             Text(pick, color = theme.ink, fontSize = VLTypography.body.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, modifier = Modifier.weight(1f))
-            VLIconView(if (expanded) VLIcons.chevronUp else VLIcons.chevronUpDown, tint = theme.inkMuted, size = VLIcon.small.dp)
+            VLIconView(if (expandedState) VLIcons.chevronUp else VLIcons.chevronUpDown, tint = theme.inkMuted, size = VLIcon.small.dp)
         }
-        if (expanded) {
+        if (expandedState) {
             Column(
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(VLRadius.medium.dp)).background(theme.surfaceRaised)
                     .padding(vertical = VLSpace.s1.dp),
@@ -66,7 +66,7 @@ fun VLBranchSelector(
                             .heightIn(min = 44.dp)
                             .clickable(enabled = enabled, role = Role.Button) {
                                 pick = branch
-                                expanded = false
+                                expandedState = false
                                 onSelect?.invoke(branch)
                             }
                             .padding(horizontal = VLSpace.s3.dp)

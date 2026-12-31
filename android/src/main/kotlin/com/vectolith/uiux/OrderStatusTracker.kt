@@ -20,15 +20,15 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun VLOrderStatusTracker(
     steps: List<String>,
-    currentIndex: Int,
+    current: Int,
     modifier: Modifier = Modifier,
     failed: Boolean = false,
     vertical: Boolean = false,
 ) {
     val theme = LocalVLTheme.current
     fun state(index: Int): String = when {
-        index < currentIndex -> "done"
-        index == currentIndex -> if (failed) "failed" else "active"
+        index < current -> "done"
+        index == current -> if (failed) "failed" else "active"
         else -> "pending"
     }
     fun label(index: Int): String = when (state(index)) {
@@ -50,15 +50,15 @@ fun VLOrderStatusTracker(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         TrackerDot(status)
                         if (index < steps.lastIndex) {
-                            Box(Modifier.width(2.dp).height(28.dp).background(if (index < currentIndex) theme.accent else theme.line))
+                            Box(Modifier.width(2.dp).height(28.dp).background(if (index < current) theme.accent else theme.line))
                         }
                     }
                     Column(Modifier.padding(bottom = if (index < steps.lastIndex) VLSpace.s4.dp else 0.dp)) {
                         Text(
                             step,
-                            color = if (index <= currentIndex) theme.ink else theme.inkMuted,
+                            color = if (index <= current) theme.ink else theme.inkMuted,
                             fontSize = VLTypography.body.sp,
-                            fontWeight = if (index == currentIndex) FontWeight.SemiBold else FontWeight.Normal,
+                            fontWeight = if (index == current) FontWeight.SemiBold else FontWeight.Normal,
                         )
                         Text(
                             label(index),
@@ -79,7 +79,7 @@ fun VLOrderStatusTracker(
                 steps.forEachIndexed { index, _ ->
                     TrackerDot(state(index))
                     if (index < steps.lastIndex) {
-                        Box(Modifier.weight(1f).height(2.dp).background(if (index < currentIndex) theme.accent else theme.line))
+                        Box(Modifier.weight(1f).height(2.dp).background(if (index < current) theme.accent else theme.line))
                     }
                 }
             }
@@ -88,9 +88,9 @@ fun VLOrderStatusTracker(
                 steps.forEachIndexed { index, step ->
                     Text(
                         step,
-                        color = if (index <= currentIndex) theme.ink else theme.inkMuted,
+                        color = if (index <= current) theme.ink else theme.inkMuted,
                         fontSize = VLTypography.caption.sp,
-                        fontWeight = if (index == currentIndex) FontWeight.SemiBold else FontWeight.Normal,
+                        fontWeight = if (index == current) FontWeight.SemiBold else FontWeight.Normal,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Start,

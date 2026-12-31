@@ -1,4 +1,5 @@
 package com.vectolith.uiux
+import androidx.compose.ui.unit.Dp
 
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -48,7 +49,7 @@ import androidx.compose.ui.graphics.Path
 /** Seal with a check marking a verified account or asset, in solid and outline variants with muted and interactive states. */
 @Composable
 fun VLVerifiedMark(
-    size: Int = 14,
+    size: Dp = 14.dp,
     muted: Boolean = false,
     outline: Boolean = false,
     enabled: Boolean = true,
@@ -66,7 +67,7 @@ fun VLVerifiedMark(
     val tint = if (muted) theme.inkMuted else theme.ink
     val mark: @Composable () -> Unit = {
         if (outline) {
-            Canvas(Modifier.size(size.dp).graphicsLayer { scaleX = scale; scaleY = scale }) {
+            Canvas(Modifier.size(size).graphicsLayer { scaleX = scale; scaleY = scale }) {
                 val stroke = 1.4.dp.toPx()
                 val w = this.size.width
                 val h = this.size.height
@@ -83,7 +84,7 @@ fun VLVerifiedMark(
                 imageVector = VLIcons.verified,
                 contentDescription = null,
                 tint = tint,
-                modifier = Modifier.size(size.dp).graphicsLayer { scaleX = scale; scaleY = scale },
+                modifier = Modifier.size(size).graphicsLayer { scaleX = scale; scaleY = scale },
             )
         }
     }
@@ -115,7 +116,7 @@ fun VLVerifiedMark(
 @Composable
 fun VLLineLoader(
     count: Int = 12,
-    height: Int = 16,
+    height: Dp = 16.dp,
     variant: String = "inline",
     paused: Boolean = false,
     done: Boolean = false,
@@ -133,7 +134,7 @@ fun VLLineLoader(
         horizontalArrangement = Arrangement.spacedBy(spacing),
         modifier = Modifier
             .then(if (variant == "full") Modifier.fillMaxWidth() else Modifier)
-            .height(height.dp)
+            .height(height)
             .semantics(mergeDescendants = true) {
                 contentDescription = "Loading"
                 stateDescription = when {
@@ -148,7 +149,7 @@ fun VLLineLoader(
                 Box(
                     Modifier
                         .width(2.dp)
-                        .height((height * level(index)).dp)
+                        .height(height * level(index))
                         .background(if (done) theme.accent.copy(alpha = 0.35f) else theme.accent.copy(alpha = 0.6f), RoundedCornerShape(50)),
                 )
             }
@@ -167,7 +168,7 @@ fun VLLineLoader(
                 Box(
                     Modifier
                         .width(2.dp)
-                        .height((height * wave).dp)
+                        .height(height * wave)
                         .background(theme.accent.copy(alpha = 0.25f + 0.75f * wave), RoundedCornerShape(50)),
                 )
             }

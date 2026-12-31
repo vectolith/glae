@@ -1,4 +1,5 @@
 package com.vectolith.uiux
+import androidx.compose.ui.unit.Dp
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -217,13 +218,13 @@ fun VLSegmentedTabs(
 
 /** Pixel-mosaic avatar: a circle holding a blocky letter built from 5x5 cells. */
 @Composable
-fun VLAvatar(initial: String, size: Int = 32) {
+fun VLAvatar(initial: String, size: Dp = 32.dp) {
     val theme = LocalVLTheme.current
     val letter = initial.take(1).uppercase()
     val code = letter.firstOrNull()?.code ?: 65
-    val cell = (size * 0.12f)
+    val cell = size * 0.12f
     Box(
-        Modifier.size(size.dp).clip(CircleShape).background(theme.surfaceRaised)
+        Modifier.size(size).clip(CircleShape).background(theme.surfaceRaised)
             .border(1.dp, theme.line, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
@@ -241,7 +242,7 @@ fun VLAvatar(initial: String, size: Int = 32) {
                 }
             }
         }
-        Text(letter, color = theme.ink, fontSize = (size * 0.42).sp, fontWeight = FontWeight.Bold)
+        Text(letter, color = theme.ink, fontSize = (size.value * 0.42f).sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -253,7 +254,7 @@ fun VLBadge(
     style: String = "count",
     muted: Boolean = false,
     enabled: Boolean = true,
-    contentLabel: String? = null,
+    accessibilityLabel: String? = null,
 ) {
     val theme = LocalVLTheme.current
     val trimmed = text.trim()
@@ -267,7 +268,7 @@ fun VLBadge(
         danger -> theme.danger
         else -> theme.ink
     }
-    val spoken = contentLabel ?: if (style == "dot") "Status" else display
+    val spoken = accessibilityLabel ?: if (style == "dot") "Status" else display
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier

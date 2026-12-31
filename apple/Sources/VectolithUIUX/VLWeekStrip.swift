@@ -15,13 +15,13 @@ public struct VLWeekStrip: View {
     public init(
         _ days: [String],
         dates: [String],
-        selected: Int,
+        selectedIndex: Int,
         marked: [Int] = [],
         onSelect: @escaping (Int) -> Void = { _ in }
     ) {
         self.days = days
         self.dates = dates
-        self.selectedIndex = selected
+        self.selectedIndex = selectedIndex
         self.marked = marked
         self.onSelect = onSelect
     }

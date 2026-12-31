@@ -1,4 +1,5 @@
 package com.vectolith.uiux
+import androidx.compose.ui.unit.Dp
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
@@ -18,11 +19,11 @@ import androidx.compose.ui.unit.sp
 
 /** Circular progress: a white arc on a hairline track with a centered numeric label. */
 @Composable
-fun VLProgressRing(value: Float?, size: Int = 64, stroke: Float = 6f, label: String? = null) {
+fun VLProgressRing(value: Float?, size: Dp = 64.dp, lineWidth: Dp = 6.dp, label: String? = null) {
     val theme = LocalVLTheme.current
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size.dp)) {
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size)) {
         Canvas(Modifier.fillMaxSize()) {
-            val sw = stroke.dp.toPx()
+            val sw = lineWidth.toPx()
             val inset = sw / 2
             val arc = Size(this.size.width - sw, this.size.height - sw)
             drawArc(

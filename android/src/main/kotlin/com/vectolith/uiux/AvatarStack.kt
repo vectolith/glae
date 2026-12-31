@@ -44,7 +44,7 @@ fun VLAvatarStack(
     maxVisible: Int = 3,
     compact: Boolean = false,
     enabled: Boolean = true,
-    onAvatarClick: ((Int) -> Unit)? = null,
+    onTap: ((Int) -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
     val diameter = if (compact) 24.dp else 32.dp
@@ -67,7 +67,7 @@ fun VLAvatarStack(
     }
     val visible = initials.take(maxVisible)
     val overflow = (initials.size - maxVisible).coerceAtLeast(0)
-    val interactive = onAvatarClick != null
+    val interactive = onTap != null
     val combined = if (overflow > 0) {
         "${initials.size} people: ${visible.joinToString(", ") { it.take(1).uppercase() }}, plus $overflow more"
     } else {
@@ -104,7 +104,7 @@ fun VLAvatarStack(
                     Text(name.take(1).uppercase(), color = theme.ink, fontSize = fontSize, fontWeight = FontWeight.SemiBold)
                 }
             }
-            if (onAvatarClick != null) {
+            if (onTap != null) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
@@ -114,7 +114,7 @@ fun VLAvatarStack(
                             indication = null,
                             enabled = enabled,
                             role = Role.Button,
-                        ) { onAvatarClick(index) }
+                        ) { onTap(index) }
                         .focusable(enabled = enabled, interactionSource = interaction)
                         .semantics { contentDescription = "$name, person ${index + 1} of ${initials.size}" },
                 ) { circle() }

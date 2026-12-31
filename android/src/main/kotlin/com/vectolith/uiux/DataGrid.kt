@@ -1,4 +1,5 @@
 package com.vectolith.uiux
+import androidx.compose.ui.unit.Dp
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -43,7 +44,7 @@ fun VLDataGrid(
     columns: List<String>,
     rows: List<List<String>>,
     modifier: Modifier = Modifier,
-    height: Int = 240,
+    height: Dp = 240.dp,
     compact: Boolean = false,
     enabled: Boolean = true,
 ) {
@@ -54,7 +55,7 @@ fun VLDataGrid(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .height(height.dp)
+            .height(height)
             .clip(shape)
             .background(theme.surface)
             .border(1.dp, theme.line, shape)

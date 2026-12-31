@@ -9,7 +9,7 @@ public struct VLRangeSlider: View {
     private let upper: Double
     private let bounds: ClosedRange<Double>
     private let step: Double
-    private let onChange: (Double, Double) -> Void
+    private let onRangeChange: (Double, Double) -> Void
     @ScaledMetric(relativeTo: .caption) private var captionSize: CGFloat = VLTypography.caption
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = VLTypography.body
 
@@ -19,14 +19,14 @@ public struct VLRangeSlider: View {
         upper: Double,
         bounds: ClosedRange<Double> = 0...100,
         step: Double = 1,
-        onChange: @escaping (Double, Double) -> Void = { _, _ in }
+        onRangeChange: @escaping (Double, Double) -> Void = { _, _ in }
     ) {
         self.label = label
         self.lower = lower
         self.upper = upper
         self.bounds = bounds
         self.step = max(step, 0.0001)
-        self.onChange = onChange
+        self.onRangeChange = onRangeChange
     }
 
     private func snapped(_ value: Double) -> Double {
@@ -75,13 +75,13 @@ public struct VLRangeSlider: View {
                             DragGesture(minimumDistance: 0, coordinateSpace: .named("vlRangeTrack"))
                                 .onChanged { value in
                                     let next = snapped(bounds.lowerBound + Double(value.location.x / width) * span)
-                                    onChange(min(next, upper), upper)
+                                    onRangeChange(min(next, upper), upper)
                                 }
                         )
                         .accessibilityAdjustableAction { direction in
                             switch direction {
-                            case .increment: onChange(min(snapped(lower + step), upper), upper)
-                            case .decrement: onChange(max(snapped(lower - step), bounds.lowerBound), upper)
+                            case .increment: onRangeChange(min(snapped(lower + step), upper), upper)
+                            case .decrement: onRangeChange(max(snapped(lower - step), bounds.lowerBound), upper)
                             @unknown default: break
                             }
                         }
@@ -91,13 +91,13 @@ public struct VLRangeSlider: View {
                             DragGesture(minimumDistance: 0, coordinateSpace: .named("vlRangeTrack"))
                                 .onChanged { value in
                                     let next = snapped(bounds.lowerBound + Double(value.location.x / width) * span)
-                                    onChange(lower, max(next, lower))
+                                    onRangeChange(lower, max(next, lower))
                                 }
                         )
                         .accessibilityAdjustableAction { direction in
                             switch direction {
-                            case .increment: onChange(lower, min(snapped(upper + step), bounds.upperBound))
-                            case .decrement: onChange(lower, max(snapped(upper - step), lower))
+                            case .increment: onRangeChange(lower, min(snapped(upper + step), bounds.upperBound))
+                            case .decrement: onRangeChange(lower, max(snapped(upper - step), lower))
                             @unknown default: break
                             }
                         }

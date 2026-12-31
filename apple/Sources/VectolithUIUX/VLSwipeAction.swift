@@ -5,19 +5,19 @@ public struct VLSwipeAction<Content: View>: View {
     @Environment(\.vlTheme) private var theme
     private let title: String
     private let destructive: Bool
-    private let action: () -> Void
+    private let onAction: () -> Void
     private let content: Content
     @State private var revealed = false
 
     public init(
         _ title: String,
         destructive: Bool = false,
-        action: @escaping () -> Void,
+        onAction: @escaping () -> Void,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
         self.destructive = destructive
-        self.action = action
+        self.onAction = onAction
         self.content = content()
     }
 
@@ -37,7 +37,7 @@ public struct VLSwipeAction<Content: View>: View {
             .overlay(alignment: .trailing) {
                 Button {
                     withAnimation(.easeOut(duration: VLMotion.normal)) { revealed = false }
-                    action()
+                    onAction()
                 } label: {
                     Text(title)
                         .font(.system(size: VLTypography.caption, weight: .semibold))

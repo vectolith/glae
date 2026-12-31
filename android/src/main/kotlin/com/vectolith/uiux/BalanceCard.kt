@@ -23,12 +23,12 @@ fun VLBalanceCard(
     amount: String = "$4,280.50",
     change: String = "+2.4% this month",
     up: Boolean = true,
-    hiddenInitially: Boolean = false,
+    hidden: Boolean = false,
     enabled: Boolean = true,
     onToggleHidden: ((Boolean) -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
-    var hidden by remember { mutableStateOf(hiddenInitially) }
+    var hiddenState by remember { mutableStateOf(hidden) }
     VLGlassSurface(VLGlassStyle.Surface, modifier.alpha(if (enabled) 1f else VLOpacity.disabled)) {
         Column(
             verticalArrangement = Arrangement.spacedBy(VLSpace.s3.dp),
@@ -51,23 +51,23 @@ fun VLBalanceCard(
                     modifier = Modifier
                         .size(44.dp)
                         .clickable(enabled = enabled, role = Role.Button) {
-                            hidden = !hidden
-                            onToggleHidden?.invoke(hidden)
+                            hiddenState = !hiddenState
+                            onToggleHidden?.invoke(hiddenState)
                         }
                         .semantics {
-                            contentDescription = if (hidden) "Show balance" else "Hide balance"
-                            this.selected = hidden
+                            contentDescription = if (hiddenState) "Show balance" else "Hide balance"
+                            this.selected = hiddenState
                         },
                 ) {
                     VLIconView(
-                        if (hidden) VLIcons.visibilityOff else VLIcons.visibility,
+                        if (hiddenState) VLIcons.visibilityOff else VLIcons.visibility,
                         tint = theme.ink,
                         size = VLIcon.large.dp,
                     )
                 }
             }
             Text(
-                if (hidden) "••••••" else amount,
+                if (hiddenState) "••••••" else amount,
                 color = theme.ink,
                 fontSize = (VLTypography.title + 8).sp,
                 fontWeight = FontWeight.SemiBold,

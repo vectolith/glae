@@ -45,7 +45,7 @@ fun VLProfileHeader(
     compact: Boolean = false,
     loading: Boolean = false,
     enabled: Boolean = true,
-    onPrimary: () -> Unit = {},
+    onPrimary: () -> Unit,
     onSecondary: (() -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current

@@ -7,13 +7,18 @@ public struct VLChip: View {
     private let title: String
     private let icon: Icon
     private let selected: Bool
-    private let action: (() -> Void)?
+    private let onTap: (() -> Void)?
 
-    public init(_ title: String, icon: Icon = .tag, selected: Bool = false, action: (() -> Void)? = nil) {
+    public init(
+        title: String,
+        icon: Icon = .tag,
+        selected: Bool = false,
+        onTap: (() -> Void)? = nil
+    ) {
         self.title = title
         self.icon = icon
         self.selected = selected
-        self.action = action
+        self.onTap = onTap
     }
 
     private var symbol: String {
@@ -27,8 +32,8 @@ public struct VLChip: View {
 
     public var body: some View {
         Group {
-            if let action {
-                Button(action: action) { label }.buttonStyle(.plain)
+            if let onTap {
+                Button(action: onTap) { label }.buttonStyle(.plain)
             } else {
                 label
             }
@@ -51,7 +56,7 @@ public struct VLChip: View {
                 Capsule().fill(theme.accent)
             } else {
                 Color.clear
-                    .glassEffect(VLGlass.regular(theme, interactive: action != nil), in: Capsule())
+                    .glassEffect(VLGlass.regular(theme, interactive: onTap != nil), in: Capsule())
                     .overlay { Capsule().strokeBorder(theme.glassEdge, lineWidth: VLStroke.hairline) }
             }
         }

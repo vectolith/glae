@@ -262,7 +262,7 @@ fun VLChip(
     icon: String = "tag",
     selected: Boolean = false,
     enabled: Boolean = true,
-    onClick: (() -> Unit)? = null,
+    onTap: (() -> Unit)? = null,
 ) {
     val theme = LocalVLTheme.current
     val vector: ImageVector = when (icon) {
@@ -274,10 +274,10 @@ fun VLChip(
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     val shape = CircleShape
-    val interactionModifier = if (onClick != null) {
+    val interactionModifier = if (onTap != null) {
         Modifier.selectable(
             selected = selected,
-            onClick = onClick,
+            onClick = onTap,
             enabled = enabled,
             role = Role.Tab,
             interactionSource = interaction,

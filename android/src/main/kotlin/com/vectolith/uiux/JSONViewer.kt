@@ -24,11 +24,11 @@ fun VLJSONViewer(
     modifier: Modifier = Modifier,
     rootKey: String = "response",
     pairs: List<Pair<String, String>> = listOf("id" to "\"gl_1042\"", "count" to "12", "ok" to "true"),
-    expandedInitially: Boolean = true,
+    expanded: Boolean = true,
     enabled: Boolean = true,
 ) {
     val theme = LocalVLTheme.current
-    var expanded by remember { mutableStateOf(expandedInitially) }
+    var expandedState by remember { mutableStateOf(expanded) }
     Column(
         verticalArrangement = Arrangement.spacedBy(VLSpace.s1.dp),
         modifier = modifier
@@ -42,14 +42,14 @@ fun VLJSONViewer(
             horizontalArrangement = Arrangement.spacedBy(VLSpace.s1.dp),
             modifier = Modifier
                 .heightIn(min = 44.dp)
-                .clickable(enabled = enabled, role = Role.Button) { expanded = !expanded }
+                .clickable(enabled = enabled, role = Role.Button) { expandedState = !expandedState }
                 .semantics { contentDescription = "$rootKey, object with ${pairs.size} entries" },
         ) {
-            VLIconView(if (expanded) VLIcons.unfoldLess else VLIcons.unfoldMore, tint = theme.inkMuted, size = VLIcon.small.dp)
+            VLIconView(if (expandedState) VLIcons.unfoldLess else VLIcons.unfoldMore, tint = theme.inkMuted, size = VLIcon.small.dp)
             Text(rootKey, color = theme.ink, fontSize = VLTypography.caption.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace)
             Text("{${pairs.size}}", color = theme.inkMuted, fontSize = VLTypography.caption.sp, fontFamily = FontFamily.Monospace)
         }
-        if (expanded) {
+        if (expandedState) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(3.dp),
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(VLRadius.medium.dp)).background(theme.surfaceRaised)

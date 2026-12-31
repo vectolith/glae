@@ -1,4 +1,5 @@
 package com.vectolith.uiux
+import androidx.compose.ui.unit.Dp
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -16,12 +17,12 @@ import androidx.compose.ui.unit.dp
 fun VLFocusRing(
     focused: Boolean,
     modifier: Modifier = Modifier,
-    cornerRadius: Int = VLRadius.medium,
+    cornerRadius: Dp = VLRadius.medium.dp,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val theme = LocalVLTheme.current
-    val outer = RoundedCornerShape((cornerRadius + VLFocus.offset).dp)
-    val inner = RoundedCornerShape(cornerRadius.dp)
+    val outer = RoundedCornerShape(cornerRadius + VLFocus.offset.dp)
+    val inner = RoundedCornerShape(cornerRadius)
     Box(
         modifier
             .padding(VLFocus.offset.dp)

@@ -5,12 +5,12 @@ public struct VLAccountChip: View {
     @Environment(\.vlTheme) private var theme
     private let address: String
     private let open: Bool
-    private let action: () -> Void
+    private let onAction: () -> Void
 
-    public init(_ address: String, open: Bool = false, action: @escaping () -> Void) {
+    public init(address: String, open: Bool = false, onAction: @escaping () -> Void) {
         self.address = address
         self.open = open
-        self.action = action
+        self.onAction = onAction
     }
 
     private var short: String {
@@ -19,7 +19,7 @@ public struct VLAccountChip: View {
     }
 
     public var body: some View {
-        Button(action: action) {
+        Button(action: onAction) {
             VLGlassSurface(.pill, interactive: true) {
                 HStack(spacing: 6) {
                     Circle().fill(theme.surfaceRaised).frame(width: 18, height: 18)
