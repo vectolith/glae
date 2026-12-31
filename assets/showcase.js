@@ -4836,6 +4836,85 @@ HANDLERS.MealRow = function (card, demo) {
     };
 
 
+HANDLERS.VideoTrimmer = function (card, demo) {
+      var strip = demo.querySelector("#nb-trim-strip");
+      var win = demo.querySelector("#nb-trim-window");
+      var sel = demo.querySelector("#nb-trim-sel");
+      var start = demo.querySelector("#nb-trim-start");
+      var end = demo.querySelector("#nb-trim-end");
+      if (!strip || !win || !start || !end) return;
+      function draw() {
+        var s = Number(start.value), e = Number(end.value);
+        if (e < s + 8) { e = s + 8; if (e > 100) { e = 100; s = e - 8; start.value = String(s); } end.value = String(e); }
+        win.style.left = s + "%";
+        win.style.width = (e - s) + "%";
+        var secs = Math.round(42 * (e - s) / 100);
+        if (sel) sel.textContent = Math.floor(secs / 60) + ":" + (secs % 60 < 10 ? "0" : "") + (secs % 60);
+      }
+      start.addEventListener("input", draw);
+      end.addEventListener("input", draw);
+      draw();
+    };
+
+HANDLERS.IndexScrubber = function (card, demo) {
+      var bubble = demo.querySelector("#nb-idx-bubble");
+      var buttons = Array.prototype.slice.call(demo.querySelectorAll(".nb-idx-btn"));
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          buttons.forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", String(o === b)); });
+          if (bubble) bubble.textContent = b.getAttribute("data-letter");
+        });
+      });
+    };
+
+HANDLERS.ReplyPreview = function (card, demo) {
+      var row = demo.querySelector("#nb-reply-row");
+      var close = demo.querySelector("#nb-reply-close");
+      var cleared = demo.querySelector("#nb-reply-cleared");
+      if (!row || !close) return;
+      close.addEventListener("click", function () {
+        row.hidden = true;
+        if (cleared) cleared.hidden = false;
+      });
+    };
+
+HANDLERS.PinnedBanner = function (card, demo) {
+      var btn = demo.querySelector("#nb-pin-toggle");
+      var chev = demo.querySelector("#nb-pin-chev");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var open = !btn.classList.contains("open");
+        btn.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        if (chev) chev.innerHTML = I(open ? "chevronUp" : "chevronDown");
+      });
+    };
+
+HANDLERS.RecoveryCodes = function (card, demo) {
+      var btn = demo.querySelector("#nb-codes-copy");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        btn.innerHTML = I("check") + "<span>Copied</span>";
+        btn.setAttribute("aria-label", "Copied");
+      });
+    };
+
+HANDLERS.LoginAlert = function (card, demo) {
+      var actions = demo.querySelector("#nb-login-actions");
+      var result = demo.querySelector("#nb-login-result");
+      var ok = demo.querySelector("#nb-login-approve");
+      var no = demo.querySelector("#nb-login-deny");
+      if (!actions || !result) return;
+      function settle(text) {
+        actions.hidden = true;
+        result.hidden = false;
+        result.textContent = text;
+      }
+      if (ok) ok.addEventListener("click", function () { settle("Approved. Other sessions were signed out."); });
+      if (no) no.addEventListener("click", function () { settle("Secured. Every session was signed out and a password reset is on its way."); });
+    };
+
+
   render();
   wirePageFeatures();
   syncChips();

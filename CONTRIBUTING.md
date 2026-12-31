@@ -10,7 +10,7 @@ Components by group, as they appear on the showcase page.
 | --- | --- | --- |
 | Surfaces & controls | 8 | GlassSurface, Button, Card, Toggle, Chip, Slider, Stepper, SegmentedControl |
 | Inputs & forms | 10 | TextField, TextArea, SearchBar, Checkbox, Radio, DatePicker, CopyField, QRPanel, FileDrop, SwipeAction |
-| Navigation | 13 | TopBar, BottomNav, PageHeader, SectionHeader, SegmentedTabs, Drawer, AccountChip, Footer, LineScroller, Breadcrumb, Pagination, Sidebar, SplitView |
+| Navigation | 14 | TopBar, BottomNav, PageHeader, SectionHeader, SegmentedTabs, Drawer, AccountChip, Footer, LineScroller, Breadcrumb, Pagination, Sidebar, SplitView, IndexScrubber |
 | Overlays | 7 | Sheet, Alert, ActionSheet, Popover, ContextMenu, Banner, Toast |
 | Feedback & status | 7 | Badge, VerifiedMark, ProgressLine, ProgressRing, LineLoader, Skeleton, EmptyState |
 | Content & data | 12 | Chart, ListRow, ImageTile, StatTile, TokenIcon, Marquee, StepList, Checklist, Terminal, Avatar, AvatarStack, Wordmark |
@@ -24,7 +24,7 @@ Components by group, as they appear on the showcase page.
 | People & content | 3 | NotificationItem, ProfileHeader, CodeBlock |
 | Media, input & data | 12 | VideoPlayer, AudioRecorder, MapPinCard, CoachMark, MediaGallery, Table, DataGrid, TreeView, MarkdownView, SegmentedToggle, ScrollableTabs, SafeAreaInset |
 | Forms & input | 11 | PasswordField, PhoneInput, CurrencyField, UnitField, RangeSlider, Combobox, MultiSelectList, WeekStrip, PasswordStrength, SignaturePad, CountryPicker |
-| Chat & social | 10 | ReactionBar, MessageReactions, AttachmentTile, VoiceNoteBubble, LinkPreviewCard, ChatListItem, PhotoCarousel, ChatDateDivider, SystemMessageRow, ReadReceipt |
+| Chat & social | 12 | ReactionBar, MessageReactions, AttachmentTile, VoiceNoteBubble, LinkPreviewCard, ChatListItem, PhotoCarousel, ChatDateDivider, SystemMessageRow, ReadReceipt, ReplyPreview, PinnedBanner |
 | Data display | 14 | BarChart, DonutChart, Sparkline, Heatmap, GoalRing, PriceRow, OrderStatusTracker, SettingsRow, PresenceDot, GaugeChart, FunnelChart, BulletChart, UptimeBar, CompositionBar |
 | Feedback & system | 6 | ErrorState, RetryBanner, ConnectivityPill, LiveDot, WizardHeader, TimerRing |
 | Pickers & filters | 6 | DateRangePicker, FilterBar, SortMenu, SortableChipRow, SearchSuggestionRow, ColorPicker |
@@ -32,7 +32,7 @@ Components by group, as they appear on the showcase page.
 | Commerce | 9 | ProductCard, CartLine, CouponField, PaymentMethodRow, BrandMark, ReceiptCard, PlanCard, SubscriptionRow, UsageCard |
 | Content & people | 7 | ReviewCard, StarSummary, NewsCard, EventCard, LeaderboardRow, ContactCard, PersonRow |
 | Flows & feedback | 4 | QuoteBlock, InfoPanel, LoadingOverlay, ProgressSteps |
-| Media & capture | 7 | ShareSheet, Lightbox, StoryViewer, StickerPicker, ImageCropper, MediaMosaic, CameraControls |
+| Media & capture | 8 | ShareSheet, Lightbox, StoryViewer, StickerPicker, ImageCropper, MediaMosaic, CameraControls, VideoTrimmer |
 | Learning & surveys | 7 | Flashcard, PollCard, QuizCard, RatingPrompt, SurveyScale, FeedbackForm, FormErrorSummary |
 | Prompts & paywalls | 4 | UpdatePrompt, PaywallSheet, PaywallBanner, ComparisonTable |
 | Travel & tracking | 5 | MapPreviewCard, TrackingCard, TripCard, BoardingPass, SeatMap |
@@ -42,7 +42,7 @@ Components by group, as they appear on the showcase page.
 | Comments & activity | 5 | FollowButton, CommentItem, MentionChip, HashtagChip, ThreadLine |
 | Calls & voice | 5 | CallControls, CallParticipantTile, RecordingIndicator, VoiceWaveform, MissedCallRow |
 | Meetings & booking | 5 | AgendaRow, MeetingLinkRow, AttendeeRow, TimeSlotGrid, BookingCard |
-| Device & security | 5 | PermissionRow, SecurityKeyRow, TwoFactorRow, SessionRow, DeviceRow |
+| Device & security | 7 | PermissionRow, SecurityKeyRow, TwoFactorRow, SessionRow, DeviceRow, RecoveryCodes, LoginAlert |
 | Developer | 18 | DiffView, LogViewer, StackTraceBlock, JSONViewer, ApiEndpointRow, EnvVarRow, ApiKeyRow, IconGrid, CommandPalette, IssueRow, WebhookRow, RepoCard, InstallCommand, DependencyRow, OutlinePanel, TraceSpan, ReviewComment, PackageCard |
 | Git & CI | 7 | BranchSelector, CommitRow, PullRequestCard, PipelineSteps, TestResultRow, CoverageBar, BuildStatusBadge |
 | Health & habits | 7 | WorkoutRow, StreakCalendar, WaterTracker, MedicationRow, HeartRateChart, SleepChart, MealRow |

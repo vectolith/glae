@@ -196,8 +196,14 @@ final class VLContractTests: XCTestCase {
         VLSeatMap.self,
         VLSleepChart.self,
         VLMealRow.self,
+        VLVideoTrimmer.self,
+        VLIndexScrubber.self,
+        VLReplyPreview.self,
+        VLPinnedBanner.self,
+        VLRecoveryCodes.self,
+        VLLoginAlert.self,
         ]
-        XCTAssertEqual(types.count, 285)
+        XCTAssertEqual(types.count, 291)
     }
 
     /// Smoke test: the shared building blocks construct without a host app.

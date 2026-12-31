@@ -287,7 +287,13 @@
         "BoardingPass": "Sources/VectolithUIUX/VLBoardingPass.swift",
         "SeatMap": "Sources/VectolithUIUX/VLSeatMap.swift",
         "SleepChart": "Sources/VectolithUIUX/VLSleepChart.swift",
-        "MealRow": "Sources/VectolithUIUX/VLMealRow.swift"
+        "MealRow": "Sources/VectolithUIUX/VLMealRow.swift",
+        "VideoTrimmer": "Sources/VectolithUIUX/VLVideoTrimmer.swift",
+        "IndexScrubber": "Sources/VectolithUIUX/VLIndexScrubber.swift",
+        "ReplyPreview": "Sources/VectolithUIUX/VLReplyPreview.swift",
+        "PinnedBanner": "Sources/VectolithUIUX/VLPinnedBanner.swift",
+        "RecoveryCodes": "Sources/VectolithUIUX/VLRecoveryCodes.swift",
+        "LoginAlert": "Sources/VectolithUIUX/VLLoginAlert.swift"
     },
     "api": {
         "Accordion": [
@@ -1009,6 +1015,11 @@
         "ImageTile": [
             "url"
         ],
+        "IndexScrubber": [
+            "letters",
+            "active",
+            "onSelect"
+        ],
         "InfoPanel": [
             "title",
             "body",
@@ -1109,6 +1120,13 @@
         "LogViewer": [
             "entries",
             "onFilter"
+        ],
+        "LoginAlert": [
+            "device",
+            "location",
+            "time",
+            "onApprove",
+            "onDeny"
         ],
         "MapPinCard": [
             "title",
@@ -1360,6 +1378,12 @@
             "error",
             "onComplete"
         ],
+        "PinnedBanner": [
+            "title",
+            "message",
+            "expandedInitially",
+            "onToggle"
+        ],
         "PipelineSteps": [
             "steps",
             "current",
@@ -1523,6 +1547,12 @@
             "recording",
             "onToggle"
         ],
+        "RecoveryCodes": [
+            "title",
+            "codes",
+            "copiedLabel",
+            "onCopy"
+        ],
         "RefundStatus": [
             "amount",
             "method",
@@ -1536,6 +1566,12 @@
             "repeatText",
             "on",
             "onToggle"
+        ],
+        "ReplyPreview": [
+            "author",
+            "message",
+            "onDismiss",
+            "onTap"
         ],
         "RepoCard": [
             "name",
@@ -2096,6 +2132,13 @@
             "duration",
             "time",
             "state"
+        ],
+        "VideoTrimmer": [
+            "start",
+            "end",
+            "duration",
+            "selection",
+            "onTrim"
         ],
         "VoiceNoteBubble": [
             "duration",

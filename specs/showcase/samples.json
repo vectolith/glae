@@ -136,6 +136,10 @@
     {
      "name": "SplitView",
      "html": "<div class=\"split\">\n<div class=\"splitpane\">\n<div class=\"glass row\"><span class=\"sq\" style=\"width:26px;height:26px\"></span><span class=\"meta\"><b>Inbox</b><small>12 unread</small></span></div>\n<div class=\"glass row\"><span class=\"sq\" style=\"width:26px;height:26px\"></span><span class=\"meta\"><b>Drafts</b><small>3 saved</small></span></div>\n<div class=\"glass row\"><span class=\"sq\" style=\"width:26px;height:26px\"></span><span class=\"meta\"><b>Sent</b><small>Last: Mon</small></span></div>\n</div>\n<div aria-hidden=\"true\" class=\"splitline\"></div>\n<div class=\"splitmain\"><b>Inbox</b><p>Pick a conversation to read it here.</p></div>\n</div>"
+    },
+    {
+     "name": "IndexScrubber",
+     "html": "<div class=\"glass g3-card nb-idx\" data-nb=\"indexscrubber\">\n  <b class=\"nb-idx-bubble\" id=\"nb-idx-bubble\">M</b>\n  <div class=\"nb-idx-list\" id=\"nb-idx-list\">\n    <button type=\"button\" class=\"nb-idx-btn\" data-letter=\"A\">A</button>\n    <button type=\"button\" class=\"nb-idx-btn\" data-letter=\"F\">F</button>\n    <button type=\"button\" class=\"nb-idx-btn\" data-letter=\"K\">K</button>\n    <button type=\"button\" class=\"nb-idx-btn on\" data-letter=\"M\" aria-pressed=\"true\">M</button>\n    <button type=\"button\" class=\"nb-idx-btn\" data-letter=\"S\">S</button>\n    <button type=\"button\" class=\"nb-idx-btn\" data-letter=\"T\">T</button>\n  </div>\n</div>"
     }
    ]
   },
@@ -578,6 +582,14 @@
     {
      "name": "ReadReceipt",
      "html": "<div class=\"glass g3-card hw-receipt\" data-hw=\"readreceipt\">\n  <button type=\"button\" class=\"hw-receipt-btn\" id=\"hw-receipt-cycle\" aria-label=\"Read at 09:41\">\n    <small>09:41</small>\n    <span id=\"hw-receipt-ico\" aria-hidden=\"true\">{{icon:verified}}</span>\n    <b id=\"hw-receipt-state\">Read</b>\n  </button>\n</div>"
+    },
+    {
+     "name": "ReplyPreview",
+     "html": "<div class=\"glass g3-card nb-reply\" data-nb=\"replypreview\">\n  <div class=\"nb-reply-row\" id=\"nb-reply-row\">\n    <span class=\"nb-reply-bar\" aria-hidden=\"true\"></span>\n    <span class=\"nb-reply-main\"><b>Replying to Maya</b><small>Are we still on for 7?</small></span>\n    <button type=\"button\" class=\"g3-ico nb-reply-x\" id=\"nb-reply-close\" aria-label=\"Dismiss reply\">{{icon:close}}</button>\n  </div>\n  <small id=\"nb-reply-cleared\" hidden>Reply cleared</small>\n</div>"
+    },
+    {
+     "name": "PinnedBanner",
+     "html": "<div class=\"glass g3-card nb-pin\" data-nb=\"pinnedbanner\">\n  <button type=\"button\" class=\"nb-pin-btn\" id=\"nb-pin-toggle\" aria-expanded=\"false\">\n    <span class=\"nb-pin-ico\">{{icon:pushPin}}</span>\n    <span class=\"nb-pin-main\"><b>Pinned message</b><small id=\"nb-pin-msg\">Meet at the north gate at 6, bring the projector</small></span>\n    <span class=\"nb-pin-chev\" id=\"nb-pin-chev\">{{icon:chevronDown}}</span>\n  </button>\n</div>"
     }
    ]
   },
@@ -870,6 +882,10 @@
     {
      "name": "CameraControls",
      "html": "<div class=\"glass g3-card nb-cam\" data-nb=\"cameracontrols\">\n  <div class=\"nb-cam-top\">\n    <button type=\"button\" class=\"nb-chip\" id=\"nb-cam-flash\" aria-label=\"Flash Auto\">{{icon:bolt}}<span>Auto</span></button>\n    <span class=\"nb-cam-zoom\" id=\"nb-cam-zoom\">1×</span>\n  </div>\n  <div class=\"nb-cam-modes\">\n    <button type=\"button\" class=\"nb-chip on\" id=\"nb-cam-photo\" aria-pressed=\"true\">Photo</button>\n    <button type=\"button\" class=\"nb-chip\" id=\"nb-cam-video\" aria-pressed=\"false\">Video</button>\n  </div>\n  <div class=\"nb-cam-bottom\">\n    <button type=\"button\" class=\"nb-cam-flip\" id=\"nb-cam-flip\" aria-label=\"Flip camera\">{{icon:refresh}}</button>\n    <button type=\"button\" class=\"nb-cam-shutter\" id=\"nb-cam-shutter\" aria-label=\"Take photo\"><i id=\"nb-cam-shutter-dot\"></i></button>\n    <span class=\"nb-cam-spacer\" aria-hidden=\"true\"></span>\n  </div>\n</div>"
+    },
+    {
+     "name": "VideoTrimmer",
+     "html": "<div class=\"glass g3-card nb-trim\" data-nb=\"videotrimmer\">\n  <div class=\"g3-row g3-between\"><small>0:42</small><b id=\"nb-trim-sel\">0:24</b></div>\n  <div class=\"nb-trim-strip\" id=\"nb-trim-strip\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class=\"nb-trim-window\" id=\"nb-trim-window\"></span></div>\n  <label class=\"nb-trim-field\">Start<input type=\"range\" id=\"nb-trim-start\" min=\"0\" max=\"100\" value=\"15\" aria-label=\"Trim start\"></label>\n  <label class=\"nb-trim-field\">End<input type=\"range\" id=\"nb-trim-end\" min=\"0\" max=\"100\" value=\"85\" aria-label=\"Trim end\"></label>\n</div>"
     }
    ]
   },
@@ -1184,6 +1200,14 @@
     {
      "name": "DeviceRow",
      "html": "<div class=\"glass g3-card g5-device\" data-g3=\"devicerow\">\n  <div class=\"g3-row g3-between\">\n    <div class=\"g3-row\">\n      <span class=\"g5-missed-ico plain\" aria-hidden=\"true\">{{icon:devices}}</span>\n      <div class=\"g3-col\">\n        <b>MacBook Pro</b>\n        <small>GLÆ OS · 14-inch · Online</small>\n      </div>\n    </div>\n    <button type=\"button\" class=\"g5-trust on\" data-g3=\"dr-trust\" aria-pressed=\"true\">{{icon:verified}}<span>Trusted</span></button>\n  </div>\n</div>"
+    },
+    {
+     "name": "RecoveryCodes",
+     "html": "<div class=\"glass g3-card nb-codes\" data-nb=\"recoverycodes\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"nb-codes-title\">{{icon:key}}<b>Backup codes</b></span>\n    <button type=\"button\" class=\"nb-btn nb-codes-copy\" id=\"nb-codes-copy\" aria-label=\"Copy all codes\">{{icon:copy}}<span>Copy all</span></button>\n  </div>\n  <div class=\"nb-codes-grid\">\n    <code>4F2K-9QMA</code><code>7XPD-2LRT</code>\n    <code>J8WN-5VBC</code><code>Q3ZK-8HFM</code>\n    <code>B6TR-1YUE</code><code>M9CA-4WSD</code>\n  </div>\n  <small>Each code works once. Keep them somewhere safe.</small>\n</div>"
+    },
+    {
+     "name": "LoginAlert",
+     "html": "<div class=\"glass g3-card nb-login\" data-nb=\"loginalert\">\n  <div class=\"g3-row nb-login-head\">\n    <span class=\"nb-login-ico\">{{icon:shield}}</span>\n    <span class=\"nb-login-main\"><b>New sign-in</b><small>MacBook Air · Lagos, NG</small><small>Today, 14:02</small></span>\n  </div>\n  <div class=\"nb-login-actions\" id=\"nb-login-actions\">\n    <button type=\"button\" class=\"nb-login-ok\" id=\"nb-login-approve\">This was me</button>\n    <button type=\"button\" class=\"nb-login-no\" id=\"nb-login-deny\">Not me</button>\n  </div>\n  <small class=\"nb-login-result\" id=\"nb-login-result\" hidden></small>\n</div>"
     }
    ]
   },
