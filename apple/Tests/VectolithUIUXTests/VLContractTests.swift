@@ -196,5 +196,7 @@ final class VLContractTests: XCTestCase {
         _ = VLStatusPill("Live", status: .live)
         _ = VLChart(points: [24, 31, 28])
         _ = VLEmptyState(reason: .noResults, message: "No results")
+        _ = VLIconGridItem(name: "terminal", icon: .terminal)
+        _ = VLNavItem(id: "home", title: "Home", icon: .home)
     }
 }

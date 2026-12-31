@@ -271,5 +271,1754 @@
         "ReadReceipt": "src/main/kotlin/com/vectolith/uiux/ReadReceipt.kt",
         "DateChip": "src/main/kotlin/com/vectolith/uiux/DateChip.kt",
         "CountdownDisplay": "src/main/kotlin/com/vectolith/uiux/CountdownDisplay.kt"
+    },
+    "api": {
+        "AccountChip": [
+            "address",
+            "open",
+            "onAction"
+        ],
+        "ActionSheet": [
+            "actions",
+            "title",
+            "message",
+            "isPresented"
+        ],
+        "AddressCard": [
+            "label",
+            "recipient",
+            "lines",
+            "isDefault",
+            "onSelect"
+        ],
+        "AgendaRow": [
+            "time",
+            "title",
+            "location",
+            "current",
+            "past",
+            "onTap"
+        ],
+        "Alert": [
+            "title",
+            "message",
+            "actions",
+            "isPresented"
+        ],
+        "AmountKeypad": [
+            "amount",
+            "currency",
+            "maxDecimals",
+            "onChange"
+        ],
+        "ApiEndpointRow": [
+            "method",
+            "path",
+            "status",
+            "latency",
+            "onCopy"
+        ],
+        "ApiKeyRow": [
+            "label",
+            "prefix",
+            "detail",
+            "onRevoke"
+        ],
+        "AssetRow": [
+            "symbol",
+            "name",
+            "quantity",
+            "value",
+            "change",
+            "up",
+            "flat",
+            "onTap"
+        ],
+        "AttachmentTile": [
+            "name",
+            "meta",
+            "kind",
+            "state",
+            "onRemove"
+        ],
+        "AttendeeRow": [
+            "name",
+            "role",
+            "organizer",
+            "response",
+            "onRespond"
+        ],
+        "AudioRecorder": [
+            "limit",
+            "elapsed",
+            "levels",
+            "phase",
+            "onStart",
+            "onStop"
+        ],
+        "Avatar": [
+            "initial",
+            "size"
+        ],
+        "AvatarStack": [
+            "initials",
+            "maxVisible",
+            "compact",
+            "enabled",
+            "onTap"
+        ],
+        "Badge": [
+            "text",
+            "danger",
+            "style",
+            "muted",
+            "enabled",
+            "accessibilityLabel"
+        ],
+        "BalanceCard": [
+            "label",
+            "amount",
+            "change",
+            "up",
+            "hidden",
+            "onToggleHidden"
+        ],
+        "Banner": [
+            "title",
+            "message",
+            "icon",
+            "warning",
+            "actionTitle",
+            "onAction",
+            "onDismiss",
+            "success",
+            "actionLoading",
+            "enabled"
+        ],
+        "BarChart": [
+            "values",
+            "labels",
+            "highlight",
+            "height"
+        ],
+        "BookingCard": [
+            "service",
+            "whenText",
+            "whereText",
+            "status",
+            "onReschedule",
+            "onCancel"
+        ],
+        "BottomActionBar": [
+            "primaryTitle",
+            "secondaryTitle",
+            "destructive",
+            "loading",
+            "onPrimary",
+            "onSecondary"
+        ],
+        "BottomNav": [
+            "items",
+            "selected",
+            "style"
+        ],
+        "BranchSelector": [
+            "branches",
+            "selected",
+            "expanded",
+            "onSelect"
+        ],
+        "BrandMark": [
+            "brand",
+            "height",
+            "tint",
+            "muted",
+            "labelled"
+        ],
+        "Breadcrumb": [
+            "items",
+            "onSelect"
+        ],
+        "BudgetMeter": [
+            "categories",
+            "spent",
+            "limits",
+            "currency",
+            "onSelect"
+        ],
+        "BuildStatusBadge": [
+            "status",
+            "branch",
+            "commit",
+            "duration",
+            "onRerun"
+        ],
+        "Button": [
+            "title",
+            "onTap",
+            "variant",
+            "loading"
+        ],
+        "Calendar": [
+            "selection",
+            "range"
+        ],
+        "CallControls": [
+            "muted",
+            "cameraOn",
+            "speakerOn",
+            "onEnd"
+        ],
+        "CallParticipantTile": [
+            "name",
+            "muted",
+            "speaking",
+            "onToggleMute"
+        ],
+        "Card": [
+            "glass",
+            "selected",
+            "enabled",
+            "loading",
+            "onTap",
+            "content"
+        ],
+        "CartLine": [
+            "name",
+            "variant",
+            "price",
+            "quantity",
+            "unavailable",
+            "onQuantityChange",
+            "onRemove"
+        ],
+        "Chart": [
+            "points",
+            "range",
+            "emptyText",
+            "onRange"
+        ],
+        "ChatDateDivider": [
+            "label"
+        ],
+        "ChatListItem": [
+            "name",
+            "message",
+            "time",
+            "unread",
+            "online",
+            "muted",
+            "pinned",
+            "selected",
+            "onTap"
+        ],
+        "Checkbox": [
+            "label",
+            "checked"
+        ],
+        "Checklist": [
+            "items",
+            "compact",
+            "enabled",
+            "emptyMessage",
+            "onToggle"
+        ],
+        "Chip": [
+            "title",
+            "icon",
+            "selected",
+            "onTap"
+        ],
+        "CoachMark": [
+            "step",
+            "total",
+            "title",
+            "message",
+            "onNext",
+            "onSkip",
+            "pointerTop",
+            "nextTitle"
+        ],
+        "CodeBlock": [
+            "code",
+            "language",
+            "numbered",
+            "enabled"
+        ],
+        "Combobox": [
+            "label",
+            "value",
+            "options",
+            "placeholder",
+            "onSelect"
+        ],
+        "CommandPalette": [
+            "placeholder",
+            "commands",
+            "shortcuts",
+            "onRun"
+        ],
+        "CommentItem": [
+            "author",
+            "time",
+            "text",
+            "likes",
+            "liked",
+            "onLike",
+            "onReply"
+        ],
+        "CommitRow": [
+            "hash",
+            "message",
+            "author",
+            "time",
+            "status",
+            "onCopy"
+        ],
+        "ComparisonTable": [
+            "plans",
+            "features",
+            "included",
+            "highlight",
+            "onSelectPlan"
+        ],
+        "Composer": [
+            "text",
+            "placeholder",
+            "sending",
+            "onSend"
+        ],
+        "ConfirmDialog": [
+            "title",
+            "message",
+            "confirmTitle",
+            "cancelTitle",
+            "destructive",
+            "loading",
+            "presented",
+            "onConfirm",
+            "onCancel"
+        ],
+        "ConnectivityPill": [
+            "state",
+            "label"
+        ],
+        "ContactCard": [
+            "name",
+            "role",
+            "company",
+            "email",
+            "phone",
+            "expanded",
+            "onEmail",
+            "onCall",
+            "onToggle"
+        ],
+        "ContextMenu": [
+            "items"
+        ],
+        "CopyField": [
+            "value",
+            "label",
+            "inline",
+            "enabled",
+            "error",
+            "onCopy"
+        ],
+        "CountdownDisplay": [
+            "seconds",
+            "total",
+            "label",
+            "running",
+            "onToggle",
+            "onReset"
+        ],
+        "CouponField": [
+            "code",
+            "status",
+            "message",
+            "onApply"
+        ],
+        "CoverageBar": [
+            "primaryLabel",
+            "secondaryLabel",
+            "primaryPercent",
+            "secondaryPercent",
+            "target",
+            "onChange"
+        ],
+        "CurrencyField": [
+            "label",
+            "value",
+            "currency",
+            "error"
+        ],
+        "CurrencyPicker": [
+            "label",
+            "selected",
+            "currencies",
+            "expanded",
+            "onSelect"
+        ],
+        "DataGrid": [
+            "columns",
+            "rows",
+            "height",
+            "compact"
+        ],
+        "DateChip": [
+            "weekday",
+            "day",
+            "month",
+            "selected",
+            "onSelect"
+        ],
+        "DatePicker": [
+            "title",
+            "date"
+        ],
+        "DateRangePicker": [
+            "month",
+            "days",
+            "startDay",
+            "endDay",
+            "presets",
+            "onChange"
+        ],
+        "DealBadge": [
+            "label",
+            "caption",
+            "limited",
+            "muted",
+            "onTap"
+        ],
+        "DependencyRow": [
+            "name",
+            "current",
+            "latest",
+            "scope",
+            "onUpdate"
+        ],
+        "DeviceRow": [
+            "name",
+            "detail",
+            "online",
+            "trusted",
+            "onToggleTrust"
+        ],
+        "DiffView": [
+            "filename",
+            "additions",
+            "deletions",
+            "lines",
+            "collapsed",
+            "onToggle"
+        ],
+        "DonutChart": [
+            "segments",
+            "centerValue",
+            "caption",
+            "labels",
+            "size",
+            "thickness"
+        ],
+        "DragReorderList": [
+            "items",
+            "onMove"
+        ],
+        "Drawer": [
+            "title",
+            "open",
+            "side",
+            "onClose",
+            "content"
+        ],
+        "DropdownMenu": [
+            "title",
+            "items",
+            "selectedIndex",
+            "onSelect",
+            "enabled"
+        ],
+        "DueDateChip": [
+            "date",
+            "label",
+            "urgent",
+            "done",
+            "onToggle"
+        ],
+        "EmptyState": [
+            "reason",
+            "message",
+            "actionTitle",
+            "action",
+            "onAction",
+            "loading",
+            "enabled"
+        ],
+        "EnvVarRow": [
+            "name",
+            "value",
+            "onCopy"
+        ],
+        "ErrorState": [
+            "title",
+            "message",
+            "retryTitle",
+            "loading",
+            "onRetry"
+        ],
+        "EventCard": [
+            "day",
+            "month",
+            "title",
+            "venue",
+            "attendees",
+            "going",
+            "full",
+            "onRsvp"
+        ],
+        "ExchangeRateRow": [
+            "base",
+            "quote",
+            "rate",
+            "inverse",
+            "updated",
+            "swapped",
+            "onSwap"
+        ],
+        "FeedbackForm": [
+            "categories",
+            "limit",
+            "onSend"
+        ],
+        "FileCard": [
+            "name",
+            "kind",
+            "size",
+            "selected",
+            "onSelect"
+        ],
+        "FileDrop": [
+            "title",
+            "hint"
+        ],
+        "FilterBar": [
+            "labels",
+            "counts",
+            "selected",
+            "onSelect"
+        ],
+        "Flashcard": [
+            "question",
+            "answer",
+            "onAgain",
+            "onKnow"
+        ],
+        "FloatingActionButton": [
+            "label",
+            "onTap",
+            "enabled"
+        ],
+        "FloatingPanel": [
+            "title",
+            "lines",
+            "collapsed",
+            "onToggle"
+        ],
+        "FocusRing": [
+            "focused",
+            "cornerRadius",
+            "content"
+        ],
+        "FolderRow": [
+            "name",
+            "count",
+            "children",
+            "expanded",
+            "onToggle"
+        ],
+        "FollowButton": [
+            "name",
+            "following",
+            "onToggle"
+        ],
+        "Footer": [
+            "text",
+            "note",
+            "compact",
+            "linkTitle",
+            "linkEnabled",
+            "onLink"
+        ],
+        "Footnote": [
+            "text",
+            "marker",
+            "linkTitle",
+            "onLink"
+        ],
+        "FormErrorSummary": [
+            "errors",
+            "onFix",
+            "onDismiss"
+        ],
+        "GlassSurface": [
+            "style",
+            "radius",
+            "interactive",
+            "content"
+        ],
+        "GoalRing": [
+            "value",
+            "label",
+            "caption",
+            "size",
+            "lineWidth"
+        ],
+        "GroupedList": [
+            "header",
+            "rows",
+            "footer",
+            "selected",
+            "onSelect"
+        ],
+        "HashtagChip": [
+            "tag",
+            "trending",
+            "selected",
+            "onTap"
+        ],
+        "HeartRateChart": [
+            "ranges",
+            "readings",
+            "averages",
+            "peaks",
+            "onRangeChange"
+        ],
+        "Heatmap": [
+            "values",
+            "weeks",
+            "label",
+            "cell"
+        ],
+        "IconGrid": [
+            "icons",
+            "enabled",
+            "onSelect"
+        ],
+        "ImageCropper": [
+            "aspects",
+            "selectedAspect",
+            "rotated",
+            "onAspect",
+            "onRotate",
+            "onReset"
+        ],
+        "ImageTile": [
+            "url"
+        ],
+        "InfoPanel": [
+            "title",
+            "body",
+            "tone",
+            "actionTitle",
+            "dismissible",
+            "onAction",
+            "onDismiss"
+        ],
+        "InstallCommand": [
+            "managers",
+            "commands",
+            "onCopy"
+        ],
+        "InvoiceCard": [
+            "number",
+            "customer",
+            "amount",
+            "due",
+            "paid",
+            "onMarkPaid"
+        ],
+        "IssueRow": [
+            "number",
+            "title",
+            "author",
+            "labels",
+            "comments",
+            "closed",
+            "onToggle"
+        ],
+        "JSONViewer": [
+            "rootKey",
+            "pairs",
+            "expanded"
+        ],
+        "Kbd": [
+            "keys"
+        ],
+        "KeyValueList": [
+            "items"
+        ],
+        "KeyboardShortcutSheet": [
+            "sections",
+            "keys",
+            "labels",
+            "splitAt"
+        ],
+        "LeaderboardRow": [
+            "rank",
+            "name",
+            "score",
+            "delta",
+            "highlighted"
+        ],
+        "Lightbox": [
+            "images",
+            "startIndex",
+            "onClose",
+            "onChange"
+        ],
+        "LineLoader": [
+            "count",
+            "height",
+            "variant",
+            "paused",
+            "done"
+        ],
+        "LineScroller": [
+            "content"
+        ],
+        "LinkPreviewCard": [
+            "title",
+            "domain",
+            "summary",
+            "loading",
+            "onOpen"
+        ],
+        "ListRow": [
+            "title",
+            "subtitle",
+            "trailing",
+            "enabled",
+            "onTap",
+            "leading"
+        ],
+        "LiveDot": [
+            "label",
+            "active",
+            "recording"
+        ],
+        "LoadingOverlay": [
+            "message",
+            "progress",
+            "visible",
+            "onCancel"
+        ],
+        "LogViewer": [
+            "entries",
+            "onFilter"
+        ],
+        "MapPinCard": [
+            "title",
+            "address",
+            "distance",
+            "compact",
+            "onDirections"
+        ],
+        "MapPreviewCard": [
+            "place",
+            "address",
+            "distance",
+            "onDirections"
+        ],
+        "MarkdownView": [
+            "source",
+            "compact"
+        ],
+        "Marquee": [
+            "duration",
+            "content"
+        ],
+        "Mascot": [
+            "name",
+            "status",
+            "glyph"
+        ],
+        "MediaGallery": [
+            "items",
+            "editable",
+            "onRemove",
+            "onAdd"
+        ],
+        "MediaMosaic": [
+            "tiles",
+            "overflow",
+            "selectedIndex",
+            "onSelect"
+        ],
+        "MedicationRow": [
+            "name",
+            "dose",
+            "schedule",
+            "taken",
+            "onToggle"
+        ],
+        "MeetingLinkRow": [
+            "title",
+            "url",
+            "onCopy"
+        ],
+        "MentionChip": [
+            "name",
+            "verified",
+            "selected",
+            "onTap"
+        ],
+        "MessageBubble": [
+            "text",
+            "sent"
+        ],
+        "MessageReactions": [
+            "emojis",
+            "counts",
+            "mine",
+            "onTap"
+        ],
+        "MissedCallRow": [
+            "name",
+            "detail",
+            "missed",
+            "onCall"
+        ],
+        "MultiSelectList": [
+            "title",
+            "options",
+            "selected",
+            "onSelectionChange"
+        ],
+        "NewsCard": [
+            "source",
+            "headline",
+            "summary",
+            "time",
+            "bookmarked",
+            "onOpen",
+            "onBookmark"
+        ],
+        "NoteEditor": [
+            "title",
+            "body",
+            "onSave",
+            "onDiscard"
+        ],
+        "NotificationItem": [
+            "title",
+            "body",
+            "time",
+            "initial",
+            "unread",
+            "actionTitle",
+            "onAction",
+            "onOpen"
+        ],
+        "NumberField": [
+            "label",
+            "value",
+            "range",
+            "step",
+            "showsStepper"
+        ],
+        "OTPField": [
+            "code",
+            "length",
+            "error"
+        ],
+        "OfflineBanner": [
+            "state",
+            "lastSync",
+            "onRetry"
+        ],
+        "OrderItemRow": [
+            "name",
+            "options",
+            "quantity",
+            "price",
+            "refunded",
+            "onTap"
+        ],
+        "OrderStatusTracker": [
+            "steps",
+            "current",
+            "failed",
+            "vertical"
+        ],
+        "OutlinePanel": [
+            "title",
+            "symbols",
+            "selected",
+            "onSelect"
+        ],
+        "PackageCard": [
+            "name",
+            "version",
+            "license",
+            "downloads",
+            "installed",
+            "onInstall"
+        ],
+        "PageDots": [
+            "count",
+            "page"
+        ],
+        "PageHeader": [
+            "eyebrow",
+            "title",
+            "lead",
+            "backTitle",
+            "onBack",
+            "actionTitle",
+            "enabled",
+            "loading",
+            "onAction"
+        ],
+        "Pagination": [
+            "page",
+            "totalPages",
+            "compact"
+        ],
+        "PasswordField": [
+            "label",
+            "value",
+            "placeholder",
+            "hint",
+            "error"
+        ],
+        "PaymentMethodRow": [
+            "brand",
+            "last4",
+            "expiry",
+            "selected",
+            "expired",
+            "onSelect"
+        ],
+        "PaywallBanner": [
+            "message",
+            "detail",
+            "action",
+            "onUpgrade",
+            "onDismiss"
+        ],
+        "PaywallSheet": [
+            "title",
+            "features",
+            "monthlyPrice",
+            "annualPrice",
+            "startPlan",
+            "onStart",
+            "onRestore"
+        ],
+        "PermissionRow": [
+            "title",
+            "detail",
+            "icon",
+            "granted",
+            "onToggle"
+        ],
+        "PersonRow": [
+            "name",
+            "subtitle",
+            "online",
+            "selected",
+            "actionTitle",
+            "onTap",
+            "onAction"
+        ],
+        "PhoneInput": [
+            "label",
+            "value",
+            "countryCode",
+            "error",
+            "onCodeTap"
+        ],
+        "PhotoCarousel": [
+            "count",
+            "index",
+            "height",
+            "onIndexChange"
+        ],
+        "PinPad": [
+            "pin",
+            "length",
+            "error",
+            "onComplete"
+        ],
+        "PipelineSteps": [
+            "steps",
+            "current",
+            "onAdvance"
+        ],
+        "PlanCard": [
+            "name",
+            "price",
+            "period",
+            "features",
+            "featured",
+            "selected",
+            "onSelect"
+        ],
+        "PollCard": [
+            "question",
+            "options",
+            "votes",
+            "onVote"
+        ],
+        "Popover": [
+            "text",
+            "actionTitle",
+            "onAction",
+            "arrowUp",
+            "isPresented",
+            "enabled"
+        ],
+        "PresenceDot": [
+            "status",
+            "label",
+            "size"
+        ],
+        "PriceBreakdown": [
+            "labels",
+            "values",
+            "totalLabel",
+            "total",
+            "expanded",
+            "onToggle"
+        ],
+        "PriceRow": [
+            "label",
+            "amount",
+            "emphasized",
+            "discount"
+        ],
+        "ProductCard": [
+            "title",
+            "price",
+            "rating",
+            "badge",
+            "soldOut",
+            "onAdd",
+            "onOpen"
+        ],
+        "ProfileHeader": [
+            "name",
+            "handle",
+            "initial",
+            "bio",
+            "verified",
+            "stats",
+            "primaryTitle",
+            "secondaryTitle",
+            "compact",
+            "loading",
+            "onPrimary",
+            "onSecondary"
+        ],
+        "ProgressLine": [
+            "value"
+        ],
+        "ProgressRing": [
+            "value",
+            "size",
+            "lineWidth",
+            "label"
+        ],
+        "ProgressSteps": [
+            "steps",
+            "current",
+            "failed",
+            "vertical"
+        ],
+        "PullRequestCard": [
+            "number",
+            "title",
+            "source",
+            "target",
+            "checks",
+            "diffStat",
+            "merged",
+            "onMerge"
+        ],
+        "PullToRefresh": [
+            "refreshing",
+            "onRefresh",
+            "content"
+        ],
+        "QRPanel": [
+            "address",
+            "enabled",
+            "loading",
+            "onShare",
+            "onCopy"
+        ],
+        "QuizCard": [
+            "question",
+            "options",
+            "correctIndex",
+            "onCheck"
+        ],
+        "QuoteBlock": [
+            "text",
+            "attribution",
+            "citeTitle",
+            "onCite"
+        ],
+        "Radio": [
+            "label",
+            "selected",
+            "onSelect"
+        ],
+        "RangeSlider": [
+            "label",
+            "lower",
+            "upper",
+            "onRangeChange",
+            "bounds",
+            "step"
+        ],
+        "Rating": [
+            "value",
+            "maximum"
+        ],
+        "RatingPrompt": [
+            "question",
+            "onRate",
+            "onDismiss"
+        ],
+        "ReactionBar": [
+            "reactions",
+            "selected",
+            "onPick"
+        ],
+        "ReadReceipt": [
+            "status",
+            "time",
+            "onTap"
+        ],
+        "ReceiptCard": [
+            "merchant",
+            "date",
+            "lines",
+            "total",
+            "onShare"
+        ],
+        "RecordingIndicator": [
+            "elapsed",
+            "recording",
+            "onToggle"
+        ],
+        "RefundStatus": [
+            "amount",
+            "method",
+            "steps",
+            "currentStep",
+            "details"
+        ],
+        "ReminderRow": [
+            "time",
+            "label",
+            "repeatText",
+            "on",
+            "onToggle"
+        ],
+        "RepoCard": [
+            "name",
+            "owner",
+            "summary",
+            "language",
+            "stars",
+            "forks",
+            "starred",
+            "onStar"
+        ],
+        "ResizablePanel": [
+            "width",
+            "minWidth",
+            "maxWidth",
+            "content"
+        ],
+        "RetryBanner": [
+            "message",
+            "tone",
+            "retrying",
+            "onRetry",
+            "onDismiss"
+        ],
+        "ReviewCard": [
+            "author",
+            "rating",
+            "date",
+            "text",
+            "helpfulCount",
+            "onHelpful"
+        ],
+        "ReviewComment": [
+            "author",
+            "location",
+            "body",
+            "resolved",
+            "onResolve"
+        ],
+        "SafeAreaInset": [
+            "edge",
+            "visible",
+            "bar",
+            "content"
+        ],
+        "ScrollShade": [
+            "top",
+            "bottom",
+            "strength",
+            "height",
+            "visible"
+        ],
+        "ScrollableTabs": [
+            "tabs",
+            "selected",
+            "counts",
+            "disabled"
+        ],
+        "SearchBar": [
+            "value",
+            "placeholder",
+            "onSubmit",
+            "onCancel"
+        ],
+        "SearchSuggestionRow": [
+            "query",
+            "suggestion",
+            "category",
+            "recent",
+            "onTap"
+        ],
+        "SectionFooter": [
+            "text",
+            "actionTitle",
+            "tone",
+            "onAction"
+        ],
+        "SectionHeader": [
+            "title",
+            "actionTitle",
+            "actionEnabled",
+            "onAction"
+        ],
+        "SecurityKeyRow": [
+            "name",
+            "detail",
+            "onRemove"
+        ],
+        "SegmentedControl": [
+            "items",
+            "selected"
+        ],
+        "SegmentedTabs": [
+            "items",
+            "selected"
+        ],
+        "SegmentedToggle": [
+            "options",
+            "selected",
+            "icons"
+        ],
+        "Select": [
+            "label",
+            "options",
+            "selectedIndex",
+            "onSelect",
+            "error",
+            "enabled"
+        ],
+        "SessionRow": [
+            "device",
+            "detail",
+            "current",
+            "onSignOut"
+        ],
+        "SettingsRow": [
+            "title",
+            "detail",
+            "icon",
+            "value",
+            "destructive",
+            "showsChevron",
+            "checked",
+            "onTap"
+        ],
+        "ShareSheet": [
+            "title",
+            "subtitle",
+            "targets",
+            "onShare",
+            "onCopyLink",
+            "onCancel"
+        ],
+        "Sheet": [
+            "title",
+            "isPresented",
+            "showClose",
+            "content"
+        ],
+        "ShippingOptionRow": [
+            "options",
+            "details",
+            "prices",
+            "selected",
+            "onSelect"
+        ],
+        "Sidebar": [
+            "items",
+            "selection",
+            "title"
+        ],
+        "SizeSelector": [
+            "label",
+            "sizes",
+            "selected",
+            "soldOut",
+            "onSelect"
+        ],
+        "Skeleton": [
+            "rows",
+            "variant",
+            "paused"
+        ],
+        "Slider": [
+            "value",
+            "label",
+            "valueLabel",
+            "range"
+        ],
+        "Snackbar": [
+            "message",
+            "actionTitle",
+            "state",
+            "onAction",
+            "onDismiss"
+        ],
+        "SortMenu": [
+            "options",
+            "selected",
+            "ascending",
+            "onSelect"
+        ],
+        "SortableChipRow": [
+            "items",
+            "selected",
+            "onSelect",
+            "onMove"
+        ],
+        "Sparkline": [
+            "values",
+            "delta",
+            "positive",
+            "filled",
+            "loading",
+            "height"
+        ],
+        "SplitView": [
+            "sidebarWidth",
+            "compact",
+            "sidebar",
+            "detail"
+        ],
+        "StackTraceBlock": [
+            "message",
+            "location",
+            "frames",
+            "onCopy"
+        ],
+        "StarSummary": [
+            "rating",
+            "count",
+            "distribution",
+            "loading"
+        ],
+        "StatTile": [
+            "label",
+            "value",
+            "delta",
+            "deltaUp",
+            "accent",
+            "loading",
+            "enabled",
+            "onTap"
+        ],
+        "StatusPill": [
+            "label",
+            "status"
+        ],
+        "StepList": [
+            "steps",
+            "activeIndex",
+            "plain",
+            "enabled",
+            "onTap"
+        ],
+        "Stepper": [
+            "value",
+            "title",
+            "range"
+        ],
+        "StickerPicker": [
+            "categories",
+            "stickers",
+            "selected",
+            "onPick"
+        ],
+        "StickyHeader": [
+            "title",
+            "subtitle",
+            "actionTitle",
+            "condensed",
+            "onAction"
+        ],
+        "StopwatchDisplay": [
+            "onToggle"
+        ],
+        "StorageMeter": [
+            "used",
+            "total",
+            "unit",
+            "segments",
+            "segmentValues",
+            "actionTitle",
+            "onAction"
+        ],
+        "StoreCard": [
+            "name",
+            "category",
+            "rating",
+            "reviews",
+            "verified",
+            "open",
+            "onTap"
+        ],
+        "StoryViewer": [
+            "segments",
+            "captions",
+            "onClose"
+        ],
+        "StreakCalendar": [
+            "days",
+            "activeDays",
+            "today",
+            "streak",
+            "onSelect"
+        ],
+        "SubscriptionRow": [
+            "name",
+            "detail",
+            "price",
+            "status",
+            "onManage"
+        ],
+        "SubtaskList": [
+            "items",
+            "done",
+            "onToggle"
+        ],
+        "SurveyScale": [
+            "question",
+            "lowLabel",
+            "highLabel",
+            "onSelect",
+            "onSkip"
+        ],
+        "SwipeAction": [
+            "title",
+            "onAction",
+            "destructive",
+            "content"
+        ],
+        "SyncIndicator": [
+            "state",
+            "detail"
+        ],
+        "SystemMessageRow": [
+            "text",
+            "icon",
+            "actionTitle",
+            "onAction"
+        ],
+        "Table": [
+            "columns",
+            "rows",
+            "selectable",
+            "emptyMessage"
+        ],
+        "TagsInput": [
+            "tags",
+            "placeholder",
+            "error"
+        ],
+        "TaskRow": [
+            "title",
+            "due",
+            "priority",
+            "overdue",
+            "done",
+            "onToggle"
+        ],
+        "Terminal": [
+            "lines",
+            "title"
+        ],
+        "TestResultRow": [
+            "name",
+            "suite",
+            "status",
+            "duration",
+            "message"
+        ],
+        "TextArea": [
+            "value",
+            "placeholder",
+            "limit"
+        ],
+        "TextField": [
+            "placeholder",
+            "value",
+            "onAttach",
+            "onSend"
+        ],
+        "ThreadLine": [
+            "initials",
+            "activeIndex",
+            "tail"
+        ],
+        "TimePicker": [
+            "hour",
+            "minute",
+            "use24Hour"
+        ],
+        "TimeSlotGrid": [
+            "slots",
+            "selected",
+            "unavailable",
+            "onSelect"
+        ],
+        "Timeline": [
+            "events",
+            "compact"
+        ],
+        "TimerRing": [
+            "progress",
+            "time",
+            "label",
+            "running",
+            "countdown",
+            "onToggle"
+        ],
+        "TipSelector": [
+            "bill",
+            "percentages",
+            "currency",
+            "initialPercent",
+            "onSelect"
+        ],
+        "Toast": [
+            "text",
+            "kind",
+            "visible",
+            "actionTitle",
+            "onAction",
+            "onDismiss"
+        ],
+        "Toggle": [
+            "label",
+            "checked"
+        ],
+        "TokenIcon": [
+            "symbol",
+            "badge",
+            "compact",
+            "large",
+            "selected",
+            "enabled",
+            "onTap"
+        ],
+        "ToolbarBar": [
+            "title",
+            "actions",
+            "backTitle",
+            "onBack",
+            "onAction"
+        ],
+        "Tooltip": [
+            "text",
+            "content"
+        ],
+        "TopBar": [
+            "compact",
+            "scrolled",
+            "leading",
+            "trailing"
+        ],
+        "TraceSpan": [
+            "service",
+            "operation",
+            "duration",
+            "start",
+            "width",
+            "error",
+            "onSelect"
+        ],
+        "TrackingCard": [
+            "carrier",
+            "eta",
+            "steps",
+            "current",
+            "onAdvance"
+        ],
+        "TransactionRow": [
+            "title",
+            "subtitle",
+            "amount",
+            "incoming",
+            "pending",
+            "icon",
+            "onTap"
+        ],
+        "TreeView": [
+            "roots",
+            "initiallyExpanded",
+            "selected"
+        ],
+        "TripCard": [
+            "origin",
+            "destination",
+            "dates",
+            "status",
+            "details",
+            "onToggle"
+        ],
+        "TwoFactorRow": [
+            "method",
+            "detail",
+            "enabled",
+            "enabledInitially",
+            "onToggle"
+        ],
+        "TypingDots": [
+            "paused"
+        ],
+        "UnitField": [
+            "label",
+            "value",
+            "unit",
+            "units",
+            "onUnitChange"
+        ],
+        "UpdatePrompt": [
+            "version",
+            "notes",
+            "onLater",
+            "onUpdate"
+        ],
+        "UploadProgress": [
+            "fileName",
+            "size",
+            "progress",
+            "onPause",
+            "onCancel"
+        ],
+        "UsageCard": [
+            "title",
+            "used",
+            "limit",
+            "unit",
+            "actionTitle",
+            "loading",
+            "onAction"
+        ],
+        "VerifiedMark": [
+            "size",
+            "muted",
+            "outline",
+            "enabled",
+            "onTap"
+        ],
+        "VideoPlayer": [
+            "title",
+            "duration",
+            "time",
+            "state"
+        ],
+        "VoiceNoteBubble": [
+            "duration",
+            "progress",
+            "outgoing",
+            "playing",
+            "onPlay"
+        ],
+        "VoiceWaveform": [
+            "levels",
+            "progress",
+            "playing",
+            "duration",
+            "onTogglePlay",
+            "onSeek"
+        ],
+        "WaterTracker": [
+            "count",
+            "goal",
+            "onCountChange"
+        ],
+        "WebViewFrame": [
+            "url",
+            "onStateChange"
+        ],
+        "WebhookRow": [
+            "url",
+            "events",
+            "active",
+            "onToggle"
+        ],
+        "WeekStrip": [
+            "days",
+            "dates",
+            "selectedIndex",
+            "onSelect",
+            "marked"
+        ],
+        "WishlistButton": [
+            "saved",
+            "label",
+            "onToggle"
+        ],
+        "WizardHeader": [
+            "title",
+            "step",
+            "total",
+            "subtitle",
+            "onBack",
+            "onClose"
+        ],
+        "Wordmark": [
+            "name",
+            "glyph",
+            "compact",
+            "enabled",
+            "onTap"
+        ],
+        "WorkoutRow": [
+            "icon",
+            "title",
+            "duration",
+            "calories",
+            "distance",
+            "detail",
+            "expandedInitially",
+            "onToggle"
+        ]
     }
 }

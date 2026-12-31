@@ -1,6 +1,116 @@
-{ "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Component spec", "type": "object", "required": ["name", "platforms", "variants", "tokens"],
-  "properties": { "name": { "type": "string" }, "description": { "type": "string" },
-    "platforms": { "type": "array", "items": { "type": "string", "enum": ["apple", "android"] }, "minItems": 2 },
-    "variants": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "tokens": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "states": { "type": "array", "items": { "type": "string" } } } }
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Component spec",
+  "type": "object",
+  "required": [
+    "name",
+    "platforms",
+    "variants",
+    "tokens"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "apple",
+          "android"
+        ]
+      },
+      "minItems": 2
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "api": {
+      "type": "object",
+      "required": [
+        "params"
+      ],
+      "properties": {
+        "params": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type",
+              "required"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "default": {},
+              "apple": {
+                "type": "string"
+              },
+              "android": {
+                "type": "string"
+              },
+              "onChange": {
+                "type": "string"
+              },
+              "binding": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "platformOnly": {
+          "type": "object",
+          "properties": {
+            "apple": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "android": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

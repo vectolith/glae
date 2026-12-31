@@ -56,6 +56,16 @@ Components by group, as they appear on the showcase page.
 5. Run `python3 tools/gen_showcase.py` to refresh `assets/showcase-data.js` (descriptions, tokens, states, SwiftUI and Compose usage snippets and samples). Commit the regenerated file.
 6. Update `CHANGELOG.md`.
 
+## API parity
+
+Every component keeps one API across SwiftUI and Compose. Each spec carries an `api.params` list that is the contract: parameter names, order, canonical types, required/optional state, defaults and callback names must match on both platforms. `tools/check_platform_parity.py` rebuilds that list from the sources and fails CI on any drift.
+
+- Swift closure labels and Compose callback parameters use the same `onX` names (`onTap`, `onSelect`, `onChange`). Content closures (`content`, `leading`, `trailing`, `sidebar`, `detail`, `bar`) are exempt.
+- SwiftUI uses `Binding<T>` where Compose takes a value plus a callback. That is the one intentional idiom difference: the spec entry carries `"binding": true` and names the Compose callback in `"onChange"` (or the Swift parameter in `"apple"` when the names differ). Modal presentation bindings (`isPresented`) map to the Compose dismiss callback named in `"android"`.
+- Platform-only parameters are listed under `api.platformOnly`; Android's explicit `enabled` parameter and `PullToRefresh.state` are the only current entries.
+- Shared enum / value types use a nested Swift enum or a top-level `VL…` type on each platform; the canonical type is recorded in the spec.
+- `python3 tools/gen_api_specs.py` refreshes every spec `api` block, both adapter `api` maps and this contract from the sources.
+
 ## Checks
 
 ```

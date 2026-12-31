@@ -1,8 +1,1 @@
-{
-  "name": "BottomNav",
-  "description": "Floating Liquid Glass navigation pill for any app: 2 or more destinations with icons, optional labels, count badges or dots, one active item, disabled items and press feedback.",
-  "platforms": ["apple", "android"],
-  "variants": ["icon-only", "labeled"],
-  "tokens": ["glass.fill", "glass.edge", "glass.sheen", "glass.shadow", "glass.blur", "color.white", "color.black", "color.mute", "color.surface2", "color.line", "radius.pill", "motion.fast", "space.1", "space.2", "space.3", "typography.caption", "icon.medium", "opacity.disabled"],
-  "states": ["default", "selected", "pressed", "disabled", "with-badge", "with-dot"]
-}
+{"name":"BottomNav","description":"Floating Liquid Glass navigation pill for any app: 2 or more destinations with icons, optional labels, count badges or dots, one active item, disabled items and press feedback.","platforms":["apple","android"],"variants":["icon-only","labeled"],"tokens":["glass.fill","glass.edge","glass.sheen","glass.shadow","glass.blur","color.white","color.black","color.mute","color.surface2","color.line","radius.pill","motion.fast","space.1","space.2","space.3","typography.caption","icon.medium","opacity.disabled"],"states":["default","selected","pressed","disabled","with-badge","with-dot"],"api":{"params":[{"name":"items","type":"List<VLNavItem>","required":true},{"name":"selected","type":"Int","required":true,"apple":"selection","binding":true,"onChange":"onSelect"},{"name":"style","type":"VLBottomNavStyle","required":false,"default":"enum:automatic"}],"notes":["Apple uses SwiftUI Binding<T>; Android uses a value plus onChange callback."],"platformOnly":{"apple":[],"android":[{"name":"enabled","type":"Bool","required":false,"default":true,"note":"Android exposes enabled explicitly; Apple uses SwiftUI .disabled()."}]}}}
