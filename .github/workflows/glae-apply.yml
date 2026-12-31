@@ -2,9 +2,6 @@ name: glae-apply
 on:
   workflow_dispatch:
     inputs:
-      url:
-        description: tarball url
-        required: true
       msg:
         description: commit message
         required: true
@@ -14,7 +11,6 @@ jobs:
   apply:
     runs-on: ubuntu-latest
     env:
-      TARBALL_URL: ${{ inputs.url }}
       COMMIT_MSG: ${{ inputs.msg }}
     steps:
       - uses: actions/checkout@v7
@@ -27,8 +23,7 @@ jobs:
       - name: Apply
         run: |
           set -e
-          curl -fsSL "$TARBALL_URL" -o /tmp/batch.tgz
-          tar xzf /tmp/batch.tgz -C .
+          if [ -f tools/_apply_batch.py ]; then python3 tools/_apply_batch.py; fi
       - name: Generate
         run: |
           set -e
