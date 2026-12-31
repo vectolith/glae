@@ -17,8 +17,11 @@ jobs:
       - run: python3 tools/validate_specs.py
       - run: python3 tools/check_platform_parity.py
       - run: python3 tools/check_token_drift.py
+      - run: python3 tools/check_quality.py
       - run: python3 tools/gen_icons.py --check
       - run: python3 tools/gen_showcase.py --check
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
 
   showcase:
     runs-on: ubuntu-latest
