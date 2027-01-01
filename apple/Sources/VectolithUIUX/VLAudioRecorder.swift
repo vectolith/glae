@@ -66,10 +66,10 @@ public struct VLAudioRecorder: View {
 
             VStack(spacing: 2) {
                 Text(clock(elapsed))
-                    .font(.system(size: VLTypography.title, weight: .semibold, design: .monospaced))
+                    .vlFont(VLTypography.title, weight: .semibold, design: .monospaced)
                     .foregroundStyle(atLimit ? theme.danger : theme.ink)
                 Text(statusText)
-                    .font(.system(size: VLTypography.caption))
+                    .vlFont(VLTypography.caption)
                     .foregroundStyle(phase == .recording ? theme.danger : theme.inkMuted)
             }
             .accessibilityElement(children: .combine)
@@ -81,7 +81,7 @@ public struct VLAudioRecorder: View {
                         phase = phase == .recording ? .paused : .recording
                     } label: {
                         Image(systemName: phase == .recording ? "pause.fill" : "play.fill")
-                            .font(.system(size: VLIcon.medium, weight: .semibold))
+                            .vlFont(VLIcon.medium, weight: .semibold)
                             .foregroundStyle(theme.ink)
                             .frame(width: 44, height: 44)
                             .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }
@@ -95,7 +95,7 @@ public struct VLAudioRecorder: View {
                             .fill(busy ? theme.danger : theme.accent)
                             .frame(width: 56, height: 56)
                         Image(systemName: busy ? "stop.fill" : "mic.fill")
-                            .font(.system(size: VLIcon.large, weight: .semibold))
+                            .vlFont(VLIcon.large, weight: .semibold)
                             .foregroundStyle(busy ? theme.onDanger : theme.onAccent)
                     }
                 }

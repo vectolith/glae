@@ -33,7 +33,7 @@ public struct VLCallParticipantTile: View {
                     ZStack {
                         Circle().fill(theme.surfaceRaised)
                         Text(String(name.prefix(1)))
-                            .font(.system(size: VLTypography.title, weight: .bold))
+                            .vlFont(VLTypography.title, weight: .bold)
                             .foregroundStyle(theme.ink)
                     }
                     .frame(width: 56, height: 56)

@@ -37,11 +37,14 @@ public struct VLProgressRing: View {
             }
             if let label {
                 Text(label)
-                    .font(.system(size: VLTypography.caption, weight: .semibold))
+                    .vlFont(VLTypography.caption, weight: .semibold)
                     .monospacedDigit()
                     .foregroundStyle(theme.ink)
             }
         }
         .frame(width: size, height: size)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label ?? "Progress")
+        .accessibilityValue(value.map { "\(Int(max(0, min(1, $0)) * 100)) percent" } ?? "Loading")
     }
 }

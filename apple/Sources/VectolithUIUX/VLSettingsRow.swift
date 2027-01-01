@@ -39,7 +39,7 @@ public struct VLSettingsRow: View {
         HStack(spacing: VLSpace.s3) {
             if !icon.isEmpty {
                 Text(icon)
-                    .font(.system(size: VLTypography.caption, weight: .semibold))
+                    .vlFont(VLTypography.caption, weight: .semibold)
                     .foregroundStyle(theme.ink)
                     .frame(width: 32, height: 32)
                     .background(theme.surfaceRaised, in: RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous))
@@ -89,7 +89,7 @@ public struct VLSettingsRow: View {
                 .accessibilityAddTraits(isOn.wrappedValue ? [.isSelected] : [])
             } else if showsChevron && onTap != nil {
                 Image(systemName: "chevron.right")
-                    .font(.system(size: VLIcon.small, weight: .semibold))
+                    .vlFont(VLIcon.small, weight: .semibold)
                     .foregroundStyle(theme.inkMuted)
                     .accessibilityHidden(true)
             }

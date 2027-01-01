@@ -27,11 +27,13 @@ public struct VLMessageBubble: View {
             }
             if !sent { Spacer(minLength: 40) }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(sent ? "You said: \(text)" : "They said: \(text)")
     }
 
     private var bubbleText: some View {
         Text(text)
-            .font(.system(size: VLTypography.body))
+            .vlFont(VLTypography.body)
             .padding(.horizontal, VLSpace.s4)
             .padding(.vertical, VLSpace.s3)
     }

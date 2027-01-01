@@ -45,7 +45,7 @@ public struct VLPullToRefresh<Content: View>: View {
                 .accessibilityLabel("Refreshing")
         } else {
             Image(systemName: "arrow.down")
-                .font(.system(size: VLIcon.medium, weight: .semibold))
+                .vlFont(VLIcon.medium, weight: .semibold)
                 .foregroundStyle(theme.inkMuted)
                 .rotationEffect(.degrees(Double(progress) * 180))
                 .opacity(Double(min(1, progress * 2)))

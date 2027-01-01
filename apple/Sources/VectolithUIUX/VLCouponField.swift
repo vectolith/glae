@@ -53,7 +53,7 @@ public struct VLCouponField: View {
             if let message {
                 HStack(spacing: VLSpace.s1) {
                     Image(systemName: status == .invalid ? "exclamationmark.circle" : (status == .applied ? "checkmark.circle" : "info.circle"))
-                        .font(.system(size: 11, weight: .semibold))
+                        .vlFont(11, weight: .semibold)
                         .foregroundStyle(status == .invalid ? theme.danger : (status == .applied ? theme.accent : theme.inkMuted))
                         .accessibilityHidden(true)
                     Text(message)

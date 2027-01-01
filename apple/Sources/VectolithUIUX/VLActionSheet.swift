@@ -36,10 +36,10 @@ public struct VLActionSheet: View {
                                 if title != nil || message != nil {
                                     VStack(spacing: 2) {
                                         if let title {
-                                            Text(title).font(.system(size: 12, weight: .semibold)).foregroundStyle(theme.ink)
+                                            Text(title).vlFont(12, weight: .semibold).foregroundStyle(theme.ink)
                                         }
                                         if let message {
-                                            Text(message).font(.system(size: 11)).foregroundStyle(theme.inkMuted)
+                                            Text(message).vlFont(11).foregroundStyle(theme.inkMuted)
                                         }
                                     }
                                     .frame(maxWidth: .infinity)
@@ -56,7 +56,7 @@ public struct VLActionSheet: View {
                                         actions[index].action()
                                     } label: {
                                         Text(actions[index].title)
-                                            .font(.system(size: VLTypography.body, weight: .semibold))
+                                            .vlFont(VLTypography.body, weight: .semibold)
                                             .foregroundStyle(actions[index].destructive ? theme.danger : theme.ink)
                                             .frame(maxWidth: .infinity, minHeight: 48)
                                             .contentShape(Rectangle())
@@ -72,7 +72,7 @@ public struct VLActionSheet: View {
                                 isPresented = false
                             } label: {
                                 Text("Cancel")
-                                    .font(.system(size: VLTypography.body, weight: .semibold))
+                                    .vlFont(VLTypography.body, weight: .semibold)
                                     .foregroundStyle(theme.ink)
                                     .frame(maxWidth: .infinity, minHeight: 48)
                                     .contentShape(Rectangle())
@@ -85,6 +85,8 @@ public struct VLActionSheet: View {
                     .padding(.horizontal, VLSpace.s3)
                     .padding(.bottom, VLSpace.s6)
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilityAddTraits(.isModal)
             }
             .zIndex(Double(VLZ.sheet))
         }

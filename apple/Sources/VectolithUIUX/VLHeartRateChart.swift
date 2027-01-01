@@ -45,7 +45,7 @@ public struct VLHeartRateChart: View {
             HStack(spacing: VLSpace.s2) {
                 VLIconView(.monitorHeart, size: VLIcon.medium, tint: theme.ink)
                 Text("Heart rate")
-                    .font(.system(size: VLTypography.body, weight: .semibold))
+                    .vlFont(VLTypography.body, weight: .semibold)
                     .foregroundStyle(theme.ink)
                 Spacer()
                 HStack(spacing: 4) {

@@ -38,7 +38,7 @@ public struct VLRetryBanner: View {
     public var body: some View {
         HStack(spacing: VLSpace.s3) {
             Image(systemName: symbol)
-                .font(.system(size: VLIcon.medium))
+                .vlFont(VLIcon.medium)
                 .foregroundStyle(iconTone)
                 .accessibilityHidden(true)
             Text(message)
@@ -61,7 +61,7 @@ public struct VLRetryBanner: View {
             if let onDismiss {
                 Button(action: onDismiss) {
                     Image(systemName: "xmark")
-                        .font(.system(size: VLIcon.small, weight: .semibold))
+                        .vlFont(VLIcon.small, weight: .semibold)
                         .foregroundStyle(theme.inkMuted)
                         .frame(width: 44, height: 44)
                 }

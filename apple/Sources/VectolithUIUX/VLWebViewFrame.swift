@@ -29,14 +29,14 @@ public struct VLWebViewFrame: View {
                 GlassEffectContainer(spacing: VLSpace.s2) {
                     VLGlassSurface(.surface) {
                         VStack(spacing: VLSpace.s2) {
-                            Text("Could not load page").font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(theme.ink)
-                            Text(URL(string: url)?.host ?? "").font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+                            Text("Could not load page").vlFont(VLTypography.body, weight: .semibold).foregroundStyle(theme.ink)
+                            Text(URL(string: url)?.host ?? "").vlFont(VLTypography.caption).foregroundStyle(theme.inkMuted)
                             Button {
                                 failed = false
                                 isLoading = true
                                 reloadToken += 1
                             } label: {
-                                Text("Retry").font(.system(size: VLTypography.caption, weight: .semibold))
+                                Text("Retry").vlFont(VLTypography.caption, weight: .semibold)
                                     .foregroundStyle(theme.onAccent).padding(.horizontal, 14).frame(minHeight: 44)
                                     .background(theme.accent, in: Capsule())
                             }

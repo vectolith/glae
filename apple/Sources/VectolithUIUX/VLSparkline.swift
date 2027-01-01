@@ -80,7 +80,7 @@ public struct VLSparkline: View {
             if !delta.isEmpty && !loading {
                 HStack(spacing: VLSpace.s1) {
                     Image(systemName: positive ? "arrow.up.right" : "arrow.down.right")
-                        .font(.system(size: VLIcon.small, weight: .semibold))
+                        .vlFont(VLIcon.small, weight: .semibold)
                     Text(delta)
                         .font(.system(size: captionSize, weight: .semibold))
                         .monospacedDigit()

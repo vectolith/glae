@@ -27,9 +27,9 @@ public struct VLMascot: View {
             .frame(width: 40, height: 40)
             .offset(y: float ? -2 : 2)
             VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(theme.ink)
+                Text(name).vlFont(VLTypography.body, weight: .semibold).foregroundStyle(theme.ink)
                 if !status.isEmpty {
-                    Text(status).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+                    Text(status).vlFont(VLTypography.caption).foregroundStyle(theme.inkMuted)
                 }
             }
             Spacer(minLength: 0)

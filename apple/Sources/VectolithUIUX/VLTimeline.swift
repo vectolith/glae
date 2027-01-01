@@ -50,10 +50,10 @@ public struct VLTimeline: View {
                             .font(.system(size: compact ? VLTypography.caption : VLTypography.body, weight: .semibold))
                             .foregroundStyle(event.active || event.done ? theme.ink : theme.inkBody)
                         if let detail = event.detail, !compact {
-                            Text(detail).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+                            Text(detail).vlFont(VLTypography.caption).foregroundStyle(theme.inkMuted)
                         }
                         Text(event.time)
-                            .font(.system(size: VLTypography.caption)).monospacedDigit()
+                            .vlFont(VLTypography.caption).monospacedDigit()
                             .foregroundStyle(theme.inkMuted)
                     }
                     .padding(.bottom, index < events.count - 1 ? (compact ? VLSpace.s3 : VLSpace.s4) : 0)

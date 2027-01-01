@@ -24,9 +24,9 @@ public struct VLAccountChip: View {
                 HStack(spacing: 6) {
                     Circle().fill(theme.surfaceRaised).frame(width: 18, height: 18)
                         .overlay { Circle().strokeBorder(theme.line, lineWidth: 1) }
-                    Text(short).font(.system(size: VLTypography.caption, weight: .semibold)).monospaced().foregroundStyle(theme.ink)
+                    Text(short).vlFont(VLTypography.caption, weight: .semibold).monospaced().foregroundStyle(theme.ink)
                     Image(systemName: "chevron.down")
-                        .font(.system(size: 9, weight: .semibold))
+                        .vlFont(9, weight: .semibold)
                         .foregroundStyle(theme.inkMuted)
                         .rotationEffect(.degrees(open ? 180 : 0))
                 }

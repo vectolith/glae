@@ -38,7 +38,7 @@ public struct VLGoalRing: View {
             VStack(spacing: 2) {
                 if clamped >= 1 {
                     Image(systemName: "checkmark")
-                        .font(.system(size: VLIcon.large, weight: .bold))
+                        .vlFont(VLIcon.large, weight: .bold)
                         .foregroundStyle(theme.ink)
                 } else {
                     Text("\(Int((clamped * 100).rounded()))%")

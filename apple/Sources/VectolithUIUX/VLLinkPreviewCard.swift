@@ -31,7 +31,7 @@ public struct VLLinkPreviewCard: View {
                 RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous)
                     .fill(theme.surfaceRaised)
                 Image(systemName: "link")
-                    .font(.system(size: VLIcon.large))
+                    .vlFont(VLIcon.large)
                     .foregroundStyle(theme.inkMuted)
             }
             .frame(width: 60, height: 60)

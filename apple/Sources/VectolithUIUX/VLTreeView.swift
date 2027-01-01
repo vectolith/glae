@@ -51,7 +51,7 @@ public struct VLTreeView: View {
                 HStack(spacing: VLSpace.s2) {
                     if leaf {
                         Image(systemName: "doc")
-                            .font(.system(size: VLIcon.small))
+                            .vlFont(VLIcon.small)
                             .foregroundStyle(theme.inkMuted)
                             .frame(width: 28)
                             .accessibilityHidden(true)
@@ -62,7 +62,7 @@ public struct VLTreeView: View {
                             }
                         } label: {
                             Image(systemName: open ? "chevron.down" : "chevron.right")
-                                .font(.system(size: VLIcon.small, weight: .semibold))
+                                .vlFont(VLIcon.small, weight: .semibold)
                                 .foregroundStyle(theme.inkMuted)
                                 .frame(width: 28, height: 44)
                         }
@@ -70,7 +70,7 @@ public struct VLTreeView: View {
                         .accessibilityLabel(open ? "Collapse \(row.node.title)" : "Expand \(row.node.title)")
                     }
                     Text(row.node.title)
-                        .font(.system(size: VLTypography.body, weight: on ? .semibold : .regular))
+                        .vlFont(VLTypography.body, weight: on ? .semibold : .regular)
                         .foregroundStyle(on ? theme.ink : theme.inkBody)
                         .lineLimit(1)
                     Spacer(minLength: 0)

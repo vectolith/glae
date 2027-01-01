@@ -100,7 +100,7 @@ public struct VLCopyField: View {
             }
         } label: {
             Image(systemName: error ? "exclamationmark" : (copied ? "checkmark" : "doc.on.doc"))
-                .font(.system(size: VLIcon.medium, weight: .semibold))
+                .vlFont(VLIcon.medium, weight: .semibold)
                 .foregroundStyle(error ? theme.danger : theme.onAccent)
                 .frame(width: 44, height: 44)
                 .background((error ? theme.danger : theme.accent), in: Circle())

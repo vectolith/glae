@@ -35,8 +35,8 @@ public struct VLDropdownMenu: View {
                     withAnimation(VLMotion.easing) { open.toggle() }
                 } label: {
                     HStack(spacing: VLSpace.s2) {
-                        Text(title).font(.system(size: VLTypography.body, weight: .semibold))
-                        Image(systemName: "chevron.down").font(.system(size: VLIcon.small, weight: .semibold))
+                        Text(title).vlFont(VLTypography.body, weight: .semibold)
+                        Image(systemName: "chevron.down").vlFont(VLIcon.small, weight: .semibold)
                             .rotationEffect(.degrees(open ? 180 : 0))
                     }
                     .foregroundStyle(theme.ink)
@@ -59,9 +59,9 @@ public struct VLDropdownMenu: View {
                                 withAnimation(VLMotion.easing) { open = false }
                             } label: {
                                 HStack {
-                                    Text(items[index]).font(.system(size: VLTypography.caption))
+                                    Text(items[index]).vlFont(VLTypography.caption)
                                     Spacer()
-                                    if selectedIndex == index { Image(systemName: "checkmark").font(.system(size: VLIcon.small, weight: .semibold)) }
+                                    if selectedIndex == index { Image(systemName: "checkmark").vlFont(VLIcon.small, weight: .semibold) }
                                 }
                                 .foregroundStyle(theme.ink)
                                 .padding(.horizontal, VLSpace.s3)

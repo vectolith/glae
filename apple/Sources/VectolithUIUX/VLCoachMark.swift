@@ -54,7 +54,7 @@ public struct VLCoachMark: View {
                     VStack(alignment: .leading, spacing: VLSpace.s2) {
                         HStack(spacing: VLSpace.s2) {
                             Text("Step \(step) of \(total)")
-                                .font(.system(size: VLTypography.caption, weight: .semibold))
+                                .vlFont(VLTypography.caption, weight: .semibold)
                                 .foregroundStyle(theme.inkMuted)
                                 .monospacedDigit()
                             Spacer(minLength: 0)
@@ -68,16 +68,16 @@ public struct VLCoachMark: View {
                             .accessibilityHidden(true)
                         }
                         Text(title)
-                            .font(.system(size: VLTypography.body, weight: .semibold))
+                            .vlFont(VLTypography.body, weight: .semibold)
                             .foregroundStyle(theme.ink)
                         Text(message)
-                            .font(.system(size: VLTypography.caption))
+                            .vlFont(VLTypography.caption)
                             .foregroundStyle(theme.inkBody)
                             .fixedSize(horizontal: false, vertical: true)
                         HStack(spacing: VLSpace.s2) {
                             Button(action: onSkip) {
                                 Text("Skip")
-                                    .font(.system(size: VLTypography.caption, weight: .semibold))
+                                    .vlFont(VLTypography.caption, weight: .semibold)
                                     .foregroundStyle(theme.inkMuted)
                                     .frame(minWidth: 44, minHeight: 44)
                             }
@@ -86,7 +86,7 @@ public struct VLCoachMark: View {
                             Spacer(minLength: 0)
                             Button(action: onNext) {
                                 Text(isLast ? "Done" : nextTitle)
-                                    .font(.system(size: VLTypography.caption, weight: .semibold))
+                                    .vlFont(VLTypography.caption, weight: .semibold)
                                     .foregroundStyle(theme.onAccent)
                                     .padding(.horizontal, VLSpace.s4)
                                     .frame(minHeight: 44)

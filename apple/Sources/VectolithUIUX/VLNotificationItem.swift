@@ -39,7 +39,7 @@ public struct VLNotificationItem: View {
                 Circle().fill(theme.surfaceRaised)
                 Circle().strokeBorder(theme.line, lineWidth: 1)
                 Text(initial)
-                    .font(.system(size: 13, weight: .semibold))
+                    .vlFont(13, weight: .semibold)
                     .foregroundStyle(theme.ink)
             }
             .frame(width: 36, height: 36)
@@ -47,7 +47,7 @@ public struct VLNotificationItem: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: VLSpace.s2) {
                     Text(title)
-                        .font(.system(size: VLTypography.body, weight: .semibold))
+                        .vlFont(VLTypography.body, weight: .semibold)
                         .foregroundStyle(theme.ink)
                         .lineLimit(1)
                     if unread {
@@ -56,19 +56,19 @@ public struct VLNotificationItem: View {
                     }
                     Spacer(minLength: VLSpace.s2)
                     Text(time)
-                        .font(.system(size: VLTypography.caption))
+                        .vlFont(VLTypography.caption)
                         .monospacedDigit()
                         .foregroundStyle(theme.inkMuted)
                 }
                 Text(body)
-                    .font(.system(size: VLTypography.caption))
+                    .vlFont(VLTypography.caption)
                     .foregroundStyle(theme.inkBody)
                     .lineLimit(2)
                 if let actionTitle, let onAction {
                     Button { onAction() } label: {
                         VLGlassSurface(.pill, interactive: true) {
                             Text(actionTitle)
-                                .font(.system(size: VLTypography.caption, weight: .semibold))
+                                .vlFont(VLTypography.caption, weight: .semibold)
                                 .foregroundStyle(theme.ink)
                                 .padding(.horizontal, VLSpace.s3)
                                 .frame(minHeight: 44)

@@ -29,12 +29,12 @@ public struct VLScrollableTabs: View {
                             VStack(spacing: 4) {
                                 HStack(spacing: 5) {
                                     Text(tabs[index])
-                                        .font(.system(size: 13, weight: on ? .semibold : .regular))
+                                        .vlFont(13, weight: on ? .semibold : .regular)
                                         .foregroundStyle(on ? theme.ink : theme.inkMuted)
                                         .lineLimit(1)
                                     if index < counts.count, let count = counts[index], !count.isEmpty {
                                         Text(count)
-                                            .font(.system(size: VLTypography.numeric, weight: .semibold))
+                                            .vlFont(VLTypography.numeric, weight: .semibold)
                                             .monospacedDigit()
                                             .foregroundStyle(on ? theme.onAccent : theme.inkMuted)
                                             .padding(.horizontal, 6)

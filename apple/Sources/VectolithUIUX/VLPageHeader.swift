@@ -49,7 +49,7 @@ public struct VLPageHeader: View {
                     Button(action: onBack) {
                         HStack(spacing: 4) {
                             Image(systemName: "chevron.left")
-                                .font(.system(size: VLIcon.small, weight: .semibold))
+                                .vlFont(VLIcon.small, weight: .semibold)
                             Text(backTitle)
                                 .font(.system(size: bodySize, weight: .medium))
                         }

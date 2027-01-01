@@ -40,14 +40,14 @@ public struct VLPinPad: View {
                 ForEach(keys, id: \.self) { key in
                     if key == "del" {
                         Button { if !pin.isEmpty { pin.removeLast() } } label: {
-                            Image(systemName: "delete.left").font(.system(size: VLIcon.large))
+                            Image(systemName: "delete.left").vlFont(VLIcon.large)
                                 .frame(maxWidth: .infinity, minHeight: 52)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Delete digit")
                     } else if !key.isEmpty {
                         Button { tap(key) } label: {
-                            Text(key).font(.system(size: VLTypography.title, weight: .semibold))
+                            Text(key).vlFont(VLTypography.title, weight: .semibold)
                                 .frame(maxWidth: .infinity, minHeight: 52)
                                 .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }
                         }

@@ -9,6 +9,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
@@ -21,7 +24,15 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun VLProgressRing(value: Float?, size: Dp = 64.dp, lineWidth: Dp = 6.dp, label: String? = null) {
     val theme = LocalVLTheme.current
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size)) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(size)
+            .semantics {
+                contentDescription = label ?: "Progress"
+                stateDescription = value?.let { "${(it.coerceIn(0f, 1f) * 100).toInt()} percent" } ?: "Loading"
+            },
+    ) {
         Canvas(Modifier.fillMaxSize()) {
             val sw = lineWidth.toPx()
             val inset = sw / 2

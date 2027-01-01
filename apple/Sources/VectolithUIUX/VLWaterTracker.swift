@@ -30,7 +30,7 @@ public struct VLWaterTracker: View {
                 VLIconView(.waterDrop, size: VLIcon.medium, tint: theme.ink)
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Water")
-                        .font(.system(size: VLTypography.body, weight: .semibold))
+                        .vlFont(VLTypography.body, weight: .semibold)
                         .foregroundStyle(theme.ink)
                     Text("\(count) of \(goal) glasses")
                         .font(.system(size: captionSize))

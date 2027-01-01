@@ -35,7 +35,7 @@ public struct VLFolderRow: View {
             } label: {
                 HStack(spacing: VLSpace.s3) {
                     Image(systemName: expanded ? "chevron.down" : "chevron.right")
-                        .font(.system(size: 12, weight: .semibold))
+                        .vlFont(12, weight: .semibold)
                         .foregroundStyle(theme.inkMuted)
                         .frame(width: 20)
                         .accessibilityHidden(true)

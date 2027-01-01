@@ -35,7 +35,7 @@ public struct VLWizardHeader: View {
                 if let onBack {
                     Button(action: onBack) {
                         Image(systemName: "chevron.left")
-                            .font(.system(size: VLIcon.medium, weight: .semibold))
+                            .vlFont(VLIcon.medium, weight: .semibold)
                             .foregroundStyle(theme.ink)
                             .frame(width: 44, height: 44)
                     }
@@ -62,7 +62,7 @@ public struct VLWizardHeader: View {
                 if let onClose {
                     Button(action: onClose) {
                         Image(systemName: "xmark")
-                            .font(.system(size: VLIcon.small, weight: .semibold))
+                            .vlFont(VLIcon.small, weight: .semibold)
                             .foregroundStyle(theme.inkMuted)
                             .frame(width: 44, height: 44)
                     }

@@ -47,7 +47,7 @@ public struct VLSortableChipRow: View {
                     } label: {
                         HStack(spacing: VLSpace.s1) {
                             Image(systemName: "line.3.horizontal")
-                                .font(.system(size: 10, weight: .semibold))
+                                .vlFont(10, weight: .semibold)
                                 .foregroundStyle(on ? theme.onAccent.opacity(0.7) : theme.inkMuted)
                             Text(item)
                                 .font(.system(size: captionSize, weight: .semibold))

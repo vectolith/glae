@@ -43,7 +43,7 @@ public struct VLProductCard: View {
                         .frame(height: 120)
                         .overlay(
                             Image(systemName: "bag")
-                                .font(.system(size: 30, weight: .regular))
+                                .vlFont(30, weight: .regular)
                                 .foregroundStyle(theme.inkMuted)
                         )
                         .accessibilityHidden(true)

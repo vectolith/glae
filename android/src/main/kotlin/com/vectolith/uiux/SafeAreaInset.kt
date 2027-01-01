@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 
@@ -30,13 +32,13 @@ fun VLSafeAreaInset(
 ) {
     val horizontalBar = edge == VLSafeAreaInsetEdge.Top || edge == VLSafeAreaInsetEdge.Bottom
     if (horizontalBar) {
-        Column(modifier.fillMaxSize()) {
+        Column(modifier.fillMaxSize().semantics { contentDescription = "Inset bar" }) {
             if (visible && edge == VLSafeAreaInsetEdge.Top) vlInsetBar(horizontal = true, trailing = false, bar = bar)
             Box(Modifier.weight(1f).fillMaxWidth()) { content() }
             if (visible && edge == VLSafeAreaInsetEdge.Bottom) vlInsetBar(horizontal = true, trailing = true, bar = bar)
         }
     } else {
-        Row(modifier.fillMaxSize()) {
+        Row(modifier.fillMaxSize().semantics { contentDescription = "Inset bar" }) {
             if (visible && edge == VLSafeAreaInsetEdge.Leading) vlInsetBar(horizontal = false, trailing = false, bar = bar)
             Box(Modifier.weight(1f).fillMaxHeight()) { content() }
             if (visible && edge == VLSafeAreaInsetEdge.Trailing) vlInsetBar(horizontal = false, trailing = true, bar = bar)

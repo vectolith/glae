@@ -21,7 +21,7 @@ public struct VLSegmentedControl: View {
                     withAnimation(.easeOut(duration: VLMotion.normal)) { selection = index }
                 } label: {
                     Text(items[index])
-                        .font(.system(size: 12, weight: .semibold))
+                        .vlFont(12, weight: .semibold)
                         .foregroundStyle(on ? theme.onAccent : theme.inkMuted)
                         .lineLimit(1)
                         .padding(.horizontal, VLSpace.s2)

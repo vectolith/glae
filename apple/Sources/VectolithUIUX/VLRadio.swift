@@ -26,7 +26,7 @@ public struct VLRadio: View {
                     }
                 }
                 Text(label)
-                    .font(.system(size: VLTypography.body))
+                    .vlFont(VLTypography.body)
                     .foregroundStyle(selected ? theme.ink : theme.inkBody)
                 Spacer(minLength: 0)
             }

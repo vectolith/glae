@@ -33,7 +33,7 @@ public struct VLVoiceNoteBubble: View {
         HStack(spacing: VLSpace.s2) {
             Button(action: onPlay) {
                 Image(systemName: playing ? "pause.fill" : "play.fill")
-                    .font(.system(size: VLIcon.medium, weight: .semibold))
+                    .vlFont(VLIcon.medium, weight: .semibold)
                     .foregroundStyle(outgoing ? theme.accent : theme.onAccent)
                     .frame(width: 36, height: 36)
                     .background(outgoing ? theme.onAccent : theme.accent, in: Circle())

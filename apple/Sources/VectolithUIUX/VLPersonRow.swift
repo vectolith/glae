@@ -40,7 +40,7 @@ public struct VLPersonRow: View {
                         Circle().fill(theme.surfaceRaised)
                         Circle().strokeBorder(theme.line, lineWidth: VLStroke.hairline)
                         Text(String(name.prefix(1)))
-                            .font(.system(size: 13, weight: .semibold))
+                            .vlFont(13, weight: .semibold)
                             .foregroundStyle(theme.ink)
                     }
                     .frame(width: 40, height: 40)

@@ -24,7 +24,7 @@ public struct VLCalendar: View {
                         .accessibilityLabel("Previous month")
                     Spacer()
                     Text(month, format: .dateTime.month(.wide).year())
-                        .font(.system(size: VLTypography.title, weight: .semibold))
+                        .vlFont(VLTypography.title, weight: .semibold)
                         .foregroundStyle(theme.ink)
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
@@ -35,7 +35,7 @@ public struct VLCalendar: View {
                 .foregroundStyle(theme.ink)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: VLSpace.s1) {
                     ForEach(days.indices, id: \.self) { i in
-                        Text(days[i]).font(.system(size: VLTypography.caption, weight: .semibold))
+                        Text(days[i]).vlFont(VLTypography.caption, weight: .semibold)
                             .foregroundStyle(theme.inkMuted)
                     }
                     ForEach(Array(cells().enumerated()), id: \.offset) { _, day in
@@ -60,7 +60,7 @@ public struct VLCalendar: View {
             withAnimation(VLMotion.easing) { selection = day }
         } label: {
             Text("\(calendar.component(.day, from: day))")
-                .font(.system(size: VLTypography.caption, weight: .semibold))
+                .vlFont(VLTypography.caption, weight: .semibold)
                 .monospacedDigit()
                 .frame(minWidth: 36, minHeight: 36)
                 .foregroundStyle(selected ? theme.onAccent : theme.ink)

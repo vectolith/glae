@@ -26,11 +26,11 @@ public struct VLSearchBar: View {
             VLGlassSurface(.pill, interactive: true) {
                 HStack(spacing: VLSpace.s2) {
                     Image(systemName: "magnifyingglass")
-                        .font(.system(size: 14, weight: .medium))
+                        .vlFont(14, weight: .medium)
                         .foregroundStyle(focused ? theme.ink : theme.inkMuted)
                         .accessibilityHidden(true)
                     TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkMuted))
-                        .font(.system(size: 14))
+                        .vlFont(14)
                         .foregroundStyle(theme.ink)
                         .focused($focused)
                         .submitLabel(.search)
@@ -39,7 +39,7 @@ public struct VLSearchBar: View {
                     if !text.isEmpty {
                         Button { text = "" } label: {
                             Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 15))
+                                .vlFont(15)
                                 .foregroundStyle(theme.inkMuted)
                                 .frame(width: 44, height: 44)
                                 .contentShape(Rectangle())
@@ -65,7 +65,7 @@ public struct VLSearchBar: View {
                     focused = false
                     onCancel?()
                 }
-                .font(.system(size: 13, weight: .semibold))
+                .vlFont(13, weight: .semibold)
                 .foregroundStyle(theme.inkMuted)
                 .frame(minHeight: 44)
                 .buttonStyle(.plain)

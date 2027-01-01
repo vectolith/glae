@@ -21,7 +21,7 @@ public struct VLRating: View {
                     }
                 } label: {
                     Image(systemName: star <= value ? "star.fill" : "star")
-                        .font(.system(size: VLIcon.large))
+                        .vlFont(VLIcon.large)
                         .foregroundStyle(star <= value ? theme.ink : theme.inkMuted)
                         .frame(minWidth: 44, minHeight: 44)
                 }

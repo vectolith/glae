@@ -63,7 +63,7 @@ public struct VLStepList: View {
                         .strokeBorder(step.done || active ? Color.clear : theme.line, lineWidth: VLStroke.hairline)
                     if step.done {
                         Image(systemName: "checkmark")
-                            .font(.system(size: 10, weight: .bold))
+                            .vlFont(10, weight: .bold)
                             .foregroundStyle(theme.onAccent)
                     } else {
                         Text("\(index + 1)")

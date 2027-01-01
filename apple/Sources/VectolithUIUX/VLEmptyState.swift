@@ -51,7 +51,7 @@ public struct VLEmptyState: View {
     public var body: some View {
         VStack(spacing: VLSpace.s3) {
             Image(systemName: symbol)
-                .font(.system(size: VLIcon.xlarge, weight: .regular))
+                .vlFont(VLIcon.xlarge, weight: .regular)
                 .foregroundStyle(theme.inkMuted)
                 .accessibilityHidden(true)
             Text(message)
@@ -72,7 +72,7 @@ public struct VLEmptyState: View {
                                     .accessibilityHidden(true)
                             } else {
                                 Image(systemName: actionSymbol)
-                                    .font(.system(size: VLIcon.small, weight: .semibold))
+                                    .vlFont(VLIcon.small, weight: .semibold)
                             }
                             Text(actionTitle)
                                 .font(.system(size: bodySize, weight: .semibold))

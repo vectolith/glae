@@ -37,11 +37,11 @@ public struct VLSlider: View {
             if label != nil || valueLabel != nil {
                 HStack {
                     if let label {
-                        Text(label).font(.system(size: VLTypography.body)).foregroundStyle(theme.ink)
+                        Text(label).vlFont(VLTypography.body).foregroundStyle(theme.ink)
                     }
                     Spacer(minLength: VLSpace.s2)
                     if let valueLabel {
-                        Text(valueLabel).font(.system(size: VLTypography.caption)).monospacedDigit().foregroundStyle(theme.inkMuted)
+                        Text(valueLabel).vlFont(VLTypography.caption).monospacedDigit().foregroundStyle(theme.inkMuted)
                     }
                 }
             }

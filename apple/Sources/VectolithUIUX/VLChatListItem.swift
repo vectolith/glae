@@ -65,7 +65,7 @@ public struct VLChatListItem: View {
                         .lineLimit(1)
                     if pinned {
                         Image(systemName: "pin.fill")
-                            .font(.system(size: 9))
+                            .vlFont(9)
                             .foregroundStyle(theme.inkMuted)
                             .accessibilityLabel("Pinned")
                     }
@@ -85,7 +85,7 @@ public struct VLChatListItem: View {
                     Spacer(minLength: VLSpace.s2)
                     if unread > 0 {
                         Text(unread > 99 ? "99+" : "\(unread)")
-                            .font(.system(size: 10, weight: .bold))
+                            .vlFont(10, weight: .bold)
                             .monospacedDigit()
                             .foregroundStyle(theme.onAccent)
                             .padding(.horizontal, 6)

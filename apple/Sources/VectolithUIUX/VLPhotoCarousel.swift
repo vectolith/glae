@@ -40,7 +40,7 @@ public struct VLPhotoCarousel: View {
                     )
                 )
             Image(systemName: "photo")
-                .font(.system(size: 30))
+                .vlFont(30)
                 .foregroundStyle(theme.inkMuted)
                 .accessibilityHidden(true)
             VStack {
@@ -88,7 +88,7 @@ public struct VLPhotoCarousel: View {
     private func navButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.system(size: VLIcon.medium, weight: .semibold))
+                .vlFont(VLIcon.medium, weight: .semibold)
                 .foregroundStyle(theme.ink)
                 .frame(width: 44, height: 44)
                 .background {

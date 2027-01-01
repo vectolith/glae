@@ -34,14 +34,14 @@ public struct VLSyncIndicator: View {
     public var body: some View {
         HStack(spacing: VLSpace.s2) {
             Image(systemName: glyph)
-                .font(.system(size: VLIcon.medium, weight: .semibold))
+                .vlFont(VLIcon.medium, weight: .semibold)
                 .rotationEffect(.degrees(state == .syncing && spin ? 360 : 0))
                 .animation(state == .syncing ? .linear(duration: VLMotion.loop / 6).repeatForever(autoreverses: false) : .default, value: spin)
                 .foregroundStyle(state == .error ? theme.danger : theme.ink)
             VStack(alignment: .leading, spacing: 1) {
-                Text(label).font(.system(size: VLTypography.caption, weight: .semibold)).foregroundStyle(theme.ink)
+                Text(label).vlFont(VLTypography.caption, weight: .semibold).foregroundStyle(theme.ink)
                 if let detail {
-                    Text(detail).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+                    Text(detail).vlFont(VLTypography.caption).foregroundStyle(theme.inkMuted)
                 }
             }
         }

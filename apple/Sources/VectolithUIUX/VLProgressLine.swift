@@ -26,5 +26,8 @@ public struct VLProgressLine: View {
             }
         }
         .frame(height: 3)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Progress")
+        .accessibilityValue(value.map { "\(Int(max(0, min(1, $0)) * 100)) percent" } ?? "Loading")
     }
 }

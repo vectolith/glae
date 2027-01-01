@@ -50,11 +50,11 @@ public struct VLTable: View {
         } label: {
             HStack(spacing: 4) {
                 Text(columns[column])
-                    .font(.system(size: VLTypography.caption, weight: .semibold))
+                    .vlFont(VLTypography.caption, weight: .semibold)
                     .lineLimit(1)
                 if active {
                     Image(systemName: ascending ? "chevron.up" : "chevron.down")
-                        .font(.system(size: VLIcon.small, weight: .semibold))
+                        .vlFont(VLIcon.small, weight: .semibold)
                 }
                 Spacer(minLength: 0)
             }
@@ -76,7 +76,7 @@ public struct VLTable: View {
             HStack(spacing: 0) {
                 ForEach(columns.indices, id: \.self) { column in
                     Text(value(index, column))
-                        .font(.system(size: VLTypography.numeric))
+                        .vlFont(VLTypography.numeric)
                         .foregroundStyle(column == 0 ? theme.ink : theme.inkBody)
                         .lineLimit(1)
                         .padding(.horizontal, VLSpace.s3)
@@ -100,7 +100,7 @@ public struct VLTable: View {
             Rectangle().fill(theme.line).frame(height: VLStroke.hairline)
             if rows.isEmpty {
                 Text(emptyMessage)
-                    .font(.system(size: VLTypography.body))
+                    .vlFont(VLTypography.body)
                     .foregroundStyle(theme.inkMuted)
                     .frame(maxWidth: .infinity, minHeight: 88)
             } else {

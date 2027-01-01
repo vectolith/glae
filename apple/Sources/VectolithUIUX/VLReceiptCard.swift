@@ -42,7 +42,7 @@ public struct VLReceiptCard: View {
                     if let onShare {
                         Button(action: onShare) {
                             Image(systemName: "square.and.arrow.up")
-                                .font(.system(size: 13, weight: .semibold))
+                                .vlFont(13, weight: .semibold)
                                 .foregroundStyle(theme.ink)
                                 .frame(width: 44, height: 44)
                         }

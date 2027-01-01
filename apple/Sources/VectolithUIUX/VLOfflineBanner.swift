@@ -23,7 +23,7 @@ public struct VLOfflineBanner: View {
                             ProgressView().tint(theme.ink).scaleEffect(0.8)
                         } else {
                             Image(systemName: "wifi.slash")
-                                .font(.system(size: VLIcon.medium, weight: .semibold))
+                                .vlFont(VLIcon.medium, weight: .semibold)
                                 .foregroundStyle(theme.danger)
                         }
                     }
@@ -31,18 +31,18 @@ public struct VLOfflineBanner: View {
                     .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(state == .reconnecting ? "Reconnecting\u{2026}" : "You're offline")
-                            .font(.system(size: VLTypography.caption, weight: .semibold))
+                            .vlFont(VLTypography.caption, weight: .semibold)
                             .foregroundStyle(theme.ink)
                         if let lastSync {
                             Text("Last synced \(lastSync)")
-                                .font(.system(size: VLTypography.caption))
+                                .vlFont(VLTypography.caption)
                                 .foregroundStyle(theme.inkMuted)
                         }
                     }
                     Spacer(minLength: VLSpace.s2)
                     if state == .offline, let onRetry {
                         Button("Retry") { onRetry() }
-                            .font(.system(size: VLTypography.caption, weight: .semibold))
+                            .vlFont(VLTypography.caption, weight: .semibold)
                             .foregroundStyle(theme.onAccent)
                             .padding(.horizontal, VLSpace.s3)
                             .frame(minHeight: 44)

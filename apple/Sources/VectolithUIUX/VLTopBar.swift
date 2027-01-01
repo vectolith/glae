@@ -33,5 +33,6 @@ public struct VLTopBar<Leading: View, Trailing: View>: View {
         .overlay(alignment: .bottom) { theme.line.frame(height: VLStroke.hairline) }
         .zIndex(Double(VLZ.header))
         .animation(.easeOut(duration: VLMotion.fast), value: scrolled)
+        .accessibilityElement(children: .contain)
     }
 }

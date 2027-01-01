@@ -21,7 +21,7 @@ public struct VLComposer: View {
         VLGlassSurface(.pill, interactive: true) {
             HStack(spacing: VLSpace.s2) {
                 TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkMuted))
-                    .font(.system(size: VLTypography.body))
+                    .vlFont(VLTypography.body)
                     .foregroundStyle(theme.ink)
                     .textFieldStyle(.plain)
                 Button(action: onSend) {

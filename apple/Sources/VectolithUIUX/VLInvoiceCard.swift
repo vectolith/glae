@@ -52,7 +52,7 @@ public struct VLInvoiceCard: View {
             }
             HStack(alignment: .firstTextBaseline) {
                 Text(amount)
-                    .font(.system(size: VLTypography.title, weight: .semibold))
+                    .vlFont(VLTypography.title, weight: .semibold)
                     .monospacedDigit()
                     .foregroundStyle(theme.ink)
                 Spacer()

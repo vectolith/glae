@@ -35,7 +35,7 @@ public struct VLSortMenu: View {
                         .font(.system(size: captionSize, weight: .semibold))
                         .foregroundStyle(theme.ink)
                     Image(systemName: open ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 10, weight: .semibold))
+                        .vlFont(10, weight: .semibold)
                         .foregroundStyle(theme.inkMuted)
                 }
                 .padding(.horizontal, VLSpace.s3)
@@ -63,7 +63,7 @@ public struct VLSortMenu: View {
                                 Spacer()
                                 if index == selected {
                                     Image(systemName: "checkmark")
-                                        .font(.system(size: 11, weight: .bold))
+                                        .vlFont(11, weight: .bold)
                                         .foregroundStyle(theme.ink)
                                 }
                             }
@@ -84,7 +84,7 @@ public struct VLSortMenu: View {
                     } label: {
                         HStack(spacing: VLSpace.s1) {
                             Image(systemName: ascending ? "arrow.up" : "arrow.down")
-                                .font(.system(size: 11, weight: .semibold))
+                                .vlFont(11, weight: .semibold)
                             Text(ascending ? "Ascending" : "Descending")
                                 .font(.system(size: captionSize, weight: .semibold))
                         }

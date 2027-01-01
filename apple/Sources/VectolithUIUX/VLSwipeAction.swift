@@ -40,7 +40,7 @@ public struct VLSwipeAction<Content: View>: View {
                     onAction()
                 } label: {
                     Text(title)
-                        .font(.system(size: VLTypography.caption, weight: .semibold))
+                        .vlFont(VLTypography.caption, weight: .semibold)
                         .foregroundStyle(destructive ? theme.danger : theme.ink)
                         .frame(width: 92)
                         .frame(maxHeight: .infinity)
@@ -48,6 +48,7 @@ public struct VLSwipeAction<Content: View>: View {
                 }
                 .buttonStyle(.plain)
                 .opacity(revealed ? 1 : 0)
+                .accessibilityLabel(title)
             }
             .clipShape(RoundedRectangle(cornerRadius: VLRadius.large, style: .continuous))
     }

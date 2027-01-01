@@ -21,14 +21,14 @@ public struct VLStepper: View {
         GlassEffectContainer(spacing: VLSpace.s1) {
             HStack(spacing: VLSpace.s3) {
                 if let title {
-                    Text(title).font(.system(size: VLTypography.body)).foregroundStyle(theme.ink)
+                    Text(title).vlFont(VLTypography.body).foregroundStyle(theme.ink)
                     Spacer(minLength: VLSpace.s2)
                 }
                 stepButton("minus", label: "Decrease \(title ?? "value")", enabled: value > range.lowerBound) {
                     value = max(range.lowerBound, value - 1)
                 }
                 Text("\(value)")
-                    .font(.system(size: VLTypography.body, weight: .semibold))
+                    .vlFont(VLTypography.body, weight: .semibold)
                     .monospacedDigit()
                     .foregroundStyle(theme.ink)
                     .frame(minWidth: 28)
@@ -44,7 +44,7 @@ public struct VLStepper: View {
     private func stepButton(_ systemName: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
-                .font(.system(size: 13, weight: .semibold))
+                .vlFont(13, weight: .semibold)
                 .foregroundStyle(theme.ink)
                 .frame(width: 44, height: 44)
                 .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }

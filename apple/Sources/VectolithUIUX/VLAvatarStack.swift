@@ -48,7 +48,7 @@ public struct VLAvatarStack: View {
                         .frame(width: diameter, height: diameter)
                         .overlay {
                             Image(systemName: "person")
-                                .font(.system(size: VLIcon.small, weight: .medium))
+                                .vlFont(VLIcon.small, weight: .medium)
                                 .foregroundStyle(theme.inkMuted)
                         }
                     Text("No people")

@@ -23,7 +23,7 @@ public struct VLDataGrid: View {
 
     private func headerCell(_ column: Int) -> some View {
         Text(columns[column])
-            .font(.system(size: VLTypography.caption, weight: .semibold))
+            .vlFont(VLTypography.caption, weight: .semibold)
             .foregroundStyle(theme.inkMuted)
             .lineLimit(1)
             .padding(.horizontal, VLSpace.s2)
@@ -39,7 +39,7 @@ public struct VLDataGrid: View {
             selected = on ? nil : key
         } label: {
             Text(value(row, column))
-                .font(.system(size: VLTypography.numeric, design: .monospaced))
+                .vlFont(VLTypography.numeric, design: .monospaced)
                 .foregroundStyle(on ? theme.ink : theme.inkBody)
                 .lineLimit(1)
                 .padding(.horizontal, VLSpace.s2)

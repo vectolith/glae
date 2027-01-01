@@ -33,7 +33,7 @@ public struct VLToolbarBar: View {
                     Button(action: onBack) {
                         HStack(spacing: 2) {
                             Image(systemName: "chevron.left")
-                                .font(.system(size: 12, weight: .semibold))
+                                .vlFont(12, weight: .semibold)
                             Text(backTitle)
                                 .font(.system(size: captionSize, weight: .semibold))
                                 .lineLimit(1)

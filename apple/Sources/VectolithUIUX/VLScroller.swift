@@ -48,6 +48,7 @@ public struct VLLineScroller<Content: View>: View {
             }
             .frame(height: 20)
             .padding(.bottom, 10)
+            .accessibilityHidden(true)
             .opacity(visible ? 1 : 0)
             .animation(.easeOut(duration: VLMotion.fast), value: visible)
             .allowsHitTesting(false)

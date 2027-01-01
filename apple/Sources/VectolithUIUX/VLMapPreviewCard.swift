@@ -33,7 +33,7 @@ public struct VLMapPreviewCard: View {
                         .fill(theme.surfaceRaised)
                     VStack(spacing: 2) {
                         Image(systemName: "mappin.circle.fill")
-                            .font(.system(size: 22))
+                            .vlFont(22)
                             .foregroundStyle(theme.ink)
                         Text(distance)
                             .font(.system(size: captionSize - 1))

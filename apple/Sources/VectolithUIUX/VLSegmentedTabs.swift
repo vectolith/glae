@@ -20,7 +20,7 @@ public struct VLSegmentedTabs: View {
                         withAnimation(.easeOut(duration: VLMotion.fast)) { selection = index }
                     } label: {
                         Text(items[index])
-                            .font(.system(size: 13, weight: on ? .semibold : .regular))
+                            .vlFont(13, weight: on ? .semibold : .regular)
                             .foregroundStyle(on ? theme.ink : theme.inkMuted)
                             .padding(.horizontal, 2)
                             .frame(minHeight: 44)

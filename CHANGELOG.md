@@ -4,8 +4,11 @@ All notable changes to GLÆ are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-01
+
 ### Added
 
+- Quality pass across the library: Apple views share a `VLFontModifier` (`.vlFont`) so text set with literal or VLTheme point sizes follows Dynamic Type; Chart, ProgressRing, ProgressLine, MessageBubble, ImageTile, FileDrop, TextArea, SwipeAction, TopBar, Alert, ActionSheet, ContextMenu and LineScroller gained accessibility labels, values, modal and container traits, and decorative scroll ticks are hidden from VoiceOver; the matching Compose views (Chart, ProgressRing, LineScroller, MarkdownView, SplitView, SafeAreaInset, FocusRing) gained semantics for chart and progress descriptions, heading roles, pane labels, cleared decorative ticks and focus state.
 - 5 new components — CodeTabs (developer), BundleCard (shop and checkout), AvailabilityGrid (meetings and booking), KanbanColumn (layout and lists) and VaccineRow (health and habits) — each with a JSON spec, a SwiftUI view, a Compose composable, a live showcase sample and usage snippets; KanbanColumn adds glass column chrome with a work-in-progress limit and collapse control, AvailabilityGrid toggles slots with a live count, and all five carry disabled and accessibility states.
 - 6 new components — VideoTrimmer (media and capture), IndexScrubber (navigation), ReplyPreview and PinnedBanner (chat and social), RecoveryCodes and LoginAlert (device and security) — each with a JSON spec, a SwiftUI view, a Compose composable, a live showcase sample and usage snippets; VideoTrimmer exposes draggable 44pt handles with trim callbacks, LoginAlert resolves to approved or denied states, and all six carry disabled and accessibility states.
 - 6 new components — CardFace and SplitBillRow (money and assets), BoardingPass and SeatMap (travel and tracking), SleepChart and MealRow (health and habits) — each with a JSON spec, a SwiftUI view, a Compose composable, a live showcase sample and usage snippets; CardFace draws the Visa mark through the shared brand map, SeatMap disables taken seats and announces each seat's state, and every component ships disabled and accessibility states.

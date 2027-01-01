@@ -63,7 +63,7 @@ public struct VLPlanCard: View {
                     ForEach(features, id: \.self) { feature in
                         HStack(spacing: VLSpace.s2) {
                             Image(systemName: "checkmark")
-                                .font(.system(size: 10, weight: .bold))
+                                .vlFont(10, weight: .bold)
                                 .foregroundStyle(theme.ink)
                                 .accessibilityHidden(true)
                             Text(feature)

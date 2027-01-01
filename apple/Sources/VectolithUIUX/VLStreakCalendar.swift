@@ -33,7 +33,7 @@ public struct VLStreakCalendar: View {
             HStack(spacing: VLSpace.s2) {
                 VLIconView(.fire, size: VLIcon.medium, tint: theme.ink)
                 Text("\(streak) day streak")
-                    .font(.system(size: VLTypography.body, weight: .semibold))
+                    .vlFont(VLTypography.body, weight: .semibold)
                     .foregroundStyle(theme.ink)
                 Spacer()
                 Text("This week")

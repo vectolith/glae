@@ -37,7 +37,7 @@ public struct VLTaskRow: View {
                 onToggle?(checked)
             } label: {
                 Image(systemName: checked ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 20))
+                    .vlFont(20)
                     .foregroundStyle(checked ? theme.accent : theme.inkMuted)
                     .frame(width: 44, height: 44)
             }

@@ -24,7 +24,7 @@ public struct VLStatusPill: View {
     public var body: some View {
         HStack(spacing: VLSpace.s2) {
             Circle().fill(dot).frame(width: 6, height: 6)
-            Text(label).font(.system(size: VLTypography.caption, weight: .semibold)).foregroundStyle(theme.ink)
+            Text(label).vlFont(VLTypography.caption, weight: .semibold).foregroundStyle(theme.ink)
         }
         .padding(.horizontal, VLSpace.s3)
         .frame(minHeight: 26)

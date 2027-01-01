@@ -43,11 +43,11 @@ public struct VLAlert: View {
                     VLGlassSurface(.surface) {
                         VStack(alignment: .leading, spacing: VLSpace.s3) {
                             Text(title)
-                                .font(.system(size: VLTypography.body, weight: .semibold))
+                                .vlFont(VLTypography.body, weight: .semibold)
                                 .foregroundStyle(theme.ink)
                             if let message {
                                 Text(message)
-                                    .font(.system(size: VLTypography.caption))
+                                    .vlFont(VLTypography.caption)
                                     .foregroundStyle(theme.inkMuted)
                             }
                             VStack(spacing: VLSpace.s2) {
@@ -65,6 +65,8 @@ public struct VLAlert: View {
                 }
                 .frame(maxWidth: 300)
                 .padding(.horizontal, VLSpace.s6)
+                .accessibilityElement(children: .contain)
+                .accessibilityAddTraits(.isModal)
             }
             .zIndex(Double(VLZ.dialog))
         }
@@ -76,7 +78,7 @@ public struct VLAlert: View {
             item.action()
         } label: {
             Text(item.title)
-                .font(.system(size: 14, weight: .semibold))
+                .vlFont(14, weight: .semibold)
                 .foregroundStyle(primary ? theme.onAccent : (item.destructive ? theme.danger : theme.ink))
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background {

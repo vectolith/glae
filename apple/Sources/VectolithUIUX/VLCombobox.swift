@@ -41,7 +41,7 @@ public struct VLCombobox: View {
                 .foregroundStyle(theme.inkMuted)
             HStack(spacing: VLSpace.s2) {
                 Image(systemName: "magnifyingglass")
-                    .font(.system(size: VLIcon.medium))
+                    .vlFont(VLIcon.medium)
                     .foregroundStyle(theme.inkMuted)
                 TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkMuted))
                     .focused($focused)
@@ -58,7 +58,7 @@ public struct VLCombobox: View {
                     open.toggle()
                 } label: {
                     Image(systemName: open ? "chevron.up" : "chevron.down")
-                        .font(.system(size: VLIcon.small, weight: .semibold))
+                        .vlFont(VLIcon.small, weight: .semibold)
                         .foregroundStyle(theme.inkMuted)
                         .frame(width: 44, height: 44)
                 }
@@ -95,7 +95,7 @@ public struct VLCombobox: View {
                                     Spacer()
                                     if option == text {
                                         Image(systemName: "checkmark")
-                                            .font(.system(size: VLIcon.small, weight: .semibold))
+                                            .vlFont(VLIcon.small, weight: .semibold)
                                             .foregroundStyle(theme.inkMuted)
                                     }
                                 }

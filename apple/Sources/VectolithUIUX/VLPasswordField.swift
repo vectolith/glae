@@ -40,7 +40,7 @@ public struct VLPasswordField: View {
                 .foregroundStyle(theme.inkMuted)
             HStack(spacing: VLSpace.s2) {
                 Image(systemName: "lock")
-                    .font(.system(size: VLIcon.medium))
+                    .vlFont(VLIcon.medium)
                     .foregroundStyle(theme.inkMuted)
                 Group {
                     if revealed {
@@ -64,7 +64,7 @@ public struct VLPasswordField: View {
                     revealed.toggle()
                 } label: {
                     Image(systemName: revealed ? "eye.slash" : "eye")
-                        .font(.system(size: VLIcon.medium))
+                        .vlFont(VLIcon.medium)
                         .foregroundStyle(revealed ? theme.ink : theme.inkMuted)
                         .frame(width: 44, height: 44)
                 }

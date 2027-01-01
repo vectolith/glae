@@ -59,7 +59,7 @@ public struct VLStickerPicker: View {
                                 onPick?(sticker)
                             } label: {
                                 Text(sticker)
-                                    .font(.system(size: 20))
+                                    .vlFont(20)
                                     .foregroundStyle(theme.ink)
                                     .frame(width: 52, height: 52)
                                     .background(picked == sticker ? theme.accent : theme.surfaceRaised, in: RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous))

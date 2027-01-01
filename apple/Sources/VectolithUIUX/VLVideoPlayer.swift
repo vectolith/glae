@@ -44,7 +44,7 @@ public struct VLVideoPlayer: View {
                 } else if !active {
                     Button(action: toggle) {
                         Image(systemName: state == .ended ? "arrow.counterclockwise" : "play.fill")
-                            .font(.system(size: VLIcon.large, weight: .semibold))
+                            .vlFont(VLIcon.large, weight: .semibold)
                             .foregroundStyle(theme.onAccent)
                             .frame(width: 56, height: 56)
                             .background(theme.accent, in: Circle())
@@ -57,7 +57,7 @@ public struct VLVideoPlayer: View {
                         Spacer()
                         HStack {
                             Text(title)
-                                .font(.system(size: VLTypography.caption, weight: .semibold))
+                                .vlFont(VLTypography.caption, weight: .semibold)
                                 .foregroundStyle(theme.ink)
                                 .padding(.horizontal, VLSpace.s3)
                                 .padding(.vertical, VLSpace.s2)
@@ -76,7 +76,7 @@ public struct VLVideoPlayer: View {
             HStack(spacing: VLSpace.s2) {
                 Button(action: toggle) {
                     Image(systemName: active ? "pause.fill" : "play.fill")
-                        .font(.system(size: VLIcon.medium, weight: .semibold))
+                        .vlFont(VLIcon.medium, weight: .semibold)
                         .foregroundStyle(theme.ink)
                         .frame(width: 44, height: 44)
                 }
@@ -84,7 +84,7 @@ public struct VLVideoPlayer: View {
                 .accessibilityLabel(active ? "Pause" : "Play")
 
                 Text(clock(time))
-                    .font(.system(size: VLTypography.numeric, design: .monospaced))
+                    .vlFont(VLTypography.numeric, design: .monospaced)
                     .foregroundStyle(theme.ink)
 
                 GeometryReader { geo in
@@ -113,12 +113,12 @@ public struct VLVideoPlayer: View {
                 }
 
                 Text(clock(total))
-                    .font(.system(size: VLTypography.numeric, design: .monospaced))
+                    .vlFont(VLTypography.numeric, design: .monospaced)
                     .foregroundStyle(theme.inkMuted)
 
                 Button { muted.toggle() } label: {
                     Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
-                        .font(.system(size: VLIcon.medium, weight: .semibold))
+                        .vlFont(VLIcon.medium, weight: .semibold)
                         .foregroundStyle(muted ? theme.inkMuted : theme.ink)
                         .frame(width: 44, height: 44)
                 }

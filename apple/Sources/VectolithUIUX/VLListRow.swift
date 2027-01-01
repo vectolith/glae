@@ -33,14 +33,14 @@ public struct VLListRow<Leading: View>: View {
         HStack(spacing: 12) {
             leading
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(theme.ink)
+                Text(title).vlFont(VLTypography.body, weight: .semibold).foregroundStyle(theme.ink)
                 if let subtitle {
-                    Text(subtitle).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+                    Text(subtitle).vlFont(VLTypography.caption).foregroundStyle(theme.inkMuted)
                 }
             }
             Spacer(minLength: 8)
             if let trailing {
-                Text(trailing).font(.system(size: VLTypography.body)).foregroundStyle(theme.ink)
+                Text(trailing).vlFont(VLTypography.body).foregroundStyle(theme.ink)
             }
         }
         .padding(.vertical, 8)

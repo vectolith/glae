@@ -51,7 +51,7 @@ public struct VLPaywallSheet: View {
                     VStack(alignment: .leading, spacing: VLSpace.s2) {
                         ForEach(features, id: \.self) { feature in
                             HStack(spacing: VLSpace.s2) {
-                                Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)).foregroundStyle(theme.ink).accessibilityHidden(true)
+                                Image(systemName: "checkmark").vlFont(10, weight: .bold).foregroundStyle(theme.ink).accessibilityHidden(true)
                                 Text(feature).font(.system(size: captionSize)).foregroundStyle(theme.inkBody)
                             }
                         }

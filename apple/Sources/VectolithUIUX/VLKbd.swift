@@ -13,7 +13,7 @@ public struct VLKbd: View {
         HStack(spacing: VLSpace.s1) {
             ForEach(keys, id: \.self) { key in
                 Text(key)
-                    .font(.system(size: VLTypography.caption, weight: .semibold, design: .monospaced))
+                    .vlFont(VLTypography.caption, weight: .semibold, design: .monospaced)
                     .foregroundStyle(theme.inkBody)
                     .padding(.horizontal, VLSpace.s2)
                     .frame(minWidth: 24, minHeight: 24)

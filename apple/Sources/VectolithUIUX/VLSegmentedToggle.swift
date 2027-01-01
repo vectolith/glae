@@ -32,7 +32,7 @@ public struct VLSegmentedToggle: View {
                             VLIconView(icons[index], size: VLIcon.medium, tint: on ? theme.onAccent : theme.inkMuted)
                         }
                         Text(options[index])
-                            .font(.system(size: VLTypography.caption, weight: .semibold))
+                            .vlFont(VLTypography.caption, weight: .semibold)
                             .lineLimit(1)
                     }
                     .foregroundStyle(on ? theme.onAccent : theme.inkMuted)

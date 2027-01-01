@@ -29,7 +29,7 @@ public struct VLBreadcrumb: View {
                     let current = index == items.count - 1
                     if index > 0 {
                         Image(systemName: "chevron.right")
-                            .font(.system(size: VLIcon.small, weight: .semibold))
+                            .vlFont(VLIcon.small, weight: .semibold)
                             .foregroundStyle(theme.inkMuted)
                             .accessibilityHidden(true)
                     }
@@ -37,7 +37,7 @@ public struct VLBreadcrumb: View {
                         if !current { onSelect(item) }
                     } label: {
                         Text(item.title)
-                            .font(.system(size: VLTypography.caption, weight: current ? .semibold : .regular))
+                            .vlFont(VLTypography.caption, weight: current ? .semibold : .regular)
                             .foregroundStyle(current ? theme.ink : theme.inkBody)
                             .lineLimit(1)
                             .padding(.horizontal, VLSpace.s2)

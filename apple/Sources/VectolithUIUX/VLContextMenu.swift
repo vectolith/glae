@@ -38,11 +38,11 @@ public struct VLContextMenu: View {
                         } label: {
                             HStack(spacing: 10) {
                                 Image(systemName: items[index].systemImage)
-                                    .font(.system(size: 14))
+                                    .vlFont(14)
                                     .foregroundStyle(items[index].destructive ? theme.danger : theme.ink)
                                     .frame(width: 20)
                                 Text(items[index].title)
-                                    .font(.system(size: 13))
+                                    .vlFont(13)
                                     .foregroundStyle(items[index].destructive ? theme.danger : theme.ink)
                                 Spacer(minLength: VLSpace.s2)
                             }
@@ -58,5 +58,7 @@ public struct VLContextMenu: View {
             .glassEffectTransition(.materialize)
         }
         .frame(maxWidth: 240)
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isModal)
     }
 }

@@ -79,7 +79,7 @@ public struct VLCodeBlock: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text(language.uppercased())
-                    .font(.system(size: VLTypography.caption, weight: .semibold))
+                    .vlFont(VLTypography.caption, weight: .semibold)
                     .kerning(1.2)
                     .foregroundStyle(theme.syntaxPrompt)
                 Spacer(minLength: VLSpace.s2)
@@ -88,7 +88,7 @@ public struct VLCodeBlock: View {
                     withAnimation(.easeOut(duration: VLMotion.fast)) { copied = true }
                 } label: {
                     Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                        .font(.system(size: VLIcon.small, weight: .semibold))
+                        .vlFont(VLIcon.small, weight: .semibold)
                         .foregroundStyle(copied ? theme.onAccent : theme.ink)
                         .frame(width: 44, height: 44)
                         .background {
@@ -112,14 +112,14 @@ public struct VLCodeBlock: View {
                         VStack(alignment: .trailing, spacing: 2) {
                             ForEach(lines.indices, id: \.self) { index in
                                 Text("\(index + 1)")
-                                    .font(.system(size: VLTypography.numeric, design: .monospaced))
+                                    .vlFont(VLTypography.numeric, design: .monospaced)
                                     .foregroundStyle(theme.syntaxComment)
                             }
                         }
                         .accessibilityHidden(true)
                     }
                     Text(highlight(code))
-                        .font(.system(size: VLTypography.numeric, design: .monospaced))
+                        .vlFont(VLTypography.numeric, design: .monospaced)
                         .textSelection(.enabled)
                         .fixedSize(horizontal: true, vertical: false)
                 }

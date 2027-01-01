@@ -21,7 +21,7 @@ public struct VLTagsInput: View {
             FlowLayout(spacing: VLSpace.s2) {
                 ForEach(tags, id: \.self) { tag in
                     HStack(spacing: 0) {
-                        Text(tag).font(.system(size: VLTypography.caption))
+                        Text(tag).vlFont(VLTypography.caption)
                         Button { withAnimation(VLMotion.fast) { tags.removeAll { $0 == tag } } } label: {
                             VLIconView(.close, size: 10, weight: .bold, tint: theme.onAccent)
                                 .frame(width: 44, height: 44)
@@ -39,7 +39,7 @@ public struct VLTagsInput: View {
                     .focused($focused)
                     .submitLabel(.done)
                     .onSubmit(commit)
-                    .font(.system(size: VLTypography.caption))
+                    .vlFont(VLTypography.caption)
                     .foregroundStyle(theme.ink)
                     .frame(minWidth: 100, minHeight: 44)
                     .accessibilityLabel("Add a tag")
@@ -50,7 +50,7 @@ public struct VLTagsInput: View {
             if !tags.isEmpty {
                 Button { withAnimation(VLMotion.fast) { tags.removeAll() } } label: {
                     Text("Clear all")
-                        .font(.system(size: VLTypography.caption, weight: .semibold))
+                        .vlFont(VLTypography.caption, weight: .semibold)
                         .foregroundStyle(theme.inkMuted)
                         .frame(minHeight: 44)
                         .contentShape(Rectangle())

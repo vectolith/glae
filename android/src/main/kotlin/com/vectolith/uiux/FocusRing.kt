@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -25,6 +27,7 @@ fun VLFocusRing(
     val inner = RoundedCornerShape(cornerRadius)
     Box(
         modifier
+            .semantics { stateDescription = if (focused) "Focused" else "" }
             .padding(VLFocus.offset.dp)
             .border(VLFocus.width.dp, if (focused) theme.accent else Color.Transparent, outer)
             .padding(VLFocus.offset.dp)

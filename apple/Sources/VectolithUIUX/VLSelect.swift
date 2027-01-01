@@ -38,16 +38,16 @@ public struct VLSelect: View {
     public var body: some View {
         GlassEffectContainer(spacing: VLSpace.s2) {
             VStack(alignment: .leading, spacing: VLSpace.s1) {
-                Text(label).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+                Text(label).vlFont(VLTypography.caption).foregroundStyle(theme.inkMuted)
                 Button {
                     withAnimation(VLMotion.easing) { open.toggle() }
                 } label: {
                     HStack {
                         Text(currentLabel ?? "Choose")
-                            .font(.system(size: VLTypography.body))
+                            .vlFont(VLTypography.body)
                             .foregroundStyle(currentLabel == nil ? theme.inkMuted : theme.ink)
                         Spacer()
-                        Image(systemName: open ? "chevron.up" : "chevron.down").font(.system(size: VLIcon.small))
+                        Image(systemName: open ? "chevron.up" : "chevron.down").vlFont(VLIcon.small)
                             .foregroundStyle(theme.inkMuted)
                     }
                     .padding(.horizontal, VLSpace.s4)
@@ -64,7 +64,7 @@ public struct VLSelect: View {
                 .accessibilityLabel("\(label): \(currentLabel ?? "none")")
                 .accessibilityHint("Opens options")
                 if let error {
-                    Text(error).font(.system(size: VLTypography.caption)).foregroundStyle(theme.danger)
+                    Text(error).vlFont(VLTypography.caption).foregroundStyle(theme.danger)
                 }
                 if open {
                     VStack(spacing: 0) {
@@ -74,7 +74,7 @@ public struct VLSelect: View {
                                 withAnimation(VLMotion.easing) { open = false }
                             } label: {
                                 HStack {
-                                    Text(options[index]).font(.system(size: VLTypography.caption))
+                                    Text(options[index]).vlFont(VLTypography.caption)
                                     Spacer()
                                     if selectedIndex == index { Image(systemName: "checkmark") }
                                 }

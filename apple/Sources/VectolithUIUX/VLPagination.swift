@@ -26,7 +26,7 @@ public struct VLPagination: View {
                     ForEach(visiblePages, id: \.self) { value in
                         Button { withAnimation(VLMotion.easing) { page = value } } label: {
                             Text("\(value)")
-                                .font(.system(size: VLTypography.caption, weight: .semibold))
+                                .vlFont(VLTypography.caption, weight: .semibold)
                                 .monospacedDigit()
                                 .frame(minWidth: 44, minHeight: 44)
                                 .foregroundStyle(value == page ? theme.onAccent : theme.ink)
@@ -38,7 +38,7 @@ public struct VLPagination: View {
                     }
                 } else {
                     Text("Page \(page) of \(totalPages)")
-                        .font(.system(size: VLTypography.caption, weight: .semibold)).monospacedDigit()
+                        .vlFont(VLTypography.caption, weight: .semibold).monospacedDigit()
                         .foregroundStyle(theme.ink).frame(minHeight: 44)
                         .accessibilityLabel("Page \(page) of \(totalPages)")
                 }
@@ -50,7 +50,7 @@ public struct VLPagination: View {
     private func arrow(_ glyph: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: glyph)
-                .font(.system(size: VLIcon.small, weight: .semibold))
+                .vlFont(VLIcon.small, weight: .semibold)
                 .foregroundStyle(theme.ink)
                 .frame(minWidth: 44, minHeight: 44)
                 .background { VLGlassSurface(.pill, interactive: true) { Color.clear } }

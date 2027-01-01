@@ -232,3 +232,36 @@ public enum VLZ {
     public static let sheet = 61
     public static let dialog = 70
 }
+
+
+/// System font that follows Dynamic Type: the base point size scales with the text style that fits
+/// it, so legacy call sites keep their sizes at the default setting and grow with the user's.
+public struct VLFontModifier: ViewModifier {
+    @ScaledMetric private var size: CGFloat = 12
+    private let weight: Font.Weight
+    private let design: Font.Design
+
+    public init(size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: VLFontModifier.style(for: size))
+        self.weight = weight
+        self.design = design
+    }
+
+    private static func style(for size: CGFloat) -> Font.TextStyle {
+        if size >= 24 { return .largeTitle }
+        if size >= 17 { return .title3 }
+        if size >= 13 { return .body }
+        return .caption
+    }
+
+    public func body(content: Content) -> some View {
+        content.font(.system(size: size, weight: weight, design: design))
+    }
+}
+
+public extension View {
+    /// Applies a system font whose size scales with Dynamic Type.
+    func vlFont(_ size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default) -> some View {
+        modifier(VLFontModifier(size: size, weight: weight, design: design))
+    }
+}

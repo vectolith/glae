@@ -40,7 +40,7 @@ public struct VLOTPField: View {
                     .keyboardType(.numberPad)
                     .textContentType(.oneTimeCode)
                     .multilineTextAlignment(.center)
-                    .font(.system(size: VLTypography.title, weight: .semibold))
+                    .vlFont(VLTypography.title, weight: .semibold)
                     .monospacedDigit()
                     .foregroundStyle(theme.ink)
                     .frame(width: 44, height: 52)

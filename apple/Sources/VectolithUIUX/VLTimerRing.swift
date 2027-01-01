@@ -60,7 +60,7 @@ public struct VLTimerRing: View {
             if let onToggle {
                 Button(action: onToggle) {
                     Image(systemName: running ? "pause.fill" : "play.fill")
-                        .font(.system(size: VLIcon.medium, weight: .semibold))
+                        .vlFont(VLIcon.medium, weight: .semibold)
                         .foregroundStyle(theme.onAccent)
                         .frame(width: 48, height: 48)
                         .background(theme.accent, in: Circle())

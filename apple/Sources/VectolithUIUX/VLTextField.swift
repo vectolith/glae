@@ -33,7 +33,7 @@ public struct VLTextField: View {
                 .accessibilityLabel("Attach file")
 
                 TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkMuted))
-                    .font(.system(size: 14))
+                    .vlFont(14)
                     .foregroundStyle(theme.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
 

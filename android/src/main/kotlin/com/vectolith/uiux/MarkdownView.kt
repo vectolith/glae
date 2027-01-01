@@ -16,6 +16,8 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
@@ -93,9 +95,9 @@ fun VLMarkdownView(
                 source.split("\n").forEach { raw ->
                     val line = raw.trim()
                     when {
-                        line.startsWith("### ") -> Text(vlMarkdownInline(line.drop(4), theme), color = theme.ink, fontSize = bodySize.sp, fontWeight = FontWeight.SemiBold)
-                        line.startsWith("## ") -> Text(vlMarkdownInline(line.drop(3), theme), color = theme.ink, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold)
-                        line.startsWith("# ") -> Text(vlMarkdownInline(line.drop(2), theme), color = theme.ink, fontSize = (if (compact) VLTypography.title else VLTypography.display).sp, fontWeight = FontWeight.SemiBold)
+                        line.startsWith("### ") -> Text(vlMarkdownInline(line.drop(4), theme), color = theme.ink, fontSize = bodySize.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
+                        line.startsWith("## ") -> Text(vlMarkdownInline(line.drop(3), theme), color = theme.ink, fontSize = VLTypography.title.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
+                        line.startsWith("# ") -> Text(vlMarkdownInline(line.drop(2), theme), color = theme.ink, fontSize = (if (compact) VLTypography.title else VLTypography.display).sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
                         line.startsWith("- ") || line.startsWith("* ") -> Row(horizontalArrangement = Arrangement.spacedBy(VLSpace.s2.dp)) {
                             Text("\u2022", color = theme.inkMuted, fontSize = bodySize.sp)
                             Text(vlMarkdownInline(line.drop(2), theme), fontSize = bodySize.sp)

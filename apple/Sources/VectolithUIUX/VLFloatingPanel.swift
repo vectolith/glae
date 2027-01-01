@@ -29,7 +29,7 @@ public struct VLFloatingPanel: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: VLSpace.s2) {
                     Image(systemName: "circle.fill")
-                        .font(.system(size: 6))
+                        .vlFont(6)
                         .foregroundStyle(theme.inkMuted)
                         .accessibilityHidden(true)
                     Text(title)

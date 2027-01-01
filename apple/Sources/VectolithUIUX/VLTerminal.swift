@@ -39,11 +39,11 @@ public struct VLTerminal: View {
                 Text(line.text.dropFirst().trimmingCharacters(in: .whitespaces))
                     .foregroundStyle(theme.syntaxPlain)
             }
-            .font(.system(size: VLTypography.caption, design: .monospaced))
+            .vlFont(VLTypography.caption, design: .monospaced)
             .frame(maxWidth: .infinity, alignment: .leading)
         } else {
             Text(line.text)
-                .font(.system(size: VLTypography.caption, design: .monospaced))
+                .vlFont(VLTypography.caption, design: .monospaced)
                 .foregroundStyle(tone(line.kind))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -52,7 +52,7 @@ public struct VLTerminal: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: VLSpace.s2) {
             Text(title.uppercased())
-                .font(.system(size: 10, weight: .semibold))
+                .vlFont(10, weight: .semibold)
                 .tracking(1.2)
                 .foregroundStyle(theme.syntaxPrompt)
             ForEach(Array(lines.enumerated()), id: \.offset) { _, line in

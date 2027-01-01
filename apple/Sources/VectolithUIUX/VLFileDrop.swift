@@ -14,10 +14,10 @@ public struct VLFileDrop: View {
     public var body: some View {
         VStack(spacing: VLSpace.s2) {
             Image(systemName: "arrow.up.circle")
-                .font(.system(size: VLIcon.large, weight: .regular))
+                .vlFont(VLIcon.large, weight: .regular)
                 .foregroundStyle(theme.inkMuted)
-            Text(title).font(.system(size: VLTypography.body, weight: .semibold)).foregroundStyle(theme.ink)
-            Text(hint).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+            Text(title).vlFont(VLTypography.body, weight: .semibold).foregroundStyle(theme.ink)
+            Text(hint).vlFont(VLTypography.caption).foregroundStyle(theme.inkMuted)
         }
         .frame(maxWidth: .infinity, minHeight: 140)
         .background(theme.surface, in: RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous))
@@ -25,5 +25,7 @@ public struct VLFileDrop: View {
             RoundedRectangle(cornerRadius: VLRadius.card, style: .continuous)
                 .strokeBorder(theme.line, style: StrokeStyle(lineWidth: VLStroke.hairline, dash: [6, 6]))
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title). \(hint)")
     }
 }

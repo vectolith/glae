@@ -31,13 +31,13 @@ public struct VLSnackbar: View {
                 VLGlassSurface(.surface) {
                     HStack(spacing: VLSpace.s3) {
                         Text(message)
-                            .font(.system(size: VLTypography.body))
+                            .vlFont(VLTypography.body)
                             .foregroundStyle(theme.ink)
                             .lineLimit(2)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         if let actionTitle {
                             Button(actionTitle) { onAction?() }
-                                .font(.system(size: 13, weight: .semibold))
+                                .vlFont(13, weight: .semibold)
                                 .foregroundStyle(theme.onAccent)
                                 .padding(.horizontal, VLSpace.s4)
                                 .frame(minHeight: 44)
@@ -48,7 +48,7 @@ public struct VLSnackbar: View {
                         if let onDismiss {
                             Button { onDismiss() } label: {
                                 Image(systemName: "xmark")
-                                    .font(.system(size: 12, weight: .semibold))
+                                    .vlFont(12, weight: .semibold)
                                     .foregroundStyle(theme.inkMuted)
                                     .frame(width: 44, height: 44)
                                     .contentShape(Rectangle())

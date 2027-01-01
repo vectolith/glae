@@ -27,7 +27,7 @@ public struct VLStopwatchDisplay: View {
         VLGlassSurface(.surface) {
             VStack(spacing: VLSpace.s3) {
                 Text(format(elapsed))
-                    .font(.system(size: 44, weight: .semibold, design: .rounded))
+                    .vlFont(44, weight: .semibold, design: .rounded)
                     .monospacedDigit()
                     .foregroundStyle(theme.ink)
                     .accessibilityLabel("Elapsed \(format(elapsed))")

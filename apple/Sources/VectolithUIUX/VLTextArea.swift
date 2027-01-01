@@ -24,23 +24,24 @@ public struct VLTextArea: View {
                 ZStack(alignment: .topLeading) {
                     if text.isEmpty {
                         Text(placeholder)
-                            .font(.system(size: VLTypography.body))
+                            .vlFont(VLTypography.body)
                             .foregroundStyle(theme.inkMuted)
                             .padding(.top, 8)
                             .padding(.leading, 5)
                     }
                     TextEditor(text: $text)
-                        .font(.system(size: VLTypography.body))
+                        .vlFont(VLTypography.body)
                         .foregroundStyle(theme.ink)
                         .scrollContentBackground(.hidden)
                         .frame(minHeight: 88)
                         .focused($isFocused)
+                        .accessibilityLabel(placeholder)
                 }
                 if let limit {
                     HStack {
                         Spacer()
                         Text("\(text.count)/\(limit)")
-                            .font(.system(size: VLTypography.caption))
+                            .vlFont(VLTypography.caption)
                             .monospacedDigit()
                             .foregroundStyle(text.count > limit ? theme.danger : theme.inkMuted)
                     }

@@ -52,17 +52,17 @@ public struct VLDatePicker: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: VLSpace.s3) {
             HStack {
-                Text(title).font(.system(size: VLTypography.body)).foregroundStyle(theme.inkBody)
+                Text(title).vlFont(VLTypography.body).foregroundStyle(theme.inkBody)
                 Spacer(minLength: VLSpace.s2)
                 Text(dateText)
-                    .font(.system(size: VLTypography.body, weight: .semibold))
+                    .vlFont(VLTypography.body, weight: .semibold)
                     .monospacedDigit()
                     .foregroundStyle(theme.ink)
             }
             VStack(spacing: VLSpace.s2) {
                 HStack {
                     Text(monthText)
-                        .font(.system(size: VLTypography.caption, weight: .semibold))
+                        .vlFont(VLTypography.caption, weight: .semibold)
                         .foregroundStyle(theme.ink)
                     Spacer()
                     monthButton(.chevronLeft, label: "Previous month", step: -1)
@@ -71,7 +71,7 @@ public struct VLDatePicker: View {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 6) {
                     ForEach(weekdaySymbols.indices, id: \.self) { index in
                         Text(weekdaySymbols[index])
-                            .font(.system(size: 10, weight: .semibold))
+                            .vlFont(10, weight: .semibold)
                             .foregroundStyle(theme.inkMuted)
                             .frame(maxWidth: .infinity)
                     }
@@ -110,7 +110,7 @@ public struct VLDatePicker: View {
             date = day
         } label: {
             Text("\(calendar.component(.day, from: day))")
-                .font(.system(size: 11, weight: selected ? .semibold : .regular))
+                .vlFont(11, weight: selected ? .semibold : .regular)
                 .monospacedDigit()
                 .foregroundStyle(selected ? theme.onAccent : (today ? theme.ink : theme.inkBody))
                 .frame(maxWidth: .infinity, minHeight: 44)

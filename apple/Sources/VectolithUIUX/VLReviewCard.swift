@@ -37,7 +37,7 @@ public struct VLReviewCard: View {
                         Circle().fill(theme.surfaceRaised)
                         Circle().strokeBorder(theme.line, lineWidth: VLStroke.hairline)
                         Text(String(author.prefix(1)))
-                            .font(.system(size: 12, weight: .semibold))
+                            .vlFont(12, weight: .semibold)
                             .foregroundStyle(theme.ink)
                     }
                     .frame(width: 34, height: 34)
@@ -70,7 +70,7 @@ public struct VLReviewCard: View {
                 } label: {
                     HStack(spacing: VLSpace.s1) {
                         Image(systemName: helpful ? "hand.thumbsup.fill" : "hand.thumbsup")
-                            .font(.system(size: 11, weight: .semibold))
+                            .vlFont(11, weight: .semibold)
                         Text("Helpful · \(helpfulCount)")
                             .font(.system(size: captionSize, weight: .semibold))
                             .monospacedDigit()

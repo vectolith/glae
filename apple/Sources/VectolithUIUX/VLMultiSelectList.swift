@@ -61,7 +61,7 @@ public struct VLMultiSelectList: View {
                                     .frame(width: 22, height: 22)
                                 if isOn {
                                     Image(systemName: "checkmark")
-                                        .font(.system(size: 11, weight: .bold))
+                                        .vlFont(11, weight: .bold)
                                         .foregroundStyle(theme.onAccent)
                                 }
                             }

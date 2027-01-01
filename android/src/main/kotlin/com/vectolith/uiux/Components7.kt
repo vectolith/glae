@@ -17,6 +17,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -35,7 +37,12 @@ fun VLChart(
     onRange: (VLChartRange) -> Unit = {},
 ) {
     val theme = LocalVLTheme.current
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.semantics {
+            contentDescription = if (points.size < 2) emptyText else "Chart, ${points.size} points"
+        },
+    ) {
         Box(Modifier.fillMaxWidth().height(120.dp)) {
             Canvas(Modifier.fillMaxSize()) {
                 val step = 12.dp.toPx()

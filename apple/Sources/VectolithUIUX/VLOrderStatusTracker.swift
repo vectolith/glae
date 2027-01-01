@@ -38,12 +38,12 @@ public struct VLOrderStatusTracker: View {
             case "done":
                 Circle().fill(theme.accent)
                 Image(systemName: "checkmark")
-                    .font(.system(size: 10, weight: .bold))
+                    .vlFont(10, weight: .bold)
                     .foregroundStyle(theme.onAccent)
             case "failed":
                 Circle().fill(theme.danger)
                 Image(systemName: "xmark")
-                    .font(.system(size: 10, weight: .bold))
+                    .vlFont(10, weight: .bold)
                     .foregroundStyle(theme.onDanger)
             case "active":
                 Circle().strokeBorder(theme.accent, lineWidth: 2)
@@ -73,7 +73,7 @@ public struct VLOrderStatusTracker: View {
                             }
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(steps[index])
-                                    .font(.system(size: VLTypography.body, weight: index == current ? .semibold : .regular))
+                                    .vlFont(VLTypography.body, weight: index == current ? .semibold : .regular)
                                     .foregroundStyle(index <= current ? theme.ink : theme.inkMuted)
                                 Text(label(index))
                                     .font(.system(size: captionSize))

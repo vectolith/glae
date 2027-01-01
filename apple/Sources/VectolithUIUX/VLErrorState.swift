@@ -34,7 +34,7 @@ public struct VLErrorState: View {
                     .frame(width: 56, height: 56)
                     .overlay { Circle().strokeBorder(theme.line, lineWidth: VLStroke.hairline) }
                 Image(systemName: "exclamationmark.triangle")
-                    .font(.system(size: VLIcon.xlarge))
+                    .vlFont(VLIcon.xlarge)
                     .foregroundStyle(theme.danger)
             }
             .accessibilityHidden(true)
@@ -49,7 +49,7 @@ public struct VLErrorState: View {
             if let onRetry {
                 Button(action: onRetry) {
                     Text(loading ? "Retrying…" : retryTitle)
-                        .font(.system(size: VLTypography.body, weight: .semibold))
+                        .vlFont(VLTypography.body, weight: .semibold)
                         .foregroundStyle(theme.onAccent)
                         .padding(.horizontal, VLSpace.s4)
                         .frame(minHeight: 44)

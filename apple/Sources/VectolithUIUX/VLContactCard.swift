@@ -48,7 +48,7 @@ public struct VLContactCard: View {
                         Circle().fill(theme.surfaceRaised)
                         Circle().strokeBorder(theme.line, lineWidth: VLStroke.hairline)
                         Text(String(name.prefix(1)))
-                            .font(.system(size: 18, weight: .semibold))
+                            .vlFont(18, weight: .semibold)
                             .foregroundStyle(theme.ink)
                     }
                     .frame(width: 52, height: 52)
@@ -67,7 +67,7 @@ public struct VLContactCard: View {
                         onToggle?(open)
                     } label: {
                         Image(systemName: open ? "chevron.up" : "chevron.down")
-                            .font(.system(size: 12, weight: .semibold))
+                            .vlFont(12, weight: .semibold)
                             .foregroundStyle(theme.inkMuted)
                             .frame(width: 44, height: 44)
                     }

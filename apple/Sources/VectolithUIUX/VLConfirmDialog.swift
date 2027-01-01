@@ -48,11 +48,11 @@ public struct VLConfirmDialog: View {
                     VLGlassSurface(.surface) {
                         VStack(alignment: .leading, spacing: VLSpace.s3) {
                             Text(title)
-                                .font(.system(size: VLTypography.title, weight: .semibold))
+                                .vlFont(VLTypography.title, weight: .semibold)
                                 .foregroundStyle(theme.ink)
                                 .accessibilityAddTraits(.isHeader)
                             Text(message)
-                                .font(.system(size: VLTypography.body))
+                                .vlFont(VLTypography.body)
                                 .foregroundStyle(theme.inkBody)
                                 .fixedSize(horizontal: false, vertical: true)
                             VStack(spacing: VLSpace.s2) {
@@ -63,7 +63,7 @@ public struct VLConfirmDialog: View {
                                         if loading {
                                             ProgressView().tint(destructive ? theme.onDanger : theme.onAccent).scaleEffect(0.8)
                                         }
-                                        Text(confirmTitle).font(.system(size: 13, weight: .semibold))
+                                        Text(confirmTitle).vlFont(13, weight: .semibold)
                                     }
                                     .foregroundStyle(destructive ? theme.onDanger : theme.onAccent)
                                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -74,7 +74,7 @@ public struct VLConfirmDialog: View {
                                 .accessibilityLabel(confirmTitle)
                                 .accessibilityValue(loading ? "Loading" : "")
                                 Button(cancelTitle) { onCancel() }
-                                    .font(.system(size: 13, weight: .semibold))
+                                    .vlFont(13, weight: .semibold)
                                     .foregroundStyle(theme.inkMuted)
                                     .frame(maxWidth: .infinity, minHeight: 44)
                                     .background(theme.ink.opacity(0.06), in: Capsule())

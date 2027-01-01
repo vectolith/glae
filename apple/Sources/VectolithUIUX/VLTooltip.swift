@@ -24,7 +24,7 @@ public struct VLTooltip<Content: View>: View {
                         VStack(spacing: -1) {
                             VLGlassSurface(.surface, radius: VLRadius.medium) {
                                 Text(text)
-                                    .font(.system(size: VLTypography.caption))
+                                    .vlFont(VLTypography.caption)
                                     .foregroundStyle(theme.ink)
                                     .padding(.horizontal, VLSpace.s3)
                                     .padding(.vertical, VLSpace.s2)
@@ -33,7 +33,7 @@ public struct VLTooltip<Content: View>: View {
                             .glassEffectTransition(.materialize)
                             .accessibilityLabel(text)
                             Image(systemName: "arrowtriangle.down.fill")
-                                .font(.system(size: 8))
+                                .vlFont(8)
                                 .foregroundStyle(theme.glassFillTop)
                         }
                         .offset(y: 44)

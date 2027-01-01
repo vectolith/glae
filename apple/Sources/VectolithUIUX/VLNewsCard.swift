@@ -49,7 +49,7 @@ public struct VLNewsCard: View {
                         onBookmark?(saved)
                     } label: {
                         Image(systemName: saved ? "bookmark.fill" : "bookmark")
-                            .font(.system(size: 13, weight: .semibold))
+                            .vlFont(13, weight: .semibold)
                             .foregroundStyle(saved ? theme.accent : theme.inkMuted)
                             .frame(width: 44, height: 44)
                     }

@@ -8,7 +8,7 @@
 
 GLÆ is a component library in the Apple Liquid Glass style. Every component is defined once in a JSON spec and implemented twice from the same design tokens: a SwiftUI view for Apple platforms and a Jetpack Compose composable for Android. Black and white is the default theme; every colour a component paints goes through a semantic theme role you can override.
 
-296 components, each with an interactive sample on the live showcase: [glae.pages.dev](https://glae.pages.dev). Current version: 1.0.0, see [CHANGELOG.md](CHANGELOG.md).
+296 components, each with an interactive sample on the live showcase: [glae.pages.dev](https://glae.pages.dev). Current version: 1.1.0, see [CHANGELOG.md](CHANGELOG.md).
 
 ## Components
 

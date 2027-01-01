@@ -30,14 +30,14 @@ public struct VLTimePicker: View {
         VLGlassSurface(.surface) {
             HStack(spacing: VLSpace.s2) {
                 wheel(values: hours, current: selectedHour, label: "Hour") { setHour($0) }
-                Text(":").font(.system(size: VLTypography.title, weight: .semibold)).foregroundStyle(theme.inkMuted).accessibilityHidden(true)
+                Text(":").vlFont(VLTypography.title, weight: .semibold).foregroundStyle(theme.inkMuted).accessibilityHidden(true)
                 wheel(values: Array(0..<60), current: minute, label: "Minute") { minute = $0 }
                 if !use24Hour {
                     Button {
                         withAnimation(VLMotion.easing) { hour = (hour + 12) % 24 }
                     } label: {
                         Text(hour < 12 ? "AM" : "PM")
-                            .font(.system(size: VLTypography.caption, weight: .semibold))
+                            .vlFont(VLTypography.caption, weight: .semibold)
                             .foregroundStyle(theme.onAccent)
                             .padding(.horizontal, VLSpace.s3)
                             .frame(minWidth: 44, minHeight: 44)
@@ -64,7 +64,7 @@ public struct VLTimePicker: View {
                             withAnimation(VLMotion.easing) { onPick(value) }
                         } label: {
                             Text(String(format: "%02d", value))
-                                .font(.system(size: VLTypography.title, weight: .semibold))
+                                .vlFont(VLTypography.title, weight: .semibold)
                                 .monospacedDigit()
                                 .frame(maxWidth: .infinity, minHeight: 44)
                                 .foregroundStyle(on ? theme.onAccent : theme.ink)

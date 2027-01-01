@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -53,7 +54,7 @@ fun VLLineScroller(
         Row(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(bottom = 10.dp).graphicsLayer { this.alpha = alpha },
+            modifier = Modifier.padding(bottom = 10.dp).clearAndSetSemantics {}.graphicsLayer { this.alpha = alpha },
         ) {
             repeat(ticks) { index ->
                 val position = index.toFloat() / (ticks - 1)

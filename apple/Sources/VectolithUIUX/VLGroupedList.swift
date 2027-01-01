@@ -57,11 +57,11 @@ public struct VLGroupedList: View {
                                     Spacer()
                                     if on {
                                         Image(systemName: "checkmark")
-                                            .font(.system(size: 12, weight: .bold))
+                                            .vlFont(12, weight: .bold)
                                             .foregroundStyle(theme.ink)
                                     } else {
                                         Image(systemName: "chevron.right")
-                                            .font(.system(size: 11, weight: .semibold))
+                                            .vlFont(11, weight: .semibold)
                                             .foregroundStyle(theme.inkMuted)
                                     }
                                 }

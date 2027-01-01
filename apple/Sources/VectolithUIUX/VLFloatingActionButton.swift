@@ -19,9 +19,9 @@ public struct VLFloatingActionButton: View {
     public var body: some View {
         Button(action: onTap) {
             HStack(spacing: VLSpace.s2) {
-                Image(systemName: "plus").font(.system(size: VLIcon.large, weight: .semibold))
+                Image(systemName: "plus").vlFont(VLIcon.large, weight: .semibold)
                 if let label {
-                    Text(label).font(.system(size: VLTypography.body, weight: .semibold))
+                    Text(label).vlFont(VLTypography.body, weight: .semibold)
                 }
             }
             .foregroundStyle(theme.ink)

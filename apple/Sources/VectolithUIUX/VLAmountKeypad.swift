@@ -68,7 +68,7 @@ public struct VLAmountKeypad: View {
                                         VLIconView(.backspace, size: VLIcon.medium, tint: theme.ink)
                                     } else {
                                         Text(key)
-                                            .font(.system(size: VLTypography.title, weight: .semibold, design: .monospaced))
+                                            .vlFont(VLTypography.title, weight: .semibold, design: .monospaced)
                                             .foregroundStyle(theme.ink)
                                     }
                                 }

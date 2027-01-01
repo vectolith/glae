@@ -63,7 +63,7 @@ public struct VLStatTile: View {
             if let delta, !loading {
                 HStack(spacing: 3) {
                     Image(systemName: deltaUp ? "arrow.up.right" : "arrow.down.right")
-                        .font(.system(size: 9, weight: .bold))
+                        .vlFont(9, weight: .bold)
                     Text(delta)
                         .font(.system(size: captionSize, weight: .semibold))
                         .monospacedDigit()

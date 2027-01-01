@@ -31,7 +31,7 @@ public struct VLButton: View {
                     ProgressView().tint(variant == .primary ? theme.onAccent : theme.ink).scaleEffect(0.8)
                 }
                 Text(title)
-                    .font(.system(size: 13, weight: .semibold))
+                    .vlFont(13, weight: .semibold)
                     .lineLimit(1)
             }
             .foregroundStyle(variant == .primary ? theme.onAccent : (variant == .ghost ? theme.inkMuted : theme.ink))

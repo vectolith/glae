@@ -47,7 +47,7 @@ public struct VLPhoneInput: View {
                             .monospacedDigit()
                             .foregroundStyle(theme.ink)
                         Image(systemName: "chevron.down")
-                            .font(.system(size: VLIcon.small, weight: .semibold))
+                            .vlFont(VLIcon.small, weight: .semibold)
                             .foregroundStyle(theme.inkMuted)
                     }
                     .padding(.horizontal, VLSpace.s3)
@@ -62,7 +62,7 @@ public struct VLPhoneInput: View {
                     .fill(theme.line)
                     .frame(width: VLStroke.hairline, height: 24)
                 Image(systemName: "phone")
-                    .font(.system(size: VLIcon.medium))
+                    .vlFont(VLIcon.medium)
                     .foregroundStyle(theme.inkMuted)
                     .padding(.leading, VLSpace.s3)
                 TextField("", text: $text, prompt: Text("Phone number").foregroundStyle(theme.inkMuted))

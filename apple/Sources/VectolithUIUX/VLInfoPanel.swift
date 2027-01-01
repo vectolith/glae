@@ -80,7 +80,7 @@ public struct VLInfoPanel: View {
                             onDismiss?()
                         } label: {
                             Image(systemName: "xmark")
-                                .font(.system(size: 11, weight: .semibold))
+                                .vlFont(11, weight: .semibold)
                                 .foregroundStyle(theme.inkMuted)
                                 .frame(width: 44, height: 44)
                         }

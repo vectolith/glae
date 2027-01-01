@@ -26,7 +26,7 @@ public struct VLMediaGallery: View {
         Button(action: onAdd) {
             VLGlassSurface(.surface, radius: VLRadius.large, interactive: true) {
                 Image(systemName: "plus")
-                    .font(.system(size: VLIcon.medium, weight: .semibold))
+                    .vlFont(VLIcon.medium, weight: .semibold)
                     .foregroundStyle(theme.ink)
                     .frame(width: 88, height: 88)
             }
@@ -45,7 +45,7 @@ public struct VLMediaGallery: View {
                 VStack(spacing: VLSpace.s2) {
                     addTile
                     Text("No media yet")
-                        .font(.system(size: VLTypography.caption))
+                        .vlFont(VLTypography.caption)
                         .foregroundStyle(theme.inkMuted)
                 }
                 .frame(maxWidth: .infinity)
@@ -56,7 +56,7 @@ public struct VLMediaGallery: View {
                             ZStack(alignment: .topTrailing) {
                                 tile.overlay(
                                     Text(String(item.prefix(1)).uppercased())
-                                        .font(.system(size: VLTypography.title, weight: .semibold))
+                                        .vlFont(VLTypography.title, weight: .semibold)
                                         .foregroundStyle(theme.inkMuted)
                                 )
                                 if editable {
@@ -84,7 +84,7 @@ public struct VLMediaGallery: View {
             }
             if !items.isEmpty {
                 Text("\(items.count) \(items.count == 1 ? "item" : "items")")
-                    .font(.system(size: VLTypography.numeric, design: .monospaced))
+                    .vlFont(VLTypography.numeric, design: .monospaced)
                     .foregroundStyle(theme.inkMuted)
             }
         }

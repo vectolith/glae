@@ -38,7 +38,7 @@ public struct VLMapPinCard: View {
             }
             VStack(spacing: 0) {
                 Image(systemName: "mappin.circle.fill")
-                    .font(.system(size: 26, weight: .semibold))
+                    .vlFont(26, weight: .semibold)
                     .foregroundStyle(theme.ink)
                 Circle().fill(theme.accent).frame(width: 6, height: 6)
             }
@@ -52,16 +52,16 @@ public struct VLMapPinCard: View {
     private var texts: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
-                .font(.system(size: VLTypography.body, weight: .semibold))
+                .vlFont(VLTypography.body, weight: .semibold)
                 .foregroundStyle(theme.ink)
                 .lineLimit(1)
             Text(address)
-                .font(.system(size: VLTypography.caption))
+                .vlFont(VLTypography.caption)
                 .foregroundStyle(theme.inkBody)
                 .lineLimit(compact ? 1 : 2)
             if let distance, !distance.isEmpty {
                 Text(distance)
-                    .font(.system(size: VLTypography.numeric, design: .monospaced))
+                    .vlFont(VLTypography.numeric, design: .monospaced)
                     .foregroundStyle(theme.inkMuted)
             }
         }
@@ -74,8 +74,8 @@ public struct VLMapPinCard: View {
             Button(action: onDirections) {
                 HStack(spacing: 6) {
                     Image(systemName: "arrow.triangle.turn.up.right.diamond.fill")
-                        .font(.system(size: VLIcon.medium, weight: .semibold))
-                    Text("Directions").font(.system(size: VLTypography.caption, weight: .semibold))
+                        .vlFont(VLIcon.medium, weight: .semibold)
+                    Text("Directions").vlFont(VLTypography.caption, weight: .semibold)
                 }
                 .foregroundStyle(theme.onAccent)
                 .padding(.horizontal, VLSpace.s3)

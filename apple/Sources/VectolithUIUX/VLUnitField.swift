@@ -71,7 +71,7 @@ public struct VLUnitField: View {
                             .font(.system(size: bodySize, weight: .semibold))
                             .foregroundStyle(theme.ink)
                         Image(systemName: "chevron.up.chevron.down")
-                            .font(.system(size: VLIcon.small))
+                            .vlFont(VLIcon.small)
                             .foregroundStyle(theme.inkMuted)
                     }
                     .padding(.horizontal, VLSpace.s3)

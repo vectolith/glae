@@ -39,7 +39,7 @@ public struct VLSearchSuggestionRow: View {
         Button { onTap?() } label: {
             HStack(spacing: VLSpace.s3) {
                 Image(systemName: recent ? "clock" : "magnifyingglass")
-                    .font(.system(size: 13, weight: .medium))
+                    .vlFont(13, weight: .medium)
                     .foregroundStyle(theme.inkMuted)
                     .frame(width: 20)
                     .accessibilityHidden(true)

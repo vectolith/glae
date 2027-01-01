@@ -57,7 +57,7 @@ public struct VLDrawer<Content: View>: View {
                                 Spacer()
                                 Button(action: onClose) {
                                     Image(systemName: "xmark")
-                                        .font(.system(size: VLIcon.medium, weight: .semibold))
+                                        .vlFont(VLIcon.medium, weight: .semibold)
                                         .foregroundStyle(theme.inkMuted)
                                         .frame(width: 44, height: 44)
                                         .overlay {

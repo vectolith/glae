@@ -32,7 +32,7 @@ public struct VLProgressSteps: View {
                 .overlay(Circle().strokeBorder(done || error ? Color.clear : (isCurrent ? theme.accent : theme.line), lineWidth: isCurrent ? 2 : 1))
             if done {
                 Image(systemName: "checkmark")
-                    .font(.system(size: 10, weight: .bold))
+                    .vlFont(10, weight: .bold)
                     .foregroundStyle(theme.onAccent)
             } else {
                 Text(vertical || steps.count <= 4 ? "\(index + 1)" : "\(index + 1)")

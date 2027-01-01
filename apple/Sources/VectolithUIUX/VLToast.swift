@@ -49,7 +49,7 @@ public struct VLToast: View {
                 VLGlassSurface(.pill, interactive: actionTitle != nil) {
                     HStack(spacing: VLSpace.s2) {
                         Image(systemName: symbol)
-                            .font(.system(size: VLIcon.medium, weight: .semibold))
+                            .vlFont(VLIcon.medium, weight: .semibold)
                             .foregroundStyle(tint)
                             .accessibilityHidden(true)
                         Text(text)
@@ -73,7 +73,7 @@ public struct VLToast: View {
                         if let onDismiss {
                             Button(action: onDismiss) {
                                 Image(systemName: "xmark")
-                                    .font(.system(size: VLIcon.small, weight: .semibold))
+                                    .vlFont(VLIcon.small, weight: .semibold)
                                     .foregroundStyle(theme.inkMuted)
                                     .frame(width: 44, height: 44)
                                     .overlay {

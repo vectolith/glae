@@ -59,10 +59,13 @@ public struct VLChart: View {
                     context.stroke(line, with: .color(theme.accent), style: StrokeStyle(lineWidth: 1.5, lineJoin: .round))
                 }
                 if points.count < 2 {
-                    Text(emptyText).font(.system(size: 12)).foregroundStyle(theme.inkMuted)
+                    Text(emptyText).vlFont(12).foregroundStyle(theme.inkMuted)
                 }
             }
             .frame(height: 120)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Chart")
+            .accessibilityValue(points.count < 2 ? emptyText : "\(points.count) points from \(Int(points.min() ?? 0)) to \(Int(points.max() ?? 0))")
 
             GlassEffectContainer(spacing: 8) {
                 HStack(spacing: 8) {
@@ -72,7 +75,7 @@ public struct VLChart: View {
                             onRange(option)
                         } label: {
                             Text(option.rawValue)
-                                .font(.system(size: 12, weight: .semibold))
+                                .vlFont(12, weight: .semibold)
                                 .foregroundStyle(range == option ? theme.ink : theme.inkMuted)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 6)

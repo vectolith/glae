@@ -27,12 +27,12 @@ public struct VLCheckbox: View {
                         }
                     if isOn {
                         Image(systemName: "checkmark")
-                            .font(.system(size: 12, weight: .bold))
+                            .vlFont(12, weight: .bold)
                             .foregroundStyle(theme.onAccent)
                     }
                 }
                 if let label {
-                    Text(label).font(.system(size: VLTypography.body)).foregroundStyle(theme.ink)
+                    Text(label).vlFont(VLTypography.body).foregroundStyle(theme.ink)
                 }
                 Spacer(minLength: 0)
             }

@@ -37,7 +37,7 @@ public struct VLSidebar: View {
             VStack(alignment: .leading, spacing: VLSpace.s1) {
                 if let title {
                     Text(title)
-                        .font(.system(size: VLTypography.caption, weight: .semibold))
+                        .vlFont(VLTypography.caption, weight: .semibold)
                         .foregroundStyle(theme.inkMuted)
                         .padding(.horizontal, VLSpace.s3)
                         .padding(.top, VLSpace.s3)
@@ -48,13 +48,13 @@ public struct VLSidebar: View {
                     Button { withAnimation(VLMotion.easing) { selection = item.id } } label: {
                         HStack(spacing: VLSpace.s2) {
                             Image(systemName: item.systemImage)
-                                .font(.system(size: VLIcon.medium, weight: .semibold))
+                                .vlFont(VLIcon.medium, weight: .semibold)
                                 .frame(width: 20)
-                            Text(item.title).font(.system(size: VLTypography.body, weight: on ? .semibold : .regular))
+                            Text(item.title).vlFont(VLTypography.body, weight: on ? .semibold : .regular)
                             Spacer(minLength: 0)
                             if let badge = item.badge {
                                 Text(badge)
-                                    .font(.system(size: VLTypography.caption, weight: .semibold)).monospacedDigit()
+                                    .vlFont(VLTypography.caption, weight: .semibold).monospacedDigit()
                                     .padding(.horizontal, 6).padding(.vertical, 2)
                                     .background(on ? theme.scrim.opacity(0.15) : theme.ink.opacity(0.08), in: Capsule())
                             }

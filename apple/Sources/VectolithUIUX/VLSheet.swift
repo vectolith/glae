@@ -55,7 +55,7 @@ public struct VLSheet<Content: View>: View {
                                 if showClose {
                                     Button(action: dismiss) {
                                         Image(systemName: "xmark")
-                                            .font(.system(size: VLIcon.medium, weight: .semibold))
+                                            .vlFont(VLIcon.medium, weight: .semibold)
                                             .foregroundStyle(theme.inkMuted)
                                             .frame(width: 44, height: 44)
                                             .overlay {

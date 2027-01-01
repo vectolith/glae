@@ -45,8 +45,8 @@ public struct VLChip: View {
 
     private var label: some View {
         HStack(spacing: 5) {
-            Image(systemName: symbol).font(.system(size: 11, weight: .semibold))
-            Text(title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
+            Image(systemName: symbol).vlFont(11, weight: .semibold)
+            Text(title).vlFont(12, weight: .semibold).lineLimit(1)
         }
         .foregroundStyle(selected ? theme.onAccent : theme.ink)
         .padding(.horizontal, 12)

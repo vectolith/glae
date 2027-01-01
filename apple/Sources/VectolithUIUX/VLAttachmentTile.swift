@@ -39,7 +39,7 @@ public struct VLAttachmentTile: View {
     public var body: some View {
         HStack(spacing: VLSpace.s3) {
             Image(systemName: symbol)
-                .font(.system(size: VLIcon.large))
+                .vlFont(VLIcon.large)
                 .foregroundStyle(theme.inkMuted)
                 .frame(width: 40, height: 40)
                 .background(theme.surfaceRaised, in: RoundedRectangle(cornerRadius: VLRadius.medium, style: .continuous))
@@ -61,17 +61,17 @@ public struct VLAttachmentTile: View {
             switch state {
             case .uploading:
                 Image(systemName: "arrow.up.circle")
-                    .font(.system(size: VLIcon.large))
+                    .vlFont(VLIcon.large)
                     .foregroundStyle(theme.inkMuted)
             case .failed:
                 Image(systemName: "exclamationmark.circle")
-                    .font(.system(size: VLIcon.large))
+                    .vlFont(VLIcon.large)
                     .foregroundStyle(theme.danger)
             case .done:
                 if let onRemove {
                     Button(action: onRemove) {
                         Image(systemName: "xmark")
-                            .font(.system(size: VLIcon.small, weight: .semibold))
+                            .vlFont(VLIcon.small, weight: .semibold)
                             .foregroundStyle(theme.inkMuted)
                             .frame(width: 44, height: 44)
                     }

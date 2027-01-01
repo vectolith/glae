@@ -66,7 +66,7 @@ public struct VLVoiceWaveform: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Waveform, \(Int(position * 100)) percent played")
             Text(duration)
-                .font(.system(size: VLTypography.caption, weight: .semibold))
+                .vlFont(VLTypography.caption, weight: .semibold)
                 .monospacedDigit()
                 .foregroundStyle(theme.inkMuted)
         }

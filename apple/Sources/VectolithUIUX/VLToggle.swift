@@ -18,7 +18,7 @@ public struct VLToggle: View {
         } label: {
             HStack(spacing: VLSpace.s3) {
                 Text(label)
-                    .font(.system(size: VLTypography.body))
+                    .vlFont(VLTypography.body)
                     .foregroundStyle(theme.ink)
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: VLSpace.s2)

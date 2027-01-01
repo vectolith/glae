@@ -23,10 +23,10 @@ public struct VLKeyValueList: View {
             VStack(spacing: 0) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                     HStack(alignment: .firstTextBaseline) {
-                        Text(item.key).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+                        Text(item.key).vlFont(VLTypography.caption).foregroundStyle(theme.inkMuted)
                         Spacer(minLength: VLSpace.s3)
                         Text(item.value)
-                            .font(.system(size: VLTypography.caption, weight: .semibold, design: item.mono ? .monospaced : .default))
+                            .vlFont(VLTypography.caption, weight: .semibold, design: item.mono ? .monospaced : .default)
                             .monospacedDigit()
                             .foregroundStyle(theme.ink)
                             .multilineTextAlignment(.trailing)

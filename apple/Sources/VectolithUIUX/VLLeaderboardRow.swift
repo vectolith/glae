@@ -49,7 +49,7 @@ public struct VLLeaderboardRow: View {
                 Circle().fill(theme.surfaceRaised)
                 Circle().strokeBorder(theme.line, lineWidth: VLStroke.hairline)
                 Text(String(name.prefix(1)))
-                    .font(.system(size: 12, weight: .semibold))
+                    .vlFont(12, weight: .semibold)
                     .foregroundStyle(theme.ink)
             }
             .frame(width: 34, height: 34)

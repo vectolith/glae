@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -29,9 +31,9 @@ fun VLSplitView(
         }
     } else {
         Row(modifier) {
-            Box(Modifier.width(sidebarWidth).fillMaxHeight()) { sidebar() }
+            Box(Modifier.width(sidebarWidth).fillMaxHeight().semantics { contentDescription = "Sidebar" }) { sidebar() }
             Box(Modifier.width(1.dp).fillMaxHeight().background(theme.line))
-            Box(Modifier.fillMaxSize()) { detail() }
+            Box(Modifier.fillMaxSize().semantics { contentDescription = "Detail" }) { detail() }
         }
     }
 }

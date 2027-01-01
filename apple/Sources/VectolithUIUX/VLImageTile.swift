@@ -24,5 +24,6 @@ public struct VLImageTile: View {
                     .strokeBorder(theme.line, lineWidth: VLStroke.hairline)
             }
             .clipped()
+            .accessibilityLabel(url == nil ? "Image placeholder" : "Image")
     }
 }

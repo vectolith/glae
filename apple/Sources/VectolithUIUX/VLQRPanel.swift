@@ -57,7 +57,7 @@ public struct VLQRPanel: View {
                             ProgressView().tint(theme.qrForeground).accessibilityLabel("Loading QR code")
                         } else if hasError {
                             Image(systemName: "exclamationmark.triangle")
-                                .font(.system(size: VLIcon.large, weight: .medium))
+                                .vlFont(VLIcon.large, weight: .medium)
                                 .foregroundStyle(theme.qrForeground)
                         } else if let qr {
                             Image(decorative: qr, scale: 1, orientation: .up)
@@ -118,7 +118,7 @@ public struct VLQRPanel: View {
         Button { action?() } label: {
             VLGlassSurface(.pill, interactive: true) {
                 HStack(spacing: 6) {
-                    Image(systemName: symbol).font(.system(size: VLIcon.small, weight: .semibold))
+                    Image(systemName: symbol).vlFont(VLIcon.small, weight: .semibold)
                     Text(title).font(.system(size: captionSize, weight: .semibold))
                 }
                 .foregroundStyle(theme.ink)

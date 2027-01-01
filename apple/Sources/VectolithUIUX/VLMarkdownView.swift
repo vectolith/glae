@@ -33,7 +33,7 @@ public struct VLMarkdownView: View {
                 .foregroundStyle(theme.ink)
         } else if trimmed.hasPrefix("## ") {
             Text(inline(String(trimmed.dropFirst(3))))
-                .font(.system(size: VLTypography.title, weight: .semibold))
+                .vlFont(VLTypography.title, weight: .semibold)
                 .foregroundStyle(theme.ink)
         } else if trimmed.hasPrefix("# ") {
             Text(inline(String(trimmed.dropFirst(2))))

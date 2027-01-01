@@ -59,7 +59,7 @@ public struct VLProfileHeader: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: VLSpace.s1) {
                         Text(name)
-                            .font(.system(size: VLTypography.title, weight: .semibold))
+                            .vlFont(VLTypography.title, weight: .semibold)
                             .foregroundStyle(theme.ink)
                             .lineLimit(1)
                         if verified {
@@ -67,14 +67,14 @@ public struct VLProfileHeader: View {
                         }
                     }
                     Text(handle)
-                        .font(.system(size: VLTypography.caption))
+                        .vlFont(VLTypography.caption)
                         .foregroundStyle(theme.inkMuted)
                 }
                 Spacer(minLength: 0)
             }
             if !compact && !bio.isEmpty {
                 Text(bio)
-                    .font(.system(size: VLTypography.body))
+                    .vlFont(VLTypography.body)
                     .foregroundStyle(theme.inkBody)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -83,11 +83,11 @@ public struct VLProfileHeader: View {
                     ForEach(stats.indices, id: \.self) { index in
                         VStack(alignment: .leading, spacing: 2) {
                             Text(stats[index].1)
-                                .font(.system(size: VLTypography.numeric, weight: .semibold))
+                                .vlFont(VLTypography.numeric, weight: .semibold)
                                 .monospacedDigit()
                                 .foregroundStyle(theme.ink)
                             Text(stats[index].0)
-                                .font(.system(size: VLTypography.caption))
+                                .vlFont(VLTypography.caption)
                                 .foregroundStyle(theme.inkMuted)
                         }
                     }
@@ -102,7 +102,7 @@ public struct VLProfileHeader: View {
                         if loading {
                             ProgressView().tint(theme.onAccent).scaleEffect(0.8)
                         }
-                        Text(primaryTitle).font(.system(size: 13, weight: .semibold))
+                        Text(primaryTitle).vlFont(13, weight: .semibold)
                     }
                     .foregroundStyle(theme.onAccent)
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -116,7 +116,7 @@ public struct VLProfileHeader: View {
                     Button { onSecondary() } label: {
                         VLGlassSurface(.pill, interactive: true) {
                             Text(secondaryTitle)
-                                .font(.system(size: 13, weight: .semibold))
+                                .vlFont(13, weight: .semibold)
                                 .foregroundStyle(theme.ink)
                                 .frame(maxWidth: .infinity, minHeight: 44)
                         }

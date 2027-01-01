@@ -25,7 +25,7 @@ public struct VLNumberField: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: VLSpace.s1) {
-            Text(label).font(.system(size: VLTypography.caption)).foregroundStyle(theme.inkMuted)
+            Text(label).vlFont(VLTypography.caption).foregroundStyle(theme.inkMuted)
             HStack(spacing: VLSpace.s2) {
                 if showsStepper {
                     stepButton("minus", "Decrease \(label)") { commit(value - step) }
@@ -34,7 +34,7 @@ public struct VLNumberField: View {
                 TextField(String(range.lowerBound), text: $text)
                     .keyboardType(range.lowerBound < 0 ? .numbersAndPunctuation : .numberPad)
                     .focused($focused)
-                    .font(.system(size: VLTypography.body, weight: .semibold))
+                    .vlFont(VLTypography.body, weight: .semibold)
                     .monospacedDigit()
                     .multilineTextAlignment(.center)
                     .foregroundStyle(theme.ink)
@@ -80,7 +80,7 @@ public struct VLNumberField: View {
 
     private func stepButton(_ symbol: String, _ hint: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: VLIcon.medium, weight: .semibold))
+            Image(systemName: symbol).vlFont(VLIcon.medium, weight: .semibold)
                 .foregroundStyle(theme.ink)
                 .frame(minWidth: 44, minHeight: 44)
         }

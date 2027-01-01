@@ -88,7 +88,7 @@ public struct VLBottomNav: View {
                 }
                 if let badge = item.badge, !badge.isEmpty {
                     Text(badge)
-                        .font(.system(size: 9, weight: .bold))
+                        .vlFont(9, weight: .bold)
                         .foregroundStyle(theme.onAccent)
                         .padding(.horizontal, 4)
                         .frame(minWidth: 16, minHeight: 16)
@@ -98,7 +98,7 @@ public struct VLBottomNav: View {
             }
             if showsLabels {
                 Text(item.title)
-                    .font(.system(size: VLTypography.caption, weight: selected ? .semibold : .regular))
+                    .vlFont(VLTypography.caption, weight: selected ? .semibold : .regular)
                     .foregroundStyle(selected ? theme.ink : theme.inkMuted)
                     .lineLimit(1)
             }
