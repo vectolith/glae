@@ -293,7 +293,12 @@
         "ReplyPreview": "src/main/kotlin/com/vectolith/uiux/ReplyPreview.kt",
         "PinnedBanner": "src/main/kotlin/com/vectolith/uiux/PinnedBanner.kt",
         "RecoveryCodes": "src/main/kotlin/com/vectolith/uiux/RecoveryCodes.kt",
-        "LoginAlert": "src/main/kotlin/com/vectolith/uiux/LoginAlert.kt"
+        "LoginAlert": "src/main/kotlin/com/vectolith/uiux/LoginAlert.kt",
+        "CodeTabs": "src/main/kotlin/com/vectolith/uiux/CodeTabs.kt",
+        "BundleCard": "src/main/kotlin/com/vectolith/uiux/BundleCard.kt",
+        "AvailabilityGrid": "src/main/kotlin/com/vectolith/uiux/AvailabilityGrid.kt",
+        "KanbanColumn": "src/main/kotlin/com/vectolith/uiux/KanbanColumn.kt",
+        "VaccineRow": "src/main/kotlin/com/vectolith/uiux/VaccineRow.kt"
     },
     "api": {
         "Accordion": [
@@ -384,6 +389,12 @@
             "phase",
             "onStart",
             "onStop"
+        ],
+        "AvailabilityGrid": [
+            "days",
+            "slots",
+            "available",
+            "onToggle"
         ],
         "Avatar": [
             "initial",
@@ -503,6 +514,13 @@
             "valueText",
             "targetText"
         ],
+        "BundleCard": [
+            "title",
+            "items",
+            "total",
+            "saving",
+            "onAdd"
+        ],
         "Button": [
             "title",
             "onTap",
@@ -612,6 +630,11 @@
             "language",
             "numbered",
             "enabled"
+        ],
+        "CodeTabs": [
+            "titles",
+            "codes",
+            "onSelect"
         ],
         "ColorPicker": [
             "colors",
@@ -1055,6 +1078,14 @@
             "rootKey",
             "pairs",
             "expanded"
+        ],
+        "KanbanColumn": [
+            "title",
+            "count",
+            "limit",
+            "collapsed",
+            "onAdd",
+            "content"
         ],
         "Kbd": [
             "keys"
@@ -2119,6 +2150,13 @@
             "actionTitle",
             "loading",
             "onAction"
+        ],
+        "VaccineRow": [
+            "name",
+            "dose",
+            "date",
+            "status",
+            "onLog"
         ],
         "VerifiedMark": [
             "size",

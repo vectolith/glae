@@ -754,6 +754,10 @@
     {
      "name": "Accordion",
      "html": "<div class=\"glass g3-card nb-acc\" data-nb=\"accordion\">\n  <div class=\"nb-acc-item on\">\n    <button type=\"button\" class=\"nb-acc-head\" aria-expanded=\"true\"><span>How do refunds work?</span>{{icon:chevronUp}}</button>\n    <p class=\"nb-acc-body\">Refunds go back to the original payment method within 5 working days.</p>\n  </div>\n  <div class=\"nb-acc-item\">\n    <button type=\"button\" class=\"nb-acc-head\" aria-expanded=\"false\"><span>Can I change my order?</span>{{icon:chevronDown}}</button>\n    <p class=\"nb-acc-body\" hidden>Orders can be changed until they are packed; open the order to edit items.</p>\n  </div>\n  <div class=\"nb-acc-item\">\n    <button type=\"button\" class=\"nb-acc-head\" aria-expanded=\"false\"><span>When does it ship?</span>{{icon:chevronDown}}</button>\n    <p class=\"nb-acc-body\" hidden>Orders placed before 2pm ship the same working day.</p>\n  </div>\n</div>"
+    },
+    {
+     "name": "KanbanColumn",
+     "html": "<div class=\"glass g3-card nb-kanban\" data-nb=\"kanbancolumn\">\n  <div class=\"nb-kanban-head\">\n    <b>In progress</b>\n    <span class=\"nb-kanban-count\">3/5</span>\n    <span class=\"nb-kanban-gap\"></span>\n    <button type=\"button\" class=\"g3-ico nb-kanban-add\" id=\"nb-kanban-add\" aria-label=\"Add card to In progress\">{{icon:add}}</button>\n    <button type=\"button\" class=\"g3-ico nb-kanban-toggle\" id=\"nb-kanban-toggle\" aria-expanded=\"true\" aria-label=\"Collapse In progress\">{{icon:chevronDown}}</button>\n  </div>\n  <div class=\"nb-kanban-cards\" id=\"nb-kanban-cards\">\n    <div class=\"nb-kanban-card\"><b>Wallet rework</b><small>Moved to review at 16:45</small></div>\n    <div class=\"nb-kanban-card\"><b>Icons pass</b><small>Official chain marks</small></div>\n    <div class=\"nb-kanban-card\"><b>Build fix</b><small>Waiting on CI</small></div>\n  </div>\n</div>"
     }
    ]
   },
@@ -1100,6 +1104,10 @@
     {
      "name": "PriceBreakdown",
      "html": "<div class=\"glass g3-card hw-price\" data-hw=\"pricebreakdown\">\n  <button type=\"button\" class=\"hw-price-head\" id=\"hw-price-toggle\" aria-expanded=\"true\">\n    <b>Total</b><b id=\"hw-price-total\">$89.20</b><span class=\"hw-price-chev\" id=\"hw-price-chev\" aria-hidden=\"true\">{{icon:chevronUp}}</span>\n  </button>\n  <div class=\"hw-price-rows\" id=\"hw-price-rows\">\n    <div class=\"hw-price-row\"><small>Subtotal</small><span>$86.00</span></div>\n    <div class=\"hw-price-row\"><small>Shipping</small><span>$6.00</span></div>\n    <div class=\"hw-price-row\"><small>Tax</small><span>$7.20</span></div>\n    <div class=\"hw-price-row\"><small>Discount</small><span class=\"ink\">-$10.00</span></div>\n  </div>\n</div>"
+    },
+    {
+     "name": "BundleCard",
+     "html": "<div class=\"glass g3-card nb-bundle\" data-nb=\"bundlecard\">\n  <b>Frequently bought together</b>\n  <div class=\"nb-bundle-items\">\n    <span>{{icon:check}}<span>Glass tumbler</span></span>\n    <span>{{icon:check}}<span>Pour-over kettle</span></span>\n    <span>{{icon:check}}<span>Filter pack</span></span>\n  </div>\n  <div class=\"nb-bundle-foot\">\n    <span class=\"nb-bundle-total\"><b>$64.00</b><small>Save $8.00</small></span>\n    <button type=\"button\" class=\"nb-btn nb-bundle-add\" id=\"nb-bundle-add\" aria-label=\"Add bundle to cart\">{{icon:add}}<span>Add bundle</span></button>\n  </div>\n</div>"
     }
    ]
   },
@@ -1175,6 +1183,10 @@
     {
      "name": "BookingCard",
      "html": "<div class=\"glass g3-card g5-booking\" data-g3=\"bookingcard\">\n  <div class=\"g3-row g3-between\">\n    <b>Studio session</b>\n    <span class=\"g3-pill accent\" data-g3=\"bk-status\">Confirmed</span>\n  </div>\n  <div class=\"g3-row g5-booking-line\">{{icon:calendar}}<small>Fri, 3 Jan · 10:00</small></div>\n  <div class=\"g3-row g5-booking-line\">{{icon:mapPin}}<small>Room 204</small></div>\n  <div class=\"g3-row g5-booking-acts\">\n    <button type=\"button\" class=\"g3-btn g3-small\" data-g3=\"bk-resched\">Reschedule</button>\n    <button type=\"button\" class=\"g3-btn g3-small danger\" data-g3=\"bk-cancel\">Cancel</button>\n  </div>\n</div>"
+    },
+    {
+     "name": "AvailabilityGrid",
+     "html": "<div class=\"glass g3-card nb-avail\" data-nb=\"availabilitygrid\">\n  <small id=\"nb-avail-count\">20 slots open this week</small>\n  <div class=\"nb-avail-row nb-avail-hdr\"><span></span><small>Mon</small><small>Tue</small><small>Wed</small><small>Thu</small><small>Fri</small></div>\n  <div class=\"nb-avail-row\"><small class=\"nb-avail-slot\">9:00</small><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Mon 9:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Tue 9:00\"></button><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Wed 9:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Thu 9:00\"></button><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Fri 9:00\"></button></div>\n  <div class=\"nb-avail-row\"><small class=\"nb-avail-slot\">10:00</small><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Mon 10:00\"></button><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Tue 10:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Wed 10:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Thu 10:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Fri 10:00\"></button></div>\n  <div class=\"nb-avail-row\"><small class=\"nb-avail-slot\">11:00</small><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Mon 11:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Tue 11:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Wed 11:00\"></button><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Thu 11:00\"></button><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Fri 11:00\"></button></div>\n  <div class=\"nb-avail-row\"><small class=\"nb-avail-slot\">13:00</small><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Mon 13:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Tue 13:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Wed 13:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Thu 13:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Fri 13:00\"></button></div>\n  <div class=\"nb-avail-row\"><small class=\"nb-avail-slot\">14:00</small><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Mon 14:00\"></button><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Tue 14:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Wed 14:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Thu 14:00\"></button><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Fri 14:00\"></button></div>\n  <div class=\"nb-avail-row\"><small class=\"nb-avail-slot\">15:00</small><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Mon 15:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Tue 15:00\"></button><button type=\"button\" class=\"nb-avail-cell\" aria-pressed=\"false\" aria-label=\"Wed 15:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Thu 15:00\"></button><button type=\"button\" class=\"nb-avail-cell on\" aria-pressed=\"true\" aria-label=\"Fri 15:00\"></button></div>\n</div>"
     }
    ]
   },
@@ -1285,6 +1297,10 @@
     {
      "name": "PackageCard",
      "html": "<div class=\"glass g3-card hw-pkg\" data-hw=\"packagecard\">\n  <div class=\"g3-row g3-between\">\n    <span class=\"hw-pkg-head\">{{icon:package}}<span><code>glae</code><small>v1.0.0 · MIT</small></span></span>\n    <button type=\"button\" class=\"hw-pkg-btn\" id=\"hw-pkg-install\" aria-pressed=\"false\">Install</button>\n  </div>\n  <div class=\"g3-row hw-pkg-meta\">{{icon:download}}<small>12.4k downloads</small></div>\n</div>"
+    },
+    {
+     "name": "CodeTabs",
+     "html": "<div class=\"glass g3-card nb-codetabs\" data-nb=\"codetabs\">\n  <div class=\"nb-code-head\">\n    <button type=\"button\" class=\"nb-code-tab on\" id=\"nb-code-0\" aria-pressed=\"true\">Swift</button>\n    <button type=\"button\" class=\"nb-code-tab\" id=\"nb-code-1\" aria-pressed=\"false\">Kotlin</button>\n    <span class=\"nb-code-gap\"></span>\n    <button type=\"button\" class=\"g3-ico nb-code-copy\" id=\"nb-code-copy\" aria-label=\"Copy code\">{{icon:copy}}</button>\n  </div>\n  <pre class=\"nb-code-panel\" id=\"nb-code-panel\">let button = VLButton(\"Continue\") { }</pre>\n</div>"
     }
    ]
   },
@@ -1351,6 +1367,10 @@
     {
      "name": "MealRow",
      "html": "<div class=\"glass g3-card nb-meal\" data-nb=\"mealrow\">\n  <span class=\"nb-meal-ico\">{{icon:fire}}</span>\n  <span class=\"nb-meal-main\">\n    <b>Lunch</b>\n    <small>Rice, beans and plantain</small>\n    <small class=\"nb-meal-macros\">520 kcal · P 21 g · C 64 g · F 14 g</small>\n  </span>\n  <button type=\"button\" class=\"nb-meal-log\" id=\"nb-meal-log\" aria-pressed=\"false\" aria-label=\"Log Lunch\">{{icon:add}}<span>Log</span></button>\n</div>"
+    },
+    {
+     "name": "VaccineRow",
+     "html": "<div class=\"glass g3-card nb-vacc\" data-nb=\"vaccinerow\">\n  <span class=\"nb-vacc-ico\" id=\"nb-vacc-ico\">{{icon:clock}}</span>\n  <span class=\"nb-vacc-main\"><b>Hepatitis B</b><small>Dose 2 of 3 · 12 Jan 2027</small></span>\n  <button type=\"button\" class=\"nb-vacc-btn\" id=\"nb-vacc-btn\" aria-label=\"Mark Hepatitis B Dose 2 of 3 done\">Mark done</button>\n</div>"
     }
    ]
   }

@@ -28,7 +28,7 @@ Components by group, as they appear on the showcase page.
 | Data display | 14 | BarChart, DonutChart, Sparkline, Heatmap, GoalRing, PriceRow, OrderStatusTracker, SettingsRow, PresenceDot, GaugeChart, FunnelChart, BulletChart, UptimeBar, CompositionBar |
 | Feedback & system | 6 | ErrorState, RetryBanner, ConnectivityPill, LiveDot, WizardHeader, TimerRing |
 | Pickers & filters | 6 | DateRangePicker, FilterBar, SortMenu, SortableChipRow, SearchSuggestionRow, ColorPicker |
-| Layout & lists | 10 | StickyHeader, GroupedList, SectionFooter, Footnote, ToolbarBar, BottomActionBar, DragReorderList, FloatingPanel, KeyboardShortcutSheet, Accordion |
+| Layout & lists | 11 | StickyHeader, GroupedList, SectionFooter, Footnote, ToolbarBar, BottomActionBar, DragReorderList, FloatingPanel, KeyboardShortcutSheet, Accordion, KanbanColumn |
 | Commerce | 9 | ProductCard, CartLine, CouponField, PaymentMethodRow, BrandMark, ReceiptCard, PlanCard, SubscriptionRow, UsageCard |
 | Content & people | 7 | ReviewCard, StarSummary, NewsCard, EventCard, LeaderboardRow, ContactCard, PersonRow |
 | Flows & feedback | 4 | QuoteBlock, InfoPanel, LoadingOverlay, ProgressSteps |
@@ -38,14 +38,14 @@ Components by group, as they appear on the showcase page.
 | Travel & tracking | 5 | MapPreviewCard, TrackingCard, TripCard, BoardingPass, SeatMap |
 | Tasks & files | 10 | NoteEditor, TaskRow, ReminderRow, FolderRow, FileCard, UploadProgress, StopwatchDisplay, StorageMeter, SubtaskList, DueDateChip |
 | Money & assets | 11 | BalanceCard, TransactionRow, CurrencyPicker, ExchangeRateRow, AssetRow, AmountKeypad, InvoiceCard, BudgetMeter, TipSelector, CardFace, SplitBillRow |
-| Shop & checkout | 9 | StoreCard, DealBadge, WishlistButton, SizeSelector, OrderItemRow, RefundStatus, AddressCard, ShippingOptionRow, PriceBreakdown |
+| Shop & checkout | 10 | StoreCard, DealBadge, WishlistButton, SizeSelector, OrderItemRow, RefundStatus, AddressCard, ShippingOptionRow, PriceBreakdown, BundleCard |
 | Comments & activity | 5 | FollowButton, CommentItem, MentionChip, HashtagChip, ThreadLine |
 | Calls & voice | 5 | CallControls, CallParticipantTile, RecordingIndicator, VoiceWaveform, MissedCallRow |
-| Meetings & booking | 5 | AgendaRow, MeetingLinkRow, AttendeeRow, TimeSlotGrid, BookingCard |
+| Meetings & booking | 6 | AgendaRow, MeetingLinkRow, AttendeeRow, TimeSlotGrid, BookingCard, AvailabilityGrid |
 | Device & security | 7 | PermissionRow, SecurityKeyRow, TwoFactorRow, SessionRow, DeviceRow, RecoveryCodes, LoginAlert |
-| Developer | 18 | DiffView, LogViewer, StackTraceBlock, JSONViewer, ApiEndpointRow, EnvVarRow, ApiKeyRow, IconGrid, CommandPalette, IssueRow, WebhookRow, RepoCard, InstallCommand, DependencyRow, OutlinePanel, TraceSpan, ReviewComment, PackageCard |
+| Developer | 19 | DiffView, LogViewer, StackTraceBlock, JSONViewer, ApiEndpointRow, EnvVarRow, ApiKeyRow, IconGrid, CommandPalette, IssueRow, WebhookRow, RepoCard, InstallCommand, DependencyRow, OutlinePanel, TraceSpan, ReviewComment, PackageCard, CodeTabs |
 | Git & CI | 7 | BranchSelector, CommitRow, PullRequestCard, PipelineSteps, TestResultRow, CoverageBar, BuildStatusBadge |
-| Health & habits | 7 | WorkoutRow, StreakCalendar, WaterTracker, MedicationRow, HeartRateChart, SleepChart, MealRow |
+| Health & habits | 8 | WorkoutRow, StreakCalendar, WaterTracker, MedicationRow, HeartRateChart, SleepChart, MealRow, VaccineRow |
 
 ## Adding a component
 

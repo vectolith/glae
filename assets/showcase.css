@@ -2320,3 +2320,89 @@ a{color:inherit}
 .nb-login-no{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
 .nb-login-actions[hidden],.nb-login-result[hidden]{display:none}
 .nb-login-result{font-size:11.5px;color:var(--ink);font-weight:600}
+/* Fifth batch: code tabs, bundle card, availability grid, kanban column, vaccine row */
+.nb-codetabs,.nb-bundle,.nb-avail,.nb-vacc{max-width:380px}
+.nb-kanban{max-width:320px;padding:0;background:none;border:0;box-shadow:none}
+.nb-code-head{display:flex;align-items:center;gap:4px}
+.nb-code-tab{min-height:44px;padding:0 10px;border:0;border-bottom:2px solid var(--line);background:none;color:var(--mute);font-family:var(--font-heading);font-size:11.5px;font-weight:500;cursor:pointer}
+.nb-code-tab.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.nb-code-gap{flex:1}
+.nb-code-copy{width:44px;height:44px}
+.nb-code-panel{margin:0;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--body);font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;overflow-x:auto;white-space:pre}
+.nb-code-panel[hidden]{display:none}
+.nb-code-tab:focus-visible,.nb-code-copy:focus-visible,.nb-bundle-add:focus-visible,.nb-avail-cell:focus-visible,.nb-kanban-add:focus-visible,.nb-kanban-toggle:focus-visible,.nb-vacc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nb-bundle-items{display:flex;flex-direction:column;gap:4px}
+.nb-bundle-items span{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--body);min-height:26px}
+.nb-bundle-items .gl-ico{width:13px;height:13px;color:var(--accent)}
+.nb-bundle-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nb-bundle-total{display:flex;flex-direction:column;gap:2px}
+.nb-bundle-total b{font-family:var(--font-heading);font-size:13px}
+.nb-bundle-total small{font-family:var(--font-heading);font-size:11px;font-weight:600;color:var(--accent)}
+.nb-avail{display:flex;flex-direction:column;gap:8px}
+.nb-avail-row{display:flex;align-items:center;gap:4px}
+.nb-avail-row>small:not(.nb-avail-slot){flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--mute)}
+.nb-avail-row>span:first-child{width:44px;flex:none}
+.nb-avail-slot{width:44px;flex:none;font-family:var(--font-heading);font-weight:600}
+.nb-avail-cell{flex:1;min-height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.nb-avail-cell::before{content:"";position:absolute;inset:6px 0;border-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+.nb-avail-cell.on::before{background:var(--accent);border-color:transparent}
+.nb-kanban-head{display:flex;align-items:center;gap:8px}
+.nb-kanban-head b{font-size:13px}
+.nb-kanban-count{font-family:var(--font-heading);font-size:11px;font-weight:600;color:var(--mute);padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.nb-kanban-gap{flex:1}
+.nb-kanban-cards{display:flex;flex-direction:column;gap:8px}
+.nb-kanban-card{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2)}
+.nb-kanban-card b{font-size:12.5px}
+.nb-kanban-card small{font-size:11px;color:var(--mute)}
+.nb-kanban-cards[hidden]{display:none}
+.nb-vacc{flex-direction:row;align-items:center;gap:12px}
+.nb-vacc-ico{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;color:var(--mute);flex:none}
+.nb-vacc-ico .gl-ico{width:20px;height:20px}
+.nb-vacc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nb-vacc-main b{font-size:13px}
+.nb-vacc-main small{font-size:11px;color:var(--mute)}
+.nb-vacc-btn{min-height:44px;padding:0 12px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);font-family:var(--font-heading);font-size:11.5px;font-weight:600;cursor:pointer}
+.nb-vacc-btn.done{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);min-height:32px}
+/* Fifth batch: code tabs, bundle card, availability grid, kanban column, vaccine row */
+.nb-codetabs,.nb-bundle,.nb-avail,.nb-vacc{max-width:380px}
+.nb-kanban{max-width:320px;padding:0;background:none;border:0;box-shadow:none}
+.nb-code-head{display:flex;align-items:center;gap:4px}
+.nb-code-tab{min-height:44px;padding:0 10px;border:0;border-bottom:2px solid var(--line);background:none;color:var(--mute);font-family:var(--font-heading);font-size:11.5px;font-weight:500;cursor:pointer}
+.nb-code-tab.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.nb-code-gap{flex:1}
+.nb-code-copy{width:44px;height:44px}
+.nb-code-panel{margin:0;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--body);font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;overflow-x:auto;white-space:pre}
+.nb-code-panel[hidden]{display:none}
+.nb-code-tab:focus-visible,.nb-code-copy:focus-visible,.nb-bundle-add:focus-visible,.nb-avail-cell:focus-visible,.nb-kanban-add:focus-visible,.nb-kanban-toggle:focus-visible,.nb-vacc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nb-bundle-items{display:flex;flex-direction:column;gap:4px}
+.nb-bundle-items span{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--body);min-height:26px}
+.nb-bundle-items .gl-ico{width:13px;height:13px;color:var(--accent)}
+.nb-bundle-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nb-bundle-total{display:flex;flex-direction:column;gap:2px}
+.nb-bundle-total b{font-family:var(--font-heading);font-size:13px}
+.nb-bundle-total small{font-family:var(--font-heading);font-size:11px;font-weight:600;color:var(--accent)}
+.nb-avail{display:flex;flex-direction:column;gap:8px}
+.nb-avail-row{display:flex;align-items:center;gap:4px}
+.nb-avail-row>small:not(.nb-avail-slot){flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--mute)}
+.nb-avail-row>span:first-child{width:44px;flex:none}
+.nb-avail-slot{width:44px;flex:none;font-family:var(--font-heading);font-weight:600}
+.nb-avail-cell{flex:1;min-height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.nb-avail-cell::before{content:"";position:absolute;inset:6px 0;border-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+.nb-avail-cell.on::before{background:var(--accent);border-color:transparent}
+.nb-kanban-head{display:flex;align-items:center;gap:8px}
+.nb-kanban-head b{font-size:13px}
+.nb-kanban-count{font-family:var(--font-heading);font-size:11px;font-weight:600;color:var(--mute);padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.nb-kanban-gap{flex:1}
+.nb-kanban-cards{display:flex;flex-direction:column;gap:8px}
+.nb-kanban-card{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2)}
+.nb-kanban-card b{font-size:12.5px}
+.nb-kanban-card small{font-size:11px;color:var(--mute)}
+.nb-kanban-cards[hidden]{display:none}
+.nb-vacc{flex-direction:row;align-items:center;gap:12px}
+.nb-vacc-ico{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;color:var(--mute);flex:none}
+.nb-vacc-ico .gl-ico{width:20px;height:20px}
+.nb-vacc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nb-vacc-main b{font-size:13px}
+.nb-vacc-main small{font-size:11px;color:var(--mute)}
+.nb-vacc-btn{min-height:44px;padding:0 12px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);font-family:var(--font-heading);font-size:11.5px;font-weight:600;cursor:pointer}
+.nb-vacc-btn.done{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);min-height:32px}

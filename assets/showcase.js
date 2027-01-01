@@ -4914,6 +4914,172 @@ HANDLERS.LoginAlert = function (card, demo) {
       if (no) no.addEventListener("click", function () { settle("Secured. Every session was signed out and a password reset is on its way."); });
     };
 
+HANDLERS.CodeTabs = function (card, demo) {
+      var tabs = [demo.querySelector("#nb-code-0"), demo.querySelector("#nb-code-1")];
+      var panel = demo.querySelector("#nb-code-panel");
+      var copy = demo.querySelector("#nb-code-copy");
+      var codes = ["let button = VLButton(\"Continue\") { }", "VLButton(title = \"Continue\", onClick = { })"];
+      if (!panel) return;
+      tabs.forEach(function (t, i) {
+        if (!t) return;
+        t.addEventListener("click", function () {
+          tabs.forEach(function (o, j) {
+            if (!o) return;
+            o.classList.toggle("on", j === i);
+            o.setAttribute("aria-pressed", String(j === i));
+          });
+          panel.textContent = codes[i];
+        });
+      });
+      if (copy) copy.addEventListener("click", function () {
+        copy.innerHTML = I("check");
+        copy.setAttribute("aria-label", "Copied");
+      });
+    };
+
+HANDLERS.BundleCard = function (card, demo) {
+      var btn = demo.querySelector("#nb-bundle-add");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        btn.innerHTML = I("check") + "<span>Added</span>";
+        btn.setAttribute("aria-label", "Bundle added");
+        btn.disabled = true;
+      });
+    };
+
+HANDLERS.AvailabilityGrid = function (card, demo) {
+      var count = demo.querySelector("#nb-avail-count");
+      var cells = Array.prototype.slice.call(demo.querySelectorAll(".nb-avail-cell"));
+      function draw() {
+        var open = cells.filter(function (c) { return c.classList.contains("on"); }).length;
+        if (count) count.textContent = open + " slots open this week";
+      }
+      cells.forEach(function (c) {
+        c.addEventListener("click", function () {
+          var on = !c.classList.contains("on");
+          c.classList.toggle("on", on);
+          c.setAttribute("aria-pressed", String(on));
+          draw();
+        });
+      });
+      draw();
+    };
+
+HANDLERS.KanbanColumn = function (card, demo) {
+      var toggle = demo.querySelector("#nb-kanban-toggle");
+      var cards = demo.querySelector("#nb-kanban-cards");
+      var add = demo.querySelector("#nb-kanban-add");
+      if (!toggle || !cards) return;
+      toggle.addEventListener("click", function () {
+        var hide = !cards.hidden;
+        cards.hidden = hide;
+        toggle.setAttribute("aria-expanded", String(!hide));
+        toggle.setAttribute("aria-label", hide ? "Expand In progress" : "Collapse In progress");
+        toggle.innerHTML = I(hide ? "chevronRight" : "chevronDown");
+      });
+      if (add) add.addEventListener("click", function () {
+        var el = document.createElement("div");
+        el.className = "nb-kanban-card";
+        el.innerHTML = "<b>New card</b><small>Just added</small>";
+        cards.appendChild(el);
+      });
+    };
+
+HANDLERS.VaccineRow = function (card, demo) {
+      var btn = demo.querySelector("#nb-vacc-btn");
+      var ico = demo.querySelector("#nb-vacc-ico");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        btn.classList.add("done");
+        btn.textContent = "Done";
+        btn.disabled = true;
+        if (ico) ico.innerHTML = I("checkCircle", "gl-ico");
+      });
+    };
+
+HANDLERS.CodeTabs = function (card, demo) {
+      var tabs = [demo.querySelector("#nb-code-0"), demo.querySelector("#nb-code-1")];
+      var panel = demo.querySelector("#nb-code-panel");
+      var copy = demo.querySelector("#nb-code-copy");
+      var codes = ["let button = VLButton(\"Continue\") { }", "VLButton(title = \"Continue\", onClick = { })"];
+      if (!panel) return;
+      tabs.forEach(function (t, i) {
+        if (!t) return;
+        t.addEventListener("click", function () {
+          tabs.forEach(function (o, j) {
+            if (!o) return;
+            o.classList.toggle("on", j === i);
+            o.setAttribute("aria-pressed", String(j === i));
+          });
+          panel.textContent = codes[i];
+        });
+      });
+      if (copy) copy.addEventListener("click", function () {
+        copy.innerHTML = I("check");
+        copy.setAttribute("aria-label", "Copied");
+      });
+    };
+
+HANDLERS.BundleCard = function (card, demo) {
+      var btn = demo.querySelector("#nb-bundle-add");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        btn.innerHTML = I("check") + "<span>Added</span>";
+        btn.setAttribute("aria-label", "Bundle added");
+        btn.disabled = true;
+      });
+    };
+
+HANDLERS.AvailabilityGrid = function (card, demo) {
+      var count = demo.querySelector("#nb-avail-count");
+      var cells = Array.prototype.slice.call(demo.querySelectorAll(".nb-avail-cell"));
+      function draw() {
+        var open = cells.filter(function (c) { return c.classList.contains("on"); }).length;
+        if (count) count.textContent = open + " slots open this week";
+      }
+      cells.forEach(function (c) {
+        c.addEventListener("click", function () {
+          var on = !c.classList.contains("on");
+          c.classList.toggle("on", on);
+          c.setAttribute("aria-pressed", String(on));
+          draw();
+        });
+      });
+      draw();
+    };
+
+HANDLERS.KanbanColumn = function (card, demo) {
+      var toggle = demo.querySelector("#nb-kanban-toggle");
+      var cards = demo.querySelector("#nb-kanban-cards");
+      var add = demo.querySelector("#nb-kanban-add");
+      if (!toggle || !cards) return;
+      toggle.addEventListener("click", function () {
+        var hide = !cards.hidden;
+        cards.hidden = hide;
+        toggle.setAttribute("aria-expanded", String(!hide));
+        toggle.setAttribute("aria-label", hide ? "Expand In progress" : "Collapse In progress");
+        toggle.innerHTML = I(hide ? "chevronRight" : "chevronDown");
+      });
+      if (add) add.addEventListener("click", function () {
+        var el = document.createElement("div");
+        el.className = "nb-kanban-card";
+        el.innerHTML = "<b>New card</b><small>Just added</small>";
+        cards.appendChild(el);
+      });
+    };
+
+HANDLERS.VaccineRow = function (card, demo) {
+      var btn = demo.querySelector("#nb-vacc-btn");
+      var ico = demo.querySelector("#nb-vacc-ico");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        btn.classList.add("done");
+        btn.textContent = "Done";
+        btn.disabled = true;
+        if (ico) ico.innerHTML = I("checkCircle", "gl-ico");
+      });
+    };
+
 
   render();
   wirePageFeatures();

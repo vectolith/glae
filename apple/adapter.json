@@ -293,7 +293,12 @@
         "ReplyPreview": "Sources/VectolithUIUX/VLReplyPreview.swift",
         "PinnedBanner": "Sources/VectolithUIUX/VLPinnedBanner.swift",
         "RecoveryCodes": "Sources/VectolithUIUX/VLRecoveryCodes.swift",
-        "LoginAlert": "Sources/VectolithUIUX/VLLoginAlert.swift"
+        "LoginAlert": "Sources/VectolithUIUX/VLLoginAlert.swift",
+        "CodeTabs": "Sources/VectolithUIUX/VLCodeTabs.swift",
+        "BundleCard": "Sources/VectolithUIUX/VLBundleCard.swift",
+        "AvailabilityGrid": "Sources/VectolithUIUX/VLAvailabilityGrid.swift",
+        "KanbanColumn": "Sources/VectolithUIUX/VLKanbanColumn.swift",
+        "VaccineRow": "Sources/VectolithUIUX/VLVaccineRow.swift"
     },
     "api": {
         "Accordion": [
@@ -384,6 +389,12 @@
             "phase",
             "onStart",
             "onStop"
+        ],
+        "AvailabilityGrid": [
+            "days",
+            "slots",
+            "available",
+            "onToggle"
         ],
         "Avatar": [
             "initial",
@@ -503,6 +514,13 @@
             "valueText",
             "targetText"
         ],
+        "BundleCard": [
+            "title",
+            "items",
+            "total",
+            "saving",
+            "onAdd"
+        ],
         "Button": [
             "title",
             "onTap",
@@ -612,6 +630,11 @@
             "language",
             "numbered",
             "enabled"
+        ],
+        "CodeTabs": [
+            "titles",
+            "codes",
+            "onSelect"
         ],
         "ColorPicker": [
             "colors",
@@ -1055,6 +1078,14 @@
             "rootKey",
             "pairs",
             "expanded"
+        ],
+        "KanbanColumn": [
+            "title",
+            "count",
+            "limit",
+            "collapsed",
+            "onAdd",
+            "content"
         ],
         "Kbd": [
             "keys"
@@ -2119,6 +2150,13 @@
             "actionTitle",
             "loading",
             "onAction"
+        ],
+        "VaccineRow": [
+            "name",
+            "dose",
+            "date",
+            "status",
+            "onLog"
         ],
         "VerifiedMark": [
             "size",
